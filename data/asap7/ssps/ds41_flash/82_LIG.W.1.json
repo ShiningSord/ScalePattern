@@ -1,0 +1,656 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 82,
+  "Rule ID": "LIG.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum width of LIG",
+    "Operator": ">=",
+    "Value": "16",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_good_rect",
+                "rects": [
+                  {
+                    "id": "body",
+                    "rc": [
+                      30,
+                      35,
+                      30,
+                      35
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c1_pass_x_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 35
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c1_pass_y_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 35
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Plain isolated LIG rectangle; both orthogonal widths are constrained to at least 16 nm.",
+        "No SRAMDRC layer or marker is drawn, so the default non-interacting applicability scope is represented by absence of interacting geometry."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "A plain LIG rectangle satisfies the 16 nm minimum width in both orthogonal directions."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_bad_rect",
+                "rects": [
+                  {
+                    "id": "narrow_body",
+                    "rc": [
+                      30,
+                      35,
+                      30,
+                      31
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c2_viol_x_lt16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 31
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c2_support_y_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 35
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Plain rectangular LIG shape with one horizontal width below 16 nm.",
+        "The orthogonal vertical span remains at least 16 nm as support, isolating the intended width failure.",
+        "No SRAMDRC geometry is drawn."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "A plain LIG rectangle has horizontal width below 16 nm while the orthogonal span is valid."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_good_L",
+                "rects": [
+                  {
+                    "id": "bottom_bar",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "stem",
+                    "rc": [
+                      20,
+                      50,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c3_stem_x_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c3_bottom_outer_x_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c3_bottom_y_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c3_stem_y_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Connected orthogonal L-shaped LIG formed by two overlapping rectangles.",
+        "All distinct horizontal and vertical cross-section extents are constrained to at least 16 nm.",
+        "No SRAMDRC geometry is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "An orthogonal L-shaped LIG has all horizontal and vertical cross-section widths at least 16 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_bad_L",
+                "rects": [
+                  {
+                    "id": "bottom_bar",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "narrow_stem",
+                    "rc": [
+                      20,
+                      50,
+                      20,
+                      21
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c4_viol_stem_x_lt16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 21
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c4_support_bottom_x_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c4_support_bottom_y_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c4_support_stem_y_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Connected orthogonal L-shaped LIG with a narrow vertical stem of width below 16 nm.",
+        "The bottom bar width, bottom bar height, and stem height remain at least 16 nm as support, isolating the failed cross-section.",
+        "No SRAMDRC geometry is drawn."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "An orthogonal L-shaped LIG has a narrow stem below 16 nm while all non-failed cross-sections remain at least 16 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_good_T",
+                "rects": [
+                  {
+                    "id": "top_bar",
+                    "rc": [
+                      20,
+                      25,
+                      20,
+                      51
+                    ]
+                  },
+                  {
+                    "id": "central_stem",
+                    "rc": [
+                      22,
+                      55,
+                      33,
+                      38
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c7_good_topbar_thickness_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 25
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c7_good_topbar_length_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 51
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c7_good_stem_width_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 33
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 38
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c7_good_central_height_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 55
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: connected T-shaped LIG formed by an overlapping horizontal top bar and a central downward stem.",
+        "This is distinct from the accepted plain-rectangle and simple L-shaped classes: the top bar extends materially on both sides of the stem.",
+        "Relevant orthogonal extents are all at least 16 nm: top-bar thickness, top-bar length, stem width, and full central-column height.",
+        "No SRAMDRC/interacting geometry is drawn, preserving the default non-interacting applicability scope by absence."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "A connected T-shaped LIG has all relevant horizontal and vertical material cross-sections at least 16 nm wide."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_bad_T",
+                "rects": [
+                  {
+                    "id": "top_bar",
+                    "rc": [
+                      20,
+                      25,
+                      20,
+                      51
+                    ]
+                  },
+                  {
+                    "id": "narrow_central_stem",
+                    "rc": [
+                      22,
+                      55,
+                      35,
+                      36
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c8_viol_stem_width_lt16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 36
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c8_support_topbar_thickness_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 25
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c8_support_topbar_length_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 51
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c8_support_central_height_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 55
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same new T-shaped structural class as the good witness, with a central downward stem that is narrowed below 16 nm.",
+        "The top-bar thickness, top-bar length, and full central-column height remain at least 16 nm as support, isolating the single failed cross-section.",
+        "This T-junction arrangement is not obtainable from the accepted L-shaped class by rotation, reflection, or metric-only changes.",
+        "No SRAMDRC/interacting geometry is drawn."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "An otherwise valid T-shaped LIG has a central stem width below 16 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

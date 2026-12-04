@@ -1,0 +1,751 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 135,
+  "Rule ID": "V1.M2.AUX.2",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "V1 must exactly be the same width as M2 along the direction perpendicular to the M2 length",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "m2_horizontal_good",
+                "rects": [
+                  {
+                    "id": "m2",
+                    "rc": [
+                      10,
+                      20,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "v1_horizontal_good",
+                "rects": [
+                  {
+                    "id": "via",
+                    "rc": [
+                      10,
+                      20,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m2_width_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m2_is_longitudinal",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 100,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "via_min_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Horizontal local M2 segment; V1 shares both transverse M2 boundaries, establishing exact width and alignment."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The checked transverse widths match and both boundaries coincide."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "m2_horizontal_bad",
+                "rects": [
+                  {
+                    "id": "m2",
+                    "rc": [
+                      10,
+                      20,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "v1_horizontal_bad",
+                "rects": [
+                  {
+                    "id": "via",
+                    "rc": [
+                      10,
+                      21,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m2_width_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m2_is_longitudinal",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 100,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "via_min_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "via_width_differs",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 21
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Horizontal local M2 segment; V1 shares the lower transverse boundary but its upper boundary is offset, so its width differs."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The transverse boundaries do not coincide and the widths differ."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "m2_vertical_good",
+                "rects": [
+                  {
+                    "id": "m2",
+                    "rc": [
+                      0,
+                      128,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "v1_vertical_good",
+                "rects": [
+                  {
+                    "id": "via",
+                    "rc": [
+                      30,
+                      40,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m2_width_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m2_is_longitudinal",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 100,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "via_min_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Vertical local M2 segment; V1 shares both transverse M2 boundaries, establishing exact width and alignment."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The checked transverse widths match and both boundaries coincide."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "m2_vertical_bad",
+                "rects": [
+                  {
+                    "id": "m2",
+                    "rc": [
+                      0,
+                      128,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "v1_vertical_bad",
+                "rects": [
+                  {
+                    "id": "via",
+                    "rc": [
+                      30,
+                      40,
+                      10,
+                      21
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m2_width_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m2_is_longitudinal",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 100,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "via_min_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "via_width_differs",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 21
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Vertical local M2 segment; V1 shares the left transverse boundary but its right boundary is offset, so its width differs."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The transverse boundaries do not coincide and the widths differ."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "m2_t_good",
+                "rects": [
+                  {
+                    "id": "horizontal_trunk",
+                    "rc": [
+                      10,
+                      20,
+                      0,
+                      128
+                    ]
+                  },
+                  {
+                    "id": "vertical_branch",
+                    "rc": [
+                      20,
+                      80,
+                      60,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "v1_good",
+                "rects": [
+                  {
+                    "id": "via",
+                    "rc": [
+                      10,
+                      20,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m2_width_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m2_local_run_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "via_min_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "New structure: the drawn M2 union is a connected T with a perpendicular branch, while the via lies on the straight horizontal trunk away from the junction. The selected local trunk segment has shared transverse boundaries with the via, establishing exact width."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The via and selected horizontal M2 trunk segment share both transverse boundaries."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "m2_t_bad",
+                "rects": [
+                  {
+                    "id": "horizontal_trunk",
+                    "rc": [
+                      10,
+                      20,
+                      0,
+                      128
+                    ]
+                  },
+                  {
+                    "id": "vertical_branch",
+                    "rc": [
+                      20,
+                      80,
+                      60,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "v1_bad",
+                "rects": [
+                  {
+                    "id": "via",
+                    "rc": [
+                      10,
+                      21,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m2_width_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m2_local_run_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "via_min_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "via_transverse_width_differs",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 21
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "New structure: the drawn M2 union is a connected T with a perpendicular branch, while the via lies on the straight horizontal trunk away from the junction. The via shares the trunk's lower transverse boundary but extends past its upper boundary, so its transverse width differs."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The via does not have the same transverse width as the selected horizontal M2 trunk segment."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

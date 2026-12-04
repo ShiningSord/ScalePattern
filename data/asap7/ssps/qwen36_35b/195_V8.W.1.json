@@ -1,0 +1,591 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 195,
+  "Rule ID": "V8.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Exact width of a V8 instance",
+    "Operator": "==",
+    "Value": "[40x40 | 40x120 | 120x40]",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "V8": {
+            "components": [
+              {
+                "id": "rect_40x40",
+                "rects": [
+                  {
+                    "id": "r_good",
+                    "rc": [
+                      0,
+                      5,
+                      0,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_w_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 5
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_h_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 5
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good witness: V8 rectangle exactly 40x40 nm, matching the first allowed exact size."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Width and height span exactly 40 nm, satisfying the exact match predicate C."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V8": {
+            "components": [
+              {
+                "id": "rect_80x80",
+                "rects": [
+                  {
+                    "id": "r_bad",
+                    "rc": [
+                      0,
+                      10,
+                      0,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_w_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 10
+          },
+          "op_literal": "!=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_h_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "!=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad witness: V8 rectangle 80x80 nm fails the exact-match predicate against the allowed set [40x40, 40x120, 120x40]."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Dimensions 80x80 nm do not match any allowed exact size, falsifying C."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V8": {
+            "components": [
+              {
+                "id": "rect_40x120_long",
+                "rects": [
+                  {
+                    "id": "r_long_good",
+                    "rc": [
+                      0,
+                      15,
+                      0,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_w_long",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 5
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_h_long",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 15
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good witness: V8 rectangle 40x120 nm (elongated rectangular topology), exploring the asymmetric variant in the allowed set."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Width 40 nm and height 120 nm match the second allowed exact size."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V8": {
+            "components": [
+              {
+                "id": "rect_120x40_horizontal",
+                "rects": [
+                  {
+                    "id": "r_horiz_good",
+                    "rc": [
+                      0,
+                      40,
+                      0,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_w_horiz",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 120
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_h_horiz",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good witness: V8 rectangle 120x40 nm (horizontal elongation), exploring the third allowed exact size."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Width 120 nm and height 40 nm match the third allowed exact size in the source set."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V8": {
+            "components": [
+              {
+                "id": "rect_120x80_horizontal_bad",
+                "rects": [
+                  {
+                    "id": "r_horiz_bad",
+                    "rc": [
+                      0,
+                      80,
+                      0,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_w_bad_support",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 120
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_h_bad_fail",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": "!=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad witness: V8 rectangle 120x80 nm fails the exact-match predicate because the height 80 nm does not match any allowed vertical span for the 120 nm width."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Dimensions 120x80 nm do not match any allowed exact size, falsifying C."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V8": {
+            "components": [
+              {
+                "id": "ring_40x40",
+                "rects": [
+                  {
+                    "id": "r_top",
+                    "rc": [
+                      20,
+                      40,
+                      40,
+                      80
+                    ]
+                  },
+                  {
+                    "id": "r_bot",
+                    "rc": [
+                      80,
+                      100,
+                      40,
+                      80
+                    ]
+                  },
+                  {
+                    "id": "r_left",
+                    "rc": [
+                      40,
+                      80,
+                      20,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "r_right",
+                    "rc": [
+                      40,
+                      80,
+                      80,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_w_ring_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_h_ring_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Structural class: Rectangular annulus (ring topology with Euler characteristic 0), distinct from the solid single-component rectangles in accepted history. Outer bounding box exactly matches the 40x40 nm allowed size."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Outer spans match the 40x40 nm exact-size allowance. The ring topology tests width constraints on a non-simply-connected shape."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V8": {
+            "components": [
+              {
+                "id": "ring_60x60",
+                "rects": [
+                  {
+                    "id": "r_top_bad",
+                    "rc": [
+                      0,
+                      20,
+                      20,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "r_bot_bad",
+                    "rc": [
+                      100,
+                      120,
+                      20,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "r_left_bad",
+                    "rc": [
+                      20,
+                      100,
+                      0,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "r_right_bad",
+                    "rc": [
+                      20,
+                      100,
+                      100,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_w_ring_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 120
+          },
+          "op_literal": "!=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_h_ring_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 120
+          },
+          "op_literal": "!=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Structural class: Rectangular annulus (ring topology). Outer bounding box spans 60x60 nm (120 indices), which fails the exact-match predicate against the allowed set. Verifies that topology structure does not mask dimension violations."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Outer spans 60x60 nm do not match any allowed exact size [40x40, 40x120, 120x40], falsifying C."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

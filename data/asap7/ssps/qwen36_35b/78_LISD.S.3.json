@@ -1,0 +1,1125 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 78,
+  "Rule ID": "LISD.S.3",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (tip-to-tip) spacing between two LISD layer polygons' (lying completely outside the layer SRAMDRC) edges, when both edges are >= 24 nm and <=36 nm",
+    "Operator": ">=",
+    "Value": "27",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "tip_a",
+                "rects": [
+                  {
+                    "id": "r_a",
+                    "rc": [
+                      48,
+                      52,
+                      10,
+                      18
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "tip_b",
+                "rects": [
+                  {
+                    "id": "r_b",
+                    "rc": [
+                      48,
+                      52,
+                      22,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker",
+                "rects": [
+                  {
+                    "id": "m_ref",
+                    "rc": [
+                      100,
+                      120,
+                      100,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_len_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 52
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_len_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 52
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pas_sp",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 18
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 22
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Pass witness: Two LISD tip polygons. Tip edge length is 4 DBUs (32 nm), satisfying 24-36 nm applicability qualifier. Tip-to-tip spacing is 4 DBUs (32 nm), satisfying >= 27 nm. SRAMDRC marker placed at x=100-120, completely outside LISD applicability region (x=10-30)."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Satisfies applicability A (polygons outside SRAMDRC, tip edges 24-36 nm) and checked predicate C (tip-to-tip spacing >= 27 nm)."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "tip_a",
+                "rects": [
+                  {
+                    "id": "r_a",
+                    "rc": [
+                      48,
+                      52,
+                      10,
+                      18
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "tip_b",
+                "rects": [
+                  {
+                    "id": "r_b",
+                    "rc": [
+                      48,
+                      52,
+                      20,
+                      28
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker",
+                "rects": [
+                  {
+                    "id": "m_ref",
+                    "rc": [
+                      100,
+                      120,
+                      100,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_len_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 52
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_len_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 52
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vio_sp",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 18
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Violation witness: Same tip-edge qualifications (32 nm width, outside SRAMDRC). Tip-to-tip spacing reduced to 2 DBUs (16 nm), which fails the >= 27 nm checked predicate C."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Satisfies applicability A but fails checked predicate C (tip-to-tip spacing 16 nm < 27 nm)."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "tip_a",
+                "rects": [
+                  {
+                    "id": "r_a",
+                    "rc": [
+                      48,
+                      52,
+                      10,
+                      14
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "tip_b",
+                "rects": [
+                  {
+                    "id": "r_b",
+                    "rc": [
+                      56,
+                      60,
+                      18,
+                      22
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker",
+                "rects": [
+                  {
+                    "id": "m_ref",
+                    "rc": [
+                      100,
+                      120,
+                      100,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_len_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_len_max",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 14
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pas_sp",
+          "kind": "point_distance",
+          "point_a": [
+            52,
+            14
+          ],
+          "point_b": [
+            56,
+            18
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Staggered topology: Two LISD polygons arranged vertically but offset horizontally by 4 DBUs (8 nm). Tip edges face each other vertically. Euclidean tip-to-tip distance is >= 27 nm, satisfying C. Applicability A met (edges 24-36 nm, outside SRAMDRC marker at x=100-120)."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Satisfies applicability A (edges 24-36 nm, outside SRAMDRC) and checked predicate C (staggered tip-to-tip Euclidean spacing >= 27 nm)."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "tip_a",
+                "rects": [
+                  {
+                    "id": "r_a",
+                    "rc": [
+                      48,
+                      52,
+                      10,
+                      14
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "tip_b",
+                "rects": [
+                  {
+                    "id": "r_b",
+                    "rc": [
+                      54,
+                      58,
+                      18,
+                      22
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker",
+                "rects": [
+                  {
+                    "id": "m_ref",
+                    "rc": [
+                      100,
+                      120,
+                      100,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_len_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_len_max",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 14
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vio_sp",
+          "kind": "point_distance",
+          "point_a": [
+            52,
+            14
+          ],
+          "point_b": [
+            54,
+            18
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Staggered violation topology: Same 4-DBU horizontal offset as pass case, but vertical gap reduced to 2 DBUs (16 nm). Euclidean tip-to-tip distance drops to ~17.89 nm, failing the >= 27 nm checked predicate C. Applicability A retained."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Satisfies applicability A but fails checked predicate C (staggered tip-to-tip Euclidean spacing ~17.89 nm < 27 nm)."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "tip_a",
+                "rects": [
+                  {
+                    "id": "r_a",
+                    "rc": [
+                      40,
+                      44,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "tip_b",
+                "rects": [
+                  {
+                    "id": "r_b",
+                    "rc": [
+                      48,
+                      52,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker",
+                "rects": [
+                  {
+                    "id": "m_ref",
+                    "rc": [
+                      100,
+                      120,
+                      100,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_len_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_len_max",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pas_sp",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 44
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Vertical tip topology: Two LISD polygons stacked vertically. Tip edges are horizontal (x=20-24, length 32 nm, satisfying 24-36 nm qualifier). Tip-to-tip vertical spacing is 4 DBUs (32 nm), satisfying >= 27 nm checked predicate C. SRAMDRC marker at x=100-120 remains completely outside LISD region."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Satisfies applicability A (edges 24-36 nm, outside SRAMDRC) and checked predicate C (vertical tip-to-tip spacing 32 nm >= 27 nm)."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "tip_a",
+                "rects": [
+                  {
+                    "id": "r_a",
+                    "rc": [
+                      40,
+                      44,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "tip_b",
+                "rects": [
+                  {
+                    "id": "r_b",
+                    "rc": [
+                      47,
+                      51,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker",
+                "rects": [
+                  {
+                    "id": "m_ref",
+                    "rc": [
+                      100,
+                      120,
+                      100,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_len_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_len_max",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vio_sp",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 44
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 47
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Vertical tip violation topology: Same horizontal tip edges (32 nm length). Vertical gap reduced to 3 DBUs (24 nm), which fails the >= 27 nm checked predicate C. Applicability A retained."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Satisfies applicability A but fails checked predicate C (vertical tip-to-tip spacing 24 nm < 27 nm)."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "l_a",
+                "rects": [
+                  {
+                    "id": "r_a1",
+                    "rc": [
+                      10,
+                      50,
+                      60,
+                      110
+                    ]
+                  },
+                  {
+                    "id": "r_a2",
+                    "rc": [
+                      50,
+                      55,
+                      60,
+                      120
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "l_b",
+                "rects": [
+                  {
+                    "id": "r_b1",
+                    "rc": [
+                      64,
+                      104,
+                      0,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "r_b2",
+                    "rc": [
+                      104,
+                      114,
+                      0,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker",
+                "rects": [
+                  {
+                    "id": "m_ref",
+                    "rc": [
+                      0,
+                      10,
+                      120,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_len_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_len_max",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_len_min_b",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_len_max_b",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pas_sp",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "L-shape topology: Two non-convex LISD polygons (L-shapes) facing each other. L_a occupies x=60..120, L_b occupies x=0..110. Vertical tip edges are the top of the vertical legs. Tip edge lengths are 50 DBUs (25 nm), satisfying the 24-36 nm applicability qualifier. Tip-to-tip vertical spacing is 54 DBUs (27 nm), satisfying the >= 27 nm checked predicate C. SRAMDRC marker is placed at x=120..128, completely outside the LISD structure."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Satisfies applicability A (L-shapes outside SRAMDRC, tip edges 25 nm) and checked predicate C (tip-to-tip spacing 27 nm >= 27 nm)."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "l_a",
+                "rects": [
+                  {
+                    "id": "r_a1",
+                    "rc": [
+                      10,
+                      50,
+                      60,
+                      110
+                    ]
+                  },
+                  {
+                    "id": "r_a2",
+                    "rc": [
+                      50,
+                      55,
+                      60,
+                      120
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "l_b",
+                "rects": [
+                  {
+                    "id": "r_b1",
+                    "rc": [
+                      20,
+                      60,
+                      0,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "r_b2",
+                    "rc": [
+                      60,
+                      70,
+                      0,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker",
+                "rects": [
+                  {
+                    "id": "m_ref",
+                    "rc": [
+                      0,
+                      10,
+                      120,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_len_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_len_max",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_len_min_b",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_len_max_b",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vio_sp",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "L-shape violation topology: Same L-shape structures, but L_b is shifted vertically to y=20..60 (tip). Tip-to-tip vertical spacing is 10 DBUs (5 nm), which fails the >= 27 nm checked predicate C. Applicability A retained (tip edges 25 nm, outside SRAMDRC)."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Satisfies applicability A but fails checked predicate C (tip-to-tip spacing 5 nm < 27 nm)."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,194 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 78,
+  "Rule ID": "LISD.S.3",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (tip-to-tip) spacing between two LISD layer polygons' (lying completely outside the layer SRAMDRC) edges, when both edges are >= 24 nm and <=36 nm",
+    "Operator": ">=",
+    "Value": "27",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_polygon_a",
+                "rects": [
+                  {
+                    "id": "lisd_rect_a",
+                    "rc": [
+                      10,
+                      15,
+                      10,
+                      14
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "lisd_polygon_b",
+                "rects": [
+                  {
+                    "id": "lisd_rect_b",
+                    "rc": [
+                      20,
+                      25,
+                      10,
+                      14
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_marker",
+                "rects": [
+                  {
+                    "id": "sramdrc_rect",
+                    "rc": [
+                      10,
+                      25,
+                      40,
+                      44
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "tip_edges_min_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tip_edges_max_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 14
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lisd_a_min_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 15
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lisd_b_min_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 25
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "tip_to_tip_min_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 15
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "tip_to_tip_below_min_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 15
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The two LISD rectangles are vertical polygons with aligned facing horizontal tip edges; their shared x boundaries bind all four tip-edge lengths to 24–36 nm.",
+        "The LISD polygons have positive dimensions and minimum spans of at least 24 nm. The SRAMDRC marker is physically separated from both LISD polygons by their disjoint x intervals.",
+        "The facing-tip gap is positive by the ordered row indices. A feasible runtime-frame assignment can give each LISD x span 32 nm, each y span 40 nm, and the tip gap 32 nm for pass or 24 nm for violation."
+      ]
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,535 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 120,
+  "Rule ID": "M1.S.3",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (tip-to-tip) spacing between two M1 layer polygons' edges, when both edges are >= 24 nm and <= 36 nm",
+    "Operator": ">=",
+    "Value": "27",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "lower_wire",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_wire",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      30,
+                      40,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "tip_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 30,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "tip_spacing_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "tip_spacing_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Two vertically oriented, collinear M1 wires have facing horizontal line-end edges. Both tip edges share a 30 nm width, within the inclusive 24–36 nm applicability range. The wire lengths are 60 nm and the SRAMDRC marker is absent.",
+        "Feasible examples use a 30 nm tip gap for the pass and a 20 nm tip gap for the violation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both qualifying tips are separated by at least 27 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Both qualifying tips are separated by less than 27 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "lower_wire",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_wire",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      30,
+                      40,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "lower_overhang",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 10,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tip_overlap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_overhang",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 10,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "tip_spacing_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "tip_spacing_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The facing tips are laterally offset and partially overlap, unlike the accepted collinear arrangement. Each tip is 30 nm wide, with a 20 nm projected overlap and a 10 nm overhang on each side.",
+        "The SRAMDRC marker is absent. Feasible pass and violation gaps are 30 nm and 20 nm, respectively."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The qualifying facing tips have at least 27 nm separation."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The qualifying facing tips have less than 27 nm separation."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "lower_wire",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_wire",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      30,
+                      40,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_overhang",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 6,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_tip_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_overhang",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 6,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "tip_spacing_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "tip_spacing_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The 24 nm upper tip projects entirely within the 36 nm lower tip, with 6 nm overhangs on both sides. Both facing line ends meet the inclusive applicability range.",
+        "Both wires are 60 nm long. SRAMDRC is absent. Feasible pass and violation tip gaps are 30 nm and 20 nm, respectively."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The qualifying facing tips are separated by at least 27 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The qualifying facing tips are separated by less than 27 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

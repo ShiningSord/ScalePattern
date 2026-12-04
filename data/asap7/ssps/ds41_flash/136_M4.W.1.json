@@ -1,0 +1,786 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 136,
+  "Rule ID": "M4.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum vertical width of M4",
+    "Operator": ">=",
+    "Value": "24",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "m4_good_rect",
+                "rects": [
+                  {
+                    "id": "m4_good_rect_body",
+                    "rc": [
+                      40,
+                      48,
+                      32,
+                      48
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_support_x_span_ge_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_vertical_width_ge_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: one M4 rectangle. The checked vertical width is the y-span between its bottom and top edges; pass requires >= 24 nm. No source exemption applies.",
+        "The orthogonal x-span is stabilized at >= 24 nm so the witness is not a collapsed or degenerate strip."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "M4 rectangle with vertical width >= 24 nm and no applicable exemption."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "m4_bad_rect",
+                "rects": [
+                  {
+                    "id": "m4_bad_rect_body",
+                    "rc": [
+                      40,
+                      42,
+                      32,
+                      48
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_support_x_span_ge_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_vertical_width_lt_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 42
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad: one M4 rectangle measured vertically between y=40 and y=42; the checked predicate fails because the y-span is < 24 nm.",
+        "The x-span remains >= 24 nm as orthogonal support and no exemption marker or interacting SRAMDRC geometry is drawn."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "M4 rectangle with vertical width below 24 nm while the orthogonal span remains supported; no applicable exemption."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "m4_stepped_good",
+                "rects": [
+                  {
+                    "id": "good_left_lower_step",
+                    "rc": [
+                      40,
+                      52,
+                      32,
+                      48
+                    ]
+                  },
+                  {
+                    "id": "good_right_upper_step",
+                    "rc": [
+                      40,
+                      56,
+                      48,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_left_orthogonal_span_ge_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_right_orthogonal_span_ge_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_left_vertical_width_ge_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 52
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_right_vertical_width_ge_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 56
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: a single connected stepped M4 union formed by two abutting rectangles with a common bottom edge and different top-edge heights. This is structurally distinct from the accepted single-rectangle topology because the local vertical width varies along x.",
+        "Both physical vertical sections are constrained: the left section between y=40 and y=52 and the right section between y=40 and y=56 are each >= 24 nm. The x-direction spans are only non-collapse support.",
+        "No source exemption applies and no interacting SRAMDRC geometry is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "A stepped connected M4 shape whose every local vertical section is at least 24 nm, with no applicable exemption."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "m4_stepped_bad",
+                "rects": [
+                  {
+                    "id": "bad_narrow_left_step",
+                    "rc": [
+                      40,
+                      42,
+                      32,
+                      48
+                    ]
+                  },
+                  {
+                    "id": "bad_supported_right_step",
+                    "rc": [
+                      40,
+                      52,
+                      48,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_left_orthogonal_span_ge_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_right_orthogonal_span_ge_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_left_vertical_width_lt_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 42
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_right_vertical_width_ge_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 52
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad: the same connected stepped M4 construction, but the left local vertical section is narrower than 24 nm while the right local section remains constrained to >= 24 nm. This fails exactly one width leaf and stabilizes the other.",
+        "The narrow left section between y=40 and y=42 is an actual physical vertical width of the M4 step, not a spacing or unrelated geometry.",
+        "No source exemption applies and no interacting SRAMDRC geometry is drawn."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "A stepped connected M4 shape with one local vertical section below 24 nm while the other local section remains at least 24 nm; no applicable exemption."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "m4_cross_good",
+                "rects": [
+                  {
+                    "id": "good_left_arm",
+                    "rc": [
+                      40,
+                      56,
+                      24,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "good_central_stem",
+                    "rc": [
+                      24,
+                      72,
+                      40,
+                      64
+                    ]
+                  },
+                  {
+                    "id": "good_right_arm",
+                    "rc": [
+                      40,
+                      56,
+                      64,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_left_arm_xspan_ge_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_central_stem_xspan_ge_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_right_arm_xspan_ge_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 64
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_upper_stem_protrusion_ge_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_lower_stem_protrusion_ge_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 56
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 72
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_arm_vertical_width_ge_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 56
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_central_stem_vertical_width_ge_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 72
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Expansion topology: a plus/cross-shaped connected M4 union with a tall central vertical stem and two opposite horizontal side arms meeting it at the same mid-level band. The side arms abut the central stem along x=40 and x=64 over y=40..56, creating three distinct vertical-width x-intervals: left arm only, central stem only, and right arm only.",
+        "This structural class differs from the accepted single rectangle and from the accepted monotone common-bottom step: it is a central trunk with two opposed lateral protrusions, not a side-by-side stepped height profile.",
+        "Ordinary Good: the arm-only vertical width y=40..56 and the central-stem vertical width y=24..72 are both constrained >=24 nm. The x-spans and the upper/lower stem protrusions are stabilized as non-collapse support. No source exemption applies and no SRAMDRC geometry is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "A plus/cross-shaped M4 union whose arm-only and central-stem vertical widths are each at least 24 nm, with no applicable exemption."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "m4_cross_bad",
+                "rects": [
+                  {
+                    "id": "bad_left_arm",
+                    "rc": [
+                      47,
+                      49,
+                      24,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "bad_central_stem",
+                    "rc": [
+                      24,
+                      72,
+                      40,
+                      64
+                    ]
+                  },
+                  {
+                    "id": "bad_right_arm",
+                    "rc": [
+                      47,
+                      49,
+                      64,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_left_arm_xspan_ge_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_central_stem_xspan_ge_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_right_arm_xspan_ge_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 64
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_upper_stem_protrusion_ge_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 47
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_lower_stem_protrusion_ge_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 49
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 72
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_arm_vertical_width_lt_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 47
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 49
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_central_stem_vertical_width_ge_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 72
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Expansion topology: the same plus/cross-shaped class, here with a tall central stem and thin opposite side arms at y=47..49. The central trunk remains continuous through the full y=24..72 extent.",
+        "Ordinary Bad: in the side-arm-only x intervals, the vertical width y=47..49 is constrained <24 nm, failing the minimum vertical width predicate. The central-stem cross-section y=24..72 is separately stabilized >=24 nm.",
+        "The x-spans and the upper/lower stem protrusions keep the plus geometry non-degenerate. No source exemption applies and no SRAMDRC geometry is drawn.",
+        "This is not the accepted single rectangle or common-bottom step: it uses a central vertical trunk with two opposed arms, so the failure occurs in one arm band while the orthogonal trunk section remains valid."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "A plus/cross-shaped M4 union with a side-arm vertical width below 24 nm while the central-stem vertical section remains at least 24 nm; no applicable exemption."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

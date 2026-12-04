@@ -1,0 +1,149 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 142,
+  "Rule ID": "M4.S.2",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum horizontal spacing between two M4 layer polygons' edges, regardless of the edge lengths and mask colors",
+    "Operator": ">=",
+    "Value": "40",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "M4_pass_group",
+                "rects": [
+                  {
+                    "id": "M4_rect_L",
+                    "rc": [
+                      2,
+                      8,
+                      2,
+                      12
+                    ]
+                  },
+                  {
+                    "id": "M4_rect_R",
+                    "rc": [
+                      2,
+                      8,
+                      22,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "spc_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 22
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Pass candidate: two M4 rectangles separated by 10 indices (80 nm) horizontally. Meets M4.S.2 minimum 40 nm spacing."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Horizontal gap between facing vertical edges is 80 nm, satisfying >= 40 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "M4_viol_group",
+                "rects": [
+                  {
+                    "id": "M4_rect_L_v",
+                    "rc": [
+                      2,
+                      8,
+                      2,
+                      12
+                    ]
+                  },
+                  {
+                    "id": "M4_rect_R_v",
+                    "rc": [
+                      2,
+                      8,
+                      16,
+                      26
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "spc_viol",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 16
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Violation candidate: two M4 rectangles separated by 4 indices (32 nm) horizontally. Fails M4.S.2 minimum 40 nm spacing."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Horizontal gap between facing vertical edges is 32 nm, which is < 40 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

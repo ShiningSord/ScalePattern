@@ -1,0 +1,250 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 8,
+  "Rule ID": "WELL.GATE.EX.2",
+  "_rule_type": "EX",
+  "source_rule": {
+    "Description": "Minimum vertical extension of WELL past GATE (not cut by GCUT layer) that does not interact with SRAMDRC",
+    "Operator": ">=",
+    "Value": "7",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_component",
+                "rects": [
+                  {
+                    "id": "gate_rect",
+                    "rc": [
+                      40,
+                      60,
+                      50,
+                      54
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_component",
+                "rects": [
+                  {
+                    "id": "gcut_rect",
+                    "rc": [
+                      20,
+                      25,
+                      10,
+                      12
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_component",
+                "rects": [
+                  {
+                    "id": "sramdrc_rect",
+                    "rc": [
+                      80,
+                      90,
+                      80,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "WELL": {
+            "components": [
+              {
+                "id": "well_component",
+                "rects": [
+                  {
+                    "id": "well_rect",
+                    "rc": [
+                      30,
+                      70,
+                      45,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "gate_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 54
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "gate_vertical_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "well_left_lateral_enclosure",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 45
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "well_right_lateral_enclosure",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 54
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "lower_vertical_extension",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_vertical_extension",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "lower_vertical_extension_fails",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_vertical_extension_holds",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The WELL contains the unbent GATE laterally; the vertical extension condition applies at both ends. GCUT is separated from GATE, and SRAMDRC is separated from both GATE and WELL, establishing the source applicability conditions. One feasible monotone x assignment in nm is x[0,10,12,20,25,45,50,54,60,80,90,128]=[0,20,24,40,50,100,110,130,140,300,320,1024]. For pass, y[0,20,25,30,40,60,70,80,90,128]=[0,40,50,100,107,147,155,300,320,1024], giving gate length 40 nm and extensions 7 nm and 8 nm. For violation, use y[0,20,25,30,40,60,70,80,90,128]=[0,40,50,100,106,146,154,300,320,1024], giving extensions 6 nm and 8 nm. Unlisted indices can be assigned monotonically between these coordinates."
+      ]
+    }
+  ],
+  "unsupported": null
+}

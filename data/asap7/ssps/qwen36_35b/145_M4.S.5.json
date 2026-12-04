@@ -1,0 +1,401 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 145,
+  "Rule ID": "M4.S.5",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum parallel run length of two M4 layer polygons on adjacent tracks",
+    "Operator": ">=",
+    "Value": "44",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "track_lower",
+                "rects": [
+                  {
+                    "id": "rect_lower",
+                    "rc": [
+                      36,
+                      60,
+                      3,
+                      15
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "track_upper",
+                "rects": [
+                  {
+                    "id": "rect_upper",
+                    "rc": [
+                      84,
+                      108,
+                      3,
+                      9
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "adj_track_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 84
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "prl_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 9
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "M4 horizontal routing tracks, phase=0. Track bands k=0 [y:36..60] and k=1 [y:84..108] satisfy adjacent-track applicability A within the 0..1024 nm runtime frame.",
+        "PRL measured along x between facing horizontal edges. Candidate 1 establishes ordinary Good: PRL=48 nm (6 indices) >= 44 nm.",
+        "No source exemption E applies; ordinary witnesses cover required truth sides."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "PRL=48nm >= 44nm on adjacent tracks, A satisfied, E false"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "track_lower",
+                "rects": [
+                  {
+                    "id": "rect_lower",
+                    "rc": [
+                      36,
+                      60,
+                      3,
+                      15
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "track_upper",
+                "rects": [
+                  {
+                    "id": "rect_upper",
+                    "rc": [
+                      84,
+                      108,
+                      3,
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "adj_track_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 84
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "prl_viol",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 6
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same adjacent-track applicability A and layer context as pass candidate.",
+        "Candidate 2 establishes ordinary Bad: PRL=24 nm (3 indices) < 44 nm, falsifying checked predicate C.",
+        "Single-fault violation: only PRL leaf fails; track adjacency and layer presence remain stabilized."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "PRL=24nm < 44nm on adjacent tracks, A satisfied, C false"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "L_shaped_lower",
+                "rects": [
+                  {
+                    "id": "ll_h",
+                    "rc": [
+                      36,
+                      60,
+                      3,
+                      95
+                    ]
+                  },
+                  {
+                    "id": "ll_v",
+                    "rc": [
+                      36,
+                      48,
+                      95,
+                      123
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "rect_upper",
+                "rects": [
+                  {
+                    "id": "u_r",
+                    "rc": [
+                      84,
+                      108,
+                      3,
+                      123
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "adj_track_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 84
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "prl_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 95
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Topology uses L-shaped polygons on the lower track (formed by two orthogonal rectangles) versus the simple horizontal strips in the accepted plan. This introduces an orthogonal segment and a non-uniform cross-section while preserving the horizontal routing context.",
+        "PRL is the x-projection overlap between the lower L-shape horizontal arm and the upper rectangular track. Candidate 1 establishes ordinary Good: overlap=92 indices (46.0 nm) >= 44 nm.",
+        "No source exemption E applies; ordinary witnesses cover required truth sides."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "PRL=46.0nm >= 44nm on adjacent tracks with L-shaped lower polygon, A satisfied, E false"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "L_shaped_lower_v",
+                "rects": [
+                  {
+                    "id": "ll_h_v",
+                    "rc": [
+                      36,
+                      60,
+                      3,
+                      88
+                    ]
+                  },
+                  {
+                    "id": "ll_v_v",
+                    "rc": [
+                      36,
+                      48,
+                      88,
+                      116
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "rect_upper_v",
+                "rects": [
+                  {
+                    "id": "u_r_v",
+                    "rc": [
+                      84,
+                      108,
+                      98,
+                      123
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "adj_track_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 84
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "prl_viol",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 98
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 116
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same L-shaped + rectangular topology class as the pass candidate, demonstrating single-fault violation.",
+        "Candidate 2 establishes ordinary Bad: overlap=18 indices (9.0 nm) < 44 nm, falsifying checked predicate C.",
+        "Only the PRL leaf fails; track adjacency and layer presence remain stabilized."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "PRL=9.0nm < 44nm on adjacent tracks with L-shaped lower polygon, A satisfied, C false"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

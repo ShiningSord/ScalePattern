@@ -1,0 +1,535 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 163,
+  "Rule ID": "M6.S.1",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum vertical spacing between two M6 layer polygons' edges, regardless of the edge lengths and mask colors",
+    "Operator": ">=",
+    "Value": "32",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "lower",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      1,
+                      2,
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      3,
+                      4,
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 96,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "vertical_space",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "vertical_space",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Two aligned horizontal rectangles have facing horizontal edges over their full length. No SRAMDRC marker is drawn.",
+        "Feasible example: x boundaries 100 and 196 nm; y boundaries 100, 132, 164, 196 nm for pass, or 100, 132, 148, 180 nm for violation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The vertical gap is at least 32 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The positive vertical gap is less than 32 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "lower",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      1,
+                      2,
+                      1,
+                      3
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      3,
+                      4,
+                      2,
+                      4
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_offset",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "common_run",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 64,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_offset",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "vertical_space",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "vertical_space",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Two staggered horizontal rectangles have a 64 nm common projection and facing horizontal edges. No SRAMDRC marker is drawn.",
+        "Feasible example: x boundaries 100, 132, 196, 228 nm; y boundaries 100, 132, 164, 196 nm for pass, or 100, 132, 148, 180 nm for violation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The vertical gap is at least 32 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The positive vertical gap is less than 32 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "lower",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      1,
+                      2,
+                      1,
+                      4
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      3,
+                      4,
+                      2,
+                      3
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_overhang",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 64,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_overhang",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "vertical_space",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "vertical_space",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The upper rectangle's horizontal projection is strictly contained within the lower rectangle's projection. Their facing horizontal edges overlap for 64 nm. No SRAMDRC marker is drawn.",
+        "Example x coordinates are 100, 132, 196, 228 nm. Example y coordinates are 100, 132, 164, 196 nm for pass and 100, 132, 148, 180 nm for violation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The facing horizontal edges have at least 32 nm vertical clearance."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The facing horizontal edges have positive vertical clearance below 32 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

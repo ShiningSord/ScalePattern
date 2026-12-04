@@ -1,0 +1,421 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 41,
+  "Rule ID": "ACTIVE.AUX.3",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "A notch in ACTIVE along vertical axis is not allowed.",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_solid",
+                "rects": [
+                  {
+                    "id": "body",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "body_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "body_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good: one solid ACTIVE rectangle has no concave notch."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The solid ACTIVE rectangle establishes absence of the prohibited vertical-axis notch."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_notched",
+                "rects": [
+                  {
+                    "id": "upper_arm",
+                    "rc": [
+                      0,
+                      32,
+                      0,
+                      128
+                    ]
+                  },
+                  {
+                    "id": "lower_arm",
+                    "rc": [
+                      40,
+                      72,
+                      0,
+                      128
+                    ]
+                  },
+                  {
+                    "id": "right_bridge",
+                    "rc": [
+                      24,
+                      48,
+                      96,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "upper_arm_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_arm_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_arm_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 72
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_arm_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bridge_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bridge_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 96
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Normal Bad: the overlapping arms and right bridge form one connected ACTIVE polygon with a notch open to the left; its facing horizontal edges are separated along the vertical axis."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The connected ACTIVE polygon contains a vertical-axis notch, which the rule prohibits."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_opposed_notches",
+                "rects": [
+                  {
+                    "id": "top_bar",
+                    "rc": [
+                      0,
+                      32,
+                      0,
+                      128
+                    ]
+                  },
+                  {
+                    "id": "bottom_bar",
+                    "rc": [
+                      96,
+                      128,
+                      0,
+                      128
+                    ]
+                  },
+                  {
+                    "id": "central_spine",
+                    "rc": [
+                      24,
+                      104,
+                      48,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "top_bar_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "top_bar_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bottom_bar_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 96
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bottom_bar_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "central_spine_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 104
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "central_spine_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Normal Bad: two full-width ACTIVE bars are joined by a central spine, creating opposed side-open notches between their facing horizontal edges. This two-notch connected arrangement differs structurally from the accepted single side-open notch form."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The connected ACTIVE union contains vertical-axis notches on both sides of its central spine, which the rule prohibits."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

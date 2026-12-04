@@ -1,0 +1,117 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 140,
+  "Rule ID": "M4.W.5",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum horizontal width of M4",
+    "Operator": ">=",
+    "Value": "44",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "m4_rectangle",
+                "rects": [
+                  {
+                    "id": "m4_rect",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "transverse_dimension",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "horizontal_width_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "horizontal_width_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The M4 rectangle has no bend and the absent SRAMDRC marker establishes the default non-interacting scope.",
+        "The measured horizontal span joins the rectangle's facing vertical boundaries. The transverse dimension is stabilized at 24 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The horizontal span is at least 44 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The horizontal span is less than 44 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

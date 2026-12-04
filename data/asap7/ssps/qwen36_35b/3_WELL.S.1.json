@@ -1,0 +1,427 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 3,
+  "Rule ID": "WELL.S.1",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum vertical spacing between WELL layer polygons",
+    "Operator": ">=",
+    "Value": "108",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "comp_pass",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      10,
+                      30,
+                      20,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "rc": [
+                      44,
+                      64,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 44
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Pass witness: two WELL polygons sharing x-range [20,40]. Vertical spacing = 14 indices * 8 nm/index = 112 nm >= 108 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical spacing between WELL layer polygons satisfies minimum 108 nm constraint."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "comp_viol",
+                "rects": [
+                  {
+                    "id": "r3",
+                    "rc": [
+                      10,
+                      30,
+                      20,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "r4",
+                    "rc": [
+                      43,
+                      63,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_viol",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 43
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Violation witness: two WELL polygons sharing x-range [20,40]. Vertical spacing = 13 indices * 8 nm/index = 104 nm < 108 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical spacing between WELL layer polygons fails minimum 108 nm constraint."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "comp_pass_staggered",
+                "rects": [
+                  {
+                    "id": "s_r1",
+                    "rc": [
+                      10,
+                      30,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "s_r2",
+                    "rc": [
+                      44,
+                      64,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_pass_staggered",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 44
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Staggered topology with disjoint x-ranges [10,30] and [50,70], differing from the previously accepted overlapping x-range arrangement. Vertical spacing = 14 indices >= 108 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical spacing between staggered WELL layer polygons satisfies minimum 108 nm constraint."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "comp_viol_staggered",
+                "rects": [
+                  {
+                    "id": "s_r3",
+                    "rc": [
+                      10,
+                      30,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "s_r4",
+                    "rc": [
+                      43,
+                      63,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_viol_staggered",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 43
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Violation witness: staggered WELL polygons with disjoint x-ranges. Vertical spacing = 13 indices < 108 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical spacing between staggered WELL layer polygons fails minimum 108 nm constraint."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "comp_stepped_pass",
+                "rects": [
+                  {
+                    "id": "p_r1",
+                    "rc": [
+                      40,
+                      60,
+                      30,
+                      70
+                    ]
+                  },
+                  {
+                    "id": "p_r2",
+                    "rc": [
+                      12,
+                      26,
+                      50,
+                      90
+                    ]
+                  },
+                  {
+                    "id": "p_r3",
+                    "rc": [
+                      2,
+                      6,
+                      30,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_stepped_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 26
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Stepped triad topology: three WELL polygons stacked vertically with the middle polygon horizontally offset (x=[50,90]) relative to top/bottom (x=[30,70]). Vertical spacing measured between facing horizontal edges of upper pair. Gap = 14 dbu * 8 nm/dbu = 112 nm >= 108 nm. Structurally distinct from prior planar and staggered pair arrangements."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical spacing in stepped triad satisfies minimum 108 nm constraint."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "comp_stepped_viol",
+                "rects": [
+                  {
+                    "id": "v_r1",
+                    "rc": [
+                      40,
+                      60,
+                      30,
+                      70
+                    ]
+                  },
+                  {
+                    "id": "v_r2",
+                    "rc": [
+                      13,
+                      27,
+                      50,
+                      90
+                    ]
+                  },
+                  {
+                    "id": "v_r3",
+                    "rc": [
+                      2,
+                      6,
+                      30,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_stepped_viol",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 27
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Stepped triad violation: identical stepped geometry to pass case but middle polygon raised by 1 dbu. Vertical gap between upper pair = 13 dbu * 8 nm/dbu = 104 nm < 108 nm. Sibling gap remains large. Isolated fault proves violation."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical spacing in stepped triad fails minimum 108 nm constraint."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

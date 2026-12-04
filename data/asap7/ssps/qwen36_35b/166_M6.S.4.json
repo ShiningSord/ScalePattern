@@ -1,0 +1,376 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 166,
+  "Rule ID": "M6.S.4",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum tip-to-tip spacing between two M6 layer polygons— that share a parallel run length—on adjacent tracks",
+    "Operator": ">=",
+    "Value": "40",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "M6_Line_1",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      6,
+                      10,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "M6_Line_2",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      6,
+                      10,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "prl_support",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "gap_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Two M6 horizontal rectangles on adjacent tracks. Y overlap establishes PRL >= 32 nm. Tip-to-tip spacing measured along X."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Tip-to-tip spacing 80 nm >= 40 nm threshold. PRL 32 nm satisfies adjacent-track PRL requirement."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "M6_Line_1",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      6,
+                      10,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "M6_Line_2",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      6,
+                      10,
+                      24,
+                      34
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "prl_support",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "gap_violation",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Topologically identical except for X displacement reducing tip-to-tip spacing to 32 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Tip-to-tip spacing 32 nm < 40 nm threshold. Fails minimum space."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "M6_Tip_A",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      6,
+                      10,
+                      10,
+                      15
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "M6_Tip_B",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      14,
+                      18,
+                      25,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "prl_support",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "gap_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 15
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 25
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Asymmetric longitudinal offset topology on adjacent M6 tracks. Track 1 y=[6,10], Track 2 y=[14,18]. Center spacing 8 indices (64 nm) confirms adjacent tracks. Tip-to-tip spacing measured horizontally between right edge of A and left edge of B. Pass candidate has 80 nm gap (10 indices). PRL constrained via shared vertical extent to 32 nm, satisfying adjacent-track PRL requirement."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Tip-to-tip spacing 80 nm >= 40 nm threshold. PRL 32 nm satisfies adjacent-track PRL requirement."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "M6_Tip_A",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      6,
+                      10,
+                      10,
+                      15
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "M6_Tip_B",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      14,
+                      18,
+                      16,
+                      21
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "prl_support",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "gap_violation",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 15
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 16
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Topologically identical segment placement except X displacement reduces tip-to-tip spacing to 8 nm (1 index).",
+        "Fails minimum space requirement while maintaining PRL and on-track alignment. Structurally distinct from accepted history by using staggered longitudinal offset and unified PRL cross-constraint."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Tip-to-tip spacing 8 nm < 40 nm threshold. Fails minimum space."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

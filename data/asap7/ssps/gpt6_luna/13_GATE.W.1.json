@@ -1,0 +1,705 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 13,
+  "Rule ID": "GATE.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Exact horizontal GATE width",
+    "Operator": "==",
+    "Value": "20",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_good",
+                "rects": [
+                  {
+                    "id": "gate_rect_good",
+                    "rc": [
+                      0,
+                      40,
+                      0,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "vertical_width_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "horizontal_width_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Single rectangular, non-bent GATE witness; the measured horizontal span is the rectangle's left-to-right boundary pair."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The horizontal GATE width is exactly 20 nm and the orthogonal width is at least 40 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_bad",
+                "rects": [
+                  {
+                    "id": "gate_rect_bad",
+                    "rc": [
+                      0,
+                      40,
+                      0,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "vertical_width_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "horizontal_width_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 19,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Single rectangular, non-bent GATE witness; the measured horizontal span is the rectangle's left-to-right boundary pair."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The horizontal GATE width is 19 nm, while the orthogonal width remains at least 40 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_array",
+                "rects": [
+                  {
+                    "id": "gate_left",
+                    "rc": [
+                      0,
+                      40,
+                      0,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "gate_right",
+                    "rc": [
+                      0,
+                      40,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "vertical_span",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "left_gate_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_gate_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Distinct structure: two separated, parallel, non-bent GATE bars rather than one rectangular GATE. Each bar has a 40 nm vertical span and an exact 20 nm horizontal width."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both separated GATE bars have exactly 20 nm horizontal width, with vertical spans at least 40 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_array",
+                "rects": [
+                  {
+                    "id": "gate_left",
+                    "rc": [
+                      0,
+                      40,
+                      0,
+                      19
+                    ]
+                  },
+                  {
+                    "id": "gate_right",
+                    "rc": [
+                      0,
+                      40,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "vertical_span",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "left_gate_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 19
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 19,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_gate_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Distinct structure: two separated, parallel, non-bent GATE bars rather than one rectangular GATE. The left bar fails the exact-width predicate; the right bar retains the legal width and both retain the required vertical span."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The left GATE bar is 19 nm wide, while the right bar is 20 nm wide; both have vertical spans at least 40 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_array",
+                "rects": [
+                  {
+                    "id": "gate_left",
+                    "rc": [
+                      0,
+                      40,
+                      0,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "gate_middle",
+                    "rc": [
+                      0,
+                      40,
+                      40,
+                      59
+                    ]
+                  },
+                  {
+                    "id": "gate_right",
+                    "rc": [
+                      0,
+                      40,
+                      80,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_vertical_span",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "middle_vertical_span",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_vertical_span",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "left_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "middle_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 59
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Three separated, parallel, non-bent GATE bars form a distinct arrangement class from the accepted single-bar and two-bar structures. Each bar has vertical span at least 40 nm; the middle bar's edge-to-edge horizontal width is exactly 20 nm.",
+        "Coordinates denote ordered boundary indices; line_distance constraints bind the physical edge spans."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "All three non-bent GATE bars have exactly 20 nm horizontal width and at least 40 nm vertical span."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_array",
+                "rects": [
+                  {
+                    "id": "gate_left",
+                    "rc": [
+                      0,
+                      40,
+                      0,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "gate_middle",
+                    "rc": [
+                      0,
+                      40,
+                      40,
+                      59
+                    ]
+                  },
+                  {
+                    "id": "gate_right",
+                    "rc": [
+                      0,
+                      40,
+                      80,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_vertical_span",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "middle_vertical_span",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_vertical_span",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "left_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "middle_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 59
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 19,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Three separated, parallel, non-bent GATE bars form a distinct arrangement class from the accepted single-bar and two-bar structures. The middle bar fails the exact horizontal-width predicate; the outer bars retain exact width, and all three have vertical span at least 40 nm.",
+        "Coordinates denote ordered boundary indices; line_distance constraints bind the physical edge spans."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The middle bar is 19 nm wide, while both outer bars are exactly 20 nm wide; each bar has vertical span at least 40 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

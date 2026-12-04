@@ -1,0 +1,409 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 164,
+  "Rule ID": "M6.S.2",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum horizontal spacing between two M6 layer polygons' edges, regardless of the edge lengths and mask colors",
+    "Operator": ">=",
+    "Value": "40",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "comp_pass",
+                "rects": [
+                  {
+                    "id": "r_pass_1",
+                    "rc": [
+                      10,
+                      16,
+                      10,
+                      18
+                    ]
+                  },
+                  {
+                    "id": "r_pass_2",
+                    "rc": [
+                      10,
+                      16,
+                      26,
+                      34
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "ld_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 18
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 26
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "M6 horizontal spacing pass witness, gap 64nm >= 40nm"
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Two M6 polygons with horizontal edge spacing of 64nm satisfies >=40nm requirement"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "comp_viol",
+                "rects": [
+                  {
+                    "id": "r_viol_1",
+                    "rc": [
+                      10,
+                      16,
+                      10,
+                      18
+                    ]
+                  },
+                  {
+                    "id": "r_viol_2",
+                    "rc": [
+                      10,
+                      16,
+                      22,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "ld_viol",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 18
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 22
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "M6 horizontal spacing fail witness, gap 32nm < 40nm"
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Two M6 polygons with horizontal edge spacing of 32nm violates >=40nm requirement"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "comp_pass_stagger",
+                "rects": [
+                  {
+                    "id": "r_pass_1",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "r_pass_2",
+                    "rc": [
+                      14,
+                      24,
+                      26,
+                      36
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "ld_pass_stagger",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 26
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Offset/staggered M6 polygons testing horizontal spacing. Y-overlap [14,20] ensures facing vertical edges while breaking full vertical alignment. Gap = 6 indices * 8nm = 48nm >= 40nm. Structure differs from accepted aligned parallel layout."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Staggered M6 polygons with 48nm horizontal edge spacing satisfies >=40nm requirement"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "comp_viol_stagger",
+                "rects": [
+                  {
+                    "id": "r_viol_1",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "r_viol_2",
+                    "rc": [
+                      14,
+                      24,
+                      23,
+                      33
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "ld_viol_stagger",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 23
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Offset/staggered M6 polygons violating horizontal spacing. Y-overlap [14,20]. Gap = 3 indices * 8nm = 24nm < 40nm. Structure differs from accepted aligned parallel layout."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Staggered M6 polygons with 24nm horizontal edge spacing violates >=40nm requirement"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "comp_pass_t",
+                "rects": [
+                  {
+                    "id": "r_pass_1",
+                    "rc": [
+                      10,
+                      22,
+                      10,
+                      14
+                    ]
+                  },
+                  {
+                    "id": "r_pass_2",
+                    "rc": [
+                      12,
+                      18,
+                      20,
+                      28
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "ld_pass_t",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 14
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "T-junction M6 topology: a vertical polygon laterally abuts a horizontal polygon. Y-overlap [12,18] ensures facing vertical edges for horizontal spacing measurement. Gap = 6 indices * 8nm/index = 48nm >= 40nm. Structurally distinct from parallel-aligned and staggered layouts."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "T-junction M6 polygons with 48nm horizontal edge spacing satisfies >=40nm requirement"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "comp_viol_t",
+                "rects": [
+                  {
+                    "id": "r_viol_1",
+                    "rc": [
+                      10,
+                      22,
+                      10,
+                      14
+                    ]
+                  },
+                  {
+                    "id": "r_viol_2",
+                    "rc": [
+                      12,
+                      18,
+                      18,
+                      26
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "ld_viol_t",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 14
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 18
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "T-junction M6 topology violating horizontal spacing. Y-overlap [12,18]. Gap = 4 indices * 8nm/index = 32nm < 40nm. Same T-structure class as pass, confirming polarity coverage."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "T-junction M6 polygons with 32nm horizontal edge spacing violates >=40nm requirement"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

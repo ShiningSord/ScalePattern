@@ -1,0 +1,551 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 134,
+  "Rule ID": "V1.AUX.1",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "V1 must be inside M1 and M2",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1",
+                "rects": [
+                  {
+                    "id": "m1_host",
+                    "rc": [
+                      20,
+                      80,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "M2": {
+            "components": [
+              {
+                "id": "m2",
+                "rects": [
+                  {
+                    "id": "m2_host",
+                    "rc": [
+                      35,
+                      50,
+                      35,
+                      55
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "v1",
+                "rects": [
+                  {
+                    "id": "via",
+                    "rc": [
+                      38,
+                      45,
+                      38,
+                      48
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m1_min_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m2_min_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v1_min_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 38
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: V1 is contained by M1 and M2. M2 and V1 share both transverse boundaries."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "V1 lies inside both required metal regions."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1",
+                "rects": [
+                  {
+                    "id": "m1_host",
+                    "rc": [
+                      20,
+                      80,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "M2": {
+            "components": [
+              {
+                "id": "m2",
+                "rects": [
+                  {
+                    "id": "m2_host",
+                    "rc": [
+                      35,
+                      50,
+                      32,
+                      42
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "v1",
+                "rects": [
+                  {
+                    "id": "via",
+                    "rc": [
+                      38,
+                      45,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m1_min_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m2_min_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v1_min_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Ordinary Bad: V1 remains inside M1 and overlaps M2, but extends beyond M2's left boundary. M2 and V1 share both transverse boundaries."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "V1 is not entirely inside M2 while the other required containment remains satisfied."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_cross",
+                "rects": [
+                  {
+                    "id": "m1_horizontal",
+                    "rc": [
+                      45,
+                      55,
+                      20,
+                      80
+                    ]
+                  },
+                  {
+                    "id": "m1_vertical",
+                    "rc": [
+                      20,
+                      80,
+                      45,
+                      55
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "M2": {
+            "components": [
+              {
+                "id": "m2_host",
+                "rects": [
+                  {
+                    "id": "m2_host_rect",
+                    "rc": [
+                      35,
+                      50,
+                      35,
+                      55
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "v1",
+                "rects": [
+                  {
+                    "id": "via",
+                    "rc": [
+                      38,
+                      45,
+                      38,
+                      48
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m1_min_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 45
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 55
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m2_min_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v1_min_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 38
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: V1 is contained by both metals. M1 is a connected cross-shaped union of two rectangles, a structural form absent from the accepted single-rectangle M1 hosts; the via lies in the cross's central overlap.",
+        "M2 and V1 share both transverse boundaries."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The via lies inside both M1 and M2."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_cross",
+                "rects": [
+                  {
+                    "id": "m1_horizontal",
+                    "rc": [
+                      45,
+                      55,
+                      20,
+                      80
+                    ]
+                  },
+                  {
+                    "id": "m1_vertical",
+                    "rc": [
+                      20,
+                      80,
+                      45,
+                      55
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "M2": {
+            "components": [
+              {
+                "id": "m2_host",
+                "rects": [
+                  {
+                    "id": "m2_host_rect",
+                    "rc": [
+                      35,
+                      50,
+                      35,
+                      55
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "v1",
+                "rects": [
+                  {
+                    "id": "via",
+                    "rc": [
+                      38,
+                      45,
+                      32,
+                      42
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m1_min_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 45
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 55
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m2_min_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v1_min_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 42
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Ordinary Bad: V1 remains inside the cross-shaped M1 union and overlaps M2, but extends beyond M2's left boundary, so V1 is not inside both required metals.",
+        "The M1 cross-shaped union is structurally different from the accepted single-rectangle M1 hosts. M2 and V1 share both transverse boundaries."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "V1 is not entirely inside M2 while remaining inside M1."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

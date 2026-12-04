@@ -1,0 +1,411 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 40,
+  "Rule ID": "SRAM.ACTIVE.AUX.2",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "ACTIVE layer polygons not belonging to an SRAM cell, i.e. those that are either completely outside the SRAMDRC layer or those that do not intersect the SRAMDRC layer, may not touch the SRAMDRC layer",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_target",
+                "rects": [
+                  {
+                    "id": "active_rect",
+                    "rc": [
+                      10,
+                      20,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      10,
+                      20,
+                      25,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "active_vertical_width_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "active_horizontal_width_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "The ACTIVE rectangle is outside and does not area-intersect the SRAMDRC marker; their positive horizontal gap establishes no touch.",
+        "The measured spans bind to the ACTIVE rectangle's actual edges and satisfy the layer's stated minimum widths."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable ACTIVE geometry is separated from SRAMDRC by a positive gap."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_target",
+                "rects": [
+                  {
+                    "id": "active_rect",
+                    "rc": [
+                      10,
+                      20,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      10,
+                      20,
+                      24,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "active_vertical_width_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "active_horizontal_width_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "The ACTIVE rectangle is outside and does not area-intersect the SRAMDRC marker; they share a positive-length vertical boundary, establishing touch without area overlap.",
+        "The measured spans bind to the ACTIVE rectangle's actual edges and satisfy the layer's stated minimum widths."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable ACTIVE geometry touches SRAMDRC along a positive-length edge without area overlap."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_l_shape",
+                "rects": [
+                  {
+                    "id": "active_stem",
+                    "rc": [
+                      10,
+                      30,
+                      20,
+                      24
+                    ]
+                  },
+                  {
+                    "id": "active_arm",
+                    "rc": [
+                      26,
+                      30,
+                      24,
+                      38
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      31,
+                      38,
+                      28,
+                      34
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "active_vertical_extent_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "active_horizontal_extent_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 38
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "New structural form: ACTIVE is a connected L-shaped union of a vertical stem and horizontal arm, unlike the accepted single ACTIVE rectangle. The marker lies below the arm with a positive gap; the shapes do not intersect or touch.",
+        "The support measurements bind to the ACTIVE union's outer extents and meet the stated minimum vertical and horizontal dimensions."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The applicable L-shaped ACTIVE polygon is outside and separated from SRAMDRC.",
+          "pair_id": "l_form_touch"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_l_shape",
+                "rects": [
+                  {
+                    "id": "active_stem",
+                    "rc": [
+                      10,
+                      30,
+                      20,
+                      24
+                    ]
+                  },
+                  {
+                    "id": "active_arm",
+                    "rc": [
+                      26,
+                      30,
+                      24,
+                      38
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      30,
+                      38,
+                      28,
+                      34
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "active_vertical_extent_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "active_horizontal_extent_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 38
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "New structural form: the connected L-shaped ACTIVE union touches SRAMDRC along part of the arm's outer edge, with no positive-area overlap. This union differs from the accepted single-rectangle ACTIVE forms.",
+        "The support measurements bind to the ACTIVE union's outer extents and meet the stated minimum vertical and horizontal dimensions."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The applicable L-shaped ACTIVE polygon shares a positive-length boundary with SRAMDRC without area overlap.",
+          "pair_id": "l_form_touch"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

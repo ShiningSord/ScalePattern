@@ -1,0 +1,459 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 99,
+  "Rule ID": "LIG.GATE.AUX.1",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "LIG layer (lying completely outside the layer SRAMDRC) vertical edge may not lie inside, or coincide with, the GATE layer",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate",
+                "rects": [
+                  {
+                    "id": "gate_rect",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "lig",
+                "rects": [
+                  {
+                    "id": "lig_rect",
+                    "rc": [
+                      10,
+                      20,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "gate_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lig_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "The LIG and GATE are separated horizontally. The empty SRAMDRC layer leaves the LIG completely outside the marker."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both vertical LIG edges are outside GATE."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate",
+                "rects": [
+                  {
+                    "id": "gate_rect",
+                    "rc": [
+                      20,
+                      30,
+                      10,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "lig",
+                "rects": [
+                  {
+                    "id": "lig_rect",
+                    "rc": [
+                      10,
+                      40,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "gate_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "gate_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lig_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Both vertical LIG edges run through the interior of GATE. The empty SRAMDRC layer establishes the outside-marker scope."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical LIG edges lie inside GATE."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate",
+                "rects": [
+                  {
+                    "id": "gate_rect",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "lig",
+                "rects": [
+                  {
+                    "id": "lig_rect",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "gate_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lig_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "The left vertical LIG edge coincides with the left vertical GATE boundary over its full height. The empty SRAMDRC layer establishes the outside-marker scope."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "A vertical LIG edge coincides with GATE."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate",
+                "rects": [
+                  {
+                    "id": "gate_rect",
+                    "rc": [
+                      20,
+                      30,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "lig",
+                "rects": [
+                  {
+                    "id": "lig_rect",
+                    "rc": [
+                      10,
+                      40,
+                      10,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "gate_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "gate_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lig_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "GATE is strictly contained in LIG, so neither vertical LIG edge intersects GATE. The empty SRAMDRC layer establishes the outside-marker scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both vertical LIG edges remain outside GATE despite area overlap."
+        },
+        "violation": null
+      }
+    }
+  ],
+  "unsupported": null
+}

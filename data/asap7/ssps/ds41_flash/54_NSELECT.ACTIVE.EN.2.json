@@ -1,0 +1,1195 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 54,
+  "Rule ID": "NSELECT.ACTIVE.EN.2",
+  "_rule_type": "EN",
+  "source_rule": {
+    "Description": "Minimum vertical enclosure of ACTIVE (not interacting with SRAMDRC) by NSELECT",
+    "Operator": ">=",
+    "Value": "27",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "g_active_comp",
+                "rects": [
+                  {
+                    "id": "g_active_rect",
+                    "rc": [
+                      40,
+                      50,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "g_nselect_comp",
+                "rects": [
+                  {
+                    "id": "g_nselect_rect",
+                    "rc": [
+                      35,
+                      55,
+                      48,
+                      72
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "g_sram_comp",
+                "rects": [
+                  {
+                    "id": "g_sram_rect",
+                    "rc": [
+                      90,
+                      100,
+                      100,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "g_a_active_marker_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 10,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "g_bottom_enclosure",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_top_enclosure",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 55
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Single NSELECT rectangle contains ACTIVE in x and encloses it vertically; both lower and upper vertical margins are at least 27 nm.",
+        "ACTIVE is separated from the SRAMDRC marker by a positive horizontal gap, establishing the non-interacting applicability condition. No source-scoped exemption is present."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "NSELECT encloses ACTIVE vertically by at least 27 nm on both the lower and upper sides while ACTIVE does not interact with SRAMDRC."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "b1_active_comp",
+                "rects": [
+                  {
+                    "id": "b1_active_rect",
+                    "rc": [
+                      40,
+                      50,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "b1_nselect_comp",
+                "rects": [
+                  {
+                    "id": "b1_nselect_rect",
+                    "rc": [
+                      39,
+                      55,
+                      48,
+                      72
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "b1_sram_comp",
+                "rects": [
+                  {
+                    "id": "b1_sram_rect",
+                    "rc": [
+                      90,
+                      100,
+                      100,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "b1_a_active_marker_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 10,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "b1_bottom_enclosure_fail",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 39
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b1_top_enclosure_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 55
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Lower vertical enclosure is less than 27 nm; the upper margin is kept at least 27 nm so only one required pair member fails.",
+        "ACTIVE is separated from the SRAMDRC marker by a positive horizontal gap, establishing applicability."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The lower vertical enclosure of ACTIVE by NSELECT is less than 27 nm while the upper margin remains at least 27 nm, and ACTIVE does not interact with SRAMDRC."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "b2_active_comp",
+                "rects": [
+                  {
+                    "id": "b2_active_rect",
+                    "rc": [
+                      40,
+                      50,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "b2_nselect_comp",
+                "rects": [
+                  {
+                    "id": "b2_nselect_rect",
+                    "rc": [
+                      35,
+                      51,
+                      48,
+                      72
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "b2_sram_comp",
+                "rects": [
+                  {
+                    "id": "b2_sram_rect",
+                    "rc": [
+                      90,
+                      100,
+                      100,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "b2_a_active_marker_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 10,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "b2_bottom_enclosure_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b2_top_enclosure_fail",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 51
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Upper vertical enclosure is less than 27 nm; the lower margin is kept at least 27 nm so only one required pair member fails.",
+        "ACTIVE is separated from the SRAMDRC marker by a positive horizontal gap, establishing applicability."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The upper vertical enclosure of ACTIVE by NSELECT is less than 27 nm while the lower margin remains at least 27 nm, and ACTIVE does not interact with SRAMDRC."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "exp1_g_active_lower_comp",
+                "rects": [
+                  {
+                    "id": "exp1_g_active_lower_rect",
+                    "rc": [
+                      20,
+                      47,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "exp1_g_active_upper_comp",
+                "rects": [
+                  {
+                    "id": "exp1_g_active_upper_rect",
+                    "rc": [
+                      70,
+                      97,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "exp1_g_nselect_comp",
+                "rects": [
+                  {
+                    "id": "exp1_g_nselect_rect",
+                    "rc": [
+                      15,
+                      102,
+                      48,
+                      72
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "exp1_g_sram_comp",
+                "rects": [
+                  {
+                    "id": "exp1_g_sram_rect",
+                    "rc": [
+                      47,
+                      60,
+                      70,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "exp1_g_lower_marker_x_touch",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "exp1_g_lower_marker_y_touch",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 47
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 47
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "exp1_g_upper_marker_y_gap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 10,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "exp1_g_lower_bottom_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 15
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "exp1_g_lower_top_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 47
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 102
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "exp1_g_upper_bottom_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 15
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "exp1_g_upper_top_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 97
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 102
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Expansion class E2: one shared continuous NSELECT rectangle encloses two distinct ACTIVE islands. This is structurally different from the accepted single-ACTIVE/single-NSELECT class and is not created merely by splitting the same ACTIVE union.",
+        "The lower ACTIVE island shares exactly one corner with SRAMDRC, which is the source-defined non-interacting vertex-touch case; the upper ACTIVE island is positively separated from SRAMDRC by a vertical gap. Both therefore satisfy the non-SRAM applicability qualifier.",
+        "For both ACTIVE islands, the lower and upper vertical enclosure margins to NSELECT are at least 27 nm. The shared NSELECT also contains both ACTIVE x-spans with positive side margins. No source-scoped exemption is present."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Two distinct ACTIVE islands qualify as non-interacting with SRAMDRC (one by single-vertex contact, one by positive vertical gap), and each is vertically enclosed by the shared NSELECT with both lower and upper margins at least 27 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "exp1_b_active_lower_comp",
+                "rects": [
+                  {
+                    "id": "exp1_b_active_lower_rect",
+                    "rc": [
+                      20,
+                      47,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "exp1_b_active_upper_comp",
+                "rects": [
+                  {
+                    "id": "exp1_b_active_upper_rect",
+                    "rc": [
+                      70,
+                      97,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "exp1_b_nselect_comp",
+                "rects": [
+                  {
+                    "id": "exp1_b_nselect_rect",
+                    "rc": [
+                      19,
+                      102,
+                      48,
+                      72
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "exp1_b_sram_comp",
+                "rects": [
+                  {
+                    "id": "exp1_b_sram_rect",
+                    "rc": [
+                      47,
+                      60,
+                      70,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "exp1_b_lower_marker_x_touch",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "exp1_b_lower_marker_y_touch",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 47
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 47
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "exp1_b_upper_marker_y_gap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 10,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "exp1_b_lower_bottom_fail",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 19
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "exp1_b_lower_top_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 47
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 102
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "exp1_b_upper_bottom_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 19
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "exp1_b_upper_top_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 97
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 102
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same E2 shared-NSELECT/two-ACTIVE structural class as the good witness, so this is a complementary single-fault violation rather than a mere translation or dimension change.",
+        "The lower ACTIVE island is too close to the lower NSELECT boundary: its lower vertical enclosure is less than 27 nm. Its upper margin and both margins of the other ACTIVE island remain at least 27 nm.",
+        "Applicability is retained: the lower ACTIVE island only touches SRAMDRC at a single vertex, which is non-interacting, while the upper ACTIVE island has a positive vertical separation from SRAMDRC. No source-scoped exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "In the two-ACTIVE shared-NSELECT arrangement, the lower ACTIVE island has only a sub-27-nm lower vertical enclosure by NSELECT, while the other required margins remain at least 27 nm and both ACTIVE islands satisfy the non-interacting SRAMDRC applicability qualifier."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "exp2_g_active_comp",
+                "rects": [
+                  {
+                    "id": "exp2_g_active_lower_rect",
+                    "rc": [
+                      30,
+                      50,
+                      40,
+                      70
+                    ]
+                  },
+                  {
+                    "id": "exp2_g_active_upper_rect",
+                    "rc": [
+                      46,
+                      66,
+                      60,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "exp2_g_nselect_comp",
+                "rects": [
+                  {
+                    "id": "exp2_g_nselect_rect",
+                    "rc": [
+                      20,
+                      76,
+                      32,
+                      98
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "exp2_g_sram_comp",
+                "rects": [
+                  {
+                    "id": "exp2_g_sram_rect",
+                    "rc": [
+                      25,
+                      75,
+                      110,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "exp2_g_marker_x_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 90
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 10,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "exp2_g_lower_bottom_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "exp2_g_lower_top_step_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 76
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "exp2_g_upper_bottom_step_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 46
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "exp2_g_upper_top_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 66
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 76
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Expansion class E3: the checked ACTIVE object is one connected, non-rectangular stepped union of two overlapping ACTIVE rectangles under a single NSELECT rectangle. This differs from accepted E1 single rectangular ACTIVE and E2 two disconnected ACTIVE islands; it is not merely a regrouping of the same physical union.",
+        "All distinct exposed ACTIVE bottom/top levels (y=30, 46, 50, 66) remain enclosed by the NSELECT vertical boundaries (y=20 and y=76) with at least 27 nm on the corresponding side; NSELECT also contains the full ACTIVE x-span.",
+        "The SRAMDRC marker is displaced to the right with a positive horizontal gap from the entire ACTIVE union, so ACTIVE is non-interacting and the applicability qualifier is satisfied. No source-scoped exemption is present."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The stepped connected ACTIVE union is fully enclosed vertically by NSELECT with every exposed bottom/top margin at least 27 nm, and ACTIVE does not interact with SRAMDRC."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "exp2_b_active_comp",
+                "rects": [
+                  {
+                    "id": "exp2_b_active_lower_rect",
+                    "rc": [
+                      30,
+                      50,
+                      40,
+                      70
+                    ]
+                  },
+                  {
+                    "id": "exp2_b_active_upper_rect",
+                    "rc": [
+                      46,
+                      66,
+                      60,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "exp2_b_nselect_comp",
+                "rects": [
+                  {
+                    "id": "exp2_b_nselect_rect",
+                    "rc": [
+                      28,
+                      76,
+                      32,
+                      98
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "exp2_b_sram_comp",
+                "rects": [
+                  {
+                    "id": "exp2_b_sram_rect",
+                    "rc": [
+                      25,
+                      75,
+                      110,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "exp2_b_marker_x_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 90
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 10,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "exp2_b_lower_bottom_fail",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 28
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "exp2_b_lower_top_step_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 76
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "exp2_b_upper_bottom_step_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 28
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 46
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "exp2_b_upper_top_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 66
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 76
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Complementary single-fault violation for the same E3 stepped connected-ACTIVE class.",
+        "Only the lower bottom enclosure of the main lower ACTIVE arm is reduced: the y=30 ACTIVE bottom is less than 27 nm above the y=28 NSELECT bottom. The other exposed bottom level at y=46 and both exposed top levels at y=50 and y=66 remain at least 27 nm from their corresponding NSELECT boundaries.",
+        "Applicability is retained: the entire ACTIVE union is separated from SRAMDRC by a positive horizontal gap, so ACTIVE does not interact with the marker. No source-scoped exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "In the E3 stepped connected-ACTIVE arrangement, the lower bottom enclosure of ACTIVE by NSELECT is less than 27 nm while the other required vertical margins remain at least 27 nm and ACTIVE does not interact with SRAMDRC."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

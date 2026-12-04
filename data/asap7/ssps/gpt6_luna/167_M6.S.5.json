@@ -1,0 +1,1037 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 167,
+  "Rule ID": "M6.S.5",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum parallel run length of two M6 layer polygons on adjacent tracks",
+    "Operator": ">=",
+    "Value": "44",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "lower_track_polygon",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      6,
+                      10,
+                      0,
+                      10
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_track_polygon",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      14,
+                      18,
+                      0,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "lower_band_start",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_band_end",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_band_start",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 112,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_band_end",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 18
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 144,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 14
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 18
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "adjacent_track_edge_gap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "same_start",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 0
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "common_projection",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 10
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "A: both M6 polygons occupy consecutive horizontal routing-track bands at phase 0, with 64 nm centerline pitch; the bands are fully inside the runtime frame. The 32 nm facing-edge gap is below 32.5 nm, and their coincident ends satisfy the local end-offset limit. No SRAMDRC marker is drawn. C: common horizontal projection is at least 44 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Adjacent-track applicability and local measurement qualifications hold; shared projected run satisfies PRL >= 44 nm.",
+          "pair_id": "m6s5_prl_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "lower_track_polygon",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      6,
+                      10,
+                      0,
+                      10
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_track_polygon",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      14,
+                      18,
+                      0,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "lower_band_start",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_band_end",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_band_start",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 112,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_band_end",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 18
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 144,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 14
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 18
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "adjacent_track_edge_gap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "same_start",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 0
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "common_projection",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 10
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "A: both M6 polygons occupy consecutive horizontal routing-track bands at phase 0, with 64 nm centerline pitch; the bands are fully inside the runtime frame. The 32 nm facing-edge gap is below 32.5 nm, and their coincident ends satisfy the local end-offset limit. No SRAMDRC marker is drawn. C: common horizontal projection is less than 44 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Adjacent-track applicability and local measurement qualifications hold; the shared projected run is below PRL >= 44 nm.",
+          "pair_id": "m6s5_prl_pair"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "lower_track_polygon",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      6,
+                      10,
+                      8,
+                      32
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_track_polygon",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      14,
+                      18,
+                      12,
+                      36
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "lower_band_start",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_band_end",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_band_start",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 112,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_band_end",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 18
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 144,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 14
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 18
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "adjacent_track_edge_gap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "start_offset",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 12
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "end_offset",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 36
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_longitudinal_extent",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_longitudinal_extent",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 36
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "common_projection",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "common_projection",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class: two equal-length track polygons are longitudinally staggered, so their shared projection is bounded by the upper polygon's start and lower polygon's end rather than coincident starts and ends. A: the bands are consecutive phase-0 M6 tracks, fully inside the runtime frame; the 32 nm facing-edge gap is below 32.5 nm, and both end offsets are 16 nm, below 90 nm. Both individual longitudinal extents remain at least 44 nm. No SRAMDRC marker is drawn. C measures only the common horizontal projection; pass and violation differ on that measured span."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The staggered adjacent-track polygons satisfy the local qualifications and their common projected run is at least 44 nm.",
+          "pair_id": "m6s5_staggered_prl"
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The same staggered adjacent-track structure satisfies the local qualifications, but its common projected run is less than 44 nm.",
+          "pair_id": "m6s5_staggered_prl"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "lower_track_polygon",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      6,
+                      10,
+                      0,
+                      5
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_track_polygon",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      14,
+                      18,
+                      2,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "lower_band_start",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_band_end",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_band_start",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 112,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_band_end",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 18
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 144,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 14
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 18
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "adjacent_track_edge_gap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "start_offset",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 90,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "shared_end",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 5
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 5
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_longitudinal_extent",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 5
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_longitudinal_extent",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 5
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "common_projection",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 5
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "common_projection",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 5
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class: the upper-track polygon is strictly nested within the lower-track polygon's longitudinal span, sharing its right endpoint while starting later. Unlike the accepted coincident-end and equal-length staggered forms, the polygons have unequal lengths and only one aligned end. A: both M6 polygons occupy consecutive phase-0 horizontal routing-track bands fully inside the runtime frame; their 32 nm facing-edge gap is below 32.5 nm, their start offset is below 90 nm, and each longitudinal extent is at least 44 nm. No SRAMDRC marker is drawn. C measures the actual common horizontal projection."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The adjacent-track polygons meet the local qualifications and their shared projected run is at least 44 nm.",
+          "pair_id": "m6s5_nested_prl"
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The same nested arrangement meets the local qualifications, but its shared projected run is below 44 nm.",
+          "pair_id": "m6s5_nested_prl"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

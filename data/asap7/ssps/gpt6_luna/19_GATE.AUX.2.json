@@ -1,0 +1,166 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 19,
+  "Rule ID": "GATE.AUX.2",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "GATE may not be discontinuous along the vertical axis. Use GCUT layer to mark cuts in the GATE",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "continuous_gate",
+                "rects": [
+                  {
+                    "id": "gate_body",
+                    "rc": [
+                      20,
+                      80,
+                      40,
+                      44
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "A: the drawn GATE is present. Its single rectangle is continuous along the vertical axis; no GCUT marker is needed because it marks cuts."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The GATE has no vertical discontinuity."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "unmarked_discontinuous_gate",
+                "rects": [
+                  {
+                    "id": "gate_lower",
+                    "rc": [
+                      20,
+                      48,
+                      40,
+                      44
+                    ]
+                  },
+                  {
+                    "id": "gate_upper",
+                    "rc": [
+                      52,
+                      80,
+                      40,
+                      44
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "A: the drawn GATE is present. The positive vertical gap is an unmarked discontinuity; no GCUT is drawn."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The GATE is discontinuous along the vertical axis and the cut is not marked with GCUT."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "marked_discontinuous_gate",
+                "rects": [
+                  {
+                    "id": "gate_lower",
+                    "rc": [
+                      20,
+                      48,
+                      40,
+                      44
+                    ]
+                  },
+                  {
+                    "id": "gate_upper",
+                    "rc": [
+                      52,
+                      80,
+                      40,
+                      44
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "cut_marker",
+                "rects": [
+                  {
+                    "id": "gate_cut",
+                    "rc": [
+                      48,
+                      52,
+                      40,
+                      44
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "A: the drawn GATE is present. GCUT marks the physical gap between its two segments, so the discontinuity is an explicitly marked cut."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "exempt_good",
+          "reason": "GCUT marks the discontinuity, so the checked continuity predicate is false but the source-marked cut is exempt."
+        },
+        "violation": null
+      }
+    }
+  ],
+  "unsupported": null
+}

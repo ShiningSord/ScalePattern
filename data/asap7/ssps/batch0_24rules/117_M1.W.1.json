@@ -1,0 +1,124 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 117,
+  "Rule ID": "M1.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum width of M1",
+    "Operator": ">=",
+    "Value": "18",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_component",
+                "rects": [
+                  {
+                    "id": "m1_rect",
+                    "rc": [
+                      10,
+                      13,
+                      10,
+                      13
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "pass_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 13
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "pass_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 13
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "violation_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 13
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "violation_vertical_width_stabilizer",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 13
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "A is satisfied under the default width scope by drawing no SRAMDRC geometry; M1 is the only drawable layer available.",
+        "The sole rectangular M1 shape has both spans constrained for pass. Violation fails only horizontal width and keeps vertical width at least 18 nm."
+      ]
+    }
+  ],
+  "unsupported": null
+}

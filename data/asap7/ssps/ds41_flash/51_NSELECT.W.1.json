@@ -1,0 +1,742 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 51,
+  "Rule ID": "NSELECT.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum horizontal width of NSELECT",
+    "Operator": ">=",
+    "Value": "108",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "simple_rect_good",
+                "rects": [
+                  {
+                    "id": "r",
+                    "rc": [
+                      16,
+                      72,
+                      16,
+                      72
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "simple_good_support_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 72
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "simple_good_width_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 72
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "No source-defined exemption applies; this is an ordinary Good witness.",
+        "Simple rectangular NSELECT form: horizontal width is checked and vertical support is stabilized at or above 108 nm.",
+        "No SRAMDRC marker is drawn, preserving the default non-interaction scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "A single rectangular NSELECT shape has horizontal width at least 108 nm; no exemption is needed."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "simple_rect_bad",
+                "rects": [
+                  {
+                    "id": "r",
+                    "rc": [
+                      16,
+                      72,
+                      16,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "simple_bad_support_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 72
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "simple_bad_width_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "No source-defined exemption applies; this is an ordinary Bad witness.",
+        "Simple rectangular NSELECT form with horizontal width below 108 nm while the orthogonal vertical span remains valid."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The NSELECT rectangle has horizontal width less than 108 nm, while its vertical support dimension remains at least 108 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "L_good",
+                "rects": [
+                  {
+                    "id": "vbar",
+                    "rc": [
+                      20,
+                      76,
+                      20,
+                      36
+                    ]
+                  },
+                  {
+                    "id": "foot",
+                    "rc": [
+                      20,
+                      36,
+                      20,
+                      84
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "lg_foot_thick",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 36
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lg_vert_ext",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 76
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lg_horiz_ext",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 84
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "lg_bar_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 36
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lg_foot_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 84
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "No selected catalog case is used; this is a native L-shaped orthogonal construction.",
+        "The overlapping vertical bar and horizontal foot form one connected NSELECT union.",
+        "Every relevant horizontal cross-section is bound: narrow arm width, full foot width, and the foot extension."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The L-shaped NSELECT union has all horizontal cross-section widths at least 108 nm and stabilized orthogonal support."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "L_bad",
+                "rects": [
+                  {
+                    "id": "vbar",
+                    "rc": [
+                      20,
+                      80,
+                      20,
+                      28
+                    ]
+                  },
+                  {
+                    "id": "foot",
+                    "rc": [
+                      20,
+                      36,
+                      20,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "lb_foot_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lb_horiz_ext",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 28
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lb_foot_thick",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 36
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lb_vert_ext",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "lb_bar_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 28
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "No selected catalog case is used; this is a native L-shaped orthogonal construction.",
+        "The upper vertical arm is the single failed horizontal width leaf.",
+        "The full foot cross-section, foot extension, foot thickness, and vertical extension remain valid support dimensions."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The L-shaped NSELECT union has a narrow upper arm with horizontal width below 108 nm while other relevant horizontal widths and orthogonal supports remain valid."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "two_islands_good_a",
+                "rects": [
+                  {
+                    "id": "a",
+                    "rc": [
+                      12,
+                      48,
+                      12,
+                      48
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "two_islands_good_b",
+                "rects": [
+                  {
+                    "id": "b",
+                    "rc": [
+                      64,
+                      100,
+                      64,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "tg_a_support_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tg_b_support_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 64
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tg_sep_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "tg_a_width_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tg_b_width_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 64
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "No selected catalog case is used; this is a multiple-island NSELECT construction.",
+        "Two disconnected NSELECT rectangles are kept separated by a positive x-gap.",
+        "Both independent shapes satisfy the horizontal width predicate."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both disconnected NSELECT islands have horizontal width at least 108 nm and are physically separated."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "two_islands_bad_good_a",
+                "rects": [
+                  {
+                    "id": "a",
+                    "rc": [
+                      12,
+                      48,
+                      12,
+                      48
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "two_islands_bad_narrow_b",
+                "rects": [
+                  {
+                    "id": "b",
+                    "rc": [
+                      64,
+                      100,
+                      64,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "tb_a_width_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tb_a_support_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tb_b_support_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 64
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tb_sep_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "tb_b_width_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 64
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "No selected catalog case is used; this is a multiple-island NSELECT construction.",
+        "One wide island remains valid while a second separated island has a narrow horizontal width.",
+        "The violation is single-fault: only the narrow island's horizontal width fails, while its vertical support and the other island remain valid."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Among two disconnected NSELECT islands, one narrow island has horizontal width below 108 nm while the other island and all orthogonal supports remain valid."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,523 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 149,
+  "Rule ID": "M4.AUX.4",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "Outside edge of a wide M4 layer polygon may not touch a routing track edge.",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "wide_metal",
+                "rects": [
+                  {
+                    "id": "metal",
+                    "rc": [
+                      0,
+                      4,
+                      0,
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "wide_transverse_extent",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "longitudinal_extent",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 6
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "absolute_noncontact_edge",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 30,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good for the horizontal wide-M4 outside-edge rule. The frozen frame anchors y index 0 at 0 nm; the metal's upper edge is 30 nm, leaving a 6 nm gap to the first applicable routing-band edge at y=36 nm. The band is y=36..60 nm and extends across the metal's x span. The metal has no bend and is outside SRAMDRC scope; no SRAMDRC geometry is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Wide horizontal M4 polygon with a positive gap to the routing-band edge."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "wide_metal",
+                "rects": [
+                  {
+                    "id": "metal",
+                    "rc": [
+                      0,
+                      4,
+                      0,
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "wide_transverse_extent",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "longitudinal_extent",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 6
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "absolute_touching_edge",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Normal Bad for the same applicable construction form. The metal occupies y=0..36 nm, outside the first routing band at y=36..60 nm. Its upper edge coincides with the band's lower edge along the positive x interval of the metal, so this is a positive-length shared edge, not point contact or overlap. The metal has no bend and is outside SRAMDRC scope; no SRAMDRC geometry is drawn."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "A wide horizontal M4 polygon shares a positive-length outside edge with the routing-band edge."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "wide_metal_a",
+                "rects": [
+                  {
+                    "id": "metal_a",
+                    "rc": [
+                      0,
+                      4,
+                      0,
+                      6
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "wide_metal_b",
+                "rects": [
+                  {
+                    "id": "metal_b",
+                    "rc": [
+                      8,
+                      12,
+                      0,
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "a_wide_transverse",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_wide_transverse",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 12
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "a_longitudinal",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 6
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_longitudinal",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 6
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "a_outer_edge_position",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 30,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_outer_edge_position",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 12
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 90,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good: two distinct, parallel, wide horizontal M4 polygons are both separated from routing-band edges. This paired-polygon arrangement is structurally different from the accepted single-polygon form; each polygon independently satisfies the target shape qualifications. The frame anchors index 0 at 0 nm. Their outer edges at y=30 nm and y=90 nm leave positive gaps to routing-band edges at y=36 nm and y=84 nm, respectively. No SRAMDRC geometry is drawn; both polygons are outside SRAMDRC scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both wide horizontal M4 polygons have positive gaps to the applicable routing-band edges."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "wide_metal_a",
+                "rects": [
+                  {
+                    "id": "metal_a",
+                    "rc": [
+                      0,
+                      4,
+                      0,
+                      6
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "wide_metal_b",
+                "rects": [
+                  {
+                    "id": "metal_b",
+                    "rc": [
+                      8,
+                      12,
+                      0,
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "a_wide_transverse",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_wide_transverse",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 12
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "a_longitudinal",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 6
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_longitudinal",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 6
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "a_outer_edge_position",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 30,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_touching_edge_position",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 12
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Normal Bad: the paired-polygon arrangement has one wide horizontal M4 polygon whose outer edge at y=36 nm shares a positive-length boundary with the lower edge of the routing band y=36..60 nm; its interior lies outside the band. The other wide polygon remains separated from routing-band edges. The frame anchors index 0 at 0 nm. Neither polygon bends or interacts with SRAMDRC geometry."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "One of the two applicable wide M4 polygons shares a positive-length outside edge with a routing-band edge."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

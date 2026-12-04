@@ -1,0 +1,333 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 40,
+  "Rule ID": "SRAM.ACTIVE.AUX.2",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "ACTIVE layer polygons not belonging to an SRAM cell, i.e. those that are either completely outside the SRAMDRC layer or those that do not intersect the SRAMDRC layer, may not touch the SRAMDRC layer",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_good",
+                "rects": [
+                  {
+                    "id": "rect_a_good",
+                    "rc": [
+                      10,
+                      40,
+                      10,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_good",
+                "rects": [
+                  {
+                    "id": "rect_s_good",
+                    "rc": [
+                      60,
+                      90,
+                      10,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "gap_check_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: Non-intersecting ACTIVE polygon maintains positive vertical gap to SRAMDRC."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "ACTIVE does not intersect SRAMDRC and is separated by >= 1nm gap."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_bad",
+                "rects": [
+                  {
+                    "id": "rect_a_bad",
+                    "rc": [
+                      10,
+                      40,
+                      10,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_bad",
+                "rects": [
+                  {
+                    "id": "rect_s_bad",
+                    "rc": [
+                      40,
+                      70,
+                      10,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "touch_check_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad: Non-intersecting ACTIVE polygon shares positive-length boundary with SRAMDRC (touch)."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "ACTIVE does not intersect SRAMDRC but touches it (gap == 0), violating 'may not touch'."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_lshape",
+                "rects": [
+                  {
+                    "id": "rect_al1",
+                    "rc": [
+                      65,
+                      85,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "rect_al2",
+                    "rc": [
+                      85,
+                      95,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_good",
+                "rects": [
+                  {
+                    "id": "rect_sg1",
+                    "rc": [
+                      60,
+                      90,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "gap_h_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: L-shaped ACTIVE polygon (non-SRAM) maintains a positive horizontal gap to SRAMDRC, satisfying the no-touch requirement."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "ACTIVE does not intersect SRAMDRC and is separated by >=5 nm gap."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_lshape",
+                "rects": [
+                  {
+                    "id": "rect_al1",
+                    "rc": [
+                      65,
+                      85,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "rect_al2",
+                    "rc": [
+                      85,
+                      95,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_bad",
+                "rects": [
+                  {
+                    "id": "rect_sb1",
+                    "rc": [
+                      60,
+                      90,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "touch_h_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad: L-shaped ACTIVE polygon (non-SRAM) shares a positive-length horizontal boundary with SRAMDRC, violating the no-touch rule."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "ACTIVE does not intersect SRAMDRC but touches it along a shared edge (gap == 0)."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

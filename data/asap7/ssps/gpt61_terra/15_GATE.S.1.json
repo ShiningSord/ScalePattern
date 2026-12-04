@@ -1,0 +1,515 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 15,
+  "Rule ID": "GATE.S.1",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Exact horizontal GATE pitch",
+    "Operator": "==",
+    "Value": "54",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_left",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gate_right",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      10,
+                      20,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "shared_vertical_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "exact_pitch_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 34,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "incorrect_pitch_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "!=",
+          "threshold_literal": {
+            "value": 34,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Two straight, parallel GATE rectangles have equal 20 nm horizontal widths and a shared vertical run. Their horizontal centerline pitch is the facing-edge gap plus 20 nm.",
+        "A 34 nm gap gives the required 54 nm pitch. The violation constraint permits either a smaller or larger positive gap.",
+        "For example, x boundaries 100, 120, 154, 174 nm give a pass; changing the last two to 150 and 170 nm gives a violation. Both use y boundaries 100 and 140 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The equal-width gates have a 54 nm horizontal centerline pitch."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The equal-width gates have a horizontal centerline pitch different from 54 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "left_gate",
+                "rects": [
+                  {
+                    "id": "left",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "middle_gate",
+                "rects": [
+                  {
+                    "id": "middle",
+                    "rc": [
+                      10,
+                      20,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_gate",
+                "rects": [
+                  {
+                    "id": "right",
+                    "rc": [
+                      10,
+                      20,
+                      50,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "middle_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "gate_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_pitch_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 34,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "left_pitch_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 34,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "left_pitch_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "!=",
+          "threshold_literal": {
+            "value": 34,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Three straight parallel gates form a row with two adjacent pitches, a different physical arrangement from the accepted two-gate pair. The right-hand pitch remains valid in both polarities.",
+        "Each gate is 20 nm wide, so an adjacent facing-edge gap of 34 nm gives a centerline pitch of 54 nm. The gates share a vertical run of at least 40 nm, and no SRAMDRC marker is drawn.",
+        "For a pass, x boundaries may be 100, 120, 154, 174, 208, 228 nm; for a violation they may be 100, 120, 150, 170, 204, 224 nm. Both examples use y boundaries 100 and 140 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both adjacent gate pitches are 54 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The left adjacent pitch differs from 54 nm while the right adjacent pitch remains 54 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "left_gate",
+                "rects": [
+                  {
+                    "id": "left",
+                    "rc": [
+                      10,
+                      30,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_gate",
+                "rects": [
+                  {
+                    "id": "right",
+                    "rc": [
+                      20,
+                      40,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "shared_run",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "exact_pitch_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 34,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "incorrect_pitch_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "!=",
+          "threshold_literal": {
+            "value": 34,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Two straight parallel gates have staggered ends and a shared vertical run of at least 40 nm. Each is 20 nm wide; the horizontal centerline pitch equals the facing-edge gap plus 20 nm.",
+        "No SRAMDRC marker is drawn. For a pass, x boundaries can be 100, 120, 154, 174 nm; for a violation, 100, 120, 150, 170 nm. In both cases y boundaries can be 100, 110, 150, 160 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The staggered gates have a 54 nm horizontal centerline pitch."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The staggered gates have a horizontal centerline pitch different from 54 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

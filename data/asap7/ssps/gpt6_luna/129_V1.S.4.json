@@ -1,0 +1,737 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 129,
+  "Rule ID": "V1.S.4",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum corner-to-corner spacing between two V1 instances—one with and another without, a 5 nm M2 end- cap",
+    "Operator": ">=",
+    "Value": "27",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "m2_with_cap",
+                "rects": [
+                  {
+                    "id": "m2a",
+                    "rc": [
+                      20,
+                      24,
+                      19,
+                      25
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m2_without_cap",
+                "rects": [
+                  {
+                    "id": "m2b",
+                    "rc": [
+                      28,
+                      32,
+                      28,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "via_with_cap",
+                "rects": [
+                  {
+                    "id": "v1a",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "via_without_cap",
+                "rects": [
+                  {
+                    "id": "v1b",
+                    "rc": [
+                      28,
+                      32,
+                      28,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "v1_min_extent_with_cap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v1_min_extent_without_cap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 28
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m2_min_width_with_cap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m2_min_width_without_cap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 28
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "with_cap_left",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 19
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "with_cap_right",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 25
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "corner_spacing_good",
+          "kind": "point_distance",
+          "point_a": [
+            24,
+            24
+          ],
+          "point_b": [
+            28,
+            28
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "corner_spacing_bad",
+          "kind": "point_distance",
+          "point_a": [
+            24,
+            24
+          ],
+          "point_b": [
+            28,
+            28
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "One horizontal V1/M2 construction: the first V1 has 5 nm M2 end-caps on both longitudinal ends; the second V1 has M2 longitudinal boundaries coincident with its own, so it has no end-cap. Shared transverse boundaries establish V1/M2 alignment and width. The compared points are the facing diagonal V1 corners; no SRAMDRC geometry is drawn, satisfying the default scope by absence.",
+        "No selected optional construction cases apply."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both V1 instances and their distinct M2 end-cap states are present; their qualifying diagonal corner distance is at least 27 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The same applicable construction has a qualifying diagonal corner distance below 27 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "m2_cap_jog",
+                "rects": [
+                  {
+                    "id": "m2_cap_main",
+                    "rc": [
+                      20,
+                      24,
+                      19,
+                      25
+                    ]
+                  },
+                  {
+                    "id": "m2_cap_jog_leg",
+                    "rc": [
+                      20,
+                      28,
+                      24,
+                      25
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m2_no_cap",
+                "rects": [
+                  {
+                    "id": "m2b",
+                    "rc": [
+                      32,
+                      36,
+                      32,
+                      36
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "via_with_cap",
+                "rects": [
+                  {
+                    "id": "v1a",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "via_without_cap",
+                "rects": [
+                  {
+                    "id": "v1b",
+                    "rc": [
+                      32,
+                      36,
+                      32,
+                      36
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "via_extent_with_cap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "via_extent_without_cap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 36
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m2_width_with_cap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m2_width_without_cap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 36
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "cap_left",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 19
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "cap_right",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 25
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "corner_spacing_good",
+          "kind": "point_distance",
+          "point_a": [
+            24,
+            24
+          ],
+          "point_b": [
+            32,
+            32
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "corner_spacing_bad",
+          "kind": "point_distance",
+          "point_a": [
+            24,
+            24
+          ],
+          "point_b": [
+            32,
+            32
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural form: the with-cap M2 footprint includes a connected transverse jog, while the second M2 remains a separate plain footprint. The selected local horizontal segment retains the 5 nm end-cap on both longitudinal ends and transverse alignment with its via; the second via has no M2 end-cap because its local M2 boundaries coincide with the via. The measured facing via corners are diagonal and remain the target's qualifying corner pair. No SRAMDRC geometry is drawn, satisfying the default scope by absence.",
+        "No selected optional construction cases apply."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The two via instances have the required distinct M2 end-cap states and their qualifying diagonal corner spacing is at least 27 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The same applicable construction has qualifying diagonal corner spacing below 27 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "shared_connected_m2",
+                "rects": [
+                  {
+                    "id": "with_cap_local_segment",
+                    "rc": [
+                      20,
+                      24,
+                      19,
+                      25
+                    ]
+                  },
+                  {
+                    "id": "bridge",
+                    "rc": [
+                      20,
+                      24,
+                      24,
+                      34
+                    ]
+                  },
+                  {
+                    "id": "transverse_branch",
+                    "rc": [
+                      24,
+                      32,
+                      32,
+                      34
+                    ]
+                  },
+                  {
+                    "id": "without_cap_local_segment",
+                    "rc": [
+                      32,
+                      36,
+                      32,
+                      36
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "via_with_cap",
+                "rects": [
+                  {
+                    "id": "v1a",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "via_without_cap",
+                "rects": [
+                  {
+                    "id": "v1b",
+                    "rc": [
+                      32,
+                      36,
+                      32,
+                      36
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "via_extent_with_cap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "via_extent_without_cap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 36
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m2_width_with_cap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m2_width_without_cap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 36
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "cap_left",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 19
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "cap_right",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 25
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "corner_spacing_good",
+          "kind": "point_distance",
+          "point_a": [
+            24,
+            24
+          ],
+          "point_b": [
+            32,
+            32
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "corner_spacing_bad",
+          "kind": "point_distance",
+          "point_a": [
+            24,
+            24
+          ],
+          "point_b": [
+            32,
+            32
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural form: the two local M2 segments belong to one connected branched footprint via a bridge and transverse branch, while the V1 instances remain separate. The first V1 has 5 nm longitudinal M2 end-caps; the second local M2 segment has boundaries coincident with its V1, so it has no longitudinal end-cap. Both local segments retain shared transverse boundaries with their vias. The measured facing V1 corners are diagonal. No SRAMDRC geometry is drawn, satisfying the default scope by absence.",
+        "No selected optional construction cases apply."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both V1 instances and their distinct M2 end-cap states are present; their qualifying diagonal corner spacing is at least 27 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The same applicable construction has qualifying diagonal corner spacing below 27 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

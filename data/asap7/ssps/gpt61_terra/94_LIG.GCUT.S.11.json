@@ -1,0 +1,715 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 94,
+  "Rule ID": "LIG.GCUT.S.11",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum vertical spacing between LIG and GCUT",
+    "Operator": ">=",
+    "Value": "5",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig",
+                "rects": [
+                  {
+                    "id": "lig_rect",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut",
+                "rects": [
+                  {
+                    "id": "gcut_rect",
+                    "rc": [
+                      30,
+                      40,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "common_horizontal_run",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lig_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "gcut_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "vertical_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "vertical_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "LIG lies below GCUT with a shared horizontal projection; the measured gap is between their facing horizontal edges. SRAMDRC is absent. A feasible choice is 16 nm for each rectangle dimension and 5 nm or 2 nm for the respective gap."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The vertical spacing meets the minimum."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The positive vertical spacing is below the minimum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut",
+                "rects": [
+                  {
+                    "id": "gcut_rect",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "lig",
+                "rects": [
+                  {
+                    "id": "lig_rect",
+                    "rc": [
+                      30,
+                      40,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "common_horizontal_run",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "gcut_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lig_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "vertical_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "vertical_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "GCUT lies below LIG with a shared horizontal projection; the measured gap is between their facing horizontal edges. SRAMDRC is absent. A feasible choice is 16 nm for each rectangle dimension and 5 nm or 2 nm for the respective gap."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The vertical spacing meets the minimum."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The positive vertical spacing is below the minimum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_u",
+                "rects": [
+                  {
+                    "id": "base",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      70
+                    ]
+                  },
+                  {
+                    "id": "left_arm",
+                    "rc": [
+                      20,
+                      60,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "right_arm",
+                    "rc": [
+                      20,
+                      60,
+                      60,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut",
+                "rects": [
+                  {
+                    "id": "gcut_rect",
+                    "rc": [
+                      30,
+                      40,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "base_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "left_arm_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_arm_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "gcut_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "gcut_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "left_clearance",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_clearance",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "vertical_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "vertical_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "GCUT sits in the open recess of a connected U-shaped LIG. The measured vertical gap is between the LIG base and the GCUT bottom edge; the arms have no horizontal projection overlap with GCUT. SRAMDRC is absent.",
+        "One feasible assignment uses x positions 10, 20, 30, 50, 60, 70 at 100, 116, 121, 137, 142, 158 nm and y positions 10, 20, 30, 40, 60 at 100, 116, 121, 137, 153 nm for the pass; changing the last three y coordinates to 118, 134, 150 nm gives a 2 nm violation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The facing vertical gap is at least 5 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The positive facing vertical gap is less than 5 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_recess",
+                "rects": [
+                  {
+                    "id": "base",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      70
+                    ]
+                  },
+                  {
+                    "id": "left_arm",
+                    "rc": [
+                      20,
+                      60,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "right_arm",
+                    "rc": [
+                      20,
+                      60,
+                      60,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_in_recess",
+                "rects": [
+                  {
+                    "id": "lig_rect",
+                    "rc": [
+                      30,
+                      40,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "lig_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lig_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "vertical_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "vertical_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "LIG lies in the open recess of a connected U-shaped GCUT. Its bottom edge faces the GCUT base vertically; neither arm overlaps LIG horizontally. SRAMDRC is absent.",
+        "A feasible assignment uses x indices 10, 20, 30, 50, 60, 70 at 100, 116, 121, 137, 142, 158 nm and y indices 10, 20, 30, 40, 60 at 100, 116, 121, 137, 153 nm for the pass. For the violation, use 118, 134, 150 nm for y indices 30, 40, 60."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The facing vertical gap is at least 5 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The positive facing vertical gap is below 5 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

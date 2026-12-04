@@ -1,0 +1,665 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 189,
+  "Rule ID": "M8.S.5",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum spacing between two M8 layer polygons' edges, when one of the edges is >= 80 nm and < 120 nm",
+    "Operator": ">=",
+    "Value": "80",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "polygon_a",
+                "rects": [
+                  {
+                    "id": "rect_a",
+                    "rc": [
+                      20,
+                      32,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "polygon_b",
+                "rects": [
+                  {
+                    "id": "rect_b",
+                    "rc": [
+                      20,
+                      32,
+                      41,
+                      61
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "qualifying_edge_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "qualifying_edge_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "spacing_at_least_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 41
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Rectangular two-polygon positive-gap form. The facing vertical edges have a common 80 nm to <120 nm edge length; polygons are disjoint and the checked minimum spacing passes."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Two disjoint M8 polygons have a qualifying edge and spacing of at least 80 nm.",
+          "pair_id": "rectangular_spacing_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "polygon_a",
+                "rects": [
+                  {
+                    "id": "rect_a",
+                    "rc": [
+                      20,
+                      32,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "polygon_b",
+                "rects": [
+                  {
+                    "id": "rect_b",
+                    "rc": [
+                      20,
+                      32,
+                      41,
+                      61
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "qualifying_edge_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "qualifying_edge_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "spacing_below_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 41
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Rectangular two-polygon positive-gap form. The facing vertical edges have a common 80 nm to <120 nm edge length; polygons remain disjoint and their spacing is below 80 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Two disjoint M8 polygons have a qualifying edge and spacing below 80 nm.",
+          "pair_id": "rectangular_spacing_pair"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "polygon_a",
+                "rects": [
+                  {
+                    "id": "rect_a",
+                    "rc": [
+                      20,
+                      33,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "polygon_b",
+                "rects": [
+                  {
+                    "id": "rect_b",
+                    "rc": [
+                      22,
+                      35,
+                      41,
+                      61
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "qualifying_edge_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 33
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "qualifying_edge_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 33
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "spacing_at_least_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 41
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Staggered side-by-side rectangular form: the facing edges overlap in projection for 88 nm, while each polygon extends 16 nm beyond the other at opposite ends. This partial edge alignment differs from the accepted fully aligned form; the qualifying edge is 104 nm long."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The disjoint polygons have a 104 nm qualifying edge and at least 80 nm spacing.",
+          "pair_id": "staggered_spacing_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "polygon_a",
+                "rects": [
+                  {
+                    "id": "rect_a",
+                    "rc": [
+                      20,
+                      33,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "polygon_b",
+                "rects": [
+                  {
+                    "id": "rect_b",
+                    "rc": [
+                      22,
+                      35,
+                      41,
+                      61
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "qualifying_edge_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 33
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "qualifying_edge_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 33
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "spacing_below_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 41
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Staggered side-by-side rectangular form: the facing edges overlap in projection for 88 nm, while each polygon extends 16 nm beyond the other at opposite ends. This partial edge alignment differs from the accepted fully aligned form; the qualifying edge is 104 nm long."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The disjoint polygons have a 104 nm qualifying edge and less than 80 nm spacing.",
+          "pair_id": "staggered_spacing_pair"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "polygon_a",
+                "rects": [
+                  {
+                    "id": "rect_a",
+                    "rc": [
+                      20,
+                      33,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "polygon_b",
+                "rects": [
+                  {
+                    "id": "rect_b",
+                    "rc": [
+                      34,
+                      47,
+                      41,
+                      61
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "qualifying_edge_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 33
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "qualifying_edge_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 33
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "diagonal_corner_spacing_pass",
+          "kind": "point_distance",
+          "point_a": [
+            33,
+            40
+          ],
+          "point_b": [
+            34,
+            41
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Diagonally separated rectangular form: the polygons have disjoint projections on both axes and their nearest points are opposing corners, rather than a shared run of facing edges. The checked spacing is the Euclidean distance between those corners; polygon_a has a qualifying 80 nm to <120 nm edge."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The nearest diagonal corners are at least 80 nm apart, and a polygon edge is 80 nm to less than 120 nm long.",
+          "pair_id": "diagonal_corner_spacing_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "polygon_a",
+                "rects": [
+                  {
+                    "id": "rect_a",
+                    "rc": [
+                      20,
+                      33,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "polygon_b",
+                "rects": [
+                  {
+                    "id": "rect_b",
+                    "rc": [
+                      34,
+                      47,
+                      41,
+                      61
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "qualifying_edge_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 33
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "qualifying_edge_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 33
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "diagonal_corner_spacing_violation",
+          "kind": "point_distance",
+          "point_a": [
+            33,
+            40
+          ],
+          "point_b": [
+            34,
+            41
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Diagonally separated rectangular form: the polygons have disjoint projections on both axes and their nearest points are opposing corners, rather than a shared run of facing edges. The checked spacing is the Euclidean distance between those corners; polygon_a has a qualifying 80 nm to <120 nm edge."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The nearest diagonal corners are less than 80 nm apart, while the qualifying edge remains 80 nm to less than 120 nm long.",
+          "pair_id": "diagonal_corner_spacing_pair"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

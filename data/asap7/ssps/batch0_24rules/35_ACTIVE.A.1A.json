@@ -1,0 +1,163 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 35,
+  "Rule ID": "ACTIVE.A.1A",
+  "_rule_type": "A",
+  "source_rule": {
+    "Description": "Minimum area of an ACTIVE layer polygon that does not interact with layer SRAMDRC",
+    "Operator": ">=",
+    "Value": "864",
+    "Units": "nm^2",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_poly",
+                "rects": [
+                  {
+                    "id": "active_rect",
+                    "rc": [
+                      4,
+                      12,
+                      4,
+                      12
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      4,
+                      12,
+                      20,
+                      28
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "active_horizontal_width_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 12
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "active_vertical_width_legal_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 12
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "active_area_at_least_min",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              12,
+              12
+            ],
+            [
+              12,
+              4
+            ]
+          ],
+          "holes": [],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 864,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "active_area_below_min",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              12,
+              12
+            ],
+            [
+              12,
+              4
+            ]
+          ],
+          "holes": [],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 864,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "The SRAMDRC marker is physically drawn and separated from the ACTIVE polygon by a positive x gap, so the polygons do not interact.",
+        "The area loop follows the ACTIVE rectangle boundary. The 27 nm vertical span satisfies the minimum and legal-increment requirement; the horizontal span is at least 16 nm."
+      ]
+    }
+  ],
+  "unsupported": null
+}

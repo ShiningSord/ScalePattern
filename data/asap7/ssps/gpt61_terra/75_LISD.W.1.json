@@ -1,0 +1,419 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 75,
+  "Rule ID": "LISD.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum width of LISD",
+    "Operator": ">=",
+    "Value": "24",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "rectangle",
+                "rects": [
+                  {
+                    "id": "r",
+                    "rc": [
+                      1,
+                      2,
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 2
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "A single LISD rectangle is in scope because no SRAMDRC marker is drawn. The vertical dimension remains compliant while the horizontal dimension is checked."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both rectangle dimensions meet the minimum."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The horizontal dimension is below the minimum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "l_shape",
+                "rects": [
+                  {
+                    "id": "foot",
+                    "rc": [
+                      1,
+                      2,
+                      1,
+                      3
+                    ]
+                  },
+                  {
+                    "id": "upright",
+                    "rc": [
+                      2,
+                      3,
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "foot_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 2
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "foot_extension",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upright_extension",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "upright_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "upright_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The rectangles share an edge and form one L-shaped LISD polygon. No SRAMDRC marker is drawn. The foot width stays compliant while the upright width is checked."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both arms meet the minimum width."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The upright arm is narrower than the minimum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "t_shape",
+                "rects": [
+                  {
+                    "id": "stem",
+                    "rc": [
+                      1,
+                      2,
+                      2,
+                      3
+                    ]
+                  },
+                  {
+                    "id": "crossbar",
+                    "rc": [
+                      2,
+                      3,
+                      1,
+                      4
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "crossbar_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "stem_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 2
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "left_extension",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_extension",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "stem_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "stem_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The connected T-shaped LISD polygon has a crossbar extending on both sides of its stem, unlike the accepted rectangle and L shape. No SRAMDRC marker is drawn.",
+        "A feasible assignment uses 24 nm for each support span and 24 nm or 12 nm for the stem width in the pass or violation case, respectively."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The stem and crossbar both meet the minimum width."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The stem is narrower than 24 nm while the crossbar remains compliant."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

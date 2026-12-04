@@ -1,0 +1,591 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 86,
+  "Rule ID": "LIG.S.4",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (tip-to-tip) spacing between two LIG layer polygons' (lying completely outside the layer SRAMDRC) edges, when both edges are < 24 nm",
+    "Operator": ">=",
+    "Value": "31",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "left_tip_wire",
+                "rects": [
+                  {
+                    "id": "left_tip_rect",
+                    "rc": [
+                      40,
+                      42,
+                      10,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_tip_wire",
+                "rects": [
+                  {
+                    "id": "right_tip_rect",
+                    "rc": [
+                      40,
+                      42,
+                      80,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "sram_marker_rect",
+                    "rc": [
+                      80,
+                      82,
+                      10,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "g_tip_edge_len_lt24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 42
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_tip_edge_len_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 42
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_left_wire_len_ge32",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_right_wire_len_ge32",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_marker_clearance_ge1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 42
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "g_tip_to_tip_space_ge31",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good: two horizontal LIG wires outside SRAMDRC, end-to-end aligned.",
+        "Both facing tip edges share y=40..42; support keeps their common edge length in [16,24) nm, so both are <24 nm.",
+        "The facing tips are at x=40 and x=80 with horizontal spacing >=31 nm.",
+        "The SRAMDRC marker is disjoint and remains below the LIG shapes with positive vertical clearance."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "LIG tip-to-tip spacing is at least 31 nm with both short tip edges <24 nm and both LIG polygons completely outside SRAMDRC."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "left_tip_wire",
+                "rects": [
+                  {
+                    "id": "left_tip_rect",
+                    "rc": [
+                      40,
+                      42,
+                      10,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_tip_wire",
+                "rects": [
+                  {
+                    "id": "right_tip_rect",
+                    "rc": [
+                      40,
+                      42,
+                      41,
+                      71
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "sram_marker_rect",
+                    "rc": [
+                      80,
+                      82,
+                      10,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "b_tip_edge_len_lt24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 42
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_tip_edge_len_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 42
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_left_wire_len_ge32",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_right_wire_len_ge32",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 41
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 71
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_marker_clearance_ge1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 42
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "b_tip_to_tip_space_lt31",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 41
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad: same applicable structure as Good, with facing tips at x=40 and x=41.",
+        "Both tip edges again share y=40..42 and have length in [16,24) nm, so both are <24 nm.",
+        "The horizontal tip-to-tip spacing is <31 nm, while both LIG polygons stay completely outside the separated SRAMDRC marker."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "LIG tip-to-tip spacing is less than 31 nm with both short tip edges <24 nm and both LIG polygons completely outside SRAMDRC."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "left_bent_tip_polygon",
+                "rects": [
+                  {
+                    "id": "left_horizontal_tip_arm",
+                    "rc": [
+                      40,
+                      42,
+                      20,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "left_vertical_route_leg",
+                    "rc": [
+                      20,
+                      41,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_straight_tip_wire",
+                "rects": [
+                  {
+                    "id": "right_tip_rect",
+                    "rc": [
+                      41,
+                      43,
+                      80,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "sram_marker_rect",
+                    "rc": [
+                      80,
+                      82,
+                      10,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "lgood_left_tip_len_lt24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 42
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lgood_left_tip_len_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 42
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lgood_right_tip_len_lt24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 41
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 43
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lgood_right_tip_len_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 41
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 43
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lgood_partial_overlap_ge1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 41
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 42
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lgood_marker_clearance_ge1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 43
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "lgood_tip_to_tip_space_ge31",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: the left LIG polygon is a bent L-shape formed by two joined rectangles (horizontal tip arm plus vertical routing leg), while the right LIG polygon is a straight wire; the two short facing tips only partially overlap transversely (left y=40..42, right y=41..43). This differs from the accepted fully aligned straight-to-straight end-to-end layout.",
+        "The intended facing vertical edges are x=40 (y=40..42) and x=80 (y=41..43). Both have length in [16,24) nm per the y-distance supports, and their common projection y=41..42 is positive.",
+        "The horizontal tip-to-tip spacing is x=40 to x=80, supported as >=31 nm. The bent vertical leg is far from the right LIG polygon and does not introduce a closer qualifying tip pair.",
+        "The SRAMDRC marker is drawn as a real rectangle vertically separated from every LIG shape by a positive y gap; both LIG polygons are completely outside SRAMDRC."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The bent left LIG polygon and straight right LIG polygon have short (<24 nm) facing tip edges with tip-to-tip spacing >=31 nm while both LIG polygons are completely outside SRAMDRC."
+        },
+        "violation": null
+      }
+    }
+  ],
+  "unsupported": null
+}

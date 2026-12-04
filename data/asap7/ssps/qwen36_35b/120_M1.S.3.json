@@ -1,0 +1,735 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 120,
+  "Rule ID": "M1.S.3",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (tip-to-tip) spacing between two M1 layer polygons' edges, when both edges are >= 24 nm and <= 36 nm",
+    "Operator": ">=",
+    "Value": "27",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "line1",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      0,
+                      2,
+                      10,
+                      14
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "line2_pass",
+                "rects": [
+                  {
+                    "id": "r2p",
+                    "rc": [
+                      0,
+                      2,
+                      18,
+                      22
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_w1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_w2",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 14
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "p_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 14
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 18
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "normal_good_witness"
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Two M1 vertical line-ends (horizontal edges) have width 32nm, satisfying applicability 24-36nm. Horizontal tip-to-tip gap is 32nm >= 27nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "line1",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      0,
+                      2,
+                      10,
+                      14
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "line2_bad",
+                "rects": [
+                  {
+                    "id": "r2b",
+                    "rc": [
+                      0,
+                      2,
+                      17,
+                      21
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_w1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_w2",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 14
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 14
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 17
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "normal_bad_witness"
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Same applicable geometry; horizontal tip-to-tip gap reduced to 24nm < 27nm, violating minimum spacing."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "poly_A",
+                "rects": [
+                  {
+                    "id": "rA1",
+                    "rc": [
+                      32,
+                      96,
+                      0,
+                      36
+                    ]
+                  },
+                  {
+                    "id": "rA2",
+                    "rc": [
+                      32,
+                      42,
+                      36,
+                      80
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "poly_B",
+                "rects": [
+                  {
+                    "id": "rB1",
+                    "rc": [
+                      32,
+                      96,
+                      90,
+                      126
+                    ]
+                  },
+                  {
+                    "id": "rB2",
+                    "rc": [
+                      86,
+                      96,
+                      90,
+                      126
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_len1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 96
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_len2",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 96
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "p_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "L-shaped M1 polygons with orthogonal arms; spacing measured between vertical stems, structurally distinct from simple rectangular witnesses."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical stem edges are 64 DBU (32 nm), satisfying 24-36 nm applicability. Horizontal gap between stems is 54 DBU (27 nm) >= 27 nm.",
+          "pair_id": "L_pair_1"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "poly_A",
+                "rects": [
+                  {
+                    "id": "rA1",
+                    "rc": [
+                      32,
+                      96,
+                      0,
+                      36
+                    ]
+                  },
+                  {
+                    "id": "rA2",
+                    "rc": [
+                      32,
+                      42,
+                      36,
+                      80
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "poly_B",
+                "rects": [
+                  {
+                    "id": "rB1",
+                    "rc": [
+                      32,
+                      96,
+                      84,
+                      120
+                    ]
+                  },
+                  {
+                    "id": "rB2",
+                    "rc": [
+                      86,
+                      96,
+                      84,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_len1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 96
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_len2",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 96
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 84
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "L-shaped M1 polygons with orthogonal arms; spacing measured between vertical stems, structurally distinct from simple rectangular witnesses."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical stem edges remain 32 nm. Horizontal gap reduced to 48 DBU (24 nm) < 27 nm, violating minimum spacing.",
+          "pair_id": "L_pair_1"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "poly_A",
+                "rects": [
+                  {
+                    "id": "rA1",
+                    "rc": [
+                      16,
+                      112,
+                      0,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "rA2",
+                    "rc": [
+                      16,
+                      20,
+                      0,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "poly_B",
+                "rects": [
+                  {
+                    "id": "rB1",
+                    "rc": [
+                      16,
+                      112,
+                      94,
+                      128
+                    ]
+                  },
+                  {
+                    "id": "rB2",
+                    "rc": [
+                      16,
+                      20,
+                      78,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_w1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_w2",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "p_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 94
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Two T-shaped M1 polygons with horizontal top bars extending beyond vertical stems; spacing measured between parallel vertical stems. Structurally distinct from simple rectangular and L-shaped witnesses due to the perpendicular orthogonal bar at the wire end."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "T-shaped M1 polygons with vertical stems satisfying 24-36 nm applicability. Horizontal tip-to-tip gap between stems is 54 DBU (27 nm) >= 27 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "poly_A",
+                "rects": [
+                  {
+                    "id": "rA1",
+                    "rc": [
+                      16,
+                      112,
+                      0,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "rA2",
+                    "rc": [
+                      16,
+                      20,
+                      0,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "poly_B",
+                "rects": [
+                  {
+                    "id": "rB1",
+                    "rc": [
+                      16,
+                      112,
+                      86,
+                      120
+                    ]
+                  },
+                  {
+                    "id": "rB2",
+                    "rc": [
+                      16,
+                      20,
+                      70,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_w1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_w2",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 86
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Two T-shaped M1 polygons with horizontal top bars extending beyond vertical stems; spacing measured between parallel vertical stems. Structurally distinct from simple rectangular and L-shaped witnesses due to the perpendicular orthogonal bar at the wire end."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical stem edges remain within applicability range. Horizontal tip-to-tip gap reduced to 46 DBU (23 nm) < 27 nm, violating minimum spacing."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,787 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 47,
+  "Rule ID": "GCUT.S.3",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum vertical spacing between two GCUT layer polygons",
+    "Operator": ">=",
+    "Value": "35",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_bottom_full_a",
+                "rects": [
+                  {
+                    "id": "r_bottom_full_a",
+                    "rc": [
+                      10,
+                      20,
+                      40,
+                      72
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gcut_top_full_a",
+                "rects": [
+                  {
+                    "id": "r_top_full_a",
+                    "rc": [
+                      55,
+                      65,
+                      40,
+                      72
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "support_positive_vertical_gap_full_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 55
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "support_positive_x_overlap_full_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 72
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "space_ge_full_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 55
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 35,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Form A: two aligned GCUT rectangles with full x-projection overlap; ordinary Good with vertical separation >= 35 nm. No source exemption applies and no SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Disjoint same-layer GCUT polygons overlap in x and have vertical gap at least 35 nm; no exemption applies."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_bottom_full_b",
+                "rects": [
+                  {
+                    "id": "r_bottom_full_b",
+                    "rc": [
+                      10,
+                      20,
+                      40,
+                      72
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gcut_top_full_b",
+                "rects": [
+                  {
+                    "id": "r_top_full_b",
+                    "rc": [
+                      21,
+                      31,
+                      40,
+                      72
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "support_positive_vertical_gap_full_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 21
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "support_positive_x_overlap_full_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 72
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "space_lt_full_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 21
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 35,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Form A: two aligned GCUT rectangles with full x-projection overlap; ordinary Bad with vertical separation < 35 nm. No source exemption applies and no SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Disjoint same-layer GCUT polygons overlap in x and have vertical gap below 35 nm; no exemption applies."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_bottom_offset_c",
+                "rects": [
+                  {
+                    "id": "r_bottom_offset_c",
+                    "rc": [
+                      10,
+                      20,
+                      30,
+                      70
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gcut_top_offset_c",
+                "rects": [
+                  {
+                    "id": "r_top_offset_c",
+                    "rc": [
+                      55,
+                      65,
+                      50,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "support_positive_vertical_gap_offset_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 55
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "support_positive_x_overlap_offset_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "space_ge_offset_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 55
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 35,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Form B: two GCUT rectangles with staggered but positively overlapping x projections; ordinary Good with vertical separation >= 35 nm. No source exemption applies and no SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Disjoint same-layer GCUT polygons have a positive overlapping x run and vertical gap at least 35 nm; no exemption applies."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_bottom_offset_d",
+                "rects": [
+                  {
+                    "id": "r_bottom_offset_d",
+                    "rc": [
+                      10,
+                      20,
+                      30,
+                      70
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gcut_top_offset_d",
+                "rects": [
+                  {
+                    "id": "r_top_offset_d",
+                    "rc": [
+                      21,
+                      31,
+                      50,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "support_positive_vertical_gap_offset_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 21
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "support_positive_x_overlap_offset_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "space_lt_offset_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 21
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 35,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Form B: two GCUT rectangles with staggered but positively overlapping x projections; ordinary Bad with vertical separation < 35 nm. No source exemption applies and no SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Disjoint same-layer GCUT polygons have a positive overlapping x run and vertical gap below 35 nm; no exemption applies."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_l_step_good",
+                "rects": [
+                  {
+                    "id": "r_l_base_good",
+                    "rc": [
+                      10,
+                      20,
+                      20,
+                      80
+                    ]
+                  },
+                  {
+                    "id": "r_l_leg_good",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gcut_upper_bar_good",
+                "rects": [
+                  {
+                    "id": "r_upper_bar_good",
+                    "rc": [
+                      95,
+                      105,
+                      30,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "support_positive_leg_gap_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 95
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "support_positive_base_gap_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 95
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "support_positive_leg_x_overlap_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "support_positive_base_x_overlap_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "space_ge_leg_gap_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 95
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 35,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "space_ge_base_gap_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 95
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 35,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Form C: an L-shaped GCUT operand formed by a connected base and vertical leg, with a separate upper rectangular GCUT bar. The bar co-projects with two exposed top levels of the L; ordinary Good checks both stepped vertical gaps and has both >= 35 nm. This non-rectangular connected operand with stepped co-projection is structurally distinct from the accepted isolated aligned and staggered rectangle forms."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The L-shaped GCUT polygon and separate GCUT bar have positive x overlap at both exposed top steps, and every vertical gap between their co-projected portions is at least 35 nm; no exemption applies."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_l_step_bad",
+                "rects": [
+                  {
+                    "id": "r_l_base_bad",
+                    "rc": [
+                      10,
+                      20,
+                      20,
+                      80
+                    ]
+                  },
+                  {
+                    "id": "r_l_leg_bad",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gcut_upper_bar_bad",
+                "rects": [
+                  {
+                    "id": "r_upper_bar_bad",
+                    "rc": [
+                      70,
+                      80,
+                      30,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "support_positive_leg_gap_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "support_positive_base_gap_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "support_positive_leg_x_overlap_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "support_positive_base_x_overlap_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "support_stabilized_base_gap_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 35,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "space_lt_leg_gap_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 35,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Form C: the same L-shaped GCUT operand plus upper rectangular bar, but lowered so the bar-to-leg step gap is below 35 nm while the base-to-bar gap remains at least 35 nm. This ordinary Bad isolates one failed stepped co-projection of the non-rectangular connected operand; no exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The L-shaped GCUT polygon and separate GCUT bar have positive x overlap at both exposed top steps, but the vertical gap over the leg step is below 35 nm while the base step remains valid; no exemption applies."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

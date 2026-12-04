@@ -1,0 +1,981 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 122,
+  "Rule ID": "M1.S.5",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (tip-to-tip) spacing between two M1 layer polygons' edges, when one of the edges is >= 24 nm and <= 36 nm, and the other is < 24 nm",
+    "Operator": ">=",
+    "Value": "31",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "comp1",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "rc": [
+                      20,
+                      100,
+                      70,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "w1_lo",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "w1_hi",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "w2_lo",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "sp_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Two M1 vertical lines. Tip-to-tip spacing measured horizontally.",
+        "Edge length qualifications enforced via support constraints.",
+        "M1 min width 18nm satisfied by geometry spans."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Spacing 31nm met, edge lengths satisfy 24-36nm and <24nm conditions"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "comp2",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "rc": [
+                      20,
+                      100,
+                      55,
+                      65
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "w1_lo",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "w1_hi",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "w2_lo",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "sp_viol",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Two M1 vertical lines. Tip-to-tip spacing violates minimum 31nm.",
+        "Edge length qualifications satisfied; spacing is the sole violation."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Spacing < 31nm fails checked predicate C while A holds"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "L_shape_A",
+                "rects": [
+                  {
+                    "id": "rA1",
+                    "rc": [
+                      10,
+                      70,
+                      10,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "rA2",
+                    "rc": [
+                      70,
+                      100,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "L_shape_B",
+                "rects": [
+                  {
+                    "id": "rB1",
+                    "rc": [
+                      20,
+                      60,
+                      80,
+                      110
+                    ]
+                  },
+                  {
+                    "id": "rB2",
+                    "rc": [
+                      20,
+                      50,
+                      80,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s_A_tip_lo",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_A_tip_hi",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_B_tip",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "p_sp",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Two L-shaped M1 polygons with horizontal feet, facing tip-to-tip.",
+        "Vertical arms provide the facing tip edges. Horizontal feet extend below the tips.",
+        "Tip length qualifications enforced via support constraints. M1 min width 18nm satisfied by vertical arm spans."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Spacing 31nm met, tip lengths satisfy 24-36nm and <24nm conditions",
+          "pair_id": "tip_to_tip_L"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "L_shape_A",
+                "rects": [
+                  {
+                    "id": "rA1",
+                    "rc": [
+                      10,
+                      70,
+                      10,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "rA2",
+                    "rc": [
+                      70,
+                      100,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "L_shape_B",
+                "rects": [
+                  {
+                    "id": "rB1",
+                    "rc": [
+                      20,
+                      60,
+                      80,
+                      110
+                    ]
+                  },
+                  {
+                    "id": "rB2",
+                    "rc": [
+                      20,
+                      50,
+                      80,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s_A_tip_lo",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_A_tip_hi",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_B_tip",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v_sp",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Two L-shaped M1 polygons with horizontal feet, facing tip-to-tip.",
+        "Tip length qualifications satisfied; spacing violates minimum 31nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Spacing < 31nm fails checked predicate C while A holds",
+          "pair_id": "tip_to_tip_L"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "comp_T_A",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      0,
+                      10,
+                      10,
+                      90
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "rc": [
+                      10,
+                      30,
+                      30,
+                      80
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "comp_T_B",
+                "rects": [
+                  {
+                    "id": "r3",
+                    "rc": [
+                      92,
+                      112,
+                      40,
+                      80
+                    ]
+                  },
+                  {
+                    "id": "r4",
+                    "rc": [
+                      112,
+                      122,
+                      20,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s_tip_A_lo",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_tip_A_hi",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_tip_B",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "p_sp_T",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 92
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "T-shaped M1 polygons facing tip-to-tip vertically.",
+        "Stem widths provide line-end lengths: 25nm (>=24,<=36) and 20nm (<24).",
+        "Vertical spacing between facing tips is 31nm, satisfying the minimum.",
+        "M1 minimum width 18nm met by stem and bar spans."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Tip-to-tip spacing 31nm met, edge lengths satisfy 24-36nm and <24nm conditions"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "comp_T_A_v",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      0,
+                      10,
+                      10,
+                      90
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "rc": [
+                      10,
+                      30,
+                      30,
+                      80
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "comp_T_B_v",
+                "rects": [
+                  {
+                    "id": "r3",
+                    "rc": [
+                      90,
+                      110,
+                      40,
+                      80
+                    ]
+                  },
+                  {
+                    "id": "r4",
+                    "rc": [
+                      110,
+                      120,
+                      20,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s_tip_A_lo_v",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_tip_A_hi_v",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_tip_B_v",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v_sp_T",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "T-shaped M1 polygons facing tip-to-tip vertically.",
+        "Tip lengths satisfy applicability; vertical spacing is 30nm (<31nm).",
+        "Spacing violation is the sole failure mode."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Spacing 30nm < 31nm fails checked predicate C while A holds"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "comp_T_line_A",
+                "rects": [
+                  {
+                    "id": "r5",
+                    "rc": [
+                      0,
+                      10,
+                      10,
+                      90
+                    ]
+                  },
+                  {
+                    "id": "r6",
+                    "rc": [
+                      10,
+                      30,
+                      30,
+                      80
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "comp_T_line_B",
+                "rects": [
+                  {
+                    "id": "r7",
+                    "rc": [
+                      92,
+                      122,
+                      50,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s_tip_A_lo_l",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_tip_A_hi_l",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_tip_B_l",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 90
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "p_sp_TL",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 92
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "T-shaped M1 polygon facing a vertical M1 line tip-to-tip.",
+        "Structurally distinct from dual-line and dual-L shapes.",
+        "Stem widths: 25nm and 20nm satisfy edge-length qualifiers.",
+        "Vertical spacing 31nm passes the minimum constraint."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Tip-to-tip spacing 31nm met, edge lengths satisfy 24-36nm and <24nm conditions"
+        },
+        "violation": null
+      }
+    }
+  ],
+  "unsupported": null
+}

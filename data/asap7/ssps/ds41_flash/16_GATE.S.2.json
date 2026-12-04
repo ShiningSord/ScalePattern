@@ -1,0 +1,719 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 16,
+  "Rule ID": "GATE.S.2",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum horizontal GATE spacing",
+    "Operator": ">=",
+    "Value": "34",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "g_left",
+                "rects": [
+                  {
+                    "id": "r_left",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g_right",
+                "rects": [
+                  {
+                    "id": "r_right",
+                    "rc": [
+                      20,
+                      60,
+                      40,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "overlap_full",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "space_left_right",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 34,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Aligned two-GATE form with full vertical overlap and facing vertical edges.",
+        "The horizontal facing-edge separation is checked with the source predicate >= 34 nm.",
+        "Independent GATE width/pitch layer-family predicates are not conjoined; no SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The nearest GATE pair has horizontal spacing >= 34 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "g_left",
+                "rects": [
+                  {
+                    "id": "r_left",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g_right",
+                "rects": [
+                  {
+                    "id": "r_right",
+                    "rc": [
+                      20,
+                      60,
+                      36,
+                      46
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "overlap_full",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "positive_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 36
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "space_below_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 36
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 34,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Aligned two-GATE form with full vertical overlap and a positive but too-small facing-edge gap.",
+        "NOT C is encoded by the single failed leaf gap < 34 nm; the shapes remain disjoint and vertically overlapping.",
+        "Independent GATE width/pitch layer-family predicates are not conjoined; no SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The GATE pair has positive horizontal spacing but less than 34 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "g_left",
+                "rects": [
+                  {
+                    "id": "r_left",
+                    "rc": [
+                      20,
+                      80,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g_right",
+                "rects": [
+                  {
+                    "id": "r_right",
+                    "rc": [
+                      50,
+                      110,
+                      40,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "partial_overlap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "space_left_right",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 34,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Vertically offset two-GATE form with positive partial vertical overlap.",
+        "The overlapping facing vertical edges have horizontal separation >= 34 nm.",
+        "Independent GATE width/pitch layer-family predicates are not conjoined; no SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The offset GATE pair still has horizontal spacing >= 34 nm over its positive vertical overlap."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "g_left",
+                "rects": [
+                  {
+                    "id": "r_left",
+                    "rc": [
+                      20,
+                      80,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g_right",
+                "rects": [
+                  {
+                    "id": "r_right",
+                    "rc": [
+                      50,
+                      110,
+                      36,
+                      46
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "partial_overlap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "positive_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 36
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "space_below_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 36
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 34,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Vertically offset two-GATE form with positive partial vertical overlap and a positive sub-34 nm horizontal gap.",
+        "NOT C is encoded by the single failed leaf gap < 34 nm while the rectangles remain disjoint and overlapping in y.",
+        "Independent GATE width/pitch layer-family predicates are not conjoined; no SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The offset GATE pair has positive horizontal spacing but less than 34 nm over its overlap."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "g_left",
+                "rects": [
+                  {
+                    "id": "r_left",
+                    "rc": [
+                      20,
+                      60,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g_mid",
+                "rects": [
+                  {
+                    "id": "r_mid",
+                    "rc": [
+                      20,
+                      60,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g_right",
+                "rects": [
+                  {
+                    "id": "r_right",
+                    "rc": [
+                      20,
+                      60,
+                      50,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "overlap_all",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "space_left_mid",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 34,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "space_mid_right",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 34,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "space_left_right",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 34,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Three-GATE aligned array form with full vertical overlap.",
+        "All relevant GATE pairs are explicitly stabilized at horizontal spacing >= 34 nm.",
+        "Independent GATE width/pitch layer-family predicates are not conjoined; no SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Every relevant GATE pair in the three-GATE array has horizontal spacing >= 34 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "g_left",
+                "rects": [
+                  {
+                    "id": "r_left",
+                    "rc": [
+                      20,
+                      60,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g_mid",
+                "rects": [
+                  {
+                    "id": "r_mid",
+                    "rc": [
+                      20,
+                      60,
+                      26,
+                      36
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g_right",
+                "rects": [
+                  {
+                    "id": "r_right",
+                    "rc": [
+                      20,
+                      60,
+                      46,
+                      56
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "overlap_all",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "positive_left_mid_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 26
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_left_mid",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 26
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 34,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "valid_mid_right",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 46
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 34,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "valid_left_right",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 46
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 34,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Three-GATE aligned array form with a single sub-threshold adjacent pair and positive gap.",
+        "NOT C is established by left-mid < 34 nm; the mid-right and left-right GATE pairs remain valid.",
+        "Independent GATE width/pitch layer-family predicates are not conjoined; no SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "One adjacent GATE pair in the three-GATE array has positive horizontal spacing below 34 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

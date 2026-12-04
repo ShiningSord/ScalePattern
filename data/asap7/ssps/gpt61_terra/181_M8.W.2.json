@@ -1,0 +1,551 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 181,
+  "Rule ID": "M8.W.2",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum width of M8, when its length >= 400 nm and < 1200 nm",
+    "Operator": ">=",
+    "Value": "60",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "m8_wire",
+                "rects": [
+                  {
+                    "id": "wire",
+                    "rc": [
+                      20,
+                      40,
+                      20,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "length_lower",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 400,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "length_upper",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1200,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "width_cap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 100,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "width_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "width_violation",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The rectangular M8 wire has length between 400 nm inclusive and 1200 nm exclusive. Its transverse span is its shorter dimension.",
+        "No SRAMDRC marker is drawn. The longitudinal span also satisfies the minimum width.",
+        "Example feasible dimensions are 400 nm by 60 nm for pass and 400 nm by 50 nm for violation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The applicable wire has width at least 60 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The applicable wire has width below 60 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "tee",
+                "rects": [
+                  {
+                    "id": "main_wire",
+                    "rc": [
+                      20,
+                      40,
+                      10,
+                      110
+                    ]
+                  },
+                  {
+                    "id": "branch",
+                    "rc": [
+                      40,
+                      60,
+                      30,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "main_length_lower",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 400,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "main_length_upper",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1200,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "main_width_cap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 100,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "branch_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "branch_extension",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "left_arm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_arm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "main_width_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "main_width_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The connected T-shaped metal has a transverse branch, making its physical union distinct from the accepted rectangular wire.",
+        "The main wire has length from 400 nm inclusive to 1200 nm exclusive. Its width is measured between its actual bottom edge and the exposed top edges on either side of the branch.",
+        "The branch and both arms are stabilized. No SRAMDRC marker is drawn.",
+        "A feasible assignment uses a 400 nm main length, a 200 nm branch width, 100 nm arms and a 100 nm branch extension; the main width is 60 nm for pass or 50 nm for violation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The applicable main wire and the branch satisfy the minimum width."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The applicable main wire has width below 60 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "elbow",
+                "rects": [
+                  {
+                    "id": "main",
+                    "rc": [
+                      20,
+                      40,
+                      10,
+                      110
+                    ]
+                  },
+                  {
+                    "id": "upright",
+                    "rc": [
+                      40,
+                      60,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "exposed_length_lower",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 400,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "total_length_upper",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1200,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "main_width_cap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 100,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upright_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upright_extension",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "main_width_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "main_width_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The connected elbow is distinct from the previously accepted rectangle and T shape. The exposed horizontal section is at least 400 nm long, while the entire horizontal extent is less than 1200 nm.",
+        "The upright width and extension are stabilized, and no SRAMDRC marker is drawn.",
+        "A feasible assignment has an exposed horizontal length of 400 nm, upright width of 100 nm, and upright extension of 100 nm; main width is 60 nm for pass or 50 nm for violation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The applicable horizontal section and upright satisfy the minimum width."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The applicable horizontal section has width below 60 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,397 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 48,
+  "Rule ID": "GCUT.AUX.1",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "GCUT layer may not exist without the layer GATE.",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_partial_overlap",
+                "rects": [
+                  {
+                    "id": "gate_r1",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_partial_overlap",
+                "rects": [
+                  {
+                    "id": "gcut_r1",
+                    "rc": [
+                      40,
+                      70,
+                      40,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "overlap_area_positive",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              40,
+              40
+            ],
+            [
+              40,
+              60
+            ],
+            [
+              60,
+              60
+            ],
+            [
+              60,
+              40
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Applicable GCUT intersects GATE with positive-area overlap, satisfying the required companion interaction."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable GCUT exists and positively overlaps GATE."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_containment",
+                "rects": [
+                  {
+                    "id": "gate_r1",
+                    "rc": [
+                      10,
+                      90,
+                      10,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_containment",
+                "rects": [
+                  {
+                    "id": "gcut_r1",
+                    "rc": [
+                      30,
+                      60,
+                      30,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Applicable GCUT is fully contained inside GATE; containment is an interacting relation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable GCUT is contained within GATE, so the required companion interaction is satisfied."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_edge_touch",
+                "rects": [
+                  {
+                    "id": "gate_r1",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_edge_touch",
+                "rects": [
+                  {
+                    "id": "gcut_r1",
+                    "rc": [
+                      30,
+                      50,
+                      40,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "touch_run_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "GCUT and GATE share the x=40 boundary with a positive-length y overlap, so this is a non-single-vertex edge touch and therefore an interaction."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable GCUT touches GATE along a positive-length edge."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_no_gate",
+                "rects": [
+                  {
+                    "id": "gcut_r1",
+                    "rc": [
+                      30,
+                      70,
+                      30,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Applicable GCUT exists with no GATE layer geometry, so no required companion interaction can occur."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable GCUT exists without any GATE companion."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_separated",
+                "rects": [
+                  {
+                    "id": "gate_r1",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_separated",
+                "rects": [
+                  {
+                    "id": "gcut_r1",
+                    "rc": [
+                      20,
+                      60,
+                      60,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "gap_x_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "GCUT and GATE are separated by a positive horizontal gap, so they do not overlap, contain, or touch."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable GCUT does not interact with the present GATE because a positive gap separates them."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_corner_touch",
+                "rects": [
+                  {
+                    "id": "gate_r1",
+                    "rc": [
+                      20,
+                      40,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_corner_touch",
+                "rects": [
+                  {
+                    "id": "gcut_r1",
+                    "rc": [
+                      40,
+                      60,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "GCUT and GATE meet only at the single corner (40,40); a single-vertex contact is not an ASAP touch or interaction."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable GCUT contacts GATE only at a single vertex, which does not satisfy the interaction relation."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

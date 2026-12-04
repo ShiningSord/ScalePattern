@@ -1,0 +1,362 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 192,
+  "Rule ID": "M8.S.8",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum spacing between two M8 layer polygons' edges, when one of the edges is >= 1000 nm",
+    "Operator": ">=",
+    "Value": "1000",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "left",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      1,
+                      4,
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      1,
+                      4,
+                      3,
+                      4
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "long_edges",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Two disjoint rectangles have facing vertical edges of at least 1000 nm. The common projection spans the full edges; their horizontal separation is the minimum polygon spacing.",
+        "A feasible pass uses x coordinates 0, 4, 1004, 1024 nm and y coordinates 0, 1000 nm. SRAMDRC is absent."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The qualifying facing edges are separated by at least 1000 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The qualifying facing edges are separated by less than 1000 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "lower_left",
+                "rects": [
+                  {
+                    "id": "lower_left_rect",
+                    "rc": [
+                      1,
+                      2,
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_right",
+                "rects": [
+                  {
+                    "id": "upper_right_rect",
+                    "rc": [
+                      3,
+                      4,
+                      3,
+                      4
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "long_edge",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 2
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "corner_spacing",
+          "kind": "point_distance",
+          "point_a": [
+            2,
+            2
+          ],
+          "point_b": [
+            3,
+            3
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "corner_spacing",
+          "kind": "point_distance",
+          "point_a": [
+            2,
+            2
+          ],
+          "point_b": [
+            3,
+            3
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The rectangles are diagonally separated; the measured points are their nearest corners, and a vertical edge incident to the lower-left corner is at least 1000 nm long.",
+        "A feasible pass uses x coordinates 0, 4, 1004, 1024 nm and y coordinates 0, 1000, 1001, 1024 nm. SRAMDRC is absent."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The nearest qualifying polygon edges are at least 1000 nm apart."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The nearest qualifying polygon edges are less than 1000 nm apart."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "left_l_shape",
+                "rects": [
+                  {
+                    "id": "vertical_bar",
+                    "rc": [
+                      1,
+                      4,
+                      2,
+                      3
+                    ]
+                  },
+                  {
+                    "id": "foot",
+                    "rc": [
+                      1,
+                      2,
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_rectangle",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      1,
+                      4,
+                      4,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "long_facing_edges",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The left polygon is L-shaped, with a physical concave corner; this differs from the previously accepted pairs of rectangles. Its uninterrupted long right edge faces the right rectangle, and their horizontal gap is the minimum polygon separation.",
+        "A feasible pass uses x positions 1 through 5 at 0, 2, 4, 1004 and 1024 nm, and y positions 1, 2 and 4 at 0, 2 and 1000 nm. A violation can move the right rectangle closer while preserving the long edges. SRAMDRC is absent."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The qualifying facing edges are separated by at least 1000 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The qualifying facing edges are separated by less than 1000 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

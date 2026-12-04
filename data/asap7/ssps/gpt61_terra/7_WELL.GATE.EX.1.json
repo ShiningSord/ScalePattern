@@ -1,0 +1,500 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 7,
+  "Rule ID": "WELL.GATE.EX.1",
+  "_rule_type": "EX",
+  "source_rule": {
+    "Description": "Minimum horizontal extension of WELL past GATE (not cut by GCUT layer)",
+    "Operator": ">=",
+    "Value": "7",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate",
+                "rects": [
+                  {
+                    "id": "gate_rect",
+                    "rc": [
+                      2,
+                      3,
+                      2,
+                      3
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "WELL": {
+            "components": [
+              {
+                "id": "well",
+                "rects": [
+                  {
+                    "id": "well_rect",
+                    "rc": [
+                      1,
+                      4,
+                      1,
+                      4
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "gate_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "gate_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_extension",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "left_extension_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "left_extension_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The rectangular well contains the straight gate. No GCUT is drawn, so both horizontal gate edges are uncut.",
+        "The right extension remains valid in both polarities; the left extension selects the outcome."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both horizontal well extensions are at least 7 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The uncut left gate edge has less than 7 nm of well extension.",
+          "pair_id": "left_cut"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate",
+                "rects": [
+                  {
+                    "id": "gate_rect",
+                    "rc": [
+                      1,
+                      8,
+                      3,
+                      4
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "WELL": {
+            "components": [
+              {
+                "id": "well",
+                "rects": [
+                  {
+                    "id": "well_rect",
+                    "rc": [
+                      3,
+                      6,
+                      2,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "cut",
+                "rects": [
+                  {
+                    "id": "cut_rect",
+                    "rc": [
+                      2,
+                      7,
+                      1,
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "gate_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "gate_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 8
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_extension",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 5
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "left_extension_below_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "GCUT crosses the full gate width and covers the entire portion of the gate that overlaps the well, including the short left extension. The gate extends beyond the cut on both ends.",
+        "The right horizontal extension is kept at least 7 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "exempt_good",
+          "reason": "The left extension is below 7 nm only where the gate is cut by GCUT.",
+          "pair_id": "left_cut"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate",
+                "rects": [
+                  {
+                    "id": "gate_rect",
+                    "rc": [
+                      2,
+                      6,
+                      3,
+                      4
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "WELL": {
+            "components": [
+              {
+                "id": "well",
+                "rects": [
+                  {
+                    "id": "lower_well",
+                    "rc": [
+                      1,
+                      4,
+                      1,
+                      5
+                    ]
+                  },
+                  {
+                    "id": "upper_well",
+                    "rc": [
+                      4,
+                      7,
+                      2,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "gate_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "gate_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_left_extension",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_extension",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 5
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "upper_left_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "upper_left_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The well has a step along the left side of the straight gate, producing two distinct horizontal extensions along that gate edge. This differs from the accepted rectangular well arrangements.",
+        "No GCUT is drawn. The lower left and right extensions remain valid in both polarities; the upper left extension selects the outcome."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both left-side segments and the right side have at least 7 nm of well extension."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The upper segment of the uncut left gate edge has less than 7 nm of well extension."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

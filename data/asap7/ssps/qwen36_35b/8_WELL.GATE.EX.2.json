@@ -1,0 +1,724 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 8,
+  "Rule ID": "WELL.GATE.EX.2",
+  "_rule_type": "EX",
+  "source_rule": {
+    "Description": "Minimum vertical extension of WELL past GATE (not cut by GCUT layer) that does not interact with SRAMDRC",
+    "Operator": ">=",
+    "Value": "7",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_main",
+                "rects": [
+                  {
+                    "id": "gate_r1",
+                    "rc": [
+                      20,
+                      100,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "WELL": {
+            "components": [
+              {
+                "id": "well_main",
+                "rects": [
+                  {
+                    "id": "well_r1",
+                    "rc": [
+                      6,
+                      114,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_main",
+                "rects": [
+                  {
+                    "id": "gcut_r1",
+                    "rc": [
+                      20,
+                      100,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_main",
+                "rects": [
+                  {
+                    "id": "sramdrc_r1",
+                    "rc": [
+                      115,
+                      120,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_good_bot",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_good_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 100
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 114
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good witness. WELL extends >= 7nm vertically past GATE on both sides. GCUT does not cut the extension. SRAMDRC is disjoint."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Normal enclosure witness. Extension 7nm >= 7nm. Disjoint from SRAMDRC and GCUT does not cut extension.",
+          "pair_id": "pair_1"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_main",
+                "rects": [
+                  {
+                    "id": "gate_r1",
+                    "rc": [
+                      20,
+                      100,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "WELL": {
+            "components": [
+              {
+                "id": "well_main",
+                "rects": [
+                  {
+                    "id": "well_r1",
+                    "rc": [
+                      12,
+                      108,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_main",
+                "rects": [
+                  {
+                    "id": "gcut_r1",
+                    "rc": [
+                      20,
+                      100,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_main",
+                "rects": [
+                  {
+                    "id": "sramdrc_r1",
+                    "rc": [
+                      115,
+                      120,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_bad_bot",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad witness. WELL extension < 7nm (4nm). GCUT disjoint from extension. SRAMDRC disjoint."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Normal violation witness. Extension 4nm < 7nm. Disjoint from SRAMDRC and GCUT does not cut extension.",
+          "pair_id": "pair_1"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_main",
+                "rects": [
+                  {
+                    "id": "gate_r1",
+                    "rc": [
+                      20,
+                      100,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "WELL": {
+            "components": [
+              {
+                "id": "well_main",
+                "rects": [
+                  {
+                    "id": "well_r1",
+                    "rc": [
+                      12,
+                      108,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_main",
+                "rects": [
+                  {
+                    "id": "gcut_r1",
+                    "rc": [
+                      20,
+                      100,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_main",
+                "rects": [
+                  {
+                    "id": "sramdrc_r1",
+                    "rc": [
+                      20,
+                      90,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_exempt_bot",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Exempt Good witness. WELL extends < 7nm but interacts with SRAMDRC (area overlap), waiving the vertical extension rule. GCUT disjoint from extension."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "exempt_good",
+          "reason": "Exempt witness. WELL interacts with SRAMDRC, waiving extension requirement. Extension 4nm.",
+          "pair_id": "pair_1"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_main",
+                "rects": [
+                  {
+                    "id": "gate_r1",
+                    "rc": [
+                      24,
+                      104,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "WELL": {
+            "components": [
+              {
+                "id": "well_main",
+                "rects": [
+                  {
+                    "id": "well_r1",
+                    "rc": [
+                      10,
+                      118,
+                      10,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_main",
+                "rects": [
+                  {
+                    "id": "gcut_r1",
+                    "rc": [
+                      26,
+                      30,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_main",
+                "rects": [
+                  {
+                    "id": "sramdrc_r1",
+                    "rc": [
+                      24,
+                      118,
+                      115,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_good_bot",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_good_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 104
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 118
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good witness. WELL extends 7nm vertically past GATE on both sides. GCUT is confined to GATE body and does not cut extensions. SRAMDRC is laterally offset and disjoint.",
+        "Structural difference: Asymmetric lateral offset of SRAMDRC and vertical GCUT placement at the lower GATE edge, contrasting with the prior centered, side-disjoint layout."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Normal enclosure witness. Extension 7nm >= 7nm. Disjoint from SRAMDRC and GCUT does not cut extension.",
+          "pair_id": "pair_2"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_main",
+                "rects": [
+                  {
+                    "id": "gate_r1",
+                    "rc": [
+                      24,
+                      104,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "WELL": {
+            "components": [
+              {
+                "id": "well_main",
+                "rects": [
+                  {
+                    "id": "well_r1",
+                    "rc": [
+                      24,
+                      106,
+                      10,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_main",
+                "rects": [
+                  {
+                    "id": "gcut_r1",
+                    "rc": [
+                      26,
+                      30,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_main",
+                "rects": [
+                  {
+                    "id": "sramdrc_r1",
+                    "rc": [
+                      24,
+                      106,
+                      115,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_bad_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 104
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 106
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad witness. WELL top extension is 1nm (< 7nm). GCUT confined to GATE. SRAMDRC disjoint.",
+        "Structural difference: Asymmetric lateral offset of SRAMDRC and vertical GCUT placement at the lower GATE edge, contrasting with the prior centered, side-disjoint layout."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Normal violation witness. Top extension 1nm < 7nm. Disjoint from SRAMDRC and GCUT does not cut extension.",
+          "pair_id": "pair_2"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_main",
+                "rects": [
+                  {
+                    "id": "gate_r1",
+                    "rc": [
+                      24,
+                      104,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "WELL": {
+            "components": [
+              {
+                "id": "well_main",
+                "rects": [
+                  {
+                    "id": "well_r1",
+                    "rc": [
+                      24,
+                      106,
+                      10,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_main",
+                "rects": [
+                  {
+                    "id": "gcut_r1",
+                    "rc": [
+                      26,
+                      30,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_main",
+                "rects": [
+                  {
+                    "id": "sramdrc_r1",
+                    "rc": [
+                      40,
+                      80,
+                      10,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_exempt_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 104
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 106
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Exempt Good witness. WELL top extension is 1nm (< 7nm) but interacts with SRAMDRC (area overlap), waiving the vertical extension rule.",
+        "Structural difference: SRAMDRC positioned directly over the GATE/WELL union rather than laterally offset, demonstrating waiver applicability with minimal extension."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "exempt_good",
+          "reason": "Exempt witness. WELL interacts with SRAMDRC, waiving extension requirement. Extension 1nm.",
+          "pair_id": "pair_2"
+        },
+        "violation": null
+      }
+    }
+  ],
+  "unsupported": null
+}

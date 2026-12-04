@@ -1,0 +1,241 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 48,
+  "Rule ID": "GCUT.AUX.1",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "GCUT layer may not exist without the layer GATE.",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "g1",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gc1",
+                "rects": [
+                  {
+                    "id": "rc1",
+                    "rc": [
+                      40,
+                      80,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "GCUT overlaps GATE, establishing required interaction per source rule."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "GCUT physically interacts with GATE via positive area overlap."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "g2",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gc2",
+                "rects": [
+                  {
+                    "id": "rc2",
+                    "rc": [
+                      20,
+                      60,
+                      65,
+                      85
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "GCUT is horizontally separated from GATE by a 2.5 nm gap, failing the interaction requirement."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "GCUT exists but does not interact with GATE."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "g_touch",
+                "rects": [
+                  {
+                    "id": "r_touch",
+                    "rc": [
+                      10,
+                      90,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gc_touch",
+                "rects": [
+                  {
+                    "id": "rc_touch",
+                    "rc": [
+                      10,
+                      90,
+                      50,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Tests boundary contact (touch) topology: GCUT shares a positive-length vertical edge with GATE without area overlap. This distinguishes the 'touch' interaction sub-case from polygon intersection.",
+        "GATE dimensions: 20 nm wide x 40 nm tall. GCUT touches GATE along 40 nm of shared boundary."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "GCUT physically interacts with GATE via positive-length edge contact, satisfying the companion requirement."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "g_gap",
+                "rects": [
+                  {
+                    "id": "r_gap",
+                    "rc": [
+                      10,
+                      90,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gc_gap",
+                "rects": [
+                  {
+                    "id": "rc_gap",
+                    "rc": [
+                      10,
+                      90,
+                      52,
+                      82
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Tests disjoint topology: GCUT is horizontally separated from GATE by a 1 nm gap. Fails the interaction requirement.",
+        "No shared edges or overlapping area; establishes non-interacting existence of GCUT."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "GCUT exists but is disjoint from GATE, violating the mandatory interaction requirement."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

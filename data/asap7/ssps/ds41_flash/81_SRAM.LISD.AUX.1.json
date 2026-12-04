@@ -1,0 +1,241 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 81,
+  "Rule ID": "SRAM.LISD.AUX.1",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "LISD layer polygons, which are either completely outside the SRAMDRC layer or which do not intersect the SRAMDRC layer, may not touch the SRAMDRC layer.",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_body_gap",
+                "rects": [
+                  {
+                    "id": "lisd_rect_gap",
+                    "rc": [
+                      20,
+                      80,
+                      50,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_body_gap",
+                "rects": [
+                  {
+                    "id": "sramdrc_rect_gap",
+                    "rc": [
+                      20,
+                      80,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "pass_positive_horizontal_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good form: LISD lies completely to the right of the SRAMDRC marker with a positive x-directed gap; there is no shared boundary and no positive-area overlap."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "LISD is outside SRAMDRC with a positive gap, so it does not touch the marker."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_body_point_contact",
+                "rects": [
+                  {
+                    "id": "lisd_rect_point_contact",
+                    "rc": [
+                      80,
+                      110,
+                      40,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_body_point_contact",
+                "rects": [
+                  {
+                    "id": "sramdrc_rect_point_contact",
+                    "rc": [
+                      20,
+                      80,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good form: the LISD and SRAMDRC rectangles meet only at the single corner point (y=80, x=40). ASAP touch requires a positive-length common boundary, so point-only contact is not a touch and the checked predicate is satisfied."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Only a zero-length corner intersection exists, which is not a positive-length touch."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_body_edge_touch",
+                "rects": [
+                  {
+                    "id": "lisd_rect_edge_touch",
+                    "rc": [
+                      20,
+                      80,
+                      40,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_body_edge_touch",
+                "rects": [
+                  {
+                    "id": "sramdrc_rect_edge_touch",
+                    "rc": [
+                      20,
+                      80,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "support_shared_run_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_shared_vertical_edge_zero_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad form: LISD shares the full vertical edge x=40 over y=20..80 with SRAMDRC. The shared boundary has positive length, there is no positive-area overlap, and the no-touch predicate is violated."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "LISD has a positive-length common boundary with SRAMDRC, so it touches the marker."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

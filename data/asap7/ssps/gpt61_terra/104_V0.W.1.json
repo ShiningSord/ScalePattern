@@ -1,0 +1,593 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 104,
+  "Rule ID": "V0.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum width of a V0 instance along the length of M1",
+    "Operator": ">=",
+    "Value": "18",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1",
+                "rects": [
+                  {
+                    "id": "m1_rect",
+                    "rc": [
+                      10,
+                      40,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "v0",
+                "rects": [
+                  {
+                    "id": "v0_rect",
+                    "rc": [
+                      20,
+                      30,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "shared_transverse_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bottom_margin",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "top_margin",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "v0_length_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "v0_length_violation",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The rectangular M1 has a vertical length direction and a 20 nm transverse width. V0 shares both transverse boundaries and lies inside M1 longitudinally. No SRAMDRC marker is drawn.",
+        "One feasible assignment in nm is x10=100, x20=120 and y10=100, y20=120, y30=138, y40=158 for the pass; use y30=130 and y40=150 for the violation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "V0 extends at least 18 nm along the M1 length."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "V0 extends less than 18 nm along the M1 length."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1",
+                "rects": [
+                  {
+                    "id": "vertical_leg",
+                    "rc": [
+                      10,
+                      50,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "horizontal_leg",
+                    "rc": [
+                      40,
+                      50,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "v0",
+                "rects": [
+                  {
+                    "id": "via",
+                    "rc": [
+                      20,
+                      30,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "vertical_leg_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "horizontal_leg_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "horizontal_leg_extension",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bottom_margin",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "distance_to_bend",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "via_length_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "via_length_violation",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "M1 is a connected L-shaped conductor, a different physical union from the accepted rectangular M1. V0 lies on its straight vertical leg, away from the bend, and shares both transverse boundaries.",
+        "Both M1 legs have 20 nm width. No SRAMDRC marker is drawn.",
+        "A feasible assignment in nm is x10=100, x20=120, x40=160, y10=100, y20=120, y30=138, y40=158, y50=178 for the pass. For the violation use y30=130, y40=150, y50=170 with the other coordinates unchanged."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "V0 extends at least 18 nm along the local vertical M1 length."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "V0 extends less than 18 nm along the local vertical M1 length."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1",
+                "rects": [
+                  {
+                    "id": "vertical_stem",
+                    "rc": [
+                      10,
+                      60,
+                      20,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "left_bar",
+                    "rc": [
+                      50,
+                      60,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "right_bar",
+                    "rc": [
+                      50,
+                      60,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "v0",
+                "rects": [
+                  {
+                    "id": "via",
+                    "rc": [
+                      20,
+                      30,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "stem_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bar_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "left_extension",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_extension",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_margin",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "distance_to_bar",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "via_length_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "via_length_violation",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "M1 forms a T-shaped conductor. V0 lies on its straight vertical stem, away from the junction, and shares both transverse boundaries. No SRAMDRC marker is drawn.",
+        "A feasible pass assignment in nm is x10=100, x20=120, x30=140, x40=160, y10=100, y20=120, y30=138, y50=158, y60=178. For a violation use y30=130, y50=150, y60=170 with the other coordinates unchanged."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "V0 extends at least 18 nm along the local M1 length."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "V0 extends less than 18 nm along the local M1 length."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

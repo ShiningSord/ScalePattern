@@ -1,0 +1,557 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 36,
+  "Rule ID": "ACTIVE.A.1B",
+  "_rule_type": "A",
+  "source_rule": {
+    "Description": "Minimum enclosed area of an ACTIVE layer polygon that does not interact with layer SRAMDRC",
+    "Operator": ">=",
+    "Value": "864",
+    "Units": "nm^2",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_ring",
+                "rects": [
+                  {
+                    "id": "top",
+                    "rc": [
+                      4,
+                      8,
+                      4,
+                      18
+                    ]
+                  },
+                  {
+                    "id": "bottom",
+                    "rc": [
+                      11,
+                      15,
+                      4,
+                      18
+                    ]
+                  },
+                  {
+                    "id": "left",
+                    "rc": [
+                      8,
+                      11,
+                      4,
+                      8
+                    ]
+                  },
+                  {
+                    "id": "right",
+                    "rc": [
+                      8,
+                      11,
+                      14,
+                      18
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "marker",
+                    "rc": [
+                      30,
+                      34,
+                      30,
+                      34
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "active_marker_positive_gap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 15
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "enclosed_void_area_meets_minimum",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              8,
+              8
+            ],
+            [
+              8,
+              14
+            ],
+            [
+              11,
+              14
+            ],
+            [
+              11,
+              8
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 864,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "No selected optional construction cases. ACTIVE is a connected rectangular ring enclosing a physical void; the area loop follows the void boundary. SRAMDRC is physically separated from ACTIVE, establishing not-interacting.",
+        "The runtime frame fixes only its endpoints; interior coordinates can be assigned monotonically so the 6-by-3 index void has area at least 864 nm^2 while remaining within the frame."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable ACTIVE ring with a real enclosed void whose area is at least 864 nm^2."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_ring",
+                "rects": [
+                  {
+                    "id": "top",
+                    "rc": [
+                      4,
+                      8,
+                      4,
+                      15
+                    ]
+                  },
+                  {
+                    "id": "bottom",
+                    "rc": [
+                      11,
+                      15,
+                      4,
+                      15
+                    ]
+                  },
+                  {
+                    "id": "left",
+                    "rc": [
+                      8,
+                      11,
+                      4,
+                      8
+                    ]
+                  },
+                  {
+                    "id": "right",
+                    "rc": [
+                      8,
+                      11,
+                      11,
+                      15
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "marker",
+                    "rc": [
+                      30,
+                      34,
+                      30,
+                      34
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "active_marker_positive_gap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 15
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "enclosed_void_area_below_minimum",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              8,
+              8
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              11,
+              11
+            ],
+            [
+              11,
+              8
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 864,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "No selected optional construction cases. ACTIVE is a connected rectangular ring enclosing a physical void; the area loop follows the void boundary. SRAMDRC is physically separated from ACTIVE, establishing not-interacting.",
+        "The runtime frame fixes only its endpoints; interior coordinates can be assigned monotonically so the 3-by-3 index void has area below 864 nm^2 while remaining within the frame."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable ACTIVE ring with a real enclosed void whose area is below 864 nm^2."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_two_cell_frame",
+                "rects": [
+                  {
+                    "id": "top_rail",
+                    "rc": [
+                      4,
+                      8,
+                      4,
+                      18
+                    ]
+                  },
+                  {
+                    "id": "bottom_rail",
+                    "rc": [
+                      11,
+                      15,
+                      4,
+                      18
+                    ]
+                  },
+                  {
+                    "id": "left_wall",
+                    "rc": [
+                      8,
+                      11,
+                      4,
+                      8
+                    ]
+                  },
+                  {
+                    "id": "center_divider",
+                    "rc": [
+                      8,
+                      11,
+                      11,
+                      12
+                    ]
+                  },
+                  {
+                    "id": "right_wall",
+                    "rc": [
+                      8,
+                      11,
+                      15,
+                      18
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "marker",
+                    "rc": [
+                      30,
+                      34,
+                      30,
+                      34
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "active_marker_positive_gap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 15
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "left_enclosed_void_area_meets_minimum",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              8,
+              8
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              11,
+              11
+            ],
+            [
+              11,
+              8
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 864,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "No selected optional construction cases. This connected ACTIVE frame has a central divider that creates two separate enclosed physical voids, unlike the accepted single-void ring. The area loop measures the left void boundary. SRAMDRC is physically separated from ACTIVE, establishing not-interacting.",
+        "The runtime frame fixes only its endpoints; interior coordinates can be assigned monotonically so the left void area is at least 864 nm^2 while both voids remain enclosed inside the frame."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable divided ACTIVE frame with an enclosed void whose area is at least 864 nm^2."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_two_cell_frame",
+                "rects": [
+                  {
+                    "id": "top_rail",
+                    "rc": [
+                      4,
+                      8,
+                      4,
+                      18
+                    ]
+                  },
+                  {
+                    "id": "bottom_rail",
+                    "rc": [
+                      11,
+                      15,
+                      4,
+                      18
+                    ]
+                  },
+                  {
+                    "id": "left_wall",
+                    "rc": [
+                      8,
+                      11,
+                      4,
+                      8
+                    ]
+                  },
+                  {
+                    "id": "center_divider",
+                    "rc": [
+                      8,
+                      11,
+                      11,
+                      12
+                    ]
+                  },
+                  {
+                    "id": "right_wall",
+                    "rc": [
+                      8,
+                      11,
+                      15,
+                      18
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "marker",
+                    "rc": [
+                      30,
+                      34,
+                      30,
+                      34
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "active_marker_positive_gap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 15
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "left_enclosed_void_area_below_minimum",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              8,
+              8
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              11,
+              11
+            ],
+            [
+              11,
+              8
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 864,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "No selected optional construction cases. This connected ACTIVE frame has a central divider that creates two separate enclosed physical voids, unlike the accepted single-void ring. The area loop measures the left void boundary. SRAMDRC is physically separated from ACTIVE, establishing not-interacting.",
+        "The runtime frame fixes only its endpoints; interior coordinates can be assigned monotonically so the left void area is below 864 nm^2 while both voids remain enclosed inside the frame."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable divided ACTIVE frame with an enclosed void whose area is below 864 nm^2."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

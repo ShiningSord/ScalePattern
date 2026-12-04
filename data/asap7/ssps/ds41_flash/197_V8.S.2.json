@@ -1,0 +1,899 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 197,
+  "Rule ID": "V8.S.2",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum corner-to- corner spacing between V8 instances",
+    "Operator": ">=",
+    "Value": "57",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "V8": {
+            "components": [
+              {
+                "id": "v8_inst_a",
+                "rects": [
+                  {
+                    "id": "a_rect",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v8_inst_b",
+                "rects": [
+                  {
+                    "id": "b_rect",
+                    "rc": [
+                      30,
+                      34,
+                      28,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "support_x_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 28
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "support_y_gap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "cc_min_pass",
+          "kind": "point_distance",
+          "point_a": [
+            24,
+            24
+          ],
+          "point_b": [
+            30,
+            28
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good: two distinct rectangular V8 instances are separated by positive x and y clearance, so their bounding projections do not overlap and the closest feature is the diagonal corner pair (row=24,col=24) to (row=30,col=28).",
+        "The selected physical corner pair is constrained by point_distance to satisfy the source minimum corner-to-corner spacing >= 57 nm.",
+        "No source exemption or marker is present; no SRAMDRC geometry is drawn, preserving the default non-interacting scope by empty marker geometry."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Two isolated V8 instances have their nearest corners separated by at least 57 nm under the original corner-to-corner spacing predicate."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V8": {
+            "components": [
+              {
+                "id": "v8_inst_a",
+                "rects": [
+                  {
+                    "id": "a_rect",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v8_inst_b",
+                "rects": [
+                  {
+                    "id": "b_rect",
+                    "rc": [
+                      25,
+                      29,
+                      25,
+                      29
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "support_x_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 25
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "support_y_gap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 25
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "cc_min_bad",
+          "kind": "point_distance",
+          "point_a": [
+            24,
+            24
+          ],
+          "point_b": [
+            25,
+            25
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad: two distinct rectangular V8 instances remain diagonally separated with positive x and y clearance, so the closest feature is the corner pair (row=24,col=24) to (row=25,col=25).",
+        "The selected physical corner pair is constrained by point_distance to violate the source minimum corner-to-corner spacing: < 57 nm.",
+        "No source exemption or marker is present, so the checked spacing predicate is not waived."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Two isolated V8 instances have their nearest corners separated by less than 57 nm under the original corner-to-corner spacing predicate."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V8": {
+            "components": [
+              {
+                "id": "v8_lshape_a",
+                "rects": [
+                  {
+                    "id": "horizontal_arm",
+                    "rc": [
+                      20,
+                      26,
+                      20,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "vertical_arm",
+                    "rc": [
+                      20,
+                      40,
+                      20,
+                      26
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v8_notch_b_pass",
+                "rects": [
+                  {
+                    "id": "b_rect",
+                    "rc": [
+                      35,
+                      39,
+                      35,
+                      39
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "support_notch_x_clearance",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 26
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 35
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "support_notch_y_clearance",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 26
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 35
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_cc_concave_to_convex",
+          "kind": "point_distance",
+          "point_a": [
+            26,
+            26
+          ],
+          "point_b": [
+            35,
+            35
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "pass_cc_horizontal_end_to_b",
+          "kind": "point_distance",
+          "point_a": [
+            26,
+            40
+          ],
+          "point_b": [
+            35,
+            39
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "pass_cc_vertical_end_to_b",
+          "kind": "point_distance",
+          "point_a": [
+            40,
+            26
+          ],
+          "point_b": [
+            39,
+            35
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: one connected L-shaped V8 instance is formed by overlapping horizontal and vertical arms, producing a re-entrant concave corner at (26,26); the second V8 instance is a rectangle placed diagonally in the L notch. This is distinct from the accepted two-isolated-rectangle arrangement.",
+        "The positive x and y clearances from the L inner edges to the rectangle keep the instances disjoint. The selected concave-to-convex corner pair (26,26) to (35,35) has both coordinate differences positive.",
+        "The closest arm-end-to-rectangle corner pairs (26,40)-(35,39) and (40,26)-(39,35) are also explicitly constrained to remain at least 57 nm apart.",
+        "No source exemption or marker is present; no SRAMDRC geometry is drawn, preserving the default non-interacting scope by empty marker geometry."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "An L-shaped V8 instance and a separate rectangular V8 instance in its notch have all relevant corner-to-corner distances at least 57 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V8": {
+            "components": [
+              {
+                "id": "v8_lshape_a",
+                "rects": [
+                  {
+                    "id": "horizontal_arm",
+                    "rc": [
+                      20,
+                      26,
+                      20,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "vertical_arm",
+                    "rc": [
+                      20,
+                      40,
+                      20,
+                      26
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v8_notch_b_bad",
+                "rects": [
+                  {
+                    "id": "b_rect",
+                    "rc": [
+                      30,
+                      34,
+                      30,
+                      34
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "support_notch_x_clearance",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 26
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "support_notch_y_clearance",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 26
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "violate_cc_concave_to_convex",
+          "kind": "point_distance",
+          "point_a": [
+            26,
+            26
+          ],
+          "point_b": [
+            30,
+            30
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same new L-shaped-plus-rectangle structural class as the pass witness, with the rectangle moved farther into the L notch so the selected diagonal corner pair is closer.",
+        "The L concave corner (26,26) and the rectangle top-left corner (30,30) are real V8 vertices with positive x and y clearances; their physical corner separation is sqrt(32^2 + 32^2) nm = 45.25 nm, below 57 nm.",
+        "The support clearances x=26 to x=30 and y=26 to y=30 prove the two instances are disjoint and that the measured pair is a true diagonal corner pair rather than an overlap or shared-edge run.",
+        "No source exemption or marker is present, so the checked minimum corner-to-corner spacing predicate is not waived."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "A concave corner of an L-shaped V8 instance is 45.25 nm diagonally from a separate rectangular V8 instance's corner, violating the 57 nm minimum spacing."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V8": {
+            "components": [
+              {
+                "id": "v8_annulus",
+                "rects": [
+                  {
+                    "id": "top_bar",
+                    "rc": [
+                      10,
+                      18,
+                      10,
+                      60
+                    ]
+                  },
+                  {
+                    "id": "bottom_bar",
+                    "rc": [
+                      52,
+                      60,
+                      10,
+                      60
+                    ]
+                  },
+                  {
+                    "id": "left_bar",
+                    "rc": [
+                      10,
+                      60,
+                      10,
+                      18
+                    ]
+                  },
+                  {
+                    "id": "right_bar",
+                    "rc": [
+                      10,
+                      60,
+                      52,
+                      60
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v8_island_far",
+                "rects": [
+                  {
+                    "id": "island_rect",
+                    "rc": [
+                      28,
+                      32,
+                      28,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "support_hole_left_margin",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 18
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 28
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "support_hole_top_margin",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 18
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 28
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "support_hole_right_margin",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 52
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "support_hole_bottom_margin",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 52
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_cc_inner_tl",
+          "kind": "point_distance",
+          "point_a": [
+            18,
+            18
+          ],
+          "point_b": [
+            28,
+            28
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "pass_cc_inner_tr",
+          "kind": "point_distance",
+          "point_a": [
+            18,
+            52
+          ],
+          "point_b": [
+            28,
+            32
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "pass_cc_inner_bl",
+          "kind": "point_distance",
+          "point_a": [
+            52,
+            18
+          ],
+          "point_b": [
+            32,
+            28
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "pass_cc_inner_br",
+          "kind": "point_distance",
+          "point_a": [
+            52,
+            52
+          ],
+          "point_b": [
+            32,
+            32
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: a connected rectangular V8 annulus is formed by four overlapping bars, creating a real central void, and a separate rectangular V8 island lies inside that void. This differs from the accepted two-isolated-rectangle and open-L-notch arrangements by using a closed ring with a real hole.",
+        "Normal Good: the nearest corner pair is the annulus inner corner (18,18) and the island top-left corner (28,28); 10 index units in x and y give 80 nm per leg and sqrt(80^2+80^2)=113.14 nm, satisfying >=57 nm.",
+        "The other three inner-hole corners are each paired with their diagonally facing island corners by pass constraints with >=57 nm; all outer corners are farther out, so these cover the minimum relevant corner-to-corner distances.",
+        "Positive margins on all four hole sides keep the island disjoint from the annulus. No source exemption or marker is present; no SRAMDRC geometry is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "A closed V8 annulus and a separate rectangular V8 island inside its hole have all relevant corner-to-corner distances at least 57 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V8": {
+            "components": [
+              {
+                "id": "v8_annulus",
+                "rects": [
+                  {
+                    "id": "top_bar",
+                    "rc": [
+                      10,
+                      18,
+                      10,
+                      60
+                    ]
+                  },
+                  {
+                    "id": "bottom_bar",
+                    "rc": [
+                      52,
+                      60,
+                      10,
+                      60
+                    ]
+                  },
+                  {
+                    "id": "left_bar",
+                    "rc": [
+                      10,
+                      60,
+                      10,
+                      18
+                    ]
+                  },
+                  {
+                    "id": "right_bar",
+                    "rc": [
+                      10,
+                      60,
+                      52,
+                      60
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v8_island_near",
+                "rects": [
+                  {
+                    "id": "island_rect",
+                    "rc": [
+                      23,
+                      27,
+                      23,
+                      27
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "support_hole_left_margin",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 18
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 23
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "support_hole_top_margin",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 18
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 23
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "support_hole_right_margin",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 27
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 52
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "support_hole_bottom_margin",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 27
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 52
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "violate_cc_inner_tl",
+          "kind": "point_distance",
+          "point_a": [
+            18,
+            18
+          ],
+          "point_b": [
+            23,
+            23
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class (same as paired normal Good): a closed V8 annulus surrounds a separate rectangular V8 island inside its real central void; this is distinct from the accepted isolated-rectangle and open-L-notch classes.",
+        "Normal Bad: the annulus inner corner (18,18) and island top-left corner (23,23) are real diagonal corners with 5 index units = 40 nm in each axis; their Euclidean separation is sqrt(40^2+40^2)=56.57 nm, violating the 57 nm minimum.",
+        "All four hole-side margins remain positive (left/top 5 units, right/bottom 25 units), proving the island is separate from the annulus and lies in its hole. No source exemption or marker is present, so NOT C is not waived."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "An inner corner of a closed V8 annulus is 56.57 nm diagonally from a separate V8 island corner in its hole, violating the 57 nm minimum corner-to-corner spacing."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

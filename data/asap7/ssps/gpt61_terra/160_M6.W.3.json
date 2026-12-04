@@ -1,0 +1,266 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 160,
+  "Rule ID": "M6.W.3",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "M6 vertical width may not be an even integer multiple of its minimum width.",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_wire",
+                "rects": [
+                  {
+                    "id": "wire",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "horizontal_extent",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 256,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "vertical_width_32",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "vertical_width_64",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 64,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "A single straight horizontal M6 rectangle supplies the vertical width measurement. No SRAMDRC marker is drawn.",
+        "The 32 nm minimum-width constant gives a legal width of one multiple and an illegal width of two multiples. The fixed horizontal extent supports the wire shape in both cases.",
+        "Feasible physical coordinates in nm are x=100 to 356 and y=100 to 132 for the pass or y=100 to 164 for the violation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The vertical width is 32 nm, an odd multiple of the minimum width."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The vertical width is 64 nm, an even multiple of the minimum width."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "lower_wire",
+                "rects": [
+                  {
+                    "id": "lower",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_wire",
+                "rects": [
+                  {
+                    "id": "upper",
+                    "rc": [
+                      30,
+                      40,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "wire_extent",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 256,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "wire_gap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 64,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "lower_width_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "lower_width_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 64,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Two separated parallel M6 wires each have a qualifying vertical width, unlike the accepted single-wire structure. The upper wire remains legal while the lower wire changes polarity.",
+        "No SRAMDRC marker is drawn. A feasible assignment uses x=100 to 356 nm and lower y=100 to 132 nm for pass or 100 to 164 nm for violation; the upper wire starts 64 nm above the lower wire and has width 32 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both vertical widths are 32 nm, which is not an even multiple of the 32 nm minimum."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The lower vertical width is 64 nm, an even multiple of 32 nm, while the upper width remains legal."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

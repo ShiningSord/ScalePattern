@@ -1,0 +1,338 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 175,
+  "Rule ID": "V6.S.3",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum corner-to-corner spacing between two V6 instances",
+    "Operator": ">=",
+    "Value": "45",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "V6": {
+            "components": [
+              {
+                "id": "via_a",
+                "rects": [
+                  {
+                    "id": "a",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "via_b",
+                "rects": [
+                  {
+                    "id": "b",
+                    "rc": [
+                      30,
+                      40,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "corner_spacing_good",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            20
+          ],
+          "point_b": [
+            30,
+            30
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "corner_spacing_bad",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            20
+          ],
+          "point_b": [
+            30,
+            30
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The two V6 rectangles are diagonally separated; the measured corners are their unique nearest corners. No SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The nearest corner-to-corner distance is at least 45 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The nearest corner-to-corner distance is less than 45 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V6": {
+            "components": [
+              {
+                "id": "via_a",
+                "rects": [
+                  {
+                    "id": "a_horizontal",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "a_vertical",
+                    "rc": [
+                      20,
+                      30,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "via_b",
+                "rects": [
+                  {
+                    "id": "b",
+                    "rc": [
+                      40,
+                      50,
+                      40,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "other_facing_corner",
+          "kind": "point_distance",
+          "point_a": [
+            30,
+            20
+          ],
+          "point_b": [
+            40,
+            40
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "corner_spacing_good",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            30
+          ],
+          "point_b": [
+            40,
+            40
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "corner_spacing_bad",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            30
+          ],
+          "point_b": [
+            40,
+            40
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The first V6 instance is a connected L-shaped polygon, distinct from the previously accepted pair of rectangles. The second instance is diagonally separated from it.",
+        "The two facing convex corners of the L are both checked against the nearest corner of the rectangle. All other inter-instance corner pairs are farther away. No SRAMDRC marker is drawn.",
+        "A feasible bad assignment in nm is x10=10, x20=20, x30=60, x40=70, x50=80 and y10=10, y20=30, y30=40, y40=50, y50=60. Increasing x40 to 110 and x50 to 120 gives a feasible good assignment."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both potentially nearest corner pairs are at least 45 nm apart."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "One facing corner pair is less than 45 nm apart while the other remains at least 45 nm apart."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V6": {
+            "components": [
+              {
+                "id": "via_a",
+                "rects": [
+                  {
+                    "id": "a_horizontal",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "a_vertical",
+                    "rc": [
+                      20,
+                      30,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "via_b",
+                "rects": [
+                  {
+                    "id": "b_horizontal",
+                    "rc": [
+                      40,
+                      50,
+                      40,
+                      60
+                    ]
+                  },
+                  {
+                    "id": "b_vertical",
+                    "rc": [
+                      50,
+                      60,
+                      40,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "nearest_corners_good",
+          "kind": "point_distance",
+          "point_a": [
+            30,
+            30
+          ],
+          "point_b": [
+            40,
+            40
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "nearest_corners_bad",
+          "kind": "point_distance",
+          "point_a": [
+            30,
+            30
+          ],
+          "point_b": [
+            40,
+            40
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Both V6 instances are connected L-shaped polygons, a distinct form from the accepted rectangle pair and the accepted L-shaped polygon paired with a rectangle.",
+        "The measured points are the unique nearest corners of the two diagonally separated instances. All other inter-instance point pairs are farther apart. No SRAMDRC marker is drawn.",
+        "A feasible bad assignment uses coordinates 10, 20, 30, 40, 50 and 60 nm for the corresponding indices on both axes. A feasible good assignment uses 10, 20, 30, 70, 80 and 90 nm on both axes."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The nearest inter-instance corners are at least 45 nm apart."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The nearest inter-instance corners are less than 45 nm apart."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

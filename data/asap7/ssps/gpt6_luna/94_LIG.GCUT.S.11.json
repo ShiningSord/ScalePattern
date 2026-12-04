@@ -1,0 +1,811 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 94,
+  "Rule ID": "LIG.GCUT.S.11",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum vertical spacing between LIG and GCUT",
+    "Operator": ">=",
+    "Value": "5",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig",
+                "rects": [
+                  {
+                    "id": "lig_rect",
+                    "rc": [
+                      32,
+                      48,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut",
+                "rects": [
+                  {
+                    "id": "gcut_rect",
+                    "rc": [
+                      56,
+                      72,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "lig_x_min_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lig_y_span",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "vertical_lig_gcut_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 56
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary vertical spacing witness: the LIG top and GCUT bottom edges face across a positive gap, with shared x-span providing positive parallel run. No SRAMDRC marker is drawn, satisfying the default non-interacting scope. No selected construction reference applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "LIG meets its applicable minimum width and the vertical LIG-to-GCUT spacing is at least 5 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig",
+                "rects": [
+                  {
+                    "id": "lig_rect",
+                    "rc": [
+                      32,
+                      48,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut",
+                "rects": [
+                  {
+                    "id": "gcut_rect",
+                    "rc": [
+                      56,
+                      72,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "lig_x_min_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lig_y_span",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vertical_lig_gcut_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 56
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary vertical spacing witness: the LIG top and GCUT bottom edges face across a positive gap, with shared x-span providing positive parallel run. No SRAMDRC marker is drawn, satisfying the default non-interacting scope. Only the checked spacing predicate fails; LIG minimum width remains satisfied. No selected construction reference applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "LIG meets its applicable minimum width, but the vertical LIG-to-GCUT spacing is less than 5 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_t",
+                "rects": [
+                  {
+                    "id": "lig_bar",
+                    "rc": [
+                      24,
+                      40,
+                      40,
+                      72
+                    ]
+                  },
+                  {
+                    "id": "lig_stem",
+                    "rc": [
+                      40,
+                      56,
+                      48,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut",
+                "rects": [
+                  {
+                    "id": "gcut_rect",
+                    "rc": [
+                      64,
+                      80,
+                      48,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "lig_bar_min_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lig_stem_min_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lig_stem_min_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 56
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "lig_gcut_vertical_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 56
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: a connected T-shaped LIG union formed by a transverse bar and a narrower stem, with GCUT facing the stem end. This differs from the accepted single-rectangle pair; the bar and stem dimensions preserve the default LIG minimum width. No SRAMDRC marker is drawn, satisfying the default non-interacting scope. No selected construction reference applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The LIG bar and stem satisfy the applicable minimum width, and the facing LIG-to-GCUT vertical spacing is at least 5 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_t",
+                "rects": [
+                  {
+                    "id": "lig_bar",
+                    "rc": [
+                      24,
+                      40,
+                      40,
+                      72
+                    ]
+                  },
+                  {
+                    "id": "lig_stem",
+                    "rc": [
+                      40,
+                      56,
+                      48,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut",
+                "rects": [
+                  {
+                    "id": "gcut_rect",
+                    "rc": [
+                      64,
+                      80,
+                      48,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "lig_bar_min_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lig_stem_min_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lig_stem_min_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 56
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "lig_gcut_vertical_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 56
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 64
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class: a connected T-shaped LIG union formed by a transverse bar and a narrower stem, with GCUT facing the stem end. This differs from the accepted single-rectangle pair; the bar and stem dimensions preserve the default LIG minimum width. The only checked predicate failure is the facing vertical spacing; no SRAMDRC marker is drawn, satisfying the default non-interacting scope. No selected construction reference applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The LIG bar and stem satisfy the applicable minimum width, but the facing LIG-to-GCUT vertical spacing is less than 5 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "u_lig",
+                "rects": [
+                  {
+                    "id": "left_rail",
+                    "rc": [
+                      48,
+                      64,
+                      40,
+                      42
+                    ]
+                  },
+                  {
+                    "id": "right_rail",
+                    "rc": [
+                      48,
+                      64,
+                      70,
+                      72
+                    ]
+                  },
+                  {
+                    "id": "bottom_bar",
+                    "rc": [
+                      64,
+                      66,
+                      40,
+                      72
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut",
+                "rects": [
+                  {
+                    "id": "gcut_rect",
+                    "rc": [
+                      40,
+                      42,
+                      40,
+                      42
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_rail_min_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 42
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_rail_min_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 72
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bottom_bar_min_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 64
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 66
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "left_rail_to_gcut_vertical_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 42
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: the LIG union is a U-shaped arrangement of two rails joined by a bottom bar; GCUT faces the end of one rail across a positive vertical gap. This differs from both the accepted single-rectangle pair and the T-shaped LIG union. The constraints preserve the applicable LIG minimum widths. No SRAMDRC marker is drawn, satisfying the default non-interacting scope. No selected construction reference applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The U-shaped LIG rails and connecting bar satisfy their applicable minimum widths, and the facing LIG-to-GCUT vertical spacing is at least 5 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "u_lig",
+                "rects": [
+                  {
+                    "id": "left_rail",
+                    "rc": [
+                      48,
+                      64,
+                      40,
+                      42
+                    ]
+                  },
+                  {
+                    "id": "right_rail",
+                    "rc": [
+                      48,
+                      64,
+                      70,
+                      72
+                    ]
+                  },
+                  {
+                    "id": "bottom_bar",
+                    "rc": [
+                      64,
+                      66,
+                      40,
+                      72
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut",
+                "rects": [
+                  {
+                    "id": "gcut_rect",
+                    "rc": [
+                      40,
+                      42,
+                      40,
+                      42
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_rail_min_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 42
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_rail_min_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 72
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bottom_bar_min_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 64
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 66
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "left_rail_to_gcut_vertical_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 42
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class: the LIG union is a U-shaped arrangement of two rails joined by a bottom bar; GCUT faces the end of one rail across a positive vertical gap. This differs from both the accepted single-rectangle pair and the T-shaped LIG union. The constraints preserve the applicable LIG minimum widths; only the checked spacing fails. No SRAMDRC marker is drawn, satisfying the default non-interacting scope. No selected construction reference applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The U-shaped LIG rails and connecting bar satisfy their applicable minimum widths, but the facing LIG-to-GCUT vertical spacing is less than 5 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

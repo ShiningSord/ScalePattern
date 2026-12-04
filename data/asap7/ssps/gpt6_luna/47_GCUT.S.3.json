@@ -1,0 +1,479 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 47,
+  "Rule ID": "GCUT.S.3",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum vertical spacing between two GCUT layer polygons",
+    "Operator": ">=",
+    "Value": "35",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GCUT": {
+            "components": [
+              {
+                "id": "lower_gcut",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      10,
+                      20,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_gcut",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      25,
+                      35,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "vertical_spacing_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 25
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 35,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: two disjoint GCUT polygons with overlapping x projections establish the vertical-spacing applicability branch. No SRAMDRC geometry is drawn, satisfying the stated default scope.",
+        "The measured y coordinates bind to the facing horizontal edges; the frozen frame places them 40 nm apart."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The qualifying vertical spacing is at least 35 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GCUT": {
+            "components": [
+              {
+                "id": "lower_gcut",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      10,
+                      20,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_gcut",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      24,
+                      34,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vertical_spacing_violation",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 35,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad: two disjoint GCUT polygons with overlapping x projections establish the same vertical-spacing applicability branch. No SRAMDRC geometry is drawn, satisfying the stated default scope.",
+        "The measured y coordinates bind to the facing horizontal edges; the frozen frame places them 32 nm apart."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The qualifying vertical spacing is below 35 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GCUT": {
+            "components": [
+              {
+                "id": "lower_l_polygon",
+                "rects": [
+                  {
+                    "id": "lower_bar",
+                    "rc": [
+                      15,
+                      20,
+                      20,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "lower_leg",
+                    "rc": [
+                      10,
+                      20,
+                      30,
+                      35
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_rect_polygon",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      25,
+                      35,
+                      22,
+                      28
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "vertical_spacing_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 25
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 35,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good using a distinct layered-arrangement form: the lower GCUT is a connected L-shaped polygon formed by edge-sharing rectangles, facing the upper rectangle across their vertical gap. The shared top edge of the L binds the measured boundary; no SRAMDRC geometry is drawn, satisfying the default scope.",
+        "The frozen frame places the facing horizontal edges at y=20 and y=25, 40 nm apart. Adapted from no optional construction case."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The qualifying vertical spacing is at least 35 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GCUT": {
+            "components": [
+              {
+                "id": "lower_l_polygon",
+                "rects": [
+                  {
+                    "id": "lower_bar",
+                    "rc": [
+                      15,
+                      20,
+                      20,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "lower_leg",
+                    "rc": [
+                      10,
+                      20,
+                      30,
+                      35
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_rect_polygon",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      24,
+                      34,
+                      22,
+                      28
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vertical_spacing_violation",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 35,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad using the same distinct layered-arrangement form: the connected lower L-shaped GCUT polygon faces the upper rectangle across a positive vertical gap. No SRAMDRC geometry is drawn, satisfying the default scope.",
+        "The frozen frame places the facing horizontal edges at y=20 and y=24, 32 nm apart. Adapted from no optional construction case."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The qualifying vertical spacing is below 35 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GCUT": {
+            "components": [
+              {
+                "id": "lower_t_polygon",
+                "rects": [
+                  {
+                    "id": "lower_bar",
+                    "rc": [
+                      15,
+                      20,
+                      20,
+                      35
+                    ]
+                  },
+                  {
+                    "id": "lower_stem",
+                    "rc": [
+                      10,
+                      15,
+                      25,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_polygon",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      25,
+                      35,
+                      22,
+                      28
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "vertical_spacing_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 25
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 35,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good with a new T-shaped lower GCUT polygon formed by edge-sharing bar and stem rectangles, facing the upper rectangle across a positive vertical gap. This physical form differs from the accepted rectangle pair and L-shaped lower polygon. The overlapping x projections establish vertical-spacing applicability; no SRAMDRC geometry is drawn, satisfying the default scope. Adapted from no optional construction case."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The qualifying vertical spacing is at least 35 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GCUT": {
+            "components": [
+              {
+                "id": "lower_t_polygon",
+                "rects": [
+                  {
+                    "id": "lower_bar",
+                    "rc": [
+                      15,
+                      20,
+                      20,
+                      35
+                    ]
+                  },
+                  {
+                    "id": "lower_stem",
+                    "rc": [
+                      10,
+                      15,
+                      25,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_polygon",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      24,
+                      34,
+                      22,
+                      28
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vertical_spacing_violation",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 35,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad using the same new T-shaped lower GCUT polygon facing the upper rectangle across a positive vertical gap. The T-shaped connected union is structurally distinct from the accepted rectangle-pair and L-shaped forms. The overlapping x projections establish vertical-spacing applicability; no SRAMDRC geometry is drawn, satisfying the default scope. Adapted from no optional construction case."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The qualifying vertical spacing is below 35 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

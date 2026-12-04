@@ -1,0 +1,399 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 136,
+  "Rule ID": "M4.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum vertical width of M4",
+    "Operator": ">=",
+    "Value": "24",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "m4_wire",
+                "rects": [
+                  {
+                    "id": "wire",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "horizontal_span",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "vertical_width_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "vertical_width_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The single straight M4 rectangle has a constant vertical width measured between its horizontal boundaries. No SRAMDRC marker is drawn.",
+        "Feasible example spans are 48 nm horizontally and 24 nm vertically for the pass, or 48 nm horizontally and 12 nm vertically for the violation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The vertical width meets the 24 nm minimum."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The vertical width is below the 24 nm minimum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "wire_a",
+                "rects": [
+                  {
+                    "id": "rect_a",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "wire_b",
+                "rects": [
+                  {
+                    "id": "rect_b",
+                    "rc": [
+                      30,
+                      40,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "horizontal_span",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "wire_b_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "wire_a_width_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "wire_a_width_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Two disjoint parallel M4 wires form a different physical arrangement from the accepted single-wire structure. Both wires are checked; the second remains compliant in the single-fault violation.",
+        "No SRAMDRC marker is drawn. A feasible assignment gives both wires 48 nm horizontal span, a 24 nm vertical width for wire B, and 24 nm or 12 nm vertical width for wire A in the pass or violation respectively, with a positive gap between wires."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both wires meet the 24 nm minimum vertical width."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Wire A is narrower than 24 nm while wire B meets the minimum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "stepped_wire",
+                "rects": [
+                  {
+                    "id": "left_section",
+                    "rc": [
+                      10,
+                      40,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "middle_section",
+                    "rc": [
+                      20,
+                      30,
+                      20,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "right_section",
+                    "rc": [
+                      10,
+                      40,
+                      40,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "middle_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "middle_width_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "middle_width_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "This connected M4 shape has a narrower middle section between wider ends, unlike the accepted constant-width rectangle and pair of separate rectangles. The middle section is its minimum vertical cross-section.",
+        "No SRAMDRC marker is drawn. One feasible assignment uses 24 nm for each horizontal section, 12 nm for each vertical step, and a middle width of 24 nm for the pass or 12 nm for the violation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The narrowest vertical cross-section meets the 24 nm minimum."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The middle vertical cross-section is narrower than 24 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

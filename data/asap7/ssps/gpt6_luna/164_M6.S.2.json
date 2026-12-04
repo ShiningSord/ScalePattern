@@ -1,0 +1,746 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 164,
+  "Rule ID": "M6.S.2",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum horizontal spacing between two M6 layer polygons' edges, regardless of the edge lengths and mask colors",
+    "Operator": ">=",
+    "Value": "40",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "polygon_a",
+                "rects": [
+                  {
+                    "id": "rect_a",
+                    "rc": [
+                      4,
+                      10,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "polygon_b",
+                "rects": [
+                  {
+                    "id": "rect_b",
+                    "rc": [
+                      4,
+                      10,
+                      25,
+                      35
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "horizontal_spacing_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 25
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Two separate M6 rectangles with parallel facing vertical edges and positive vertical projection overlap establish the horizontal-spacing applicability. Their 48 nm transverse width and 80 nm longitudinal extent meet the stated M6 shape minima; no bend is present.",
+        "The 40 nm gap is bound to the actual facing edges at x indices 20 and 25 using the frozen 8 nm per index frame. No SRAMDRC marker is drawn, satisfying the stated default scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The horizontal gap between the facing edges is 40 nm, meeting the minimum."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "polygon_a",
+                "rects": [
+                  {
+                    "id": "rect_a",
+                    "rc": [
+                      4,
+                      10,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "polygon_b",
+                "rects": [
+                  {
+                    "id": "rect_b",
+                    "rc": [
+                      4,
+                      10,
+                      24,
+                      34
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "horizontal_spacing_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Two separate M6 rectangles with parallel facing vertical edges and positive vertical projection overlap establish the horizontal-spacing applicability. Their 48 nm transverse width and 80 nm longitudinal extent meet the stated M6 shape minima; no bend is present.",
+        "The 32 nm gap is bound to the actual facing edges at x indices 20 and 24 using the frozen 8 nm per index frame. No SRAMDRC marker is drawn, satisfying the stated default scope."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The horizontal gap between the facing edges is 32 nm, below the minimum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "polygon_a",
+                "rects": [
+                  {
+                    "id": "rect_a",
+                    "rc": [
+                      4,
+                      14,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "polygon_b",
+                "rects": [
+                  {
+                    "id": "rect_b",
+                    "rc": [
+                      4,
+                      14,
+                      25,
+                      35
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "polygon_c",
+                "rects": [
+                  {
+                    "id": "rect_c",
+                    "rc": [
+                      4,
+                      14,
+                      40,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "spacing_a_b",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 25
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "spacing_b_c",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "spacing_a_c",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Three separate, parallel M6 rectangles form a collinear array, a distinct structure from the accepted two-polygon pair. Each is 80 nm wide transversely and 80 nm long longitudinally, with no bends; all have positive vertical projection overlap.",
+        "The three pairwise facing-edge gaps are measured at the actual x boundaries using the frozen 8 nm per index frame. All meet the 40 nm minimum. No SRAMDRC marker is drawn, satisfying the stated default scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "All three pairwise horizontal gaps meet the 40 nm minimum."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "polygon_a",
+                "rects": [
+                  {
+                    "id": "rect_a",
+                    "rc": [
+                      4,
+                      14,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "polygon_b",
+                "rects": [
+                  {
+                    "id": "rect_b",
+                    "rc": [
+                      4,
+                      14,
+                      24,
+                      34
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "polygon_c",
+                "rects": [
+                  {
+                    "id": "rect_c",
+                    "rc": [
+                      4,
+                      14,
+                      39,
+                      49
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "spacing_b_c_stable",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 34
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 39
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "spacing_a_c_stable",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 39
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "spacing_a_b_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Three separate, parallel M6 rectangles form a collinear array, distinct from the accepted two-polygon pair. Each is 80 nm wide transversely and 80 nm long longitudinally, with no bends; all have positive vertical projection overlap.",
+        "The A-to-B gap is 32 nm and is bound to the facing boundaries at x indices 20 and 24. The B-to-C gap is 40 nm and the A-to-C gap is 152 nm, preserving the other qualifying pair distances. No SRAMDRC marker is drawn, satisfying the stated default scope."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The A-to-B horizontal gap is 32 nm, below the 40 nm minimum; the other pairwise gaps meet the minimum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "polygon_a",
+                "rects": [
+                  {
+                    "id": "rect_a",
+                    "rc": [
+                      4,
+                      14,
+                      10,
+                      16
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "polygon_b",
+                "rects": [
+                  {
+                    "id": "rect_b",
+                    "rc": [
+                      10,
+                      20,
+                      22,
+                      28
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "a_transverse_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 16
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_transverse_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 22
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 28
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "a_longitudinal_extent",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_longitudinal_extent",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "positive_vertical_projection_overlap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "horizontal_gap_meets_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 22
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New staggered two-polygon form: the rectangles have a positive but partial vertical projection overlap, unlike the accepted aligned two-polygon pair and the three-polygon collinear array. Their facing vertical edges define the horizontal spacing; transverse widths and longitudinal extents satisfy the M6 minima, with no bends. No SRAMDRC marker is drawn.",
+        "The measured gap is bound to the actual facing edges at x indices 16 and 22. The frozen frame guarantees only endpoint coordinates; the interior coordinate solver must assign a feasible monotone placement satisfying these metric constraints."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The horizontal gap between the partially overlapping facing edges is at least 40 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "polygon_a",
+                "rects": [
+                  {
+                    "id": "rect_a",
+                    "rc": [
+                      4,
+                      14,
+                      10,
+                      16
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "polygon_b",
+                "rects": [
+                  {
+                    "id": "rect_b",
+                    "rc": [
+                      10,
+                      20,
+                      22,
+                      28
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "a_transverse_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 16
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_transverse_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 22
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 28
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "a_longitudinal_extent",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_longitudinal_extent",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "positive_vertical_projection_overlap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "positive_horizontal_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 22
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "horizontal_gap_below_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 22
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New staggered two-polygon form: the rectangles have a positive but partial vertical projection overlap, unlike the accepted aligned two-polygon pair and the three-polygon collinear array. Their facing vertical edges define the horizontal spacing; transverse widths and longitudinal extents satisfy the M6 minima, with no bends. No SRAMDRC marker is drawn.",
+        "The measured gap is positive and below 40 nm, bound to the actual facing edges at x indices 16 and 22. The frozen frame guarantees only endpoint coordinates; the interior coordinate solver must assign a feasible monotone placement satisfying these metric constraints."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The positive horizontal gap between the partially overlapping facing edges is below the 40 nm minimum."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

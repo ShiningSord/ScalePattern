@@ -1,0 +1,484 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 98,
+  "Rule ID": "SRAM.LIG.GATE.A.4",
+  "_rule_type": "A",
+  "source_rule": {
+    "Description": "Minimum area of overlap between LIG (interacting with the layer SRAMDRC) and GATE (not cut using GCUT)",
+    "Operator": ">=",
+    "Value": "240",
+    "Units": "nm^2",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate",
+                "rects": [
+                  {
+                    "id": "gate_rect",
+                    "rc": [
+                      0,
+                      10,
+                      1,
+                      3
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "lig",
+                "rects": [
+                  {
+                    "id": "lig_rect",
+                    "rc": [
+                      0,
+                      10,
+                      1,
+                      3
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      0,
+                      20,
+                      0,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gate_cut",
+                "rects": [
+                  {
+                    "id": "gcut_rect",
+                    "rc": [
+                      20,
+                      21,
+                      20,
+                      21
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "gate_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "gate_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "overlap_area_at_least",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              0,
+              1
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              10,
+              3
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 240,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "The LIG rectangle is coincident with and therefore overlaps GATE; SRAMDRC contains LIG, establishing the specified interaction. GCUT is spatially separate from GATE, so it does not cut the gate. The gate is straight, 20 nm wide horizontally, and at least 40 nm vertically."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The measured GATE/LIG overlap area is at least 240 nm^2."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate",
+                "rects": [
+                  {
+                    "id": "gate_rect",
+                    "rc": [
+                      0,
+                      10,
+                      1,
+                      3
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "lig",
+                "rects": [
+                  {
+                    "id": "lig_rect",
+                    "rc": [
+                      2,
+                      8,
+                      1,
+                      3
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      0,
+                      20,
+                      0,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gate_cut",
+                "rects": [
+                  {
+                    "id": "gcut_rect",
+                    "rc": [
+                      20,
+                      21,
+                      20,
+                      21
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "gate_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "gate_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "overlap_area_below_minimum",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              2,
+              1
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 240,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "LIG overlaps GATE and is contained by SRAMDRC, establishing the required marker interaction. GCUT is spatially separate from GATE. The gate remains straight, 20 nm wide horizontally, and at least 40 nm vertically; only the checked overlap area fails."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The measured GATE/LIG overlap area is below 240 nm^2."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate",
+                "rects": [
+                  {
+                    "id": "gate_rect",
+                    "rc": [
+                      40,
+                      60,
+                      30,
+                      34
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_crossbar",
+                "rects": [
+                  {
+                    "id": "lig_bar",
+                    "rc": [
+                      44,
+                      48,
+                      27,
+                      37
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      35,
+                      65,
+                      20,
+                      45
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gate_cut",
+                "rects": [
+                  {
+                    "id": "gcut_rect",
+                    "rc": [
+                      70,
+                      72,
+                      70,
+                      72
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "gate_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 34
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "gate_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "crossbar_gate_overlap_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              44,
+              30
+            ],
+            [
+              48,
+              30
+            ],
+            [
+              48,
+              34
+            ],
+            [
+              44,
+              34
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 240,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "The LIG crossbar passes through the straight GATE and extends beyond both of its sides, creating a crossing arrangement distinct from the accepted coincident and nested rectangles. Its overlap with GATE is the measured region. SRAMDRC contains the interacting LIG and GATE; GCUT is remote and does not cut GATE."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The crossbar/GATE overlap area is at least 240 nm^2."
+        },
+        "violation": null
+      }
+    }
+  ],
+  "unsupported": null
+}

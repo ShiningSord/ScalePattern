@@ -1,0 +1,535 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 181,
+  "Rule ID": "M8.W.2",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum width of M8, when its length >= 400 nm and < 1200 nm",
+    "Operator": ">=",
+    "Value": "60",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "target_m8",
+                "rects": [
+                  {
+                    "id": "target_rect",
+                    "rc": [
+                      10,
+                      20,
+                      30,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "length_at_least_400",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 400,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "length_below_1200",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1200,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "width_below_length_floor",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 400,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "minimum_width_met",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "minimum_width_failed",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The rectangle is a finite M8 witness with no SRAMDRC marker drawn, satisfying the default non-interacting scope. Its x span meets the stated length range; the y span is below 400 nm, so x is the longer dimension and y is the width. For example, x span 500 nm and y span 60 nm realize pass; x span 500 nm and y span 59 nm realize violation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable M8 rectangle with length in range and width at least 60 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable M8 rectangle with length in range and width below 60 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "stepped_m8",
+                "rects": [
+                  {
+                    "id": "long_spine",
+                    "rc": [
+                      40,
+                      48,
+                      20,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "upper_wing",
+                    "rc": [
+                      32,
+                      40,
+                      20,
+                      36
+                    ]
+                  },
+                  {
+                    "id": "lower_wing",
+                    "rc": [
+                      48,
+                      56,
+                      84,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "length_at_least_400",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 400,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "length_below_1200",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1200,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "width_below_length_floor",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 56
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 400,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "spine_width_at_least_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_wing_width_at_least_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_wing_width_at_least_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 56
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "spine_width_below_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_wing_width_at_least_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_wing_width_at_least_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 56
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class: one connected stepped bar with transverse end wings, unlike the accepted single rectangle. The continuous long spine and wings form a non-rectangular union; no marker is drawn, satisfying the default non-interacting scope. The x extent is 80 index intervals and the overall y extent is 24, so physical assignments can put x in [400,1200) nm and y below 400 nm. For example, assign 500 nm to the x span and 80 nm to each 8-index y segment. Pass uses 80 nm segment widths; violation narrows only the spine segment below 60 nm while retaining the wing widths at 80 nm. The endpoint coordinates are shared with the drawn boundaries measured by the constraints."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable connected stepped M8 shape with every segment width at least 60 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable connected stepped M8 shape with its spine width below 60 nm while the wing widths remain compliant."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "t_shaped_m8",
+                "rects": [
+                  {
+                    "id": "crossbar",
+                    "rc": [
+                      20,
+                      30,
+                      15,
+                      95
+                    ]
+                  },
+                  {
+                    "id": "stem",
+                    "rc": [
+                      30,
+                      55,
+                      50,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "applicable_length_at_least_400",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 15
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 95
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 400,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "applicable_length_below_1200",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 15
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 95
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1200,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "shorter_overall_span_below_400",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 55
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 400,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "crossbar_thickness_at_least_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "stem_width_at_least_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "stem_width_below_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class: a connected T-shaped M8 union with a single centered stem meeting a crossbar. The junction and branch create a different arrangement from both the accepted rectangle and stepped bar with end wings. No SRAMDRC marker is drawn, satisfying the default non-interacting scope. A feasible assignment is x(15)=150 nm, x(50)=400 nm, x(60)=480 nm, x(95)=750 nm; y(20)=200 nm, y(30)=280 nm, y(55)=450 nm. This gives a 600 nm length, a 250 nm overall shorter span, and an 80 nm crossbar thickness. The stem is 80 nm wide for pass; for violation, set x(60)=450 nm, making only the stem 50 nm wide."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable T-shaped M8 with crossbar and stem widths at least 60 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable T-shaped M8 with the stem below 60 nm while the crossbar thickness and applicability spans remain compliant."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,562 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 76,
+  "Rule ID": "LISD.S.1",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (side-to-side) spacing between two LISD layer polygons' edges, when both edges are > 36 nm",
+    "Operator": ">=",
+    "Value": "18",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "left",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      10,
+                      30,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      10,
+                      30,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "side_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "side_spacing_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "side_spacing_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Two aligned, vertically elongated LISD rectangles have facing side edges longer than 36 nm. The empty SRAMDRC marker satisfies the default scope.",
+        "A feasible assignment uses widths of 24 nm, side lengths of 48 nm, and a gap of 18 nm for Good or 17 nm for Bad."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The facing side spacing meets the 18 nm minimum."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The facing side spacing is below 18 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "left",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      10,
+                      30,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      20,
+                      40,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "left_side_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_side_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "side_projection_overlap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "side_spacing_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "side_spacing_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The vertically elongated rectangles are staggered, with a positive common side projection; each full facing side is longer than 36 nm. The empty SRAMDRC marker satisfies the default scope.",
+        "A feasible assignment uses y coordinates 0, 24, 48, and 72 nm at indices 10, 20, 30, and 40; widths are 24 nm and the gap is 18 nm for Good or 17 nm for Bad."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The facing side spacing meets the 18 nm minimum."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The facing side spacing is below 18 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "bent",
+                "rects": [
+                  {
+                    "id": "stem",
+                    "rc": [
+                      10,
+                      50,
+                      20,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "arm",
+                    "rc": [
+                      40,
+                      50,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "straight",
+                "rects": [
+                  {
+                    "id": "bar",
+                    "rc": [
+                      10,
+                      30,
+                      40,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "stem_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "arm_extension",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bar_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bar_side_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "stem_extension",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "arm_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "side_spacing_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "side_spacing_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "A bent LISD polygon faces a straight LISD polygon along parallel side edges. Their facing edge lengths are 96 nm and 48 nm, respectively, and their common projection is 48 nm. No SRAMDRC marker is drawn.",
+        "A feasible assignment uses x coordinates 100, 124, 148, 166, 190 nm for Good or 100, 124, 148, 165, 189 nm for Bad at indices 10, 20, 30, 40, 50. The y coordinates at indices 10, 30, 40, 50 are 100, 148, 172, 196 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The facing side spacing meets the 18 nm minimum."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The facing side spacing is below the 18 nm minimum."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

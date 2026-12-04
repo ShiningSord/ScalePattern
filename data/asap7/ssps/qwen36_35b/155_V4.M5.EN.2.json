@@ -1,0 +1,933 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 155,
+  "Rule ID": "V4.M5.EN.2",
+  "_rule_type": "EN",
+  "source_rule": {
+    "Description": "Minimum enclosure of V4 by M5 on at least two opposite sides",
+    "Operator": ">=",
+    "Value": "11",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M5": {
+            "components": [
+              {
+                "id": "m5_pass",
+                "rects": [
+                  {
+                    "id": "m5_pass_r1",
+                    "rc": [
+                      20,
+                      70,
+                      10,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V4": {
+            "components": [
+              {
+                "id": "v4_pass",
+                "rects": [
+                  {
+                    "id": "v4_pass_r1",
+                    "rc": [
+                      26,
+                      64,
+                      30,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "enc_lower_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 26
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_upper_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 64
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Self-aligned V4/M5 transverse sides coincide with M5; positive enclosure waived per trusted local geometry.",
+        "Longitudinal end-caps form the required opposite pair. Both margins >= 11nm satisfy EN.2.",
+        "Good witness: ordinary pass instance."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "V4 enclosed by M5 on two opposite longitudinal sides with margin >= 11nm. Transverse alignment matches M5 boundaries without positive margin."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M5": {
+            "components": [
+              {
+                "id": "m5_bad",
+                "rects": [
+                  {
+                    "id": "m5_bad_r1",
+                    "rc": [
+                      20,
+                      44,
+                      10,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V4": {
+            "components": [
+              {
+                "id": "v4_bad",
+                "rects": [
+                  {
+                    "id": "v4_bad_r1",
+                    "rc": [
+                      24,
+                      40,
+                      30,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "enc_lower_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_upper_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 44
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Self-aligned V4/M5 transverse sides coincide with M5; positive enclosure waived.",
+        "Longitudinal end-caps checked. Both margins < 11nm violate EN.2 minimum.",
+        "Bad witness: ordinary violation instance."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "V4 longitudinal end-cap margins < 11nm. Fails the minimum enclosure requirement on the applicable opposite sides."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M5": {
+            "components": [
+              {
+                "id": "m5_horiz",
+                "rects": [
+                  {
+                    "id": "m5_r1",
+                    "rc": [
+                      20,
+                      80,
+                      10,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V4": {
+            "components": [
+              {
+                "id": "v4_vert",
+                "rects": [
+                  {
+                    "id": "v4_r1",
+                    "rc": [
+                      25,
+                      75,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "enc_left_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_right_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Horizontal M5 layout shifts the enforced opposite-side enclosure to the left and right longitudinal directions.",
+        "Self-aligned VIA family rules waive positive transverse margin (Y-axis); only X-axis end-caps are checked.",
+        "Ordinary Good: both horizontal margins >= 11nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "V4 enclosed by horizontal M5 on left and right sides with margin >= 11nm. Transverse Y sides coincide/waived."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M5": {
+            "components": [
+              {
+                "id": "m5_horiz_bad",
+                "rects": [
+                  {
+                    "id": "m5_r2",
+                    "rc": [
+                      20,
+                      80,
+                      10,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V4": {
+            "components": [
+              {
+                "id": "v4_vert_bad",
+                "rects": [
+                  {
+                    "id": "v4_r2",
+                    "rc": [
+                      25,
+                      75,
+                      18,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "enc_left_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 18
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_right_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Horizontal M5 layout shifts the enforced opposite-side enclosure to the left and right longitudinal directions.",
+        "Self-aligned VIA family rules waive positive transverse margin (Y-axis); only X-axis end-caps are checked.",
+        "Ordinary Bad: left horizontal margin is 8nm (< 11nm), violating the minimum enclosure requirement."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Left horizontal enclosure margin < 11nm. Right margin satisfies requirement."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M5": {
+            "components": [
+              {
+                "id": "m5_ring",
+                "rects": [
+                  {
+                    "id": "m5_top",
+                    "rc": [
+                      10,
+                      30,
+                      10,
+                      110
+                    ]
+                  },
+                  {
+                    "id": "m5_bot",
+                    "rc": [
+                      90,
+                      110,
+                      10,
+                      110
+                    ]
+                  },
+                  {
+                    "id": "m5_left",
+                    "rc": [
+                      30,
+                      90,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "m5_right",
+                    "rc": [
+                      30,
+                      90,
+                      90,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V4": {
+            "components": [
+              {
+                "id": "v4_ring",
+                "rects": [
+                  {
+                    "id": "v4_center",
+                    "rc": [
+                      52,
+                      68,
+                      52,
+                      68
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "enc_top_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 52
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_bot_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 68
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_left_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 52
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_right_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 68
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ring-shaped M5 polygon enclosing V4 in the central aperture. Tests enclosure on all four inner boundaries simultaneously, structurally distinct from straight-strip topologies.",
+        "Self-aligned VIA transverse waiver applies; all four directional end-cap margins are measured.",
+        "Ordinary Good: V4 centered within M5 ring aperture with minimum margin >= 11nm on every side."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "V4 enclosed by M5 ring on all four inner sides with margin >= 11nm. Meets minimum opposite-side enclosure requirement."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M5": {
+            "components": [
+              {
+                "id": "m5_ring",
+                "rects": [
+                  {
+                    "id": "m5_top",
+                    "rc": [
+                      10,
+                      30,
+                      10,
+                      110
+                    ]
+                  },
+                  {
+                    "id": "m5_bot",
+                    "rc": [
+                      90,
+                      110,
+                      10,
+                      110
+                    ]
+                  },
+                  {
+                    "id": "m5_left",
+                    "rc": [
+                      30,
+                      90,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "m5_right",
+                    "rc": [
+                      30,
+                      90,
+                      90,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V4": {
+            "components": [
+              {
+                "id": "v4_ring",
+                "rects": [
+                  {
+                    "id": "v4_shifted",
+                    "rc": [
+                      50,
+                      66,
+                      52,
+                      68
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "enc_top_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_bot_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 66
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_left_ok",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 52
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_right_ok",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 68
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ring-shaped M5 polygon enclosing V4 in the central aperture. Tests enclosure on all four inner boundaries simultaneously, structurally distinct from straight-strip topologies.",
+        "Self-aligned VIA transverse waiver applies; all four directional end-cap margins are measured.",
+        "Ordinary Bad: Top margin is 10nm (< 11nm), violating the minimum enclosure requirement. Other sides remain compliant."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "V4 top edge gap to M5 ring inner boundary is 10nm, failing the >= 11nm minimum enclosure threshold. V4 is shifted toward one edge within the ring aperture."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M5": {
+            "components": [
+              {
+                "id": "m5_u_shape",
+                "rects": [
+                  {
+                    "id": "m5_bot",
+                    "rc": [
+                      20,
+                      50,
+                      10,
+                      118
+                    ]
+                  },
+                  {
+                    "id": "m5_left",
+                    "rc": [
+                      50,
+                      90,
+                      10,
+                      32
+                    ]
+                  },
+                  {
+                    "id": "m5_right",
+                    "rc": [
+                      50,
+                      90,
+                      96,
+                      118
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V4": {
+            "components": [
+              {
+                "id": "v4_good",
+                "rects": [
+                  {
+                    "id": "v4_r1",
+                    "rc": [
+                      55,
+                      85,
+                      54,
+                      74
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "enc_left_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 54
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_right_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 74
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 96
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "U-shaped M5 polygon enclosing V4 on three sides (left, bottom, right), structurally distinct from straight strips and full rings.",
+        "Self-aligned VIA family rules restrict enforced enclosure to the longitudinal opposite pair (left/right).",
+        "Ordinary Good: Both longitudinal margins satisfy >= 11nm. Bottom coverage is not part of the enforced pair."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "V4 enclosed by U-shaped M5 on left and right sides with margins 11nm and 11nm respectively. Meets minimum opposite-side enclosure requirement on the longitudinal pair."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M5": {
+            "components": [
+              {
+                "id": "m5_u_shape",
+                "rects": [
+                  {
+                    "id": "m5_bot",
+                    "rc": [
+                      20,
+                      50,
+                      10,
+                      118
+                    ]
+                  },
+                  {
+                    "id": "m5_left",
+                    "rc": [
+                      50,
+                      90,
+                      10,
+                      32
+                    ]
+                  },
+                  {
+                    "id": "m5_right",
+                    "rc": [
+                      50,
+                      90,
+                      96,
+                      118
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V4": {
+            "components": [
+              {
+                "id": "v4_bad",
+                "rects": [
+                  {
+                    "id": "v4_r2",
+                    "rc": [
+                      55,
+                      85,
+                      54,
+                      76
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "enc_left_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 54
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_right_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 76
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 96
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "U-shaped M5 polygon enclosing V4 on three sides (left, bottom, right), structurally distinct from straight strips and full rings.",
+        "Self-aligned VIA family rules restrict enforced enclosure to the longitudinal opposite pair (left/right).",
+        "Ordinary Bad: Left margin is 11nm (passes), but right margin is 10nm (< 11nm), violating the minimum enclosure requirement on the longitudinal pair."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Right horizontal enclosure margin is 10nm, failing the >= 11nm minimum enclosure threshold. Left margin remains compliant."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

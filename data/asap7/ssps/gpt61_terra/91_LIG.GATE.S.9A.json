@@ -1,0 +1,608 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 91,
+  "Rule ID": "LIG.GATE.S.9A",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum vertical spacing between LIG and GATE (not cut using GCUT) layer polygons",
+    "Operator": ">=",
+    "Value": "14",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate",
+                "rects": [
+                  {
+                    "id": "gate_rect",
+                    "rc": [
+                      2,
+                      4,
+                      3,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "lig",
+                "rects": [
+                  {
+                    "id": "lig_rect",
+                    "rc": [
+                      6,
+                      8,
+                      3,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "gate_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 5
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "gate_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lig_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 8
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "vertical_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 14,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "vertical_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 14,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The facing horizontal edges have a 20 nm common projection. GCUT and SRAMDRC are absent.",
+        "A feasible assignment uses gate x=100..120 nm and y=100..140 nm, LIG x=100..120 nm and height 16 nm, with a vertical gap of 14 nm for pass or 10 nm for violation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The uncut GATE and LIG have vertical spacing at least 14 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The uncut GATE and LIG have vertical spacing below 14 nm.",
+          "pair_id": "cut_pair"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate",
+                "rects": [
+                  {
+                    "id": "gate_rect",
+                    "rc": [
+                      2,
+                      4,
+                      3,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "lig",
+                "rects": [
+                  {
+                    "id": "lig_rect",
+                    "rc": [
+                      6,
+                      8,
+                      3,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "cut",
+                "rects": [
+                  {
+                    "id": "cut_rect",
+                    "rc": [
+                      3,
+                      5,
+                      2,
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "gate_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 5
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "gate_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lig_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 8
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "cut_left_margin",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "cut_right_margin",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 5
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 6
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "cut_overlap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "cut_beyond_gate",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 5
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "vertical_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 14,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "GCUT crosses the full GATE width and straddles its facing end; SRAMDRC is absent.",
+        "A feasible assignment uses gate x=100..120 nm and y=100..140 nm, GCUT x=99..121 nm and y=135..141 nm, and LIG x=100..120 nm and y=150..166 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "exempt_good",
+          "reason": "GCUT cuts the GATE at the facing end while the drawn GATE-to-LIG vertical gap is below 14 nm.",
+          "pair_id": "cut_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate",
+                "rects": [
+                  {
+                    "id": "gate_rect",
+                    "rc": [
+                      2,
+                      4,
+                      3,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "lig",
+                "rects": [
+                  {
+                    "id": "bar",
+                    "rc": [
+                      6,
+                      8,
+                      2,
+                      6
+                    ]
+                  },
+                  {
+                    "id": "stem",
+                    "rc": [
+                      8,
+                      10,
+                      2,
+                      3
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "gate_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 5
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "gate_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lig_bar_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 8
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lig_stem_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lig_stem_extension",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lig_right_extension",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 5
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 6
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "vertical_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 14,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "vertical_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 14,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The connected L-shaped LIG has a transverse bar facing the GATE and a stem extending away from it; this physical union differs from the previously accepted rectangular LIG. GCUT and SRAMDRC are absent.",
+        "A feasible assignment has GATE x=100..120 nm and y=100..140 nm, LIG bar x=84..136 nm with height 16 nm, and LIG stem x=84..100 nm extending 16 nm beyond the bar. The vertical gap is 14 nm for pass or 10 nm for violation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The uncut GATE and LIG have vertical spacing at least 14 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The uncut GATE and LIG have vertical spacing below 14 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

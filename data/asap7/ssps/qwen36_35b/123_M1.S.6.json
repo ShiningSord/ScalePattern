@@ -1,0 +1,303 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 123,
+  "Rule ID": "M1.S.6",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum corner-to-corner spacing between two M1 polygons",
+    "Operator": ">=",
+    "Value": "20",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "M1_pass_comp",
+                "rects": [
+                  {
+                    "id": "rect_a_pass",
+                    "rc": [
+                      5,
+                      41,
+                      5,
+                      41
+                    ]
+                  },
+                  {
+                    "id": "rect_b_pass",
+                    "rc": [
+                      60,
+                      96,
+                      60,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "pass_corner_dist",
+          "kind": "point_distance",
+          "point_a": [
+            5,
+            5
+          ],
+          "point_b": [
+            60,
+            60
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Two M1 rectangles (36x36 indices, satisfying >=18nm min width). Nearest corner-to-corner Euclidean distance is ~38.9nm, satisfying the >=20nm spacing requirement."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Diagonally separated M1 polygons satisfy the 20nm minimum corner-to-corner spacing rule."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "M1_bad_comp",
+                "rects": [
+                  {
+                    "id": "rect_a_bad",
+                    "rc": [
+                      5,
+                      41,
+                      5,
+                      41
+                    ]
+                  },
+                  {
+                    "id": "rect_b_bad",
+                    "rc": [
+                      18,
+                      54,
+                      18,
+                      54
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "violation_corner_dist",
+          "kind": "point_distance",
+          "point_a": [
+            5,
+            5
+          ],
+          "point_b": [
+            18,
+            18
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Two M1 rectangles (36x36 indices, satisfying >=18nm min width). Nearest corner-to-corner Euclidean distance is ~9.2nm, violating the >=20nm spacing requirement."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Diagonally separated M1 polygons violate the 20nm minimum corner-to-corner spacing rule."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "L_shape_poly",
+                "rects": [
+                  {
+                    "id": "leg1",
+                    "rc": [
+                      5,
+                      41,
+                      5,
+                      41
+                    ]
+                  },
+                  {
+                    "id": "leg2",
+                    "rc": [
+                      41,
+                      77,
+                      5,
+                      41
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "rect_poly",
+                "rects": [
+                  {
+                    "id": "base",
+                    "rc": [
+                      90,
+                      126,
+                      90,
+                      126
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "pass_dist_2",
+          "kind": "point_distance",
+          "point_a": [
+            77,
+            41
+          ],
+          "point_b": [
+            90,
+            90
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "L-shaped M1 polygon (two adjacent 36x36 index rectangles) and a separate M1 rectangle. Nearest corners are at (77,41) and (90,90), Euclidean distance ~25.4nm, satisfying >=20nm spacing. Structurally distinct from simple rectangle-pair topologies by using a composite L-shape operand."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Diagonally spaced L-shape and rectangle satisfy the 20nm minimum corner-to-corner spacing."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "L_shape_poly",
+                "rects": [
+                  {
+                    "id": "leg1",
+                    "rc": [
+                      5,
+                      41,
+                      5,
+                      41
+                    ]
+                  },
+                  {
+                    "id": "leg2",
+                    "rc": [
+                      41,
+                      77,
+                      5,
+                      41
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "rect_poly",
+                "rects": [
+                  {
+                    "id": "base",
+                    "rc": [
+                      70,
+                      106,
+                      70,
+                      106
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "violation_dist_2",
+          "kind": "point_distance",
+          "point_a": [
+            77,
+            41
+          ],
+          "point_b": [
+            70,
+            70
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same L-shape plus rectangle topology, but the rectangle is shifted closer. Nearest corners at (77,41) and (70,70) are ~14.7nm apart, violating the >=20nm spacing requirement."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Diagonally spaced L-shape and rectangle violate the 20nm minimum corner-to-corner spacing."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

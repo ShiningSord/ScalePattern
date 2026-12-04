@@ -1,0 +1,586 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 68,
+  "Rule ID": "SDT.LISD.OV.2",
+  "_rule_type": "O",
+  "source_rule": {
+    "Description": "Minimum vertical overlap between SDT and LISD",
+    "Operator": ">=",
+    "Value": "27",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt",
+                "rects": [
+                  {
+                    "id": "sdt_rect",
+                    "rc": [
+                      1,
+                      3,
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd",
+                "rects": [
+                  {
+                    "id": "lisd_rect",
+                    "rc": [
+                      2,
+                      4,
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "shared_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sdt_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lisd_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "vertical_overlap_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "vertical_overlap_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The rectangles partially overlap vertically and share their horizontal boundaries. The measured span is their actual vertical intersection.",
+        "SRAMDRC is absent. SDT vertical width is a legal multiple of 27 nm, and both layers have at least 24 nm horizontal width."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The vertical intersection is at least 27 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The positive vertical intersection is less than 27 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt",
+                "rects": [
+                  {
+                    "id": "sdt_rect",
+                    "rc": [
+                      1,
+                      4,
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd",
+                "rects": [
+                  {
+                    "id": "lisd_rect",
+                    "rc": [
+                      2,
+                      3,
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "shared_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sdt_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lisd_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "vertical_overlap_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "vertical_overlap_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "LISD is contained vertically within SDT and shares its horizontal boundaries; the LISD vertical span is the actual intersection.",
+        "SRAMDRC is absent. SDT vertical width is a legal multiple of 27 nm, and LISD retains at least 24 nm width in both directions."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The vertical intersection is at least 27 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The vertical intersection is at least 24 nm but less than 27 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt",
+                "rects": [
+                  {
+                    "id": "sdt_rect",
+                    "rc": [
+                      1,
+                      3,
+                      1,
+                      3
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd",
+                "rects": [
+                  {
+                    "id": "lisd_rect",
+                    "rc": [
+                      2,
+                      4,
+                      2,
+                      4
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sdt_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lisd_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sdt_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lisd_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "vertical_overlap_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "vertical_overlap_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The rectangles overlap partially in both axes; the measured y span is the vertical intersection.",
+        "SRAMDRC is absent. Both horizontal widths meet 24 nm, LISD has at least 24 nm vertical width, and SDT has a 54 nm vertical width."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The vertical overlap is at least 27 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The positive vertical overlap is less than 27 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt",
+                "rects": [
+                  {
+                    "id": "sdt_rect",
+                    "rc": [
+                      2,
+                      3,
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd",
+                "rects": [
+                  {
+                    "id": "lisd_rect",
+                    "rc": [
+                      1,
+                      4,
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "shared_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sdt_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "SDT is contained vertically within LISD and shares its horizontal boundaries. The intersection spans the full 27 nm SDT height.",
+        "SRAMDRC is absent; both layers meet their applicable minimum widths. This form cannot violate the target while retaining the SDT minimum height."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The vertical intersection is exactly 27 nm."
+        },
+        "violation": null
+      }
+    }
+  ],
+  "unsupported": null
+}

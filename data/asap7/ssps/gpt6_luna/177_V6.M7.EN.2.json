@@ -1,0 +1,607 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 177,
+  "Rule ID": "V6.M7.EN.2",
+  "_rule_type": "EN",
+  "source_rule": {
+    "Description": "Minimum enclosure of V6 by M7 on two opposite sides",
+    "Operator": ">=",
+    "Value": "11",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M7": {
+            "components": [
+              {
+                "id": "m7_segment",
+                "rects": [
+                  {
+                    "id": "m7_rect",
+                    "rc": [
+                      60,
+                      68,
+                      20,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V6": {
+            "components": [
+              {
+                "id": "v6_via",
+                "rects": [
+                  {
+                    "id": "v6_rect",
+                    "rc": [
+                      60,
+                      68,
+                      30,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "left_endcap_ge_11",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_endcap_ge_11",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 90
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good for the self-aligned V6-by-M7 enclosure form. M7 is a finite horizontal segment; V6 shares both transverse boundaries with M7, and both longitudinal end caps satisfy the target minimum. A feasible assignment is 8 nm per index, giving 80 nm segment length and 16 nm at each end."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both longitudinal end-cap margins are at least 11 nm; transverse boundaries coincide by the self-aligned topology."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M7": {
+            "components": [
+              {
+                "id": "m7_segment",
+                "rects": [
+                  {
+                    "id": "m7_rect",
+                    "rc": [
+                      60,
+                      68,
+                      20,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V6": {
+            "components": [
+              {
+                "id": "v6_via",
+                "rects": [
+                  {
+                    "id": "v6_rect",
+                    "rc": [
+                      60,
+                      68,
+                      29,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "left_endcap_lt_11",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 29
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_endcap_ge_11",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 90
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad for the same self-aligned enclosure form: the left longitudinal end cap fails while the right remains valid. A feasible assignment is 8 nm per index, giving an 8 nm left margin and a 16 nm right margin."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "One required longitudinal end-cap margin is below 11 nm; the opposite end cap and transverse self-alignment remain valid."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M7": {
+            "components": [
+              {
+                "id": "m7_l_shape",
+                "rects": [
+                  {
+                    "id": "horizontal_run",
+                    "rc": [
+                      60,
+                      68,
+                      20,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "vertical_leg",
+                    "rc": [
+                      68,
+                      100,
+                      90,
+                      98
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V6": {
+            "components": [
+              {
+                "id": "v6_via",
+                "rects": [
+                  {
+                    "id": "v6_rect",
+                    "rc": [
+                      60,
+                      68,
+                      30,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "left_endcap_ge_11",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_endcap_ge_11",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 90
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good for an L-shaped M7 conductor with V6 aligned to the horizontal run. The vertical leg joins at the run's right end; the via shares both transverse boundaries and both end-cap margins meet the minimum. This connected L arrangement is structurally distinct from the accepted isolated rectangular segment. A feasible assignment uses 8 nm per index, giving 80 nm between M7 run ends and 16 nm at each end."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both longitudinal end-cap margins are at least 11 nm; transverse boundaries coincide by the self-aligned topology."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M7": {
+            "components": [
+              {
+                "id": "m7_l_shape",
+                "rects": [
+                  {
+                    "id": "horizontal_run",
+                    "rc": [
+                      60,
+                      68,
+                      20,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "vertical_leg",
+                    "rc": [
+                      68,
+                      100,
+                      90,
+                      98
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V6": {
+            "components": [
+              {
+                "id": "v6_via",
+                "rects": [
+                  {
+                    "id": "v6_rect",
+                    "rc": [
+                      60,
+                      68,
+                      29,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "left_endcap_lt_11",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 29
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_endcap_ge_11",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 90
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad for the same L-shaped M7 arrangement: the left longitudinal end-cap margin fails while the right margin remains valid; the via remains aligned to the horizontal run. The vertical leg is attached at the far right and gives the M7 conductor a connected L-shaped union. A feasible assignment uses 8 nm per index, giving a 8 nm left margin and a 16 nm right margin."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "One required longitudinal end-cap margin is below 11 nm; the opposite end cap and transverse self-alignment remain valid."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M7": {
+            "components": [
+              {
+                "id": "m7_t_shape",
+                "rects": [
+                  {
+                    "id": "horizontal_bar",
+                    "rc": [
+                      60,
+                      68,
+                      20,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "vertical_stem",
+                    "rc": [
+                      68,
+                      96,
+                      58,
+                      62
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V6": {
+            "components": [
+              {
+                "id": "v6_via",
+                "rects": [
+                  {
+                    "id": "v6_rect",
+                    "rc": [
+                      60,
+                      68,
+                      30,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "left_endcap_ge_11",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_endcap_ge_11",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 90
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good for a T-shaped M7 conductor: the vertical stem joins the midpoint of the horizontal bar, making this structure distinct from the accepted isolated segment and L-shaped conductor. V6 is aligned to the bar, shares its transverse boundaries, and both longitudinal end caps meet the minimum. A feasible monotone coordinate assignment gives each end-cap margin at least 11 nm; interior indices need not be uniformly spaced."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both longitudinal end-cap margins meet 11 nm; the via shares the bar's transverse boundaries."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M7": {
+            "components": [
+              {
+                "id": "m7_t_shape",
+                "rects": [
+                  {
+                    "id": "horizontal_bar",
+                    "rc": [
+                      60,
+                      68,
+                      20,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "vertical_stem",
+                    "rc": [
+                      68,
+                      96,
+                      58,
+                      62
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V6": {
+            "components": [
+              {
+                "id": "v6_via",
+                "rects": [
+                  {
+                    "id": "v6_rect",
+                    "rc": [
+                      60,
+                      68,
+                      29,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "left_endcap_lt_11",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 29
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_endcap_ge_11",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 90
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad for the T-shaped M7 conductor: the left end-cap margin fails while the right margin remains valid; transverse self-alignment is preserved. A feasible monotone coordinate assignment gives the left margin less than 11 nm and the right margin at least 11 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "One required longitudinal end-cap margin is below 11 nm while the opposite margin meets 11 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

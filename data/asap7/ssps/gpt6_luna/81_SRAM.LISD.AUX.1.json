@@ -1,0 +1,313 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 81,
+  "Rule ID": "SRAM.LISD.AUX.1",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "LISD layer polygons, which are either completely outside the SRAMDRC layer or which do not intersect the SRAMDRC layer, may not touch the SRAMDRC layer.",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_good",
+                "rects": [
+                  {
+                    "id": "lisd_rect",
+                    "rc": [
+                      30,
+                      60,
+                      82,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_good",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      20,
+                      80,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "lisd_min_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Applicable branch: LISD is outside and does not intersect SRAMDRC; the positive gap establishes no touch. The 24 nm LISD minimum width is preserved for this non-interacting geometry."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "LISD is outside SRAMDRC and does not touch it."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_bad",
+                "rects": [
+                  {
+                    "id": "lisd_rect",
+                    "rc": [
+                      30,
+                      60,
+                      80,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_bad",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      20,
+                      80,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Applicable branch: LISD lies outside SRAMDRC and has no positive-area intersection; the shared vertical boundary segment is a positive-length edge touch. This explicit touching geometry is SRAMDRC-interacting, so the default 24 nm LISD width is not imposed."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "LISD shares a positive-length boundary with SRAMDRC without area overlap."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_good_l",
+                "rects": [
+                  {
+                    "id": "vertical_stem",
+                    "rc": [
+                      45,
+                      70,
+                      30,
+                      36
+                    ]
+                  },
+                  {
+                    "id": "horizontal_arm",
+                    "rc": [
+                      45,
+                      51,
+                      20,
+                      36
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker_good",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      40,
+                      80,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "stem_min_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 36
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "arm_min_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 45
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 51
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: the LISD physical union is a connected L made from perpendicular overlapping arms, unlike the accepted single-rectangle structures. The L remains outside and separated from SRAMDRC; each arm's minimum width is supported at 24 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The connected L-shaped LISD is outside SRAMDRC, has no intersection, and has a positive gap."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_bad_l",
+                "rects": [
+                  {
+                    "id": "vertical_stem",
+                    "rc": [
+                      45,
+                      70,
+                      34,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "horizontal_arm",
+                    "rc": [
+                      45,
+                      51,
+                      24,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker_bad",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      40,
+                      80,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "New structural class: the connected LISD union is L-shaped, formed by perpendicular overlapping arms. It lies outside SRAMDRC with no positive-area intersection; its vertical stem shares a positive-length boundary segment with the marker. The explicit touch geometry is SRAMDRC-interacting, so the default 24 nm width requirement does not apply."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The L-shaped LISD touches SRAMDRC along a positive-length edge without area overlap."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

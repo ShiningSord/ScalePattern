@@ -1,0 +1,1512 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 87,
+  "Rule ID": "LIG.S.5",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (tip-to-tip) spacing between two LIG layer polygons' (lying completely outside the layer SRAMDRC) edges, when one of the edges is >= 24 nm and <= 36 nm, and the other is < 24 nm",
+    "Operator": ">=",
+    "Value": "31",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "h_good_wide_left_comp",
+                "rects": [
+                  {
+                    "id": "h_good_wide_left_rect",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "h_good_narrow_right_comp",
+                "rects": [
+                  {
+                    "id": "h_good_narrow_right_rect",
+                    "rc": [
+                      20,
+                      22,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "h_good_outside_marker_comp",
+                "rects": [
+                  {
+                    "id": "h_good_outside_marker_rect",
+                    "rc": [
+                      20,
+                      30,
+                      100,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "h_good_sup_wide_edge_ge24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "h_good_sup_wide_edge_le36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "h_good_sup_narrow_edge_lt24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 22
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "h_good_sup_narrow_edge_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 22
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "h_good_sup_left_body_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "h_good_sup_right_body_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "h_good_sup_outside_sramdrc",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "h_good_pass_tip_space_ge31",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Horizontal tip-to-tip witness: facing vertical LIG tip edges are separated horizontally.",
+        "The left LIG tip edge length is constrained to the inclusive 24-36 nm range; the right LIG tip edge length is constrained to be 16 nm or more but less than 24 nm.",
+        "The SRAMDRC marker is drawn separately to the right of both LIG polygons with a positive gap, establishing that both LIG polygons are completely outside the marker.",
+        "The checked tip-to-tip spacing is constrained to be at least 31 nm.",
+        "No selected construction reference case was available for this rule."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable tip-to-tip pair outside SRAMDRC: one tip edge is in [24,36] nm, the other is <24 nm, and the measured spacing satisfies >=31 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "h_bad_wide_left_comp",
+                "rects": [
+                  {
+                    "id": "h_bad_wide_left_rect",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "h_bad_narrow_right_comp",
+                "rects": [
+                  {
+                    "id": "h_bad_narrow_right_rect",
+                    "rc": [
+                      20,
+                      22,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "h_bad_outside_marker_comp",
+                "rects": [
+                  {
+                    "id": "h_bad_outside_marker_rect",
+                    "rc": [
+                      20,
+                      30,
+                      100,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "h_bad_sup_wide_edge_ge24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "h_bad_sup_wide_edge_le36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "h_bad_sup_narrow_edge_lt24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 22
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "h_bad_sup_narrow_edge_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 22
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "h_bad_sup_left_body_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "h_bad_sup_right_body_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "h_bad_sup_outside_sramdrc",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "h_bad_vio_tip_space_lt31",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Horizontal tip-to-tip bad witness: same applicability as the paired good form, but the facing tip-to-tip spacing is constrained to be below 31 nm.",
+        "The wide/narrow edge-length qualifier and the outside-SRAMDRC qualification are retained in support constraints.",
+        "Only the checked spacing predicate is failed; the edge-length and marker-separation support remains valid.",
+        "No selected construction reference case was available for this rule."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable tip-to-tip pair outside SRAMDRC with one tip edge in [24,36] nm and the other <24 nm, but the measured spacing is <31 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "v_good_lower_wide_comp",
+                "rects": [
+                  {
+                    "id": "v_good_lower_wide_rect",
+                    "rc": [
+                      20,
+                      40,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v_good_upper_narrow_comp",
+                "rects": [
+                  {
+                    "id": "v_good_upper_narrow_rect",
+                    "rc": [
+                      50,
+                      70,
+                      20,
+                      22
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "v_good_outside_marker_comp",
+                "rects": [
+                  {
+                    "id": "v_good_outside_marker_rect",
+                    "rc": [
+                      20,
+                      30,
+                      100,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "v_good_sup_wide_edge_ge24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v_good_sup_wide_edge_le36",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v_good_sup_narrow_edge_lt24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 22
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v_good_sup_narrow_edge_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 22
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v_good_sup_lower_body_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v_good_sup_upper_body_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v_good_sup_outside_sramdrc",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "v_good_pass_tip_space_ge31",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Vertical-axis tip-to-tip witness: facing horizontal LIG tip edges are separated vertically.",
+        "The lower LIG tip edge length is constrained to the inclusive 24-36 nm range; the upper LIG tip edge length is constrained to be 16 nm or more but less than 24 nm.",
+        "The SRAMDRC marker is drawn separately to the right of both LIG polygons with a positive gap, establishing that both LIG polygons are completely outside the marker.",
+        "The checked tip-to-tip spacing is constrained to be at least 31 nm.",
+        "No selected construction reference case was available for this rule."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable vertical tip-to-tip pair outside SRAMDRC: one tip edge is in [24,36] nm, the other is <24 nm, and the measured spacing satisfies >=31 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "v_bad_lower_wide_comp",
+                "rects": [
+                  {
+                    "id": "v_bad_lower_wide_rect",
+                    "rc": [
+                      20,
+                      40,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v_bad_upper_narrow_comp",
+                "rects": [
+                  {
+                    "id": "v_bad_upper_narrow_rect",
+                    "rc": [
+                      50,
+                      70,
+                      20,
+                      22
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "v_bad_outside_marker_comp",
+                "rects": [
+                  {
+                    "id": "v_bad_outside_marker_rect",
+                    "rc": [
+                      20,
+                      30,
+                      100,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "v_bad_sup_wide_edge_ge24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v_bad_sup_wide_edge_le36",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v_bad_sup_narrow_edge_lt24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 22
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v_bad_sup_narrow_edge_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 22
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v_bad_sup_lower_body_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v_bad_sup_upper_body_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v_bad_sup_outside_sramdrc",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v_bad_vio_tip_space_lt31",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Vertical-axis tip-to-tip bad witness: same applicability as the paired vertical good form, but the facing tip-to-tip spacing is constrained to be below 31 nm.",
+        "The wide/narrow edge-length qualifier and the outside-SRAMDRC qualification are retained in support constraints.",
+        "Only the checked vertical spacing predicate is failed; the edge-length and marker-separation support remains valid.",
+        "No selected construction reference case was available for this rule."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable vertical tip-to-tip pair outside SRAMDRC with one tip edge in [24,36] nm and the other <24 nm, but the measured spacing is <31 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "l_good_left_L_comp",
+                "rects": [
+                  {
+                    "id": "l_good_left_arm_rect",
+                    "rc": [
+                      20,
+                      24,
+                      30,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "l_good_left_leg_rect",
+                    "rc": [
+                      10,
+                      34,
+                      26,
+                      31
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "l_good_right_L_comp",
+                "rects": [
+                  {
+                    "id": "l_good_right_arm_rect",
+                    "rc": [
+                      21,
+                      23,
+                      62,
+                      83
+                    ]
+                  },
+                  {
+                    "id": "l_good_right_leg_rect",
+                    "rc": [
+                      11,
+                      35,
+                      82,
+                      87
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "l_good_outside_marker_comp",
+                "rects": [
+                  {
+                    "id": "l_good_outside_marker_rect",
+                    "rc": [
+                      0,
+                      50,
+                      100,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "l_good_sup_left_tip_len_ge24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_good_sup_left_tip_len_le36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_good_sup_right_tip_len_lt24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 21
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 23
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_good_sup_right_tip_len_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 21
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 23
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_good_sup_left_exposed_arm_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 31
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_good_sup_left_leg_width_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 26
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 31
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_good_sup_left_leg_height_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 34
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_good_sup_right_exposed_arm_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 62
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 82
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_good_sup_right_leg_width_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 82
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 87
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_good_sup_right_leg_height_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 11
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 35
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_good_sup_outside_sramdrc_ge1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 87
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "l_good_pass_tip_space_ge31",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 62
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: each LIG operand is a connected two-rectangle L-shaped polygon, with the checked free tip on a horizontal arm and a vertical leg set back from the tip; this is not a straight-rectangle form or a rotation of the accepted pair.",
+        "The facing tip edges are vertical and their projections overlap over the right operand's entire tip height. The left free-tip edge length is constrained to [24,36] nm, while the right free-tip edge length is constrained to [16,24) nm.",
+        "The SRAMDRC marker is drawn as a separate physical rectangle to the right of the complete LIG union, with positive horizontal separation, so both LIG polygons lie completely outside SRAMDRC.",
+        "The checked tip-to-tip spacing is constrained to be at least 31 nm. LIG minimum-width support is retained for the L-shaped arms and legs.",
+        "No selected construction reference case was available for this rule."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable outside-SRAMDRC tip-to-tip pair on L-shaped polygons: left free tip length is in [24,36] nm, right free tip length is in [16,24) nm, and the facing-edge spacing is >=31 nm.",
+          "pair_id": "ligs5_lshape_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "l_bad_left_L_comp",
+                "rects": [
+                  {
+                    "id": "l_bad_left_arm_rect",
+                    "rc": [
+                      20,
+                      24,
+                      30,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "l_bad_left_leg_rect",
+                    "rc": [
+                      10,
+                      34,
+                      26,
+                      31
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "l_bad_right_L_comp",
+                "rects": [
+                  {
+                    "id": "l_bad_right_arm_rect",
+                    "rc": [
+                      21,
+                      23,
+                      62,
+                      83
+                    ]
+                  },
+                  {
+                    "id": "l_bad_right_leg_rect",
+                    "rc": [
+                      11,
+                      35,
+                      82,
+                      87
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "l_bad_outside_marker_comp",
+                "rects": [
+                  {
+                    "id": "l_bad_outside_marker_rect",
+                    "rc": [
+                      0,
+                      50,
+                      100,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "l_bad_sup_left_tip_len_ge24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_bad_sup_left_tip_len_le36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_bad_sup_right_tip_len_lt24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 21
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 23
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_bad_sup_right_tip_len_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 21
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 23
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_bad_sup_left_exposed_arm_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 31
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_bad_sup_left_leg_width_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 26
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 31
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_bad_sup_left_leg_height_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 34
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_bad_sup_right_exposed_arm_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 62
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 82
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_bad_sup_right_leg_width_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 82
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 87
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_bad_sup_right_leg_height_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 11
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 35
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_bad_sup_outside_sramdrc_ge1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 87
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "l_bad_vio_tip_space_lt31",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 62
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Complementary normal-bad witness for the new L-shaped structural class: the same connected two-rectangle L-shaped LIG polygons are used, with the free tips on horizontal arms and vertical legs set back from the checked edges.",
+        "The edge-length qualifiers and outside-SRAMDRC applicability are retained: left free-tip edge in [24,36] nm, right free-tip edge in [16,24) nm, and a positive gap from the complete LIG union to the SRAMDRC marker.",
+        "Only the checked tip-to-tip spacing is failed; it is constrained to be below 31 nm.",
+        "No selected construction reference case was available for this rule."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable outside-SRAMDRC tip-to-tip pair on L-shaped polygons: one free-tip edge is in [24,36] nm and the other is <24 nm, but the facing-edge spacing is <31 nm.",
+          "pair_id": "ligs5_lshape_pair"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

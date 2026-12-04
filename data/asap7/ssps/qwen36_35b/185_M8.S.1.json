@@ -1,0 +1,801 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 185,
+  "Rule ID": "M8.S.1",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (side-to-side) spacing between two M8 layer polygons' edges, when both edges are >= 80 nm",
+    "Operator": ">=",
+    "Value": "40",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "m8_witness_pass",
+                "rects": [
+                  {
+                    "id": "r1_pass",
+                    "rc": [
+                      20,
+                      40,
+                      10,
+                      15
+                    ]
+                  },
+                  {
+                    "id": "r2_pass",
+                    "rc": [
+                      20,
+                      40,
+                      30,
+                      35
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_edge_80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_sp_40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 15
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good witness. Two M8 polygons share vertical edge length >= 80 nm (support). Horizontal spacing between facing edges is 15 indices, satisfying >= 40 nm threshold."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Spacing between M8 edges satisfies >= 40 nm, both edges >= 80 nm",
+          "pair_id": "M8.S.1_edge80_pass"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "m8_witness_viol",
+                "rects": [
+                  {
+                    "id": "r1_viol",
+                    "rc": [
+                      20,
+                      40,
+                      10,
+                      15
+                    ]
+                  },
+                  {
+                    "id": "r2_viol",
+                    "rc": [
+                      20,
+                      40,
+                      22,
+                      27
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_edge_80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_sp_40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 15
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 22
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad witness. Same M8 polygon dimensions and edge >= 80 nm support. Horizontal spacing between facing edges is 7 indices, violating < 40 nm threshold."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Spacing between M8 edges violates < 40 nm, both edges >= 80 nm",
+          "pair_id": "M8.S.1_edge80_viol"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "m8_top_good",
+                "rects": [
+                  {
+                    "id": "r1_good",
+                    "rc": [
+                      20,
+                      25,
+                      10,
+                      60
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m8_bottom_good",
+                "rects": [
+                  {
+                    "id": "r2_good",
+                    "rc": [
+                      50,
+                      55,
+                      10,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_h_edge_80",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_v_sp_40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good witness. Two horizontal M8 polygons stacked vertically. Shared horizontal edge length >= 80 nm (support). Vertical spacing between facing edges is 25 indices, satisfying >= 40 nm threshold. Structurally distinct from accepted vertical side-by-side arrangement."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical spacing between horizontal M8 edges satisfies >= 40 nm, edges >= 80 nm",
+          "pair_id": "M8.S.1_edge80_hstack_pass"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "m8_top_viol",
+                "rects": [
+                  {
+                    "id": "r1_viol",
+                    "rc": [
+                      20,
+                      25,
+                      10,
+                      60
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m8_bottom_viol",
+                "rects": [
+                  {
+                    "id": "r2_viol",
+                    "rc": [
+                      40,
+                      45,
+                      10,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_h_edge_80",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_v_sp_40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad witness. Same horizontal M8 polygon dimensions. Vertical spacing between facing edges is 15 indices, violating < 40 nm threshold. Structurally distinct from accepted vertical side-by-side arrangement."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical spacing between horizontal M8 edges violates < 40 nm, edges >= 80 nm",
+          "pair_id": "M8.S.1_edge80_hstack_viol"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "m8_lshape_pass_a",
+                "rects": [
+                  {
+                    "id": "r1_pass",
+                    "rc": [
+                      0,
+                      10,
+                      0,
+                      10
+                    ]
+                  },
+                  {
+                    "id": "r2_pass",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m8_lshape_pass_b",
+                "rects": [
+                  {
+                    "id": "r3_pass",
+                    "rc": [
+                      25,
+                      35,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "r4_pass",
+                    "rc": [
+                      35,
+                      45,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_edge_80nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_sp_40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 25
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good witness. Two concave L-shaped M8 polygons arranged in a staggered vertical offset. Facing horizontal edges span 10 indices (80 nm), satisfying the >= 80 nm edge qualification. Vertical spacing between the nearest facing edges is 5 indices, satisfying the >= 40 nm minimum spacing. Structurally distinct from accepted convex rectangular arrangements by introducing internal concave corners and a non-collinear base offset."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Staggered L-shaped M8 polygons maintain >= 40 nm vertical spacing with qualifying >= 80 nm facing edges",
+          "pair_id": "M8.S.1_Lshape_pass"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "m8_lshape_viol_a",
+                "rects": [
+                  {
+                    "id": "r1_viol",
+                    "rc": [
+                      0,
+                      10,
+                      0,
+                      10
+                    ]
+                  },
+                  {
+                    "id": "r2_viol",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m8_lshape_viol_b",
+                "rects": [
+                  {
+                    "id": "r3_viol",
+                    "rc": [
+                      24,
+                      34,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "r4_viol",
+                    "rc": [
+                      34,
+                      44,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_edge_80nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_sp_40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad witness. Same staggered L-shaped M8 topology. Vertical spacing reduced to 4 indices, violating the < 40 nm threshold while retaining qualifying >= 80 nm facing edges. Structurally consistent with the pass candidate but fails the checked predicate."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Staggered L-shaped M8 polygons violate < 40 nm vertical spacing with qualifying >= 80 nm facing edges",
+          "pair_id": "M8.S.1_Lshape_viol"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "m8_t_left",
+                "rects": [
+                  {
+                    "id": "t1_stem",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      15
+                    ]
+                  },
+                  {
+                    "id": "t1_top",
+                    "rc": [
+                      5,
+                      10,
+                      0,
+                      25
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m8_t_right",
+                "rects": [
+                  {
+                    "id": "t2_stem",
+                    "rc": [
+                      10,
+                      20,
+                      25,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "t2_top",
+                    "rc": [
+                      5,
+                      10,
+                      15,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_edge_80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_sp_80",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 15
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 25
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good witness. Two T-shaped M8 polygons facing each other horizontally. Structurally distinct from accepted convex rectangular, horizontal-stack, and concave L-shaped arrangements by introducing a three-pronged profile with a central stem and lateral top bar. Vertical facing edges are 10 indices (80 nm), satisfying the >= 80 nm edge qualification. Horizontal spacing between facing stems is 10 indices (80 nm), satisfying the >= 40 nm minimum spacing."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Horizontal spacing between T-shaped M8 edges satisfies >= 40 nm, qualifying edges >= 80 nm",
+          "pair_id": "M8.S.1_Tshape_pass"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "m8_t_left_v",
+                "rects": [
+                  {
+                    "id": "t1_stem_v",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      15
+                    ]
+                  },
+                  {
+                    "id": "t1_top_v",
+                    "rc": [
+                      5,
+                      10,
+                      0,
+                      25
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m8_t_right_v",
+                "rects": [
+                  {
+                    "id": "t2_stem_v",
+                    "rc": [
+                      10,
+                      20,
+                      19,
+                      24
+                    ]
+                  },
+                  {
+                    "id": "t2_top_v",
+                    "rc": [
+                      5,
+                      10,
+                      13,
+                      38
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_edge_80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_sp_32",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 15
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 19
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad witness. Same T-shaped M8 topology. Horizontal spacing reduced to 4 indices (32 nm), violating the < 40 nm threshold while retaining the same vertical edge length support and three-pronged structural configuration."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Horizontal spacing between T-shaped M8 edges violates < 40 nm, qualifying edges >= 80 nm",
+          "pair_id": "M8.S.1_Tshape_viol"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

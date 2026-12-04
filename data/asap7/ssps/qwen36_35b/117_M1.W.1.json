@@ -1,0 +1,501 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 117,
+  "Rule ID": "M1.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum width of M1",
+    "Operator": ">=",
+    "Value": "18",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "good_m1",
+                "rects": [
+                  {
+                    "id": "r_good",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "v_support",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "h_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good: M1 rectangle spans 40 indices (20 nm) in both orthogonal directions, satisfying the >= 18 nm minimum width rule."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Orthogonal spans both meet 18 nm minimum."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "bad_m1",
+                "rects": [
+                  {
+                    "id": "r_bad",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      54
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "v_support",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "h_viol",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 54
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad: M1 rectangle spans 40 indices (20 nm) vertically but only 34 indices (17 nm) horizontally, violating the >= 18 nm minimum width rule."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Horizontal span is 17 nm (< 18 nm), while vertical span supports 20 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "l_shape_good",
+                "rects": [
+                  {
+                    "id": "r_v_good",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      56
+                    ]
+                  },
+                  {
+                    "id": "r_h_good",
+                    "rc": [
+                      56,
+                      96,
+                      56,
+                      92
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "h_leg1_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 56
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v_leg1_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "h_leg2_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 56
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 92
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v_leg2_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 56
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 96
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "L-shaped multi-rect composite polygon (structurally distinct from single-rectangle witness). Both orthogonal legs have H and V spans >= 18 nm, satisfying M1.W.1."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Orthogonal spans of both legs meet 18 nm minimum width."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "l_shape_bad",
+                "rects": [
+                  {
+                    "id": "r_v_bad",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      54
+                    ]
+                  },
+                  {
+                    "id": "r_h_bad",
+                    "rc": [
+                      54,
+                      94,
+                      54,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "h_leg1_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 54
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "L-shaped multi-rect composite polygon. The vertical leg's horizontal span is 34 indices (17 nm), violating the >= 18 nm minimum width rule while the horizontal leg remains valid."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Horizontal span of vertical leg is 17 nm (< 18 nm)."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "t_junction_good",
+                "rects": [
+                  {
+                    "id": "r_v_good",
+                    "rc": [
+                      20,
+                      92,
+                      20,
+                      60
+                    ]
+                  },
+                  {
+                    "id": "r_h_good",
+                    "rc": [
+                      56,
+                      128,
+                      40,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_v_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_h_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 56
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "T-junction topology: two orthogonal M1 rectangles forming a three-way junction. Distinct from single-rectangle and L-shape classes. Both orthogonal leg spans exceed the 18 nm minimum width threshold."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Orthogonal spans of both legs (20 nm and 36 nm) meet the >= 18 nm minimum width requirement."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "t_junction_bad",
+                "rects": [
+                  {
+                    "id": "r_v_bad",
+                    "rc": [
+                      20,
+                      92,
+                      20,
+                      54
+                    ]
+                  },
+                  {
+                    "id": "r_h_bad",
+                    "rc": [
+                      56,
+                      128,
+                      40,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_v_viol",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 54
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "T-junction topology. The vertical leg's horizontal span is reduced to 17 nm, violating the minimum width rule while the horizontal leg remains valid."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Horizontal span of vertical leg is 17 nm (< 18 nm), triggering the width violation."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,589 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 155,
+  "Rule ID": "V4.M5.EN.2",
+  "_rule_type": "EN",
+  "source_rule": {
+    "Description": "Minimum enclosure of V4 by M5 on at least two opposite sides",
+    "Operator": ">=",
+    "Value": "11",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M5": {
+            "components": [
+              {
+                "id": "m5_line",
+                "rects": [
+                  {
+                    "id": "m5_rect",
+                    "rc": [
+                      2,
+                      3,
+                      1,
+                      4
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V4": {
+            "components": [
+              {
+                "id": "v4_via",
+                "rects": [
+                  {
+                    "id": "v4_rect",
+                    "rc": [
+                      2,
+                      3,
+                      2,
+                      3
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "metal_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "metal_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "via_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_end_cap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "left_end_cap_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "left_end_cap_fail",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The rectangular M5 line runs horizontally; V4 shares both transverse boundaries with it. The checked opposite sides are the two longitudinal end caps.",
+        "The dimensions are witness choices. For example, left and right margins of 20 nm pass; margins of 5 nm and 35 nm give a single-fault violation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both longitudinal end caps are at least 11 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The left end cap is below 11 nm while the right end cap remains compliant."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M5": {
+            "components": [
+              {
+                "id": "metal_line",
+                "rects": [
+                  {
+                    "id": "metal",
+                    "rc": [
+                      2,
+                      3,
+                      1,
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V4": {
+            "components": [
+              {
+                "id": "first_via",
+                "rects": [
+                  {
+                    "id": "via_1",
+                    "rc": [
+                      2,
+                      3,
+                      2,
+                      3
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "second_via",
+                "rects": [
+                  {
+                    "id": "via_2",
+                    "rc": [
+                      2,
+                      3,
+                      4,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "metal_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "first_via_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "via_separation",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "second_via_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 5
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_end_cap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 5
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 6
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "left_end_cap_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "left_end_cap_fail",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Two separated V4 components share one continuous horizontal M5 line, a different layered arrangement from the accepted single-via structure. Both vias share the line's transverse boundaries.",
+        "The separation and via lengths ensure the inner-facing longitudinal margins to the metal ends exceed 11 nm. The rightmost end cap is supported explicitly; the leftmost end cap determines the polarity.",
+        "For example, left and right end caps of 20 nm pass; a left end cap of 5 nm and right end cap of 20 nm produce a violation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both longitudinal end caps of each via are at least 11 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The first via's left end cap is below 11 nm; its right end cap and both end caps of the second via remain compliant."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M5": {
+            "components": [
+              {
+                "id": "metal",
+                "rects": [
+                  {
+                    "id": "horizontal_segment",
+                    "rc": [
+                      2,
+                      3,
+                      1,
+                      6
+                    ]
+                  },
+                  {
+                    "id": "branch",
+                    "rc": [
+                      3,
+                      4,
+                      5,
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V4": {
+            "components": [
+              {
+                "id": "via",
+                "rects": [
+                  {
+                    "id": "via_rect",
+                    "rc": [
+                      2,
+                      3,
+                      2,
+                      3
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "segment_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "branch_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "via_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "distance_to_branch",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 5
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 30,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "branch_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 5
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 6
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "left_end_cap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "left_end_cap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The via shares both transverse boundaries of a horizontal M5 segment. The metal branches away from the via, producing a nonrectangular metal component while preserving an unambiguous local direction.",
+        "The right longitudinal enclosure is 50 nm. A left enclosure of 20 nm passes; 5 nm violates the target."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both longitudinal end caps are at least 11 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The left longitudinal end cap is below 11 nm while the right remains compliant."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

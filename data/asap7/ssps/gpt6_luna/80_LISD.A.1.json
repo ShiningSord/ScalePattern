@@ -1,0 +1,721 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 80,
+  "Rule ID": "LISD.A.1",
+  "_rule_type": "A",
+  "source_rule": {
+    "Description": "Minimum LISD area",
+    "Operator": ">=",
+    "Value": "648",
+    "Units": "nm^2",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_good",
+                "rects": [
+                  {
+                    "id": "lisd_good_rect",
+                    "rc": [
+                      10,
+                      13,
+                      10,
+                      37
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_width_x",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 37
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_width_y",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 13
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              37
+            ],
+            [
+              13,
+              37
+            ],
+            [
+              13,
+              10
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 648,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Default non-SRAMDRC-interacting applicability branch: no SRAMDRC marker is drawn, as permitted by the frozen knowledge.",
+        "Single rectangular LISD structure; runtime frame maps each index step to 8 nm, giving 24 nm by 216 nm and area 5184 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable LISD rectangle meets the 24 nm width support and has area at least 648 nm^2."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_bad",
+                "rects": [
+                  {
+                    "id": "lisd_bad_rect",
+                    "rc": [
+                      20,
+                      23,
+                      20,
+                      46
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_width_x",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 46
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_width_y",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 23
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              46
+            ],
+            [
+              23,
+              46
+            ],
+            [
+              23,
+              20
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 648,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "Default non-SRAMDRC-interacting applicability branch: no SRAMDRC marker is drawn, as permitted by the frozen knowledge.",
+        "Single rectangular LISD structure; runtime frame maps each index step to 8 nm, giving 24 nm by 208 nm and area 4992 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable LISD rectangle meets the 24 nm width support but has area below 648 nm^2."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_l_good",
+                "rects": [
+                  {
+                    "id": "horizontal_leg",
+                    "rc": [
+                      10,
+                      13,
+                      10,
+                      37
+                    ]
+                  },
+                  {
+                    "id": "vertical_leg",
+                    "rc": [
+                      10,
+                      37,
+                      10,
+                      13
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_min_width_x",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 13
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_min_width_y",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 13
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_l_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              37
+            ],
+            [
+              13,
+              37
+            ],
+            [
+              13,
+              13
+            ],
+            [
+              37,
+              13
+            ],
+            [
+              37,
+              10
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 648,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Default non-SRAMDRC-interacting applicability branch: no SRAMDRC marker is drawn.",
+        "New connected L-shaped LISD union: two perpendicular legs share a 24 nm by 24 nm corner; the material region is nonrectangular, unlike the accepted single rectangle. The measured loop follows the union boundary."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The L-shaped LISD structure satisfies the 24 nm minimum width and its material area is at least 648 nm^2."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_l_bad",
+                "rects": [
+                  {
+                    "id": "horizontal_leg",
+                    "rc": [
+                      10,
+                      13,
+                      10,
+                      14
+                    ]
+                  },
+                  {
+                    "id": "vertical_leg",
+                    "rc": [
+                      10,
+                      14,
+                      10,
+                      13
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_min_width_x",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 13
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_min_width_y",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 13
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_l_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              14
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              13,
+              13
+            ],
+            [
+              14,
+              13
+            ],
+            [
+              14,
+              10
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 648,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "Default non-SRAMDRC-interacting applicability branch: no SRAMDRC marker is drawn.",
+        "New connected L-shaped LISD union: two perpendicular legs share a 24 nm by 24 nm corner, with each outer leg extent constrained to 24.5 nm. Its material area is 600.25 nm^2, below threshold; the measured loop traces the actual nonrectangular union."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The L-shaped LISD structure satisfies the 24 nm minimum width, but its material area is below 648 nm^2."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_t_good",
+                "rects": [
+                  {
+                    "id": "crossbar",
+                    "rc": [
+                      10,
+                      13,
+                      10,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "stem",
+                    "rc": [
+                      13,
+                      35,
+                      23,
+                      26
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_crossbar_thickness",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 13
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_stem_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 23
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 26
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_t_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              40
+            ],
+            [
+              13,
+              40
+            ],
+            [
+              13,
+              26
+            ],
+            [
+              35,
+              26
+            ],
+            [
+              35,
+              23
+            ],
+            [
+              13,
+              23
+            ],
+            [
+              13,
+              10
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 648,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Default non-SRAMDRC-interacting applicability branch: no SRAMDRC marker is drawn.",
+        "New connected T-shaped LISD union, formed by a crossbar and a perpendicular stem sharing an edge. This junction topology differs from both the accepted single rectangle and L-shaped union; the area loop follows the material boundary."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The T-shaped LISD structure satisfies the minimum-width support and has material area at least 648 nm^2."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_t_bad",
+                "rects": [
+                  {
+                    "id": "crossbar",
+                    "rc": [
+                      10,
+                      13,
+                      10,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "stem",
+                    "rc": [
+                      13,
+                      14,
+                      23,
+                      26
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_crossbar_thickness",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 13
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_stem_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 23
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 26
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_t_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              40
+            ],
+            [
+              13,
+              40
+            ],
+            [
+              13,
+              26
+            ],
+            [
+              14,
+              26
+            ],
+            [
+              14,
+              23
+            ],
+            [
+              13,
+              23
+            ],
+            [
+              13,
+              10
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 648,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "Default non-SRAMDRC-interacting applicability branch: no SRAMDRC marker is drawn.",
+        "New connected T-shaped LISD union with a short positive stem extension below the crossbar. The 24 nm crossbar thickness and stem width are stabilized; the measured loop follows the actual material boundary."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The T-shaped LISD structure satisfies the minimum-width support while its material area is below 648 nm^2."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

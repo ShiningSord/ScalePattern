@@ -1,0 +1,521 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 163,
+  "Rule ID": "M6.S.1",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum vertical spacing between two M6 layer polygons' edges, regardless of the edge lengths and mask colors",
+    "Operator": ">=",
+    "Value": "32",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "lower_m6",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      2,
+                      8,
+                      2,
+                      10
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_m6",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      12,
+                      18,
+                      2,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "vertical_edge_spacing_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 12
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "A: two non-overlapping M6 polygons with positive vertical separation; no SRAMDRC marker is drawn, satisfying the default scope.",
+        "C: vertical spacing between the facing horizontal edges is at least 32 nm. The shared x span establishes their facing-edge relationship.",
+        "M6 rectangles have 48 nm transverse widths and 64 nm longitudinal extents.",
+        "No optional construction cases apply."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Facing horizontal edges are separated vertically by 32 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "lower_m6",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      2,
+                      8,
+                      2,
+                      10
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_m6",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      9,
+                      15,
+                      2,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vertical_edge_spacing_violation",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 9
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "A: two non-overlapping M6 polygons with positive vertical separation; no SRAMDRC marker is drawn, satisfying the default scope.",
+        "C is false: the facing horizontal edges are separated vertically by 8 nm.",
+        "M6 rectangles have 48 nm transverse widths and 64 nm longitudinal extents.",
+        "No optional construction cases apply."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The positive vertical edge spacing is less than 32 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "lower_m6",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      2,
+                      8,
+                      2,
+                      10
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_m6",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      12,
+                      18,
+                      6,
+                      14
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "vertical_spacing_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 12
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "A: Two non-overlapping M6 polygons have positive vertical separation; no SRAMDRC marker is drawn, satisfying the default scope.",
+        "C: The facing horizontal edges have a vertical separation of at least 32 nm. Their x ranges overlap over a positive span, so the edges face each other.",
+        "Distinct structure: the polygons have partially overlapping longitudinal spans with staggered ends, unlike the accepted fully aligned, coextensive spans.",
+        "Each rectangle is 48 nm thick and 64 nm long. No optional construction cases apply."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The facing horizontal edges are separated vertically by 32 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "lower_m6",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      2,
+                      8,
+                      2,
+                      10
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_m6",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      9,
+                      15,
+                      6,
+                      14
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vertical_spacing_violation",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 9
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "A: Two non-overlapping M6 polygons have positive vertical separation; no SRAMDRC marker is drawn, satisfying the default scope.",
+        "C is false: the facing horizontal edges are separated vertically by 8 nm. Their x ranges overlap over a positive span, so the edges face each other.",
+        "Distinct structure: the polygons have partially overlapping longitudinal spans with staggered ends, unlike the accepted fully aligned, coextensive spans.",
+        "Each rectangle is 48 nm thick and 64 nm long. No optional construction cases apply."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The positive vertical edge spacing is less than 32 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "lower_m6",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      2,
+                      8,
+                      2,
+                      8
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "middle_m6",
+                "rects": [
+                  {
+                    "id": "middle_rect",
+                    "rc": [
+                      12,
+                      18,
+                      6,
+                      14
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_m6",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      22,
+                      28,
+                      10,
+                      18
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "lower_middle_spacing_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 12
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "middle_upper_spacing_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 18
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 22
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "A: Three non-overlapping M6 polygons have positive vertical separation; no SRAMDRC marker is drawn, satisfying the default scope.",
+        "C: The lower-middle and middle-upper pairs have overlapping x projections, so both facing horizontal-edge gaps are checked and each is at least 32 nm.",
+        "Distinct structure: three staggered polygons form a staircase with two facing pairs; prior accepted structures use two polygons.",
+        "No optional construction cases apply."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both facing horizontal-edge gaps are at least 32 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "lower_m6",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      2,
+                      8,
+                      2,
+                      8
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "middle_m6",
+                "rects": [
+                  {
+                    "id": "middle_rect",
+                    "rc": [
+                      9,
+                      15,
+                      6,
+                      14
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_m6",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      19,
+                      25,
+                      10,
+                      18
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "lower_middle_spacing_violation",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 9
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "middle_upper_spacing_stabilizer",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 15
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 19
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "A: Three non-overlapping M6 polygons have positive vertical separation; no SRAMDRC marker is drawn, satisfying the default scope.",
+        "C is false: the lower-middle facing horizontal-edge gap is less than 32 nm; the middle-upper gap remains at least 32 nm.",
+        "Distinct structure: three staggered polygons form a staircase with two facing pairs; prior accepted structures use two polygons.",
+        "No optional construction cases apply."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "One facing horizontal-edge gap is less than 32 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

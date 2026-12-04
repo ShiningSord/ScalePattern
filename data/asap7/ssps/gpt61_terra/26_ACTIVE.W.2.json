@@ -1,0 +1,421 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 26,
+  "Rule ID": "ACTIVE.W.2",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "ACTIVE layer vertical width increment is an integer multiple of",
+    "Operator": "==",
+    "Value": "27",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active",
+                "rects": [
+                  {
+                    "id": "active_rect",
+                    "rc": [
+                      1,
+                      2,
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "legal_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "illegal_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The rectangular ACTIVE has vertical width 54 nm for the ordinary Good and 40 nm for the ordinary Bad; 54 is a multiple of 27 and 40 is not. Both meet the separate 27 nm vertical minimum.",
+        "No SRAMDRC marker is drawn. A feasible assignment uses x coordinates 100 and 116 nm, and y coordinates 100 and 154 nm for Good or 100 and 140 nm for Bad."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The vertical width is an integer multiple of 27 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The vertical width is not an integer multiple of 27 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active",
+                "rects": [
+                  {
+                    "id": "left",
+                    "rc": [
+                      1,
+                      3,
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "id": "upper_right",
+                    "rc": [
+                      2,
+                      3,
+                      2,
+                      3
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_horizontal_span",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_horizontal_span",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "left_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "right_legal_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "right_illegal_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The connected L-shaped ACTIVE has two different vertical cross sections and is structurally distinct from the accepted rectangle. The left section remains 54 nm wide; the right section is 27 nm for Good and 40 nm for Bad.",
+        "No SRAMDRC marker is drawn. A feasible assignment uses x coordinates 100, 116 and 132 nm and y coordinates 100, 127 and 154 nm for Good, or 100, 114 and 154 nm for Bad."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both vertical cross-section widths are integer multiples of 27 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The right vertical cross-section width is 40 nm, which is not an integer multiple of 27 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active",
+                "rects": [
+                  {
+                    "id": "stem",
+                    "rc": [
+                      1,
+                      2,
+                      2,
+                      3
+                    ]
+                  },
+                  {
+                    "id": "bar",
+                    "rc": [
+                      2,
+                      3,
+                      1,
+                      4
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_bar_span",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "stem_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_bar_span",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "central_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 81,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "legal_bar_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "illegal_bar_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The connected T-shaped ACTIVE has a central stem and a bar extending on both sides, making it structurally distinct from the accepted rectangle and L shape. The central vertical cross section is 81 nm; both side cross sections share the bar's 27 nm or 40 nm vertical width.",
+        "No SRAMDRC marker is drawn. Feasible x coordinates are 100, 116, 132 and 148 nm. Feasible y coordinates are 100, 154 and 181 nm for Good, or 100, 141 and 181 nm for Bad."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both distinct vertical cross-section widths, 81 nm and 27 nm, are integer multiples of 27 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The bar's 40 nm vertical width is not an integer multiple of 27 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

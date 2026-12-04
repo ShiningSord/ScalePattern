@@ -1,0 +1,544 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 47,
+  "Rule ID": "GCUT.S.3",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum vertical spacing between two GCUT layer polygons",
+    "Operator": ">=",
+    "Value": "35",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GCUT": {
+            "components": [
+              {
+                "id": "lower",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      1,
+                      2,
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      3,
+                      4,
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "vertical_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 35,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "vertical_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 35,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Two disjoint GCUT rectangles have coincident horizontal projections and facing horizontal edges. No SRAMDRC marker is drawn.",
+        "A feasible assignment uses x coordinates 100 and 140 nm, lower y coordinates 100 and 120 nm, and upper y coordinates 155 and 175 nm for the pass; shifting the upper rectangle down 10 nm gives a violation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The vertical spacing is at least 35 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The positive vertical spacing is less than 35 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GCUT": {
+            "components": [
+              {
+                "id": "lower",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      1,
+                      2,
+                      1,
+                      3
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      3,
+                      4,
+                      2,
+                      4
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_offset",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 10,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "overlap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 30,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_offset",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 10,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "vertical_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 35,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "vertical_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 35,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The two GCUT rectangles have partially overlapping horizontal projections and facing horizontal edges. No SRAMDRC marker is drawn.",
+        "A feasible assignment uses x coordinates 100, 110, 140 and 150 nm, lower y coordinates 100 and 120 nm, and upper y coordinates 155 and 175 nm for the pass; shifting the upper rectangle down 10 nm gives a violation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The vertical spacing is at least 35 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The positive vertical spacing is less than 35 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GCUT": {
+            "components": [
+              {
+                "id": "lower_l",
+                "rects": [
+                  {
+                    "id": "base",
+                    "rc": [
+                      1,
+                      2,
+                      1,
+                      3
+                    ]
+                  },
+                  {
+                    "id": "upright",
+                    "rc": [
+                      2,
+                      3,
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      4,
+                      5,
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "facing_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 30,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "base_extension",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "base_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upright_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 5
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "vertical_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 35,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "vertical_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 35,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "An L-shaped GCUT polygon and a rectangular GCUT polygon have facing horizontal edges. No SRAMDRC marker is drawn.",
+        "A feasible pass assignment uses x coordinates 100, 130 and 150 nm and y coordinates 100, 120, 140, 175 and 195 nm. Moving the upper rectangle down by 10 nm gives a violation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The vertical spacing is at least 35 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The positive vertical spacing is less than 35 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

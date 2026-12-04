@@ -1,0 +1,243 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 115,
+  "Rule ID": "V0.LIG.AUX.2",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "An instance of V0 (interacting with LIG but not inside LIG and not inside LISD) with an edge (parallel to the LIG length) lying inside, or touching LIG, is not permitted.",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_comp",
+                "rects": [
+                  {
+                    "id": "lig_r",
+                    "rc": [
+                      30,
+                      40,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "v0_comp",
+                "rects": [
+                  {
+                    "id": "v0_r",
+                    "rc": [
+                      30,
+                      40,
+                      80,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "V0 interacts with LIG via vertical edge contact (x=80). No V0 edge parallel to LIG length (horizontal) touches or overlaps LIG. Condition C is false."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "No forbidden parallel-edge interaction; V0 only touches LIG along perpendicular edge.",
+          "pair_id": "v0_lig_parallel_edge_1"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_comp",
+                "rects": [
+                  {
+                    "id": "lig_r",
+                    "rc": [
+                      30,
+                      40,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "v0_comp",
+                "rects": [
+                  {
+                    "id": "v0_r",
+                    "rc": [
+                      40,
+                      50,
+                      30,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "V0 interacts with LIG via horizontal edge contact (y=40). V0 bottom edge is parallel to LIG length and touches LIG boundary. Condition C is true."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "V0 has an edge parallel to LIG length that touches LIG, violating the restriction.",
+          "pair_id": "v0_lig_parallel_edge_1"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_cross",
+                "rects": [
+                  {
+                    "id": "lig_r",
+                    "rc": [
+                      30,
+                      40,
+                      20,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "v0_cross",
+                "rects": [
+                  {
+                    "id": "v0_r",
+                    "rc": [
+                      25,
+                      45,
+                      50,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Cross-topology witness. V0 (vertical) and LIG (horizontal) intersect via area overlap, satisfying interaction without containment. V0's horizontal edges (parallel to LIG length) lie at y=25 and y=45, strictly outside LIG's vertical span (y=30-40). No parallel edge touches or lies inside LIG. Condition C is false."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "V0 interacts with LIG via crossing overlap, but its parallel edges remain clear of the LIG boundary. No forbidden contact exists.",
+          "pair_id": "v0_lig_cross_parallel_clear"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_strict",
+                "rects": [
+                  {
+                    "id": "lig_r",
+                    "rc": [
+                      30,
+                      40,
+                      20,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "v0_strict",
+                "rects": [
+                  {
+                    "id": "v0_r",
+                    "rc": [
+                      32,
+                      38,
+                      40,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Strict-internal overlap topology. V0 (horizontal) overlaps LIG but extends beyond LIG's right boundary (x=120 > 100), preventing V0 from being inside LIG. V0's horizontal edges (parallel to LIG length) lie at y=32 and y=38, strictly inside LIG's vertical span (y=30-40). This satisfies the forbidden 'parallel edge lying inside LIG' condition. Condition C is true."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "V0's parallel edges run strictly inside LIG's bounds, triggering the restricted interaction pattern.",
+          "pair_id": "v0_lig_cross_parallel_clear"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

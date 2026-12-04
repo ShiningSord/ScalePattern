@@ -1,0 +1,257 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 59,
+  "Rule ID": "NSELECT.PSELECT.AUX.1",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "NSELECT and PSELECT may not overlap",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "ncomp1",
+                "rects": [
+                  {
+                    "id": "nr1",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "PSELECT": {
+            "components": [
+              {
+                "id": "pcomp1",
+                "rects": [
+                  {
+                    "id": "pr1",
+                    "rc": [
+                      30,
+                      40,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good: NSELECT and PSELECT are spatially separated, ensuring zero area overlap."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Disjoint rectangles establish pass for no-overlap rule."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "ncomp2",
+                "rects": [
+                  {
+                    "id": "nr2",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "PSELECT": {
+            "components": [
+              {
+                "id": "pcomp2",
+                "rects": [
+                  {
+                    "id": "pr2",
+                    "rc": [
+                      15,
+                      25,
+                      15,
+                      25
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Normal Bad: NSELECT and PSELECT have positive area intersection, violating the no-overlap rule."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Overlapping rectangles establish violation for no-overlap rule."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "ncomp_lshape",
+                "rects": [
+                  {
+                    "id": "nr_l1",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "nr_l2",
+                    "rc": [
+                      20,
+                      30,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "PSELECT": {
+            "components": [
+              {
+                "id": "pcomp_g",
+                "rects": [
+                  {
+                    "id": "pr_g",
+                    "rc": [
+                      40,
+                      50,
+                      40,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good: NSELECT forms an L-shaped polygon (two adjacent rectangles) and PSELECT is a disjoint rectangle. Zero area overlap is established."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Disjoint L-shaped NSELECT and PSELECT establish pass for no-overlap rule."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "ncomp_lshape",
+                "rects": [
+                  {
+                    "id": "nr_b1",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "nr_b2",
+                    "rc": [
+                      20,
+                      30,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "PSELECT": {
+            "components": [
+              {
+                "id": "pcomp_b",
+                "rects": [
+                  {
+                    "id": "pr_b",
+                    "rc": [
+                      15,
+                      25,
+                      15,
+                      25
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Normal Bad: NSELECT forms an L-shaped polygon (two adjacent rectangles) and PSELECT overlaps the interior of the L-shape. Positive area intersection establishes violation."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Overlapping L-shaped NSELECT and PSELECT establish violation for no-overlap rule."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

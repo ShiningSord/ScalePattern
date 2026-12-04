@@ -1,0 +1,894 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 138,
+  "Rule ID": "M4.W.3",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "M4 vertical width may not be an even integer multiple of its minimum width.",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "m4_odd_multiple",
+                "rects": [
+                  {
+                    "id": "rect_odd",
+                    "rc": [
+                      24,
+                      33,
+                      24,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c1_len_288",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 288,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c1_vwidth_72",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 33
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 72,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "M4 single rectangle, horizontal length 288 nm and vertical width 72 nm = 3 x 24 nm, not an even integer multiple of the 24 nm M4 minimum width.",
+        "No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical M4 width 72 nm is an odd multiple (3 x 24 nm), so the forbidden-even-multiple condition is false."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "m4_even_multiple",
+                "rects": [
+                  {
+                    "id": "rect_even",
+                    "rc": [
+                      24,
+                      30,
+                      24,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c2_len_288",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 288,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c2_vwidth_48",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "M4 single rectangle, horizontal length 288 nm and vertical width 48 nm = 2 x 24 nm, an even integer multiple of the 24 nm M4 minimum width.",
+        "No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical M4 width 48 nm equals 2 x 24 nm, which is forbidden."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "pair_left_odd",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      30,
+                      39,
+                      18,
+                      54
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "pair_right_ref",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      45,
+                      54,
+                      66,
+                      102
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s_len_left_288",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 18
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 54
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 288,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_len_right_288",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 66
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 102
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 288,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_gap_x_96",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 54
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 66
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 96,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_right_vwidth_72",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 45
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 54
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 72,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "p_left_vwidth_72",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 39
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 72,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: two physically disjoint M4 islands with separated x/y placements, not the previously accepted single M4 rectangle.",
+        "Left island is 288 nm long and 72 nm vertical width (3 x 24 nm); right island is held at 288 nm long and 72 nm vertical width (3 x 24 nm).",
+        "The x gap from x=54 to x=66 is 96 nm, so the islands do not touch or merge and each is independently checked as a horizontal M4 width.",
+        "Both widths 72 nm are odd multiples of the 24 nm M4 minimum width, so the forbidden even-multiple condition is false for every island.",
+        "No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "All M4 islands have vertical width 72 nm = 3 x 24 nm, an odd multiple, so no island has a forbidden even-multiple width."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "pair_left_even_bad",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      30,
+                      36,
+                      18,
+                      54
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "pair_right_ref",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      45,
+                      54,
+                      66,
+                      102
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s_len_left_288",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 18
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 54
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 288,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_len_right_288",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 66
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 102
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 288,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_gap_x_96",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 54
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 66
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 96,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_right_vwidth_72",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 45
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 54
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 72,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v_left_vwidth_48",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 36
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class: the same two-disjoint-M4-island arrangement with one island width varied; it is not the accepted single-rectangle topology.",
+        "Left island has 48 nm vertical width (2 x 24 nm), a forbidden even multiple; right island remains 288 nm long with 72 nm vertical width (3 x 24 nm).",
+        "The 96 nm x gap keeps the islands physically disjoint, so the violation is localized to the left island while the right companion is stabilized.",
+        "No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The left M4 island has vertical width 48 nm = 2 x 24 nm, a forbidden even multiple; the right island remains legal at 72 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "row_left",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      24,
+                      33,
+                      3,
+                      27
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "row_middle",
+                "rects": [
+                  {
+                    "id": "middle_rect",
+                    "rc": [
+                      24,
+                      33,
+                      39,
+                      63
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "row_right",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      24,
+                      33,
+                      75,
+                      99
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s_left_len_192",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 27
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 192,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_mid_len_192",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 39
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 63
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 192,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_right_len_192",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 75
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 99
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 192,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_gap1_96",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 27
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 39
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 96,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_gap2_96",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 63
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 75
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 96,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "p_left_vwidth_72",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 33
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 72,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "p_mid_vwidth_72",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 33
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 72,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "p_right_vwidth_72",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 33
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 72,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: a collinear row of three physically disjoint M4 islands on the same y-track, separated by two positive x gaps; this is neither the accepted single rectangle nor the accepted diagonally offset two-island arrangement.",
+        "All three islands are 192 nm long along x and separated by 96 nm x-gaps, so they are independent polygons and each vertical cross-section width is measured per island.",
+        "Every island has vertical width 72 nm = 3 x 24 nm, an odd multiple of the 24 nm M4 minimum width, so the forbidden even-integer-multiple condition is false for every island.",
+        "No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "All three collinear M4 islands have vertical width 72 nm = 3 x 24 nm, an odd multiple, so no island has a forbidden even-multiple width.",
+          "pair_id": "row3_collinear_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "row_left",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      24,
+                      33,
+                      3,
+                      27
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "row_middle_bad",
+                "rects": [
+                  {
+                    "id": "middle_rect",
+                    "rc": [
+                      24,
+                      30,
+                      39,
+                      63
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "row_right",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      24,
+                      33,
+                      75,
+                      99
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s_left_len_192",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 27
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 192,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_mid_len_192",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 39
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 63
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 192,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_right_len_192",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 75
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 99
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 192,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_gap1_96",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 27
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 39
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 96,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_gap2_96",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 63
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 75
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 96,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_left_vwidth_72",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 33
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 72,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_right_vwidth_72",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 33
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 72,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v_mid_vwidth_48",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class: a collinear row of three physically disjoint M4 islands, with the middle island width varied; this differs from the accepted single rectangle and from the accepted diagonally separated two-island pattern.",
+        "The two outer islands remain 192 nm long with vertical width 72 nm = 3 x 24 nm, an odd multiple. The middle island is 48 nm vertical width = 2 x 24 nm, an even multiple, while its length remains 192 nm.",
+        "Two 96 nm x-gaps keep all three polygons disconnected, so the middle-island even-multiple width is the localized violation and the outer islands stay legal.",
+        "No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The middle M4 island has vertical width 48 nm = 2 x 24 nm, a forbidden even multiple; the two outer collinear islands remain legal at 72 nm.",
+          "pair_id": "row3_collinear_pair"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

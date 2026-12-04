@@ -1,0 +1,435 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 194,
+  "Rule ID": "M8.L.1",
+  "_rule_type": "L",
+  "source_rule": {
+    "Description": "Minimum feature length of M8",
+    "Operator": ">=",
+    "Value": "40",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "m8_pass_lshape",
+                "rects": [
+                  {
+                    "id": "r1_pass",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "r2_pass",
+                    "rc": [
+                      20,
+                      28,
+                      100,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_pass_short_edge",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 28
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Non-rectangular L-shape M8 witness. Rectangles are explicitly excluded from M8.L.1 target scope per approved guidance.",
+        "Constraint c_pass_short_edge enforces the short vertical edge at the concave corner to be >= 40 nm. All other boundary edges exceed the threshold. Satisfies A AND C."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Ordinary Good witness. L-shape retains concave corner and local step. Short vertical edge constrained >= 40 nm via c_pass_short_edge. Meets checked predicate C."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "m8_viol_lshape",
+                "rects": [
+                  {
+                    "id": "r1_viol",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "r2_viol",
+                    "rc": [
+                      20,
+                      24,
+                      100,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_viol_short_edge",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Non-rectangular L-shape M8 witness. Rectangles excluded per M8.L.1 guidance.",
+        "Constraint c_viol_short_edge enforces the short vertical edge at the concave corner to be < 40 nm. Violates checked predicate C. Other edges remain sufficiently large. Satisfies A AND NOT C."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Ordinary Bad witness. L-shape retains concave corner. Short vertical edge constrained < 40 nm via c_viol_short_edge. Fails checked predicate C."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "m8_pass_ushape",
+                "rects": [
+                  {
+                    "id": "r1_pass_left",
+                    "rc": [
+                      20,
+                      100,
+                      0,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "r2_pass_base",
+                    "rc": [
+                      80,
+                      100,
+                      0,
+                      128
+                    ]
+                  },
+                  {
+                    "id": "r3_pass_right",
+                    "rc": [
+                      20,
+                      100,
+                      100,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_pass_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "U-shaped M8 witness. Differs from the accepted L-shape class by providing a symmetric three-rect block structure with a central base and two vertical legs.",
+        "Concave corners are at the inner top edges of the legs. The local short edge is the horizontal segment at y=80 between the legs.",
+        "Constraint c_pass_gap enforces this gap >= 40 nm (80 dbu). All other boundary edges (leg heights 80 dbu, base width 128 dbu) exceed 40 nm. Satisfies A AND C."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Ordinary Good witness. U-shape retains concave corners and local step. Horizontal gap at concave corner constrained >= 40 nm via c_pass_gap. Meets checked predicate C."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "m8_viol_ushape",
+                "rects": [
+                  {
+                    "id": "r1_viol_left",
+                    "rc": [
+                      20,
+                      100,
+                      0,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "r2_viol_base",
+                    "rc": [
+                      80,
+                      100,
+                      0,
+                      80
+                    ]
+                  },
+                  {
+                    "id": "r3_viol_right",
+                    "rc": [
+                      20,
+                      100,
+                      60,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_viol_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "U-shaped M8 witness. Same structural class as pass candidate but with narrowed gap.",
+        "Concave corners located at inner leg top edges. Local short edge is horizontal segment at y=80 between legs.",
+        "Constraint c_viol_gap enforces this gap < 40 nm (40 dbu). Other boundary edges remain >= 40 nm. Violates checked predicate C. Satisfies A AND NOT C."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Ordinary Bad witness. U-shape retains concave corners. Horizontal gap at concave corner constrained < 40 nm via c_viol_gap. Fails checked predicate C."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "m8_pass_stair",
+                "rects": [
+                  {
+                    "id": "r1_pass",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "r2_pass",
+                    "rc": [
+                      100,
+                      128,
+                      60,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_pass_step",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Step/staircase shape. Differs from accepted L/U classes by introducing a two-level offset geometry with a single concave corner at the junction of the rise and run. Retains non-rectangular topology per approved guidance.",
+        "Constraint c_pass_step enforces the local horizontal step run at the concave corner to be >= 40 nm. Vertical rise stabilized at 40 nm. Satisfies A AND C."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Ordinary Good witness. Staircase geometry retains concave corner. Horizontal step run constrained >= 40 nm via c_pass_step. Vertical rise stabilized at 40 nm. Meets checked predicate C."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "m8_viol_stair",
+                "rects": [
+                  {
+                    "id": "r1_viol",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      80
+                    ]
+                  },
+                  {
+                    "id": "r2_viol",
+                    "rc": [
+                      100,
+                      128,
+                      60,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_viol_step",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Step/staircase shape. Same structural class as pass candidate but with narrowed step run.",
+        "Concave corner located at the junction of rise and run. Local horizontal step run constrained < 40 nm via c_viol_step. Vertical rise stabilized at 40 nm. Violates checked predicate C. Satisfies A AND NOT C."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Ordinary Bad witness. Staircase geometry retains concave corner. Horizontal step run constrained < 40 nm via c_viol_step. Vertical rise stabilized at 40 nm. Fails checked predicate C."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

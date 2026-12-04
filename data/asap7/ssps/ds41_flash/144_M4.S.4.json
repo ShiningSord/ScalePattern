@@ -1,0 +1,1501 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 144,
+  "Rule ID": "M4.S.4",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum tip-to-tip spacing between two M4 layer polygons— that share a parallel run length—on adjacent tracks",
+    "Operator": ">=",
+    "Value": "40",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "c01_lower_M4_track0",
+                "rects": [
+                  {
+                    "id": "c01_A",
+                    "rc": [
+                      4,
+                      7,
+                      24,
+                      72
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "c01_upper_M4_track1",
+                "rects": [
+                  {
+                    "id": "c01_B",
+                    "rc": [
+                      10,
+                      13,
+                      24,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c01_y_lo_bottom_36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c01_y_lo_width_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 7
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c01_y_adjacent_pitch_48",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c01_y_hi_width_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 13
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c01_y_facing_gap_lt25",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 7
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c01_x_anchor_left_96",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 96,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c01_x_left_coincident",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c01_x_right_noncoincident",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 72
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c01_x_prl_192",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 72
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 192,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c01_pass_tip_space_right_ge40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 72
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "One-end staggered form. Both M4 rectangles lie on phase-0 horizontal tracks: k=0 y=[36,60] nm and k=1 y=[84,108] nm inside the 0..1024 nm frame.",
+        "The facing horizontal edges have 24 nm separation (<25 nm) and positive x overlap (PRL) fixed at 192 nm. Left end tips are coincident and excluded by the NOT COINCIDENT EDGE selection; the sole noncoincident right residual edge is constrained >=40 nm (feasible value 48 nm).",
+        "No source-defined marker exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Adjacent-track phase-0 M4 pair with positive PRL; the only noncoincident end residual is at least 40 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "c02_lower_M4_track0",
+                "rects": [
+                  {
+                    "id": "c02_A",
+                    "rc": [
+                      4,
+                      7,
+                      24,
+                      72
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "c02_upper_M4_track1",
+                "rects": [
+                  {
+                    "id": "c02_B",
+                    "rc": [
+                      10,
+                      13,
+                      24,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c02_y_lo_bottom_36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c02_y_lo_width_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 7
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c02_y_adjacent_pitch_48",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c02_y_hi_width_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 13
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c02_y_facing_gap_lt25",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 7
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c02_x_anchor_left_96",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 96,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c02_x_left_coincident",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c02_x_right_noncoincident",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 72
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c02_x_prl_192",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 72
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 192,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c02_fail_tip_space_right_lt40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 72
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "One-end staggered bad form. Track bands, adjacent-track pitch, 24 nm facing gap, and 192 nm PRL match the corresponding normal-good form.",
+        "Left tips are coincident and excluded. The sole noncoincident right residual is positive but <40 nm (feasible value 24 nm), so the checked spacing is false with no exemption.",
+        "No source-defined marker exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Adjacent-track phase-0 M4 pair with positive PRL has one noncoincident end residual smaller than 40 nm, while the coincident end is outside the NOT COINCIDENT EDGE check."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "c03_lower_M4_track0",
+                "rects": [
+                  {
+                    "id": "c03_A",
+                    "rc": [
+                      4,
+                      7,
+                      24,
+                      72
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "c03_upper_M4_track1",
+                "rects": [
+                  {
+                    "id": "c03_B",
+                    "rc": [
+                      10,
+                      13,
+                      16,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c03_y_lo_bottom_36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c03_y_lo_width_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 7
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c03_y_adjacent_pitch_48",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c03_y_hi_width_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 13
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c03_y_facing_gap_lt25",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 7
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c03_x_anchor_bleft_72",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 16
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 72,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c03_x_left_noncoincident",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c03_x_right_noncoincident",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 72
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c03_x_prl_192",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 72
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 192,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c03_pass_left_tip_space_ge40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c03_pass_right_tip_space_ge40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 72
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Two-end staggered nested form. The upper M4 polygon extends beyond the lower polygon on both left and right, with 192 nm of positive x-overlap (PRL).",
+        "Both end residual edges are noncoincident and constrained >=40 nm (feasible value 48 nm on each side), so both applicable end checks pass.",
+        "Track bands and 24 nm facing gap come from phase-0 adjacent M4 tracks. No source-defined marker exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Adjacent-track phase-0 M4 pair with positive PRL has both noncoincident end residuals at least 40 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "c04_lower_M4_track0",
+                "rects": [
+                  {
+                    "id": "c04_A",
+                    "rc": [
+                      4,
+                      7,
+                      24,
+                      72
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "c04_upper_M4_track1",
+                "rects": [
+                  {
+                    "id": "c04_B",
+                    "rc": [
+                      10,
+                      13,
+                      16,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c04_y_lo_bottom_36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c04_y_lo_width_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 7
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c04_y_adjacent_pitch_48",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c04_y_hi_width_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 13
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c04_y_facing_gap_lt25",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 7
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c04_x_anchor_bleft_72",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 16
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 72,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c04_x_left_noncoincident",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c04_x_right_noncoincident",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 72
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c04_x_prl_192",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 72
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 192,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c04_fail_left_tip_space_lt40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c04_stabilize_right_tip_space_ge40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 72
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Two-end staggered nested bad form. The left end residual is positive but <40 nm (feasible value 24 nm), while the right residual is stabilized at >=40 nm (feasible value 48 nm).",
+        "The pair still has adjacent phase-0 tracks, 24 nm facing horizontal-edge gap, and 192 nm positive PRL; only one applicable end leaf fails.",
+        "No source-defined marker exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Adjacent-track phase-0 M4 pair with positive PRL fails the left noncoincident end residual (<40 nm) while the right end is kept valid."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "c05_lower_M4_track0",
+                "rects": [
+                  {
+                    "id": "c05_A",
+                    "rc": [
+                      4,
+                      7,
+                      16,
+                      72
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "c05_upper_M4_track1",
+                "rects": [
+                  {
+                    "id": "c05_B",
+                    "rc": [
+                      10,
+                      13,
+                      24,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c05_y_lo_bottom_36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c05_y_lo_width_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 7
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c05_y_adjacent_pitch_48",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c05_y_hi_width_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 13
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c05_y_facing_gap_lt25",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 7
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c05_x_anchor_aleft_96",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 16
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 96,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c05_x_left_noncoincident",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c05_x_right_noncoincident",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 72
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c05_x_prl_144",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 72
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 144,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c05_pass_left_tip_space_ge40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c05_pass_right_tip_space_ge40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 72
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Two-end staggered crosswise form. The lower M4 extends farther left and the upper M4 extends farther right; overlap remains positive with 144 nm PRL.",
+        "Both noncoincident end residual edges are constrained >=40 nm (feasible value 48 nm on each side), while the adjacent-track facing gap remains 24 nm.",
+        "No source-defined marker exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Adjacent-track phase-0 M4 pair with positive PRL and crosswise end extensions has both noncoincident end residuals at least 40 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "c06_lower_M4_track0",
+                "rects": [
+                  {
+                    "id": "c06_A",
+                    "rc": [
+                      4,
+                      7,
+                      16,
+                      72
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "c06_upper_M4_track1",
+                "rects": [
+                  {
+                    "id": "c06_B",
+                    "rc": [
+                      10,
+                      13,
+                      24,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c06_y_lo_bottom_36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c06_y_lo_width_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 7
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c06_y_adjacent_pitch_48",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c06_y_hi_width_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 13
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c06_y_facing_gap_lt25",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 7
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c06_x_anchor_aleft_96",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 16
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 96,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c06_x_left_noncoincident",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c06_x_right_noncoincident",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 72
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c06_x_prl_144",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 72
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 144,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c06_fail_left_tip_space_lt40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c06_stabilize_right_tip_space_ge40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 72
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Two-end crosswise bad form. The left residual is positive but <40 nm (feasible value 24 nm), while the right residual is stabilized at >=40 nm (feasible value 48 nm).",
+        "Track phase, adjacent-track gap, and positive PRL remain valid; only one end of the universal end-spacing check is failed.",
+        "No source-defined marker exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Adjacent-track phase-0 M4 pair with positive PRL fails the left crosswise end residual (<40 nm) while the right end remains valid."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

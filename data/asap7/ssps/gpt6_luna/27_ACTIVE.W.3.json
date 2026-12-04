@@ -1,0 +1,388 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 27,
+  "Rule ID": "ACTIVE.W.3",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum horizontal width of ACTIVE",
+    "Operator": ">=",
+    "Value": "16",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_rect",
+                "rects": [
+                  {
+                    "id": "active_body",
+                    "rc": [
+                      1,
+                      4,
+                      1,
+                      4
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "vertical_width_legal_member",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "horizontal_width_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "horizontal_width_violation",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Basic applicability: the drawn ACTIVE rectangle is the target; no SRAMDRC marker is drawn, satisfying the stated default scope.",
+        "C is the horizontal span of ACTIVE >= 16 nm. The vertical span is held at 27 nm, a legal member of the layer's stated vertical-width increment, in both polarities.",
+        "The width measurements bind to the rectangle's actual left/right and bottom/top boundaries. A feasible assignment can use horizontal width 16 nm for pass, 15.5 nm for violation, and vertical width 27 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The ACTIVE rectangle's horizontal width meets the 16 nm minimum."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The ACTIVE rectangle's horizontal width is below 16 nm while its vertical width remains supported."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_t_union",
+                "rects": [
+                  {
+                    "id": "active_stem",
+                    "rc": [
+                      20,
+                      90,
+                      50,
+                      78
+                    ]
+                  },
+                  {
+                    "id": "active_crossbar",
+                    "rc": [
+                      20,
+                      48,
+                      30,
+                      98
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "active_vertical_span_legal_multiple",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "stem_horizontal_width_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 78
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "stem_horizontal_width_violation",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 78
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Basic applicability: the drawn ACTIVE T-shaped union is the target; no SRAMDRC marker is drawn, satisfying the stated default scope.",
+        "C is horizontal width >= 16 nm. The checked section is the stem's vertical edges; the wider crossbar does not change that local section. The T-shaped union is structurally distinct from the accepted single rectangle.",
+        "The stem spans y=20..90 and the crossbar spans y=20..48, so they overlap to form one connected union. A feasible assignment gives the stem width 16 nm for pass or 15.5 nm for violation, with the same 54 nm vertical span in both cases. Measurements bind to the stem boundaries."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The T-shaped ACTIVE union's stem horizontal width meets the 16 nm minimum."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The T-shaped ACTIVE union's stem horizontal width is below 16 nm while its vertical span remains supported."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_ring",
+                "rects": [
+                  {
+                    "id": "ring_top",
+                    "rc": [
+                      30,
+                      34,
+                      20,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "ring_bottom",
+                    "rc": [
+                      86,
+                      90,
+                      20,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "ring_left",
+                    "rc": [
+                      34,
+                      86,
+                      20,
+                      24
+                    ]
+                  },
+                  {
+                    "id": "ring_right",
+                    "rc": [
+                      34,
+                      86,
+                      96,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "ring_bar_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 34
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "ring_bottom_bar_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 86
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "opposite_rail_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 96
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "left_rail_horizontal_width_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "left_rail_horizontal_width_violation",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Basic applicability: ACTIVE is the checked layer and no SRAMDRC marker is drawn, satisfying the stated default scope.",
+        "C is minimum horizontal width >= 16 nm. The left and right rails are the narrow horizontal cross-sections; the top and bottom bars are wider. The right rail is stabilized at 16 nm in both polarities, and the top and bottom bars each have 27 nm vertical thickness, a legal vertical-width member.",
+        "This is a connected ACTIVE ring with a real enclosed void, structurally distinct from the accepted single rectangle and T-shaped union. The ring is formed by four edge-joined rectangles. A feasible assignment gives the left rail width 16 nm for pass or 15.5 nm for violation, the right rail 16 nm, and each bar thickness 27 nm. Measurements bind to the rail and bar boundaries."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The ACTIVE ring’s left and right horizontal rail widths meet 16 nm, and its vertical bar thicknesses are supported."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The ACTIVE ring’s left rail horizontal width is below 16 nm while the opposite rail and both vertical bar thicknesses remain supported."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

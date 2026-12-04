@@ -1,0 +1,529 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 125,
+  "Rule ID": "V1.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum width of a V1 instance along the length of M2",
+    "Operator": ">=",
+    "Value": "18",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "m2",
+                "rects": [
+                  {
+                    "id": "m2_rect",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "v1",
+                "rects": [
+                  {
+                    "id": "v1_rect",
+                    "rc": [
+                      10,
+                      20,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m2_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 100,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "shared_transverse_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "v1_length_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "v1_length_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The rectangular M2 segment has horizontal length and shares both transverse boundaries with V1. V1 is contained longitudinally with positive end margins. No SRAMDRC marker is drawn.",
+        "For example, x coordinates 10, 30, 50, 110 nm at indices 10, 20, 30, 40 give a passing V1; replacing 50 with 46 nm gives a failing V1. The shared y boundaries can be 10 and 30 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The V1 extent along the local M2 length is at least 18 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The V1 extent along the local M2 length is less than 18 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "m2",
+                "rects": [
+                  {
+                    "id": "horizontal_arm",
+                    "rc": [
+                      20,
+                      30,
+                      10,
+                      60
+                    ]
+                  },
+                  {
+                    "id": "vertical_arm",
+                    "rc": [
+                      20,
+                      60,
+                      50,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "v1",
+                "rects": [
+                  {
+                    "id": "via",
+                    "rc": [
+                      20,
+                      30,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "straight_arm_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "horizontal_arm_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "vertical_arm_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "vertical_arm_extension",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "via_length_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "via_length_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "M2 forms a connected L-shaped bend, unlike the previously accepted rectangular M2. V1 lies wholly on the straight horizontal arm, away from the bend, and shares its transverse boundaries.",
+        "For example, x coordinates at indices 10, 20, 30, 50 and 60 can be 10, 30, 50, 90 and 110 nm for a pass; changing index 30 to 46 nm gives a violation. The y coordinates at indices 20, 30 and 60 can be 10, 30 and 90 nm. No SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The V1 extent along the local horizontal M2 arm is at least 18 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The V1 extent along the local horizontal M2 arm is less than 18 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "m2",
+                "rects": [
+                  {
+                    "id": "horizontal_arm",
+                    "rc": [
+                      20,
+                      30,
+                      10,
+                      70
+                    ]
+                  },
+                  {
+                    "id": "stem",
+                    "rc": [
+                      20,
+                      60,
+                      40,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "v1",
+                "rects": [
+                  {
+                    "id": "via",
+                    "rc": [
+                      20,
+                      30,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_arm_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "stem_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_arm_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "horizontal_arm_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "stem_extension",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "via_length_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "via_length_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "M2 forms a T-shaped junction. V1 lies on the straight horizontal arm away from the junction and shares both transverse boundaries with that arm. No SRAMDRC marker is drawn.",
+        "For a passing instance, x coordinates at indices 10, 20, 30, 40, 50 and 70 can be 10, 30, 50, 70, 90 and 130 nm. Changing index 30 to 46 nm produces a violating instance. Y coordinates at indices 20, 30 and 60 can be 10, 30 and 90 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "V1 extends at least 18 nm along the local horizontal M2 arm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "V1 extends less than 18 nm along the local horizontal M2 arm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

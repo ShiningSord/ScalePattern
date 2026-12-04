@@ -1,0 +1,152 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 148,
+  "Rule ID": "M4.AUX.3",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "M4 may not bend.",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "straight_m4",
+                "rects": [
+                  {
+                    "id": "straight_run",
+                    "rc": [
+                      60,
+                      68,
+                      20,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "A: a positive M4 routing feature; no SRAMDRC marker is drawn, so the default scope is satisfied.",
+        "C: this single rectangular run is straight and has no bend."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Straight M4 run satisfies the no-bend restriction."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "bent_m4",
+                "rects": [
+                  {
+                    "id": "horizontal_leg",
+                    "rc": [
+                      40,
+                      48,
+                      20,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "vertical_leg",
+                    "rc": [
+                      40,
+                      90,
+                      20,
+                      28
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "A: a positive M4 routing feature; no SRAMDRC marker is drawn, so the default scope is satisfied.",
+        "C: the overlapping orthogonal legs form one connected L-shaped M4 feature with a bend."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The connected M4 feature changes direction at the overlap, so it bends."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "tee_m4",
+                "rects": [
+                  {
+                    "id": "crossbar",
+                    "rc": [
+                      60,
+                      68,
+                      20,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "stem",
+                    "rc": [
+                      64,
+                      92,
+                      56,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "A: a positive M4 routing feature; no SRAMDRC marker is drawn, so the default scope is satisfied.",
+        "C: the overlapping rectangles form a connected T junction with three arms. This adds a branching junction, unlike the accepted straight run and two-arm L bend; the direction changes at the junction, so the feature bends.",
+        "No source-defined exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The connected M4 T junction has a branching point where the feature changes direction, so it bends."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

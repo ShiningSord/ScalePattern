@@ -1,0 +1,691 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 13,
+  "Rule ID": "GATE.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Exact horizontal GATE width",
+    "Operator": "==",
+    "Value": "20",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_pass",
+                "rects": [
+                  {
+                    "id": "r_pass",
+                    "rc": [
+                      0,
+                      40,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_pass_w",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Horizontal width exactly 20 nm passes."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Horizontal width equals exactly 20 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_viol",
+                "rects": [
+                  {
+                    "id": "r_viol",
+                    "rc": [
+                      0,
+                      40,
+                      0,
+                      36
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_viol_w",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 36
+          },
+          "op_literal": "!=",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Horizontal width is 18 nm, violates exact 20 nm requirement."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Horizontal width is 18 nm, not equal to 20 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_pass",
+                "rects": [
+                  {
+                    "id": "r_pass",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c_pass_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c_pass_w",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Structural difference: Explicitly binds vertical span via line_distance support constraint to satisfy basic applicability A, whereas prior plan omitted support constraints and implicitly assumed validity. Topology remains a single Manhattan GATE rectangle but is now fully constrained per layer metadata."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Horizontal width exactly 20 nm, vertical span satisfies >= 40 nm support."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_viol",
+                "rects": [
+                  {
+                    "id": "r_viol",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      56
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c_viol_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_viol_w",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 56
+          },
+          "op_literal": "!=",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Structural difference: Explicitly binds vertical span via line_distance support constraint to satisfy basic applicability A, whereas prior plan omitted support constraints and implicitly assumed validity. Topology remains a single Manhattan GATE rectangle but is now fully constrained per layer metadata."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Horizontal width is 18 nm, violates exact 20 nm requirement."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_inst_1",
+                "rects": [
+                  {
+                    "id": "r_pass_1",
+                    "rc": [
+                      0,
+                      80,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gate_inst_2",
+                "rects": [
+                  {
+                    "id": "r_pass_2",
+                    "rc": [
+                      0,
+                      80,
+                      60,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c_support_h",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c_pass_w1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_pass_w2",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Structural difference: Two distinct GATE rectangles modeling adjacent gate instances, differing from the accepted single-rectangle topology. Each satisfies the exact 20 nm horizontal width and >=40 nm vertical support, demonstrating multi-device applicability."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both GATE instances have horizontal width exactly 20 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_inst_1",
+                "rects": [
+                  {
+                    "id": "r_viol_1",
+                    "rc": [
+                      0,
+                      80,
+                      0,
+                      36
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gate_inst_2",
+                "rects": [
+                  {
+                    "id": "r_viol_2",
+                    "rc": [
+                      0,
+                      80,
+                      56,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c_support_h",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_viol_w1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 36
+          },
+          "op_literal": "!=",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Structural difference: Two distinct GATE rectangles modeling adjacent gate instances. The first instance has horizontal width 18 nm (36 dbu), violating the exact 20 nm requirement, while the second remains valid for structural contrast."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "First GATE instance width is 18 nm, not equal to required 20 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_inst_1",
+                "rects": [
+                  {
+                    "id": "r_pass_1",
+                    "rc": [
+                      41,
+                      81,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gate_inst_2",
+                "rects": [
+                  {
+                    "id": "r_pass_2",
+                    "rc": [
+                      0,
+                      40,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c_sup_v1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 41
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 81
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_sup_v2",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c_pass_w",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Structural difference: Two vertically stacked, physically separated GATE rectangles on the same layer, contrasting with the previously accepted side-by-side (horizontal adjacency) and single-rectangle topologies. Each instance independently satisfies the exact horizontal width and vertical support requirements."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both vertically stacked GATE instances have horizontal width exactly 20 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_inst_1",
+                "rects": [
+                  {
+                    "id": "r_pass_1",
+                    "rc": [
+                      41,
+                      81,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gate_inst_2",
+                "rects": [
+                  {
+                    "id": "r_viol_2",
+                    "rc": [
+                      0,
+                      40,
+                      20,
+                      36
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c_sup_v1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 41
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 81
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_sup_v2",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_viol_w",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 36
+          },
+          "op_literal": "!=",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Structural difference: Same vertical stacking topology as above, but the lower instance has a horizontal width of 16 nm (36-20 dbu), violating the exact 20 nm requirement. The upper instance remains valid to preserve the structural context."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Lower GATE instance width is 16 nm, not equal to required 20 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

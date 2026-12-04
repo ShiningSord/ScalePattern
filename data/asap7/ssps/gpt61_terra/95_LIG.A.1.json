@@ -1,0 +1,484 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 95,
+  "Rule ID": "LIG.A.1",
+  "_rule_type": "A",
+  "source_rule": {
+    "Description": "Minimum LIG area",
+    "Operator": ">=",
+    "Value": "324",
+    "Units": "nm^2",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig",
+                "rects": [
+                  {
+                    "id": "rectangle",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "width_x",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "width_y",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "area_good",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              10
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 324,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "area_bad",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              10
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 324,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "A single LIG rectangle is in the default scope because no SRAMDRC marker is drawn. A 18 nm square passes and a 16 nm square violates the area rule."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The LIG material area is at least 324 nm^2."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The LIG material area is below 324 nm^2."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_l",
+                "rects": [
+                  {
+                    "id": "horizontal",
+                    "rc": [
+                      10,
+                      11,
+                      10,
+                      12
+                    ]
+                  },
+                  {
+                    "id": "vertical",
+                    "rc": [
+                      10,
+                      12,
+                      10,
+                      11
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "horizontal_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 11
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "vertical_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 11
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "area_good",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              11,
+              11
+            ],
+            [
+              12,
+              11
+            ],
+            [
+              12,
+              10
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 324,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "area_bad",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              11,
+              11
+            ],
+            [
+              12,
+              11
+            ],
+            [
+              12,
+              10
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 324,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "The overlapping rectangles form one L-shaped LIG component without a hole; no SRAMDRC marker is drawn. With both arm widths 16 nm, extensions of 3 nm yield 352 nm^2 and extensions of 1 nm yield 288 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The connected LIG material area is at least 324 nm^2."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The connected LIG material area is below 324 nm^2."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_t",
+                "rects": [
+                  {
+                    "id": "bar",
+                    "rc": [
+                      11,
+                      12,
+                      10,
+                      13
+                    ]
+                  },
+                  {
+                    "id": "stem",
+                    "rc": [
+                      10,
+                      11,
+                      11,
+                      12
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bar_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 11
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 12
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "stem_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 11
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 12
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "area_good",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              11
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              11,
+              13
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              12,
+              10
+            ],
+            [
+              11,
+              10
+            ],
+            [
+              11,
+              11
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 324,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "area_bad",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              11
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              11,
+              12
+            ],
+            [
+              11,
+              13
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              12,
+              10
+            ],
+            [
+              11,
+              10
+            ],
+            [
+              11,
+              11
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 324,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "The rectangles form one T-shaped LIG region in the default scope; no SRAMDRC marker is drawn. With bar and stem widths of 16 nm, two 2 nm bar extensions and a 2 nm stem extension yield 352 nm^2; three 0.5 nm extensions yield 280 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The connected LIG material area is at least 324 nm^2."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The connected LIG material area is below 324 nm^2."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

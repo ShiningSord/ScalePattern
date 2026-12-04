@@ -1,0 +1,483 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 137,
+  "Rule ID": "M4.W.2",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Maximum vertical width of M4",
+    "Operator": "<=",
+    "Value": "480",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "m4_single_good",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      24,
+                      84,
+                      12,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c1_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 84
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 480,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Single rectangular M4 component; the checked vertical span is bound to its y0/y1 edges.",
+        "No source exemption applies; no SRAMDRC geometry is drawn, so the finite witness does not introduce the default interaction scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "M4 vertical width is bounded at or below 480 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "m4_single_bad",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      24,
+                      87,
+                      12,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c2_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 87
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 480,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Single rectangular M4 component whose vertical span exceeds the maximum width threshold.",
+        "No source exemption applies; this is an ordinary violation candidate."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "M4 vertical width is greater than 480 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "m4_multi_good_low",
+                "rects": [
+                  {
+                    "id": "r_low",
+                    "rc": [
+                      12,
+                      42,
+                      12,
+                      60
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m4_multi_good_high",
+                "rects": [
+                  {
+                    "id": "r_high",
+                    "rc": [
+                      60,
+                      117,
+                      84,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c3_low_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 42
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 480,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c3_high_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 117
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 480,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Two disjoint rectangular M4 components with distinct vertical spans; both spans are bound below the maximum.",
+        "Demonstrates layer-wide coverage where every instantiated M4 component satisfies the checked maximum width."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Every M4 component has vertical width at or below 480 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "m4_multi_violating",
+                "rects": [
+                  {
+                    "id": "r_viol",
+                    "rc": [
+                      12,
+                      75,
+                      12,
+                      60
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m4_multi_compliant",
+                "rects": [
+                  {
+                    "id": "r_ctrl",
+                    "rc": [
+                      84,
+                      114,
+                      84,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c4_control_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 84
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 114
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 480,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c4_violating_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 75
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 480,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "One M4 component exceeds the maximum vertical width while a second disjoint component remains at or below the limit, isolating a single failing shape.",
+        "No source exemption applies; this is an ordinary violation candidate."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "At least one M4 component has vertical width greater than 480 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "m4_L_good_union",
+                "rects": [
+                  {
+                    "id": "horizontal_arm",
+                    "rc": [
+                      24,
+                      33,
+                      12,
+                      99
+                    ]
+                  },
+                  {
+                    "id": "vertical_leg",
+                    "rc": [
+                      24,
+                      81,
+                      90,
+                      99
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_l_good_horizontal_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 33
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 480,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_l_good_leg_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 81
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 480,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: one connected L-shaped M4 union formed by two overlapping rectangles, a long horizontal arm and a vertical leg at its right end; it is not an isolated single rectangle or a set of disjoint rectangles.",
+        "Distinct local vertical cross-sections are 72 nm through the horizontal-only arm and 456 nm through the overlapping leg; both are at or below the 480 nm maximum.",
+        "No source exemption applies; no SRAMDRC geometry is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The L-shaped M4 union has all local vertical widths at or below 480 nm, with the maximum being 456 nm through the shared vertical-leg column."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "m4_L_bad_union",
+                "rects": [
+                  {
+                    "id": "horizontal_arm",
+                    "rc": [
+                      24,
+                      33,
+                      12,
+                      99
+                    ]
+                  },
+                  {
+                    "id": "vertical_leg",
+                    "rc": [
+                      24,
+                      87,
+                      90,
+                      99
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c_l_bad_horizontal_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 33
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 480,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_l_bad_leg_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 87
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 480,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class reused in violation polarity: a single connected L-shaped M4 union where the failing measurement is a local cross-section through the overlapping vertical leg, while the horizontal-only arm remains compliant.",
+        "The horizontal arm is 72 nm thick and the vertical-leg column is 504 nm wide vertically; only the latter exceeds the 480 nm maximum.",
+        "No source exemption applies; SRAMDRC is not drawn."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The L-shaped M4 union contains a local vertical width of 504 nm through its vertical-leg column, greater than 480 nm; the other arm remains at 72 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

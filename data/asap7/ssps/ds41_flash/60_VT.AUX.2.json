@@ -1,0 +1,586 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 60,
+  "Rule ID": "VT.AUX.2",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "VT layers (LVT, SLVT, and SRAMVT) may not overlap",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LVT": {
+            "components": [
+              {
+                "id": "lvt_c1",
+                "rects": [
+                  {
+                    "id": "lvt_r1",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SLVT": {
+            "components": [
+              {
+                "id": "slvt_c1",
+                "rects": [
+                  {
+                    "id": "slvt_r1",
+                    "rc": [
+                      10,
+                      20,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMVT": {
+            "components": [
+              {
+                "id": "sramvt_c1",
+                "rects": [
+                  {
+                    "id": "sramvt_r1",
+                    "rc": [
+                      30,
+                      40,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "ordinary Good: LVT, SLVT, and SRAMVT are all present and pairwise disjoint with positive gaps; no VT-layer overlap."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "All three VT layers are present but pairwise separated by positive gaps, so none of them overlap."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LVT": {
+            "components": [
+              {
+                "id": "lvt_c2",
+                "rects": [
+                  {
+                    "id": "lvt_r2",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SLVT": {
+            "components": [
+              {
+                "id": "slvt_c2",
+                "rects": [
+                  {
+                    "id": "slvt_r2",
+                    "rc": [
+                      10,
+                      20,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMVT": {
+            "components": [
+              {
+                "id": "sramvt_c2",
+                "rects": [
+                  {
+                    "id": "sramvt_r2",
+                    "rc": [
+                      40,
+                      50,
+                      40,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "lvt_slvt_edge_x",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "ordinary Good: LVT and SLVT share a positive-length vertical boundary at x=20 (edge touch) with zero area intersection; SRAMVT is separated."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "LVT and SLVT only touch along an edge (zero area overlap) and SRAMVT is separated; no positive-area overlap occurs."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LVT": {
+            "components": [
+              {
+                "id": "lvt_c3",
+                "rects": [
+                  {
+                    "id": "lvt_r3",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SLVT": {
+            "components": [
+              {
+                "id": "slvt_c3",
+                "rects": [
+                  {
+                    "id": "slvt_r3",
+                    "rc": [
+                      20,
+                      30,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMVT": {
+            "components": [
+              {
+                "id": "sramvt_c3",
+                "rects": [
+                  {
+                    "id": "sramvt_r3",
+                    "rc": [
+                      50,
+                      60,
+                      50,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "lvt_slvt_corner_x",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lvt_slvt_corner_y",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "ordinary Good: LVT and SLVT meet only at one corner (20,20) with zero area intersection; SRAMVT is separated."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "LVT and SLVT share only a single corner (zero area) and SRAMVT is separated; no positive-area overlap occurs."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LVT": {
+            "components": [
+              {
+                "id": "lvt_c4",
+                "rects": [
+                  {
+                    "id": "lvt_r4",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SLVT": {
+            "components": [
+              {
+                "id": "slvt_c4",
+                "rects": [
+                  {
+                    "id": "slvt_r4",
+                    "rc": [
+                      15,
+                      25,
+                      15,
+                      25
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMVT": {
+            "components": [
+              {
+                "id": "sramvt_c4",
+                "rects": [
+                  {
+                    "id": "sramvt_r4",
+                    "rc": [
+                      40,
+                      50,
+                      40,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "ordinary Bad: LVT and SLVT partially overlap with positive area over y=15..20, x=15..20; SRAMVT is separated."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "LVT and SLVT have a positive-area overlap; the non-overlap predicate C is false."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LVT": {
+            "components": [
+              {
+                "id": "lvt_c5",
+                "rects": [
+                  {
+                    "id": "lvt_r5",
+                    "rc": [
+                      10,
+                      40,
+                      10,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SLVT": {
+            "components": [
+              {
+                "id": "slvt_c5",
+                "rects": [
+                  {
+                    "id": "slvt_r5",
+                    "rc": [
+                      60,
+                      70,
+                      60,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMVT": {
+            "components": [
+              {
+                "id": "sramvt_c5",
+                "rects": [
+                  {
+                    "id": "sramvt_r5",
+                    "rc": [
+                      20,
+                      30,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "ordinary Bad: SRAMVT is fully contained inside LVT, producing a positive-area overlap; SLVT is separated."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "SRAMVT is entirely inside LVT, so LVT and SRAMVT overlap with positive area; C is false."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LVT": {
+            "components": [
+              {
+                "id": "lvt_c6",
+                "rects": [
+                  {
+                    "id": "lvt_r6",
+                    "rc": [
+                      60,
+                      70,
+                      60,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SLVT": {
+            "components": [
+              {
+                "id": "slvt_c6",
+                "rects": [
+                  {
+                    "id": "slvt_r6",
+                    "rc": [
+                      20,
+                      30,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMVT": {
+            "components": [
+              {
+                "id": "sramvt_c6",
+                "rects": [
+                  {
+                    "id": "sramvt_r6",
+                    "rc": [
+                      20,
+                      30,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "ordinary Bad: SLVT and SRAMVT are exactly coincident rectangles, yielding full positive-area overlap; LVT is separated."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "SLVT and SRAMVT occupy identical area, so they overlap with positive area; C is false."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LVT": {
+            "components": [
+              {
+                "id": "lvt_c7",
+                "rects": [
+                  {
+                    "id": "lvt_r7",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SLVT": {
+            "components": [
+              {
+                "id": "slvt_c7",
+                "rects": [
+                  {
+                    "id": "slvt_r7",
+                    "rc": [
+                      15,
+                      25,
+                      15,
+                      25
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMVT": {
+            "components": [
+              {
+                "id": "sramvt_c7",
+                "rects": [
+                  {
+                    "id": "sramvt_r7",
+                    "rc": [
+                      18,
+                      28,
+                      18,
+                      28
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "ordinary Bad: all three VT layers share a common positive-area region (y=18..20, x=18..20), so multiple VT overlaps exist."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "All three VT layers overlap in a common positive-area region; the non-overlap predicate is false."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

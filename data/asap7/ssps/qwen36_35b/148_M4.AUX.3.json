@@ -1,0 +1,272 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 148,
+  "Rule ID": "M4.AUX.3",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "M4 may not bend.",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "c_pass",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      3,
+                      9,
+                      3,
+                      15
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s_len",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 15
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_wid",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 9
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "M4 simple horizontal rectangle. No bend or jog present."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Simple rect satisfies no-bend restriction.",
+          "pair_id": "m4_aux_3"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "c_bad",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      3,
+                      9,
+                      3,
+                      15
+                    ]
+                  },
+                  {
+                    "id": "r3",
+                    "rc": [
+                      6,
+                      15,
+                      3,
+                      9
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s_len",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 15
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_wid",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 9
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "M4 L-shape polygon introduces a vertical segment, constituting a bend."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "L-shape contains a bend/jog, violating M4.AUX.3.",
+          "pair_id": "m4_aux_3"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "c_pass",
+                "rects": [
+                  {
+                    "id": "r_pass",
+                    "rc": [
+                      10,
+                      16,
+                      3,
+                      27
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Straight horizontal rectangle. No directional changes or jogs present, satisfying the no-bend restriction."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Straight horizontal rect contains no directional changes, satisfying the no-bend restriction.",
+          "pair_id": "m4_aux_3"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "c_u_shape",
+                "rects": [
+                  {
+                    "id": "r_u1",
+                    "rc": [
+                      10,
+                      22,
+                      3,
+                      9
+                    ]
+                  },
+                  {
+                    "id": "r_u2",
+                    "rc": [
+                      10,
+                      22,
+                      15,
+                      21
+                    ]
+                  },
+                  {
+                    "id": "r_u3",
+                    "rc": [
+                      16,
+                      22,
+                      9,
+                      15
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "U-shaped polygon composed of three rectangles. This introduces two 180-degree directional changes (jogs) along the perimeter, structurally distinct from the previously accepted simple rect and L-shape, and constituting a clear bend violation."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "U-shaped topology features two 180-degree jogs along its perimeter, constituting a bend violation.",
+          "pair_id": "m4_aux_3"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

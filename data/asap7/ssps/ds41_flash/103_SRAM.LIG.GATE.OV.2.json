@@ -1,0 +1,748 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 103,
+  "Rule ID": "SRAM.LIG.GATE.OV.2",
+  "_rule_type": "O",
+  "source_rule": {
+    "Description": "Minimum overlap of LIG (interacting with the layer SRAMDRC)  and GATE (not cut using GCUT)",
+    "Operator": ">=",
+    "Value": "15",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "c1_gate_comp",
+                "rects": [
+                  {
+                    "id": "c1_gate_r1",
+                    "rc": [
+                      30,
+                      90,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "c1_lig_comp",
+                "rects": [
+                  {
+                    "id": "c1_lig_r1",
+                    "rc": [
+                      70,
+                      105,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "c1_marker_comp",
+                "rects": [
+                  {
+                    "id": "c1_marker_r1",
+                    "rc": [
+                      20,
+                      115,
+                      30,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c1_support_gate_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c1_support_gate_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c1_support_y_overlap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 15,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c1_support_marker_left",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c1_support_marker_right",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c1_support_marker_bottom",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c1_support_marker_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 105
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 115
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c1_pass_x_overlap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 15,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "c1_violation_x_overlap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 15,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Form c1: LIG crosses one longitudinal end of the GATE and partially overlaps the GATE side; the violation isolates the x-overlap failure while y-overlap remains valid.",
+        "SRAMDRC contains the LIG with positive margin, establishing SRAMDRC interaction.",
+        "No GCUT overlaps the GATE, so the GATE is uncut."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "x overlap is at least 15 nm and y overlap is stabilized at least 15 nm; LIG interacts with SRAMDRC and GATE is uncut."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "x overlap is below 15 nm while y overlap remains at least 15 nm; LIG still interacts with SRAMDRC and GATE is uncut."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "c2_gate_comp",
+                "rects": [
+                  {
+                    "id": "c2_gate_r1",
+                    "rc": [
+                      30,
+                      90,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "c2_lig_comp",
+                "rects": [
+                  {
+                    "id": "c2_lig_r1",
+                    "rc": [
+                      50,
+                      70,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "c2_marker_comp",
+                "rects": [
+                  {
+                    "id": "c2_marker_r1",
+                    "rc": [
+                      20,
+                      100,
+                      30,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c2_support_gate_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c2_support_gate_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c2_support_y_overlap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 15,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c2_support_marker_left",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c2_support_marker_right",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c2_support_marker_bottom",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c2_support_marker_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c2_pass_x_overlap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 15,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "c2_violation_x_overlap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 15,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Form c2: LIG is fully contained within the GATE along y and overlaps a GATE side in x; the violation isolates the x-overlap failure.",
+        "SRAMDRC contains the LIG with positive margin, establishing SRAMDRC interaction.",
+        "No GCUT overlaps the GATE, so the GATE is uncut."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "x overlap is at least 15 nm and the contained LIG height keeps y overlap at least 15 nm; LIG interacts with SRAMDRC and GATE is uncut."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "x overlap is below 15 nm while y overlap remains at least 15 nm; LIG still interacts with SRAMDRC and GATE is uncut."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "c3_gate_comp",
+                "rects": [
+                  {
+                    "id": "c3_gate_r1",
+                    "rc": [
+                      30,
+                      90,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "c3_lig_comp",
+                "rects": [
+                  {
+                    "id": "c3_lig_r1",
+                    "rc": [
+                      20,
+                      100,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "c3_marker_comp",
+                "rects": [
+                  {
+                    "id": "c3_marker_r1",
+                    "rc": [
+                      10,
+                      110,
+                      30,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c3_support_gate_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c3_support_gate_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c3_support_y_overlap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 15,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c3_support_marker_left",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c3_support_marker_right",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c3_support_marker_bottom",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c3_support_marker_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 100
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c3_pass_x_overlap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 15,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "c3_violation_x_overlap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 15,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Form c3: LIG spans both longitudinal ends of the GATE and overlaps a GATE side in x; the violation isolates the x-overlap failure.",
+        "SRAMDRC contains the LIG with positive margin, establishing SRAMDRC interaction.",
+        "No GCUT overlaps the GATE, so the GATE is uncut."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "x overlap is at least 15 nm and the full GATE length provides y overlap at least 15 nm; LIG interacts with SRAMDRC and GATE is uncut."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "x overlap is below 15 nm while y overlap remains at least 15 nm; LIG still interacts with SRAMDRC and GATE is uncut."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

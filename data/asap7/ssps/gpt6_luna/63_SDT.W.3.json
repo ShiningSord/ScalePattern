@@ -1,0 +1,1052 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 63,
+  "Rule ID": "SDT.W.3",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "SDT (not interacting with SRAMDRC) layer vertical width increment is an integer multiple of",
+    "Operator": "==",
+    "Value": "27",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_good",
+                "rects": [
+                  {
+                    "id": "sdt_rect",
+                    "rc": [
+                      10,
+                      12,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_good",
+                "rects": [
+                  {
+                    "id": "sramdrc_rect",
+                    "rc": [
+                      10,
+                      12,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sdt_vertical_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 12
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sdt_horizontal_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "marker_separated_from_sdt",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "vertical_width_is_27nm",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 12
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: the SDT rectangle has a 27 nm vertical width, an integer multiple of the 27 nm increment. Its horizontal width meets the 24 nm minimum.",
+        "The SRAMDRC marker is physically drawn and separated from SDT by a positive x gap, establishing the required not-interacting applicability."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "SDT vertical width is 27 nm, a legal increment, with minimum widths satisfied."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_bad",
+                "rects": [
+                  {
+                    "id": "sdt_rect",
+                    "rc": [
+                      10,
+                      12,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_bad",
+                "rects": [
+                  {
+                    "id": "sramdrc_rect",
+                    "rc": [
+                      10,
+                      12,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sdt_vertical_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 12
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sdt_horizontal_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "marker_separated_from_sdt",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vertical_width_is_nonmultiple_28nm",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 12
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 28,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad: the SDT rectangle has a 28 nm vertical width, which is not an integer multiple of 27 nm, while satisfying the 27 nm minimum.",
+        "The SRAMDRC marker is physically drawn and separated from SDT by a positive x gap, establishing the required not-interacting applicability."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "SDT vertical width is 28 nm, not an integer multiple of the 27 nm increment, while minimum widths are satisfied."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_t_good",
+                "rects": [
+                  {
+                    "id": "sdt_bar",
+                    "rc": [
+                      10,
+                      12,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "sdt_stem",
+                    "rc": [
+                      12,
+                      14,
+                      14,
+                      16
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_good",
+                "rects": [
+                  {
+                    "id": "sramdrc_rect",
+                    "rc": [
+                      10,
+                      12,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bar_vertical_width_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 12
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "stem_vertical_width_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bar_horizontal_width_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "stem_horizontal_width_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 14
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 16
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "marker_separated_from_sdt",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "t_bar_vertical_increment",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 12
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "t_stem_vertical_increment",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural form: a connected T-shaped SDT union made from a horizontal bar and a touching stem, unlike the accepted single rectangle. Both vertical sections are 27 nm; both horizontal spans meet the 24 nm minimum.",
+        "The SRAMDRC marker is physically drawn with a positive gap from SDT, establishing not-interacting applicability."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Each vertical section of the T-shaped SDT is 27 nm, a legal increment, and the horizontal spans satisfy the minimum."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_t_bad",
+                "rects": [
+                  {
+                    "id": "sdt_bar",
+                    "rc": [
+                      10,
+                      12,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "sdt_stem",
+                    "rc": [
+                      12,
+                      14,
+                      14,
+                      16
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_bad",
+                "rects": [
+                  {
+                    "id": "sramdrc_rect",
+                    "rc": [
+                      10,
+                      12,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bar_vertical_width_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 12
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "stem_vertical_width_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bar_horizontal_width_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "stem_horizontal_width_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 14
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 16
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "marker_separated_from_sdt",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "t_bar_nonmultiple_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 12
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 28,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "t_stem_vertical_increment",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural form: a connected T-shaped SDT union made from a horizontal bar and a touching stem, unlike the accepted single rectangle. The bar is 28 nm vertically (a nonmultiple) while the stem remains at 27 nm; horizontal spans meet the 24 nm minimum.",
+        "The SRAMDRC marker is physically drawn with a positive gap from SDT, establishing not-interacting applicability."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The T-shaped SDT bar has a 28 nm vertical width, not an integer multiple of 27 nm; the stem remains 27 nm and minimum widths are supported."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_l_good",
+                "rects": [
+                  {
+                    "id": "sdt_bar",
+                    "rc": [
+                      10,
+                      12,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "sdt_leg",
+                    "rc": [
+                      12,
+                      14,
+                      18,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_good",
+                "rects": [
+                  {
+                    "id": "sramdrc_rect",
+                    "rc": [
+                      10,
+                      12,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bar_vertical_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 12
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "leg_vertical_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bar_horizontal_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "leg_horizontal_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 18
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "marker_separated_from_sdt",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "bar_vertical_increment",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 12
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "leg_vertical_increment",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural form: an asymmetric connected L-shaped SDT union with a bar and an end-attached leg; its one-ended junction differs from both the single rectangle and centered T-shaped union in accepted history.",
+        "The SRAMDRC marker is physically drawn with a positive x gap from SDT, establishing not-interacting applicability."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The L-shaped SDT bar and leg each have a 27 nm vertical span, an integer multiple of the increment; both horizontal spans meet the 24 nm minimum."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_l_bad",
+                "rects": [
+                  {
+                    "id": "sdt_bar",
+                    "rc": [
+                      10,
+                      12,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "sdt_leg",
+                    "rc": [
+                      12,
+                      14,
+                      18,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_bad",
+                "rects": [
+                  {
+                    "id": "sramdrc_rect",
+                    "rc": [
+                      10,
+                      12,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bar_vertical_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 12
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "leg_vertical_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bar_horizontal_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "leg_horizontal_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 18
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "marker_separated_from_sdt",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bar_nonmultiple_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 12
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 28,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "leg_vertical_increment",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural form: an asymmetric connected L-shaped SDT union with a bar and an end-attached leg; its one-ended junction differs from both the single rectangle and centered T-shaped union in accepted history.",
+        "The bar has a 28 nm vertical span, not a multiple of 27 nm, while the leg remains at 27 nm and minimum widths are supported.",
+        "The SRAMDRC marker is physically drawn with a positive x gap from SDT, establishing not-interacting applicability."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The L-shaped SDT bar has a 28 nm vertical span, not an integer multiple of the 27 nm increment; the leg remains at 27 nm and minimum widths are supported."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

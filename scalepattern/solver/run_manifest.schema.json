@@ -1,0 +1,325 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ScalePattern ASAP7 named run",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "pdk",
+    "run_id",
+    "created_at",
+    "rules",
+    "target_dbu_nm",
+    "k",
+    "solve_profile"
+  ],
+  "properties": {
+    "schema": {
+      "const": "asap7-public-run-v1"
+    },
+    "pdk": {
+      "const": "ASAP"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "k": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "target_dbu_nm": {
+      "type": "string"
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "global_id",
+          "rule_id"
+        ],
+        "properties": {
+          "global_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "rule_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "solve_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "backend",
+        "strategy",
+        "boundary_slack_scope",
+        "boundary_aggregation",
+        "target_dbu_nm",
+        "random_seed",
+        "num_search_workers",
+        "phase_time_limits_s",
+        "min_horizon_dbu",
+        "horizon_multipliers",
+        "max_horizon_dbu",
+        "footprint_factors",
+        "max_duplicate_retries",
+        "variants"
+      ],
+      "properties": {
+        "backend": {
+          "const": "ortools.cp_sat"
+        },
+        "strategy": {
+          "const": "boundary_first_lexicographic_v1"
+        },
+        "boundary_slack_scope": {
+          "const": "selected_polarity_constraints_only"
+        },
+        "boundary_aggregation": {
+          "const": [
+            "maximum_native_grid_slack",
+            "total_native_grid_slack"
+          ]
+        },
+        "target_dbu_nm": {
+          "type": "string",
+          "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+        },
+        "random_seed": {
+          "type": "integer"
+        },
+        "num_search_workers": {
+          "const": 1
+        },
+        "phase_time_limits_s": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "feasibility",
+            "boundary",
+            "compact",
+            "wide",
+            "tall"
+          ],
+          "properties": {
+            "feasibility": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "boundary": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "compact": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "wide": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "tall": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "random_target": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "min_horizon_dbu": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "horizon_multipliers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "max_horizon_dbu": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "coordinate_frame": {
+          "anyOf": [
+            {
+              "const": {
+                "schema": "absolute-coordinate-frame-v1",
+                "lower_index": 0,
+                "upper_index": 128,
+                "lower_nm": "0",
+                "upper_nm": "1024",
+                "axes": [
+                  "x",
+                  "y"
+                ],
+                "export_transform": "identity"
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "schema",
+                "lower_index",
+                "upper_index",
+                "lower_nm",
+                "upper_nm",
+                "axes",
+                "export_transform",
+                "target_dbu_nm"
+              ],
+              "properties": {
+                "schema": {
+                  "const": "absolute-coordinate-frame-v2"
+                },
+                "lower_index": {
+                  "const": 0
+                },
+                "upper_index": {
+                  "const": 128
+                },
+                "lower_nm": {
+                  "const": "0"
+                },
+                "upper_nm": {
+                  "type": "string",
+                  "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                },
+                "axes": {
+                  "const": [
+                    "x",
+                    "y"
+                  ]
+                },
+                "export_transform": {
+                  "const": "identity"
+                },
+                "target_dbu_nm": {
+                  "type": "string",
+                  "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                }
+              }
+            }
+          ]
+        },
+        "footprint_factors": {
+          "const": [
+            "1.5",
+            "2.0",
+            "4.0"
+          ]
+        },
+        "max_duplicate_retries": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "variants": {
+          "anyOf": [
+            {
+              "const": [
+                "compact",
+                "wide",
+                "tall"
+              ]
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^(compact|sample_[0-9]{3,})$"
+              },
+              "contains": {
+                "const": "compact"
+              }
+            }
+          ]
+        },
+        "random_target_sampling": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "count",
+            "target_space",
+            "distribution",
+            "distance"
+          ],
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "target_space": {
+              "const": "physical_edge_gaps_dbu"
+            },
+            "distribution": {
+              "const": "uniform_total_bounded_random_gap_allocation"
+            },
+            "distance": {
+              "const": "L1"
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "random_target_sampling"
+            ]
+          },
+          "then": {
+            "properties": {
+              "variants": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^(compact|sample_[0-9]{3,})$"
+                },
+                "contains": {
+                  "const": "compact"
+                }
+              },
+              "phase_time_limits_s": {
+                "required": [
+                  "random_target"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "variants": {
+                "const": [
+                  "compact",
+                  "wide",
+                  "tall"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

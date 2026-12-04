@@ -1,0 +1,514 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 28,
+  "Rule ID": "ACTIVE.S.1",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum vertical spacing of ACTIVE",
+    "Operator": ">=",
+    "Value": "27",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "good_aligned_bottom",
+                "rects": [
+                  {
+                    "id": "good_aligned_bottom_rect",
+                    "rc": [
+                      10,
+                      30,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "good_aligned_top",
+                "rects": [
+                  {
+                    "id": "good_aligned_top_rect",
+                    "rc": [
+                      50,
+                      70,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "good_aligned_vertical_gap_ge_27",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal-good aligned construction: two disjoint ACTIVE rectangles share the same x-span [20,80].",
+        "The checked vertical pair is the lower rectangle top edge y=30 and the upper rectangle bottom edge y=50; the pass constraint enforces their gap >= 27 nm.",
+        "No SRAMDRC geometry is drawn, so the default ASAP non-interaction scope is satisfied."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "ACTIVE vertical spacing is at least 27 nm with no exemption."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "bad_aligned_bottom",
+                "rects": [
+                  {
+                    "id": "bad_aligned_bottom_rect",
+                    "rc": [
+                      10,
+                      30,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "bad_aligned_top",
+                "rects": [
+                  {
+                    "id": "bad_aligned_top_rect",
+                    "rc": [
+                      40,
+                      60,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_aligned_vertical_gap_lt_27",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal-bad aligned construction: two disjoint ACTIVE rectangles share the same x-span [20,80].",
+        "The single checked vertical gap is between y=30 and y=40 and is constrained below 27 nm.",
+        "No SRAMDRC geometry is drawn, so the default ASAP non-interaction scope is satisfied."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "ACTIVE vertical spacing is less than 27 nm with no exemption."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "good_offset_bottom",
+                "rects": [
+                  {
+                    "id": "good_offset_bottom_rect",
+                    "rc": [
+                      10,
+                      30,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "good_offset_top",
+                "rects": [
+                  {
+                    "id": "good_offset_top_rect",
+                    "rc": [
+                      50,
+                      70,
+                      40,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "good_offset_vertical_gap_ge_27",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal-good offset construction: two disjoint ACTIVE rectangles have partially overlapping horizontal projections.",
+        "The bottom x-span is [20,80] and the upper x-span is [40,100], giving positive common overlap [40,80] for the vertical facing edges y=30 and y=50.",
+        "The pass constraint enforces the vertical gap over that overlap to be >= 27 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "ACTIVE vertical spacing is at least 27 nm for a partially overlapping horizontal projection."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "bad_offset_bottom",
+                "rects": [
+                  {
+                    "id": "bad_offset_bottom_rect",
+                    "rc": [
+                      10,
+                      30,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "bad_offset_top",
+                "rects": [
+                  {
+                    "id": "bad_offset_top_rect",
+                    "rc": [
+                      40,
+                      60,
+                      50,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_offset_vertical_gap_lt_27",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal-bad offset construction: two disjoint ACTIVE rectangles have positive horizontal overlap [50,80].",
+        "The checked vertical gap between y=30 and y=40 is constrained below 27 nm while the shapes remain disjoint.",
+        "No SRAMDRC geometry is drawn, so the default ASAP non-interaction scope is satisfied."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "ACTIVE vertical spacing is less than 27 nm for a partially overlapping horizontal projection."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "good_triple_bottom",
+                "rects": [
+                  {
+                    "id": "good_triple_bottom_rect",
+                    "rc": [
+                      10,
+                      30,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "good_triple_middle",
+                "rects": [
+                  {
+                    "id": "good_triple_middle_rect",
+                    "rc": [
+                      50,
+                      70,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "good_triple_top",
+                "rects": [
+                  {
+                    "id": "good_triple_top_rect",
+                    "rc": [
+                      90,
+                      110,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "good_triple_lower_gap_ge_27",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_triple_upper_gap_ge_27",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal-good multi-pair construction: three aligned ACTIVE islands share x-span [20,80] and create two adjacent vertical facing pairs.",
+        "Both adjacent gaps are constrained to >= 27 nm; the nonadjacent bottom-top pair is separated by the positive middle island height plus the two gaps, hence is also >= 27 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both qualifying adjacent vertical ACTIVE spacings are at least 27 nm, and the nonadjacent pair is necessarily larger."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "bad_triple_bottom",
+                "rects": [
+                  {
+                    "id": "bad_triple_bottom_rect",
+                    "rc": [
+                      10,
+                      30,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "bad_triple_middle",
+                "rects": [
+                  {
+                    "id": "bad_triple_middle_rect",
+                    "rc": [
+                      40,
+                      60,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "bad_triple_top",
+                "rects": [
+                  {
+                    "id": "bad_triple_top_rect",
+                    "rc": [
+                      80,
+                      100,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_triple_lower_gap_lt_27",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_triple_upper_gap_ge_27",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal-bad single-fault multi-pair construction: three aligned ACTIVE islands share x-span [20,80].",
+        "Only the lower adjacent gap y=30 to y=40 is constrained below 27 nm; the upper adjacent gap y=60 to y=80 is stabilized at >= 27 nm.",
+        "The nonadjacent bottom-top pair is separated by the positive middle island height plus the lower and upper gaps, so it remains >= 27 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "One qualifying vertical ACTIVE spacing is below 27 nm while the other qualifying pair remains at least 27 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

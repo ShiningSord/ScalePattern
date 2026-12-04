@@ -1,0 +1,408 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 143,
+  "Rule ID": "M4.S.3",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum tip-to-tip spacing between two M4 layer polygons— that do not share a parallel run length—on adjacent tracks",
+    "Operator": ">=",
+    "Value": "40",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "M4_A",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      36,
+                      72,
+                      0,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "M4_B",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      84,
+                      108,
+                      64,
+                      88
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Establishes applicability A: two M4 polygons on adjacent tracks with disjoint Y-ranges (36-72 and 84-108), ensuring PRL=0. Checked predicate C: horizontal tip-to-tip spacing >= 40 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Tip-to-tip spacing is 40 nm, satisfying the >= 40 nm minimum for disjoint segments on adjacent tracks."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "M4_A",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      36,
+                      72,
+                      0,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "M4_B",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      84,
+                      108,
+                      30,
+                      54
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Establishes applicability A: two M4 polygons on adjacent tracks with disjoint Y-ranges (36-72 and 84-108), ensuring PRL=0. Checked predicate C: horizontal tip-to-tip spacing is 6 nm, violating the < 40 nm requirement."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Tip-to-tip spacing is 6 nm, falling below the 40 nm minimum required for disjoint segments on adjacent tracks."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "M4_A",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      36,
+                      60,
+                      0,
+                      44
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "M4_B",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      84,
+                      108,
+                      84,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 44
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 84
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Topology class: Disjoint X-projection with full-length track segments (length 44 nm). Different from accepted history (short stubs) by testing minimal-width horizontal routing segments with a precise 40 nm tip-to-tip gap. Y-ranges [36,60] and [84,108] place polygons on adjacent routing bands (pitch 48 nm), guaranteeing PRL=0 via vertical separation. Checked predicate C verified by horizontal line_distance >= 40 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Tip-to-tip spacing is exactly 40 nm, satisfying the >= 40 nm minimum for disjoint segments on adjacent tracks with PRL=0.",
+          "pair_id": "pair_143"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "M4_L1",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      36,
+                      60,
+                      0,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "rc": [
+                      24,
+                      36,
+                      40,
+                      64
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "M4_L2",
+                "rects": [
+                  {
+                    "id": "r3",
+                    "rc": [
+                      84,
+                      108,
+                      80,
+                      120
+                    ]
+                  },
+                  {
+                    "id": "r4",
+                    "rc": [
+                      60,
+                      84,
+                      80,
+                      104
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Topology class: L-shaped routing segments on adjacent tracks with transverse stubs in the inter-track gap. Distinct from accepted history (simple rectangles) by testing tip-to-tip measurement on non-rectangular Manhattan polygons. Y-ranges [36,60] and [84,108] ensure PRL=0. Horizontal tips at x=40 and x=80 yield exactly 40 nm gap, satisfying the >= 40 nm requirement. Vertical stubs do not create parallel runs or interfere with the edge-level tip-to-tip check."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Tip-to-tip spacing is 40 nm, satisfying the >= 40 nm minimum for L-shaped segments on adjacent tracks with PRL=0.",
+          "pair_id": "pair_143_L"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "M4_L1",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      36,
+                      60,
+                      0,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "rc": [
+                      24,
+                      36,
+                      40,
+                      64
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "M4_L2",
+                "rects": [
+                  {
+                    "id": "r3",
+                    "rc": [
+                      84,
+                      108,
+                      60,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "r4",
+                    "rc": [
+                      60,
+                      84,
+                      60,
+                      84
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Corresponding violation witness for pair_143_L. Identical L-shaped topology and Y-track placement. Tip-to-tip spacing reduced to 20 nm (x=40 to x=60), violating the >= 40 nm requirement while preserving PRL=0 and transverse stubs."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Tip-to-tip spacing is 20 nm, falling below the 40 nm minimum for L-shaped segments on adjacent tracks.",
+          "pair_id": "pair_143_L"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

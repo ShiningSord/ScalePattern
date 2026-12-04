@@ -1,0 +1,319 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 5,
+  "Rule ID": "WELL.A.1A",
+  "_rule_type": "A",
+  "source_rule": {
+    "Description": "Minimum area of WELL",
+    "Operator": ">=",
+    "Value": "5832",
+    "Units": "nm^2",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_good",
+                "rects": [
+                  {
+                    "id": "rect_good",
+                    "rc": [
+                      0,
+                      10,
+                      0,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "area_pass_1",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              0
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5832,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "ordinary good witness: 10x10 indices = 6400 nm^2 >= 5832 nm^2"
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Area 6400 nm^2 >= 5832 nm^2"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_bad",
+                "rects": [
+                  {
+                    "id": "rect_bad",
+                    "rc": [
+                      0,
+                      5,
+                      0,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "area_violation_1",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5832,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "ordinary bad witness: 5x5 indices = 1600 nm^2 < 5832 nm^2"
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Area 1600 nm^2 < 5832 nm^2"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_pass_ring",
+                "rects": [
+                  {
+                    "id": "r_pass",
+                    "rc": [
+                      0,
+                      12,
+                      0,
+                      12
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "area_pass_ring",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              12,
+              12
+            ],
+            [
+              12,
+              0
+            ]
+          ],
+          "holes": [
+            [
+              [
+                4,
+                4
+              ],
+              [
+                4,
+                8
+              ],
+              [
+                8,
+                8
+              ],
+              [
+                8,
+                4
+              ]
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5832,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Rectangular ring topology (structurally distinct from solid rectangle), net area 8192 nm^2 >= 5832 nm^2"
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Area 8192 nm^2 >= 5832 nm^2"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_viol_ring",
+                "rects": [
+                  {
+                    "id": "r_viol",
+                    "rc": [
+                      0,
+                      10,
+                      0,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "area_viol_ring",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              0
+            ]
+          ],
+          "holes": [
+            [
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                8
+              ],
+              [
+                8,
+                8
+              ],
+              [
+                8,
+                3
+              ]
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5832,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "Rectangular ring topology, net area 4800 nm^2 < 5832 nm^2"
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Area 4800 nm^2 < 5832 nm^2"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

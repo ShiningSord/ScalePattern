@@ -1,0 +1,496 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 187,
+  "Rule ID": "M8.S.3",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (tip-to-tip) spacing between two M8 layer polygons' edges, when both edges are < 80 nm",
+    "Operator": ">=",
+    "Value": "46",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "left_polygon",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      32,
+                      40,
+                      16,
+                      32
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_polygon",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      32,
+                      40,
+                      40,
+                      56
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "both_tip_edges_under_80nm",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "tip_to_tip_spacing_at_least_46nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 46,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "tip_to_tip_spacing_under_46nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 46,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The two disconnected M8 polygons are horizontally elongated; their facing vertical end edges are the qualifying tips. Both tip edges share the measured y span, constrained to be shorter than 80 nm. No SRAMDRC geometry is drawn, satisfying the default scope through an empty marker."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both qualifying tip edges are shorter than 80 nm and their spacing is at least 46 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Both qualifying tip edges remain shorter than 80 nm; only their tip-to-tip spacing is below 46 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "left_bent_polygon",
+                "rects": [
+                  {
+                    "id": "left_arm",
+                    "rc": [
+                      32,
+                      40,
+                      16,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "left_branch",
+                    "rc": [
+                      16,
+                      32,
+                      16,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_bent_polygon",
+                "rects": [
+                  {
+                    "id": "right_arm",
+                    "rc": [
+                      32,
+                      40,
+                      48,
+                      72
+                    ]
+                  },
+                  {
+                    "id": "right_branch",
+                    "rc": [
+                      40,
+                      56,
+                      64,
+                      72
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "both_facing_tip_edges_under_80nm",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "facing_tip_spacing_at_least_46nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 46,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "facing_tip_spacing_under_46nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 46,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class: two disconnected, bent M8 polygons with unequal branches attached to opposite sides of their horizontal arms. Their facing arm ends are the qualifying tip edges; the shared tip span is constrained below 80 nm. This connected bent-arm arrangement differs from the accepted pair of simple rectangular polygons. No SRAMDRC geometry is drawn, satisfying the default scope through an empty marker."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both facing tip edges are shorter than 80 nm and their spacing is at least 46 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Both facing tip edges remain shorter than 80 nm; their tip spacing is below 46 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "left_u_polygon",
+                "rects": [
+                  {
+                    "id": "left_backbar",
+                    "rc": [
+                      16,
+                      56,
+                      16,
+                      24
+                    ]
+                  },
+                  {
+                    "id": "left_upper_arm",
+                    "rc": [
+                      16,
+                      24,
+                      24,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "left_lower_arm",
+                    "rc": [
+                      48,
+                      56,
+                      24,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_u_polygon",
+                "rects": [
+                  {
+                    "id": "right_backbar",
+                    "rc": [
+                      16,
+                      56,
+                      56,
+                      64
+                    ]
+                  },
+                  {
+                    "id": "right_upper_arm",
+                    "rc": [
+                      16,
+                      24,
+                      48,
+                      56
+                    ]
+                  },
+                  {
+                    "id": "right_lower_arm",
+                    "rc": [
+                      48,
+                      56,
+                      48,
+                      56
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_upper_tip_under_80nm",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "left_lower_tip_under_80nm",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 56
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_upper_tip_under_80nm",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_lower_tip_under_80nm",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 56
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "facing_upper_tip_spacing_at_least_46nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 46,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "facing_lower_tip_spacing_at_least_46nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 46,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "facing_upper_tip_spacing_under_46nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 46,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "facing_lower_tip_spacing_under_46nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 46,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Distinct structural class: two disconnected, inward-facing U-shaped M8 polygons. The pair of tips on each polygon are the horizontal arm ends facing the opposite U; this paired-arm arrangement differs from both the accepted simple-rectangle pair and the accepted bent-arm pair. All four facing tip spans are constrained below 80 nm; the repeated spacing measurement binds the two upper and two lower facing tip pairs. No SRAMDRC geometry is drawn, satisfying the default scope through an empty marker."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "All four facing arm tips are shorter than 80 nm and both facing tip-to-tip gaps are at least 46 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "All four facing arm tips remain shorter than 80 nm; both facing tip-to-tip gaps are below 46 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

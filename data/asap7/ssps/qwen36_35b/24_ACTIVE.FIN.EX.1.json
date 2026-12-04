@@ -1,0 +1,381 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 24,
+  "Rule ID": "ACTIVE.FIN.EX.1",
+  "_rule_type": "EX",
+  "source_rule": {
+    "Description": "Minimum vertical extension of ACTIVE past FIN",
+    "Operator": ">=",
+    "Value": "10",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act_comp",
+                "rects": [
+                  {
+                    "id": "act_rect",
+                    "rc": [
+                      0,
+                      54,
+                      0,
+                      36
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "FIN": {
+            "components": [
+              {
+                "id": "fin_comp",
+                "rects": [
+                  {
+                    "id": "fin_rect",
+                    "rc": [
+                      20,
+                      34,
+                      0,
+                      36
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "ext_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 34
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 54
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 10,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: ACTIVE vertical span [0,54] encloses FIN [20,34]. Top margin = 54-34 = 20 dbu = 10 nm. Satisfies >= 10 nm requirement."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Verifies minimum vertical extension >= 10 nm passes."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act_comp_bad",
+                "rects": [
+                  {
+                    "id": "act_rect_bad",
+                    "rc": [
+                      12,
+                      40,
+                      0,
+                      36
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "FIN": {
+            "components": [
+              {
+                "id": "fin_comp_bad",
+                "rects": [
+                  {
+                    "id": "fin_rect_bad",
+                    "rc": [
+                      20,
+                      34,
+                      0,
+                      36
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "ext_viol",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 34
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 10,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad: ACTIVE vertical span [12,40] encloses FIN [20,34]. Top margin = 40-34 = 6 dbu = 3 nm. Fails >= 10 nm requirement."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Verifies minimum vertical extension < 10 nm fails."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act_top",
+                "rects": [
+                  {
+                    "id": "act_top_rect",
+                    "rc": [
+                      8,
+                      32,
+                      0,
+                      100
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "act_bot",
+                "rects": [
+                  {
+                    "id": "act_bot_rect",
+                    "rc": [
+                      42,
+                      64,
+                      0,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "FIN": {
+            "components": [
+              {
+                "id": "fin_main",
+                "rects": [
+                  {
+                    "id": "fin_rect",
+                    "rc": [
+                      30,
+                      44,
+                      0,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "top_ext_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 8
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 10,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bot_ext_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 44
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 10,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Split ACTIVE into two disjoint rectangles (top and bottom) surrounding a single FIN, verifying vertical extension on both opposing margins. Differs from the accepted single-enclosure topology by testing independent upper/lower margins with separate physical polygons."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Verifies minimum vertical extension >= 10 nm passes on both top and bottom margins with split ACTIVE geometry.",
+          "pair_id": "pair1"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act_top_bad",
+                "rects": [
+                  {
+                    "id": "act_top_bad_rect",
+                    "rc": [
+                      12,
+                      28,
+                      0,
+                      100
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "act_bot",
+                "rects": [
+                  {
+                    "id": "act_bot_rect",
+                    "rc": [
+                      42,
+                      64,
+                      0,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "FIN": {
+            "components": [
+              {
+                "id": "fin_main",
+                "rects": [
+                  {
+                    "id": "fin_rect",
+                    "rc": [
+                      30,
+                      44,
+                      0,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "top_ext_fail",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 12
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 10,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bot_ext_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 44
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 10,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad: Top ACTIVE margin reduced to 18 dbu (9 nm) while bottom remains 20 dbu (10 nm). Fails single-fault conjunctive check. Structurally identical split layout to Good candidate."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Verifies minimum vertical extension < 10 nm fails on top margin with split ACTIVE geometry.",
+          "pair_id": "pair1"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

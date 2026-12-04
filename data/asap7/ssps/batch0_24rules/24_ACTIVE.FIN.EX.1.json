@@ -1,0 +1,198 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 24,
+  "Rule ID": "ACTIVE.FIN.EX.1",
+  "_rule_type": "EX",
+  "source_rule": {
+    "Description": "Minimum vertical extension of ACTIVE past FIN",
+    "Operator": ">=",
+    "Value": "10",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active",
+                "rects": [
+                  {
+                    "id": "active_body",
+                    "rc": [
+                      20,
+                      100,
+                      10,
+                      118
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "FIN": {
+            "components": [
+              {
+                "id": "fin",
+                "rects": [
+                  {
+                    "id": "fin_body",
+                    "rc": [
+                      40,
+                      80,
+                      10,
+                      118
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "active_vertical_width_27",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "fin_vertical_width_7",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "shared_horizontal_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 118
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "bottom_extension_at_least_10",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 10,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "top_extension_at_least_10",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 10,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "bottom_extension_below_10",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 10,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "top_extension_at_least_10",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 10,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The vertical extension check applies to both horizontal FIN/ACTIVE boundary pairs. Pass satisfies both; violation fails only the bottom pair while retaining the top pair.",
+        "ACTIVE vertical width is exactly 27 nm, a legal minimum-width quantum; FIN vertical width is exactly 7 nm. Their shared horizontal span is at least 108 nm, satisfying both layers' horizontal-width minima. One straight FIN rectangle avoids bends; a single FIN has no pitch pair to constrain.",
+        "No SRAMDRC geometry is drawn, satisfying the EX-family default scope described in the rule knowledge."
+      ]
+    }
+  ],
+  "unsupported": null
+}

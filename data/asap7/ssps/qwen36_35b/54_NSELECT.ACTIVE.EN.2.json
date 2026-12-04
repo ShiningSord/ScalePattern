@@ -1,0 +1,543 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 54,
+  "Rule ID": "NSELECT.ACTIVE.EN.2",
+  "_rule_type": "EN",
+  "source_rule": {
+    "Description": "Minimum vertical enclosure of ACTIVE (not interacting with SRAMDRC) by NSELECT",
+    "Operator": ">=",
+    "Value": "27",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "a0",
+                "rects": [
+                  {
+                    "id": "r0",
+                    "rc": [
+                      40,
+                      80,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "n0",
+                "rects": [
+                  {
+                    "id": "rn0",
+                    "rc": [
+                      0,
+                      128,
+                      45,
+                      75
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "enc_top_0",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_bot_0",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good: NSELECT vertically encloses ACTIVE with top and bottom margins satisfying >= 27nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both vertical margins satisfy >= 27nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "a1",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      40,
+                      80,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "n1",
+                "rects": [
+                  {
+                    "id": "rn1",
+                    "rc": [
+                      38,
+                      128,
+                      45,
+                      75
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "enc_bot_fail_1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 38
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad: Bottom vertical enclosure is 16nm (<27nm), failing the rule. Top is valid."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Bottom vertical enclosure fails.",
+          "pair_id": "v1"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "a2",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      40,
+                      80,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "n2",
+                "rects": [
+                  {
+                    "id": "rn2",
+                    "rc": [
+                      38,
+                      128,
+                      45,
+                      75
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "s2",
+                "rects": [
+                  {
+                    "id": "rs2",
+                    "rc": [
+                      45,
+                      75,
+                      55,
+                      65
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Exempt Good: SRAMDRC overlaps ACTIVE, invoking the SRAM exemption. Enclosure fails but is waived."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "exempt_good",
+          "reason": "SRAMDRC interaction exempts the enclosure violation.",
+          "pair_id": "v1"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "a0",
+                "rects": [
+                  {
+                    "id": "r0",
+                    "rc": [
+                      50,
+                      70,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "n0_top",
+                "rects": [
+                  {
+                    "id": "rn0t",
+                    "rc": [
+                      20,
+                      40,
+                      30,
+                      70
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "n0_bot",
+                "rects": [
+                  {
+                    "id": "rn0b",
+                    "rc": [
+                      74,
+                      100,
+                      30,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "enc_top_g",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_bot_g",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 74
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Disjoint Normal Good: NSELECT provided as two separate strips above and below ACTIVE. Both vertical margins satisfy >= 27nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both vertical margins satisfy >= 27nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "a1",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      50,
+                      70,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "n1_top",
+                "rects": [
+                  {
+                    "id": "rn1t",
+                    "rc": [
+                      20,
+                      40,
+                      30,
+                      70
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "n1_bot",
+                "rects": [
+                  {
+                    "id": "rn1b",
+                    "rc": [
+                      72,
+                      100,
+                      30,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "enc_bot_fail",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 72
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Disjoint Normal Bad: NSELECT split into two strips. Bottom strip margin is 16nm (<27nm), failing the rule."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Bottom vertical enclosure fails.",
+          "pair_id": "v1"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "a2",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      50,
+                      70,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "n2_top",
+                "rects": [
+                  {
+                    "id": "rn2t",
+                    "rc": [
+                      20,
+                      40,
+                      30,
+                      70
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "n2_bot",
+                "rects": [
+                  {
+                    "id": "rn2b",
+                    "rc": [
+                      72,
+                      100,
+                      30,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "s2",
+                "rects": [
+                  {
+                    "id": "rs2",
+                    "rc": [
+                      55,
+                      65,
+                      45,
+                      55
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Disjoint Exempt Good: SRAMDRC overlaps ACTIVE invoking the SRAM exemption. NSELECT margins fail but are waived."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "exempt_good",
+          "reason": "SRAMDRC interaction exempts the enclosure violation.",
+          "pair_id": "v1"
+        },
+        "violation": null
+      }
+    }
+  ],
+  "unsupported": null
+}

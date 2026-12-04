@@ -1,0 +1,441 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 21,
+  "Rule ID": "GATE.ACTIVE.EX.1",
+  "_rule_type": "EX",
+  "source_rule": {
+    "Description": "Minimum vertical extension of GATE (not cut by GCUT) past ACTIVE",
+    "Operator": ">=",
+    "Value": "4",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_pass",
+                "rects": [
+                  {
+                    "id": "a1",
+                    "rc": [
+                      30,
+                      90,
+                      30,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_pass",
+                "rects": [
+                  {
+                    "id": "g1",
+                    "rc": [
+                      20,
+                      100,
+                      30,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_pass_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_pass_bot",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 100
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "GATE vertical width 40nm (20-100), horizontal 20nm (30-70). ACTIVE vertical 30nm (30-90), horizontal 20nm (30-70). Layer specs met."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical extension margins top and bottom are 5nm each, satisfying the >=4nm minimum extension requirement."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_viol",
+                "rects": [
+                  {
+                    "id": "a2",
+                    "rc": [
+                      35,
+                      95,
+                      30,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_viol",
+                "rects": [
+                  {
+                    "id": "g2",
+                    "rc": [
+                      20,
+                      100,
+                      30,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_viol_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 35
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_viol_bot",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 100
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 95
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "GATE vertical width 40nm, horizontal 20nm. ACTIVE vertical 30nm, horizontal 20nm. Layer specs met. Single-fault violation at bottom margin."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Bottom vertical extension margin is 2.5nm (<4nm), violating the >=4nm requirement. Top margin remains compliant at 7.5nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_common_pass",
+                "rects": [
+                  {
+                    "id": "ac_pass",
+                    "rc": [
+                      30,
+                      90,
+                      25,
+                      105
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "gates_dual_pass",
+                "rects": [
+                  {
+                    "id": "g1_pass",
+                    "rc": [
+                      20,
+                      100,
+                      30,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "g2_pass",
+                    "rc": [
+                      20,
+                      100,
+                      80,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gc_isolate",
+                "rects": [
+                  {
+                    "id": "gc_pass",
+                    "rc": [
+                      5,
+                      10,
+                      5,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_pass_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_pass_bot",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 90
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Dual-finger GATE topology over a shared ACTIVE block. GATE fingers are horizontally isolated (width 20nm each) but share a common ACTIVE area below. Top/bottom vertical extension margins are 10nm each, satisfying >=4nm requirement. GCUT is placed far away to satisfy 'not cut by GCUT' condition."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical extension margins top and bottom are 10nm each, satisfying the >=4nm minimum extension requirement."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_common_viol",
+                "rects": [
+                  {
+                    "id": "ac_viol",
+                    "rc": [
+                      22,
+                      98,
+                      25,
+                      105
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "gates_dual_viol",
+                "rects": [
+                  {
+                    "id": "g1_viol",
+                    "rc": [
+                      20,
+                      100,
+                      30,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "g2_viol",
+                    "rc": [
+                      20,
+                      100,
+                      80,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gc_isolate_v",
+                "rects": [
+                  {
+                    "id": "gc_viol",
+                    "rc": [
+                      5,
+                      10,
+                      5,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_viol_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 22
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_viol_bot",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 98
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Dual-finger GATE topology over a shared ACTIVE block with reduced margins. Top/bottom vertical extension margins are 2nm each, failing the >=4nm minimum extension requirement. GCUT remains isolated."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Both top and bottom vertical extension margins are 2nm (<4nm), violating the >=4nm requirement."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

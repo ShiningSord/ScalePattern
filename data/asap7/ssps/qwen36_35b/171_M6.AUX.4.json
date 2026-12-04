@@ -1,0 +1,547 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 171,
+  "Rule ID": "M6.AUX.4",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "Outside edge of a wide M6 layer polygon may not touch a routing track edge.",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "M6_Wide",
+                "rects": [
+                  {
+                    "id": "M6_Pass",
+                    "rc": [
+                      7,
+                      15,
+                      2,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s1_track_anchor",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "p1_gap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 7
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "M6 rectangle spans y=56..120nm, x=16..80nm. Transverse width 64nm (>32nm wide), longitudinal length 64nm (>=44nm). Track band edge fixed at y=48nm (index 6). M6 interior (y>48) is on the outside of the track interior (y<48). Positive 8nm gap ensures no touch. Satisfies applicability A and checked predicate C."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Wide M6 polygon satisfies all applicability qualifiers and maintains positive separation from the routing track edge, fulfilling C.",
+          "pair_id": "pair_1"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "M6_Wide",
+                "rects": [
+                  {
+                    "id": "M6_Bad",
+                    "rc": [
+                      6,
+                      14,
+                      2,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s1_track_anchor",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v1_touch",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "M6 rectangle spans y=48..112nm, x=16..80nm. Transverse width 64nm, longitudinal length 64nm. Track band edge fixed at y=48nm (index 6). M6 bottom edge coincides exactly with the track edge, sharing a 64nm positive-length boundary. Track interior (y<48) and M6 interior (y>48) are on opposite sides, satisfying the OUTSIDE qualifier. Touch condition fulfills NOT C. Satisfies applicability A but violates C."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Wide M6 polygon satisfies applicability A but shares a positive-length boundary with the routing track edge, failing the checked predicate C.",
+          "pair_id": "pair_1"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "M6_Frame_Pass",
+                "rects": [
+                  {
+                    "id": "f_bottom",
+                    "rc": [
+                      36,
+                      52,
+                      20,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "f_top",
+                    "rc": [
+                      80,
+                      96,
+                      20,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "f_left",
+                    "rc": [
+                      52,
+                      80,
+                      20,
+                      36
+                    ]
+                  },
+                  {
+                    "id": "f_right",
+                    "rc": [
+                      52,
+                      80,
+                      84,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s_track_anchor",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 10,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "p_gap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 36
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Topologically a rectangular frame (M6 polygon with central void) instead of a solid rectangle. Outer bounding box width 40nm (>32nm wide), height 30nm. Track band occupies y=10..20nm (indices 20..40), bottom edge fixed at y=10nm (index 20). Frame outer bottom edge at y=18nm (index 36). Positive 8nm gap ensures no boundary sharing. Satisfies applicability A and checked predicate C."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Wide M6 frame maintains positive separation from the routing track edge, fulfilling C.",
+          "pair_id": "pair_2"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "M6_Frame_Viol",
+                "rects": [
+                  {
+                    "id": "f_bottom",
+                    "rc": [
+                      20,
+                      36,
+                      20,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "f_top",
+                    "rc": [
+                      64,
+                      80,
+                      20,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "f_left",
+                    "rc": [
+                      36,
+                      64,
+                      20,
+                      36
+                    ]
+                  },
+                  {
+                    "id": "f_right",
+                    "rc": [
+                      36,
+                      64,
+                      84,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s_track_anchor",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 10,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v_touch",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Topologically a rectangular frame (M6 polygon with central void). Outer width 40nm (>32nm wide), height 30nm. Track band occupies y=10..20nm (indices 20..40), bottom edge fixed at y=10nm (index 20). Frame outer bottom edge coincides at y=10nm (index 20), sharing a 40nm positive-length boundary. Satisfies applicability A but violates C."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Wide M6 frame shares a positive-length boundary with the routing track edge, failing the checked predicate C.",
+          "pair_id": "pair_2"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "M6_L_Good",
+                "rects": [
+                  {
+                    "id": "L_leg",
+                    "rc": [
+                      11,
+                      15,
+                      2,
+                      10
+                    ]
+                  },
+                  {
+                    "id": "L_top",
+                    "rc": [
+                      15,
+                      16,
+                      2,
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s_track_anchor",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "p_gap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 11
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "L-shaped M6 polygon (union of two orthogonal rectangles). Physical frame scales 1 index = 8nm. Track band occupies y=0..10 (0..80nm); routing track edge fixed at y=10 (80nm). M6 bottom edge at y=11 (88nm) maintains an 8nm positive gap, satisfying applicability A and checked predicate C. Transverse width 40nm (>32nm), longitudinal extent 64nm (>=44nm). Topologically distinct from prior solid rectangles and ring frames."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Wide L-shaped M6 polygon satisfies applicability A and maintains positive separation from the routing track edge, fulfilling C.",
+          "pair_id": "pair_3"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "M6_L_Bad",
+                "rects": [
+                  {
+                    "id": "L_leg_viol",
+                    "rc": [
+                      10,
+                      15,
+                      2,
+                      10
+                    ]
+                  },
+                  {
+                    "id": "L_top_viol",
+                    "rc": [
+                      15,
+                      16,
+                      2,
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s_track_anchor",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v_touch",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "L-shaped M6 polygon with same geometry as the good witness, translated 1 index (8nm) downward. M6 bottom edge coincides exactly with the routing track edge at y=10 (80nm), sharing a 64nm positive-length boundary. Satisfies applicability A but fails checked predicate C. Topologically distinct from prior solid rectangles and ring frames."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Wide L-shaped M6 polygon satisfies applicability A but shares a positive-length boundary with the routing track edge, failing the checked predicate C.",
+          "pair_id": "pair_3"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,641 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 190,
+  "Rule ID": "M8.S.6",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum spacing between two M8 layer polygons' edges, when one of the edges is >= 120 nm and < 500 nm",
+    "Operator": ">=",
+    "Value": "120",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_good",
+                "rects": [
+                  {
+                    "id": "r_g1",
+                    "rc": [
+                      0,
+                      40,
+                      0,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "r_g2",
+                    "rc": [
+                      0,
+                      40,
+                      35,
+                      55
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_vlen_lo",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_vlen_hi",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 490,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "sp_g",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 35
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Edge length 40 idx = 320 nm satisfies A (>=120nm, <500nm). Spacing 15 idx = 120 nm satisfies C."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Spacing 120 nm meets >= 120 nm threshold. Edge length 320 nm satisfies applicability range."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_bad",
+                "rects": [
+                  {
+                    "id": "r_b1",
+                    "rc": [
+                      0,
+                      40,
+                      0,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "r_b2",
+                    "rc": [
+                      0,
+                      40,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_vlen_lo",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_vlen_hi",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 490,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "sp_b",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Edge length 40 idx = 320 nm satisfies A. Spacing 10 idx = 80 nm fails >= 120 nm threshold."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Spacing 80 nm fails >= 120 nm requirement. Edge length 320 nm satisfies applicability range."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_good",
+                "rects": [
+                  {
+                    "id": "r_g1",
+                    "rc": [
+                      0,
+                      40,
+                      0,
+                      10
+                    ]
+                  },
+                  {
+                    "id": "r_g2",
+                    "rc": [
+                      20,
+                      60,
+                      25,
+                      35
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_edge_lo",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_edge_hi",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 490,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "sp_g",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 25
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Offset Y-spans (0-40 vs 20-60) create an interlocking profile distinct from fully aligned strips. Horizontal spacing 15 idx=120nm passes >=120nm threshold. Qualifying edge length 320nm satisfies applicability range."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Spacing 120 nm meets >= 120 nm threshold. Edge length 320 nm satisfies applicability range."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_bad",
+                "rects": [
+                  {
+                    "id": "r_b1",
+                    "rc": [
+                      0,
+                      40,
+                      0,
+                      10
+                    ]
+                  },
+                  {
+                    "id": "r_b2",
+                    "rc": [
+                      20,
+                      60,
+                      18,
+                      28
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_edge_lo",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_edge_hi",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 490,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "sp_b",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 18
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Offset Y-spans (0-40 vs 20-60). Horizontal spacing 8 idx=64nm fails >=120nm threshold. Edge length 320nm satisfies applicability range."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Spacing 64 nm fails >= 120 nm requirement. Edge length 320 nm satisfies applicability range."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "cap",
+                "rects": [
+                  {
+                    "id": "r_cap",
+                    "rc": [
+                      20,
+                      40,
+                      0,
+                      60
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "stem",
+                "rects": [
+                  {
+                    "id": "r_stem",
+                    "rc": [
+                      0,
+                      20,
+                      25,
+                      45
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_edge_len_lo",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_edge_len_hi",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 490,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "sp_g",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 35
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "T-junction topology: disjoint horizontal cap and vertical stem. Spacing measured vertically. Cap edge length 480 nm satisfies A. Vertical gap 15 idx (120 nm) satisfies C. Structurally distinct from accepted parallel-strip classes."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Spacing 120 nm meets >= 120 nm threshold. Cap edge length 480 nm satisfies applicability range."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "cap",
+                "rects": [
+                  {
+                    "id": "r_cap",
+                    "rc": [
+                      20,
+                      40,
+                      0,
+                      60
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "stem",
+                "rects": [
+                  {
+                    "id": "r_stem",
+                    "rc": [
+                      0,
+                      20,
+                      25,
+                      45
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_edge_len_lo",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_edge_len_hi",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 490,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "sp_b",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "T-junction topology. Vertical gap reduced to 10 idx (80 nm) fails >= 120 nm threshold. Cap edge length 480 nm satisfies applicability range."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Spacing 80 nm fails >= 120 nm requirement. Cap edge length 480 nm satisfies applicability range."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

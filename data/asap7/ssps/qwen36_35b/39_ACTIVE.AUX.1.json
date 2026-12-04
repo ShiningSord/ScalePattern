@@ -1,0 +1,295 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 39,
+  "Rule ID": "ACTIVE.AUX.1",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "ACTIVE must always be enclosed by NSELECT or PSELECT, such that no ACTIVE layer edge(s) coincide with NSELECT or PSELECT layer edge(s).",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "ns1",
+                "rects": [
+                  {
+                    "id": "ns1r1",
+                    "rc": [
+                      10,
+                      84,
+                      10,
+                      62
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act1",
+                "rects": [
+                  {
+                    "id": "act1r1",
+                    "rc": [
+                      20,
+                      74,
+                      20,
+                      52
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "ordinary good: ACTIVE strictly enclosed by NSELECT with positive margins > 0 on all sides"
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "strict enclosure satisfied, no edge coincidence"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "ns2",
+                "rects": [
+                  {
+                    "id": "ns2r1",
+                    "rc": [
+                      10,
+                      84,
+                      10,
+                      62
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act2",
+                "rects": [
+                  {
+                    "id": "act2r1",
+                    "rc": [
+                      10,
+                      64,
+                      20,
+                      52
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v_touch_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "ordinary bad: ACTIVE top edge coincides with NSELECT bottom edge (touch/violation)"
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "ACTIVE edge touches NSELECT edge, failing strict enclosure"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "PSELECT": {
+            "components": [
+              {
+                "id": "sel1",
+                "rects": [
+                  {
+                    "id": "sel1r1",
+                    "rc": [
+                      0,
+                      40,
+                      0,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act1",
+                "rects": [
+                  {
+                    "id": "act1r1",
+                    "rc": [
+                      10,
+                      30,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "act1r2",
+                    "rc": [
+                      10,
+                      20,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "multi-rect L-shaped ACTIVE polygon strictly enclosed by PSELECT with positive margins on all facing edges. Differs from accepted single-rect topology."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "strict enclosure satisfied, no edge coincidence"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "PSELECT": {
+            "components": [
+              {
+                "id": "sel2",
+                "rects": [
+                  {
+                    "id": "sel2r1",
+                    "rc": [
+                      0,
+                      40,
+                      0,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act2",
+                "rects": [
+                  {
+                    "id": "act2r1",
+                    "rc": [
+                      0,
+                      20,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "act2r2",
+                    "rc": [
+                      10,
+                      30,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v_touch_cond",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 0
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "multi-rect L-shaped ACTIVE polygon where one segment touches PSELECT bottom edge, violating strict enclosure. Differs from accepted single-rect topology."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "ACTIVE edge coincides with PSELECT edge, failing strict enclosure"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

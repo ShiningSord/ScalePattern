@@ -1,0 +1,467 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 189,
+  "Rule ID": "M8.S.5",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum spacing between two M8 layer polygons' edges, when one of the edges is >= 80 nm and < 120 nm",
+    "Operator": ">=",
+    "Value": "80",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_a",
+                "rects": [
+                  {
+                    "id": "r_a",
+                    "rc": [
+                      10,
+                      22,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "comp_b",
+                "rects": [
+                  {
+                    "id": "r_b",
+                    "rc": [
+                      10,
+                      22,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "ld_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Facing vertical edges span y=10 to y=22 (12 indices, 96 nm), satisfying the >= 80 nm and < 120 nm applicability condition.",
+        "Horizontal spacing between x=30 and x=50 is 20 indices (160 nm), which meets the >= 80 nm minimum spacing requirement."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applies to M8 polygons with qualifying facing edge length. Horizontal spacing is 160 nm, meeting the >= 80 nm requirement."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_a",
+                "rects": [
+                  {
+                    "id": "r_a",
+                    "rc": [
+                      10,
+                      22,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "comp_b",
+                "rects": [
+                  {
+                    "id": "r_b",
+                    "rc": [
+                      10,
+                      22,
+                      38,
+                      58
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "ld_viol",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 38
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Facing vertical edges span y=10 to y=22 (12 indices, 96 nm), satisfying the >= 80 nm and < 120 nm applicability condition.",
+        "Horizontal spacing between x=30 and x=38 is 8 indices (64 nm), which is less than 80 nm, violating the minimum spacing rule."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applies to M8 polygons with qualifying facing edge length. Horizontal spacing is 64 nm, failing the >= 80 nm requirement."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_a",
+                "rects": [
+                  {
+                    "id": "r_a",
+                    "rc": [
+                      10,
+                      22,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "comp_b",
+                "rects": [
+                  {
+                    "id": "r_b",
+                    "rc": [
+                      40,
+                      52,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "ld_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 22
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Structure differs by measuring vertical spacing between horizontally-oriented M8 polygons (topology rotated 90 degrees relative to accepted history).",
+        "Facing horizontal edges span x=10 to x=50 (40 indices, 320 nm), while the applicable vertical edges span y=10 to y=22 (12 indices, 96 nm), satisfying the >= 80 nm and < 120 nm edge-length qualification.",
+        "Vertical spacing between y=22 and y=40 is 18 indices (144 nm), meeting the >= 80 nm minimum spacing requirement."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applies to M8 polygons with qualifying facing edge length. Vertical spacing is 144 nm, meeting the >= 80 nm requirement."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_a",
+                "rects": [
+                  {
+                    "id": "r_a",
+                    "rc": [
+                      10,
+                      22,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "comp_b",
+                "rects": [
+                  {
+                    "id": "r_b",
+                    "rc": [
+                      30,
+                      42,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "ld_viol",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 22
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Structure differs by measuring vertical spacing between horizontally-oriented M8 polygons (topology rotated 90 degrees relative to accepted history).",
+        "Facing horizontal edges span x=10 to x=50 (40 indices, 320 nm), while the applicable vertical edges span y=10 to y=22 (12 indices, 96 nm), satisfying the >= 80 nm and < 120 nm edge-length qualification.",
+        "Vertical spacing between y=22 and y=30 is 8 indices (64 nm), which is less than 80 nm, violating the minimum spacing rule."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applies to M8 polygons with qualifying facing edge length. Vertical spacing is 64 nm, failing the >= 80 nm requirement."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_notch_a",
+                "rects": [
+                  {
+                    "id": "r_a1",
+                    "rc": [
+                      10,
+                      22,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "r_a2",
+                    "rc": [
+                      22,
+                      26,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "comp_b_good",
+                "rects": [
+                  {
+                    "id": "r_b1",
+                    "rc": [
+                      10,
+                      22,
+                      52,
+                      72
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "ld_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 52
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Structure differs by using a non-convex L-shaped polygon (Component A) with a protruding tab, contrasting with simple rectangular arrangements in prior history.",
+        "Qualifying vertical edge on Comp A spans y=10 to y=22 (12 indices, 96 nm), satisfying the >= 80 nm and < 120 nm applicability condition.",
+        "Horizontal spacing between the facing vertical edge at x=30 and Comp B's left edge at x=52 is 22 indices (176 nm), satisfying the >= 80 nm minimum spacing requirement."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applies to M8 polygons with qualifying facing edge length. L-shape topology with horizontal spacing of 176 nm meets the >= 80 nm requirement."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_notch_a",
+                "rects": [
+                  {
+                    "id": "r_a1",
+                    "rc": [
+                      10,
+                      22,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "r_a2",
+                    "rc": [
+                      22,
+                      26,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "comp_b_bad",
+                "rects": [
+                  {
+                    "id": "r_b1",
+                    "rc": [
+                      10,
+                      22,
+                      39,
+                      59
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "ld_viol",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 39
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Structure differs by using a non-convex L-shaped polygon (Component A) with a protruding tab, contrasting with simple rectangular arrangements in prior history.",
+        "Qualifying vertical edge on Comp A spans y=10 to y=22 (12 indices, 96 nm), satisfying the >= 80 nm and < 120 nm applicability condition.",
+        "Horizontal spacing between the facing vertical edge at x=30 and Comp B's left edge at x=39 is 9 indices (72 nm), which is less than 80 nm, violating the minimum spacing rule."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applies to M8 polygons with qualifying facing edge length. L-shape topology with horizontal spacing of 72 nm fails the >= 80 nm requirement."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

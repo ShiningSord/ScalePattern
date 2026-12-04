@@ -1,0 +1,304 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 19,
+  "Rule ID": "GATE.AUX.2",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "GATE may not be discontinuous along the vertical axis. Use GCUT layer to mark cuts in the GATE",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_single_continuous",
+                "rects": [
+                  {
+                    "id": "gate_rect",
+                    "rc": [
+                      24,
+                      104,
+                      56,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "normal_good: a single GATE rectangle is continuous along the vertical y-axis from y=24 to y=104 at x=56..60. No vertical gap exists, so the checked discontinuity condition is true. No GCUT cut marker is present or needed."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Single continuous GATE rectangle satisfies the no-vertical-discontinuity predicate."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_butted_segments",
+                "rects": [
+                  {
+                    "id": "lower_segment",
+                    "rc": [
+                      24,
+                      56,
+                      56,
+                      60
+                    ]
+                  },
+                  {
+                    "id": "upper_segment",
+                    "rc": [
+                      56,
+                      96,
+                      56,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "normal_good: two GATE rectangles share the full horizontal boundary y=56 and have the same x-span, forming one continuous vertical GATE line. The shared coordinate proves there is no positive vertical gap at the join."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Abutting GATE segments share a boundary and therefore are vertically continuous."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "left_independent_gate",
+                "rects": [
+                  {
+                    "id": "left_gate_rect",
+                    "rc": [
+                      32,
+                      96,
+                      24,
+                      28
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_independent_gate",
+                "rects": [
+                  {
+                    "id": "right_gate_rect",
+                    "rc": [
+                      32,
+                      96,
+                      80,
+                      84
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "normal_good: two independent vertical GATE rectangles are separated horizontally. Each rectangle is individually continuous along the vertical y-axis; the separation between them is along x, not a vertical discontinuity on a common GATE line."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Distinct vertical GATE lines are each continuous along y, and horizontal separation does not create a vertical-axis discontinuity within a line."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "cut_gate_unmarked",
+                "rects": [
+                  {
+                    "id": "unmarked_lower_segment",
+                    "rc": [
+                      24,
+                      56,
+                      56,
+                      60
+                    ]
+                  },
+                  {
+                    "id": "unmarked_upper_segment",
+                    "rc": [
+                      64,
+                      104,
+                      56,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "unmarked_vertical_gate_gap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 56
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 64
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "normal_bad: two collinear GATE rectangles share the same x-span x=56..60 but are separated by a positive vertical gap y=56..64. The gap establishes discontinuity along the vertical axis. No GCUT layer is present, so the source cut-marker exemption is absent."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Collinear GATE segments have a positive vertical gap and no GCUT marker, so the cut is unmarked and the continuity predicate fails.",
+          "pair_id": "gate_cut_pair"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "cut_gate_marked",
+                "rects": [
+                  {
+                    "id": "marked_lower_segment",
+                    "rc": [
+                      24,
+                      56,
+                      56,
+                      60
+                    ]
+                  },
+                  {
+                    "id": "marked_upper_segment",
+                    "rc": [
+                      64,
+                      104,
+                      56,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gate_cut_marker",
+                "rects": [
+                  {
+                    "id": "cut_marker_rect",
+                    "rc": [
+                      52,
+                      68,
+                      48,
+                      68
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "marked_vertical_gate_gap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 56
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 64
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "exempt_good: the same collinear GATE segments have the positive vertical gap y=56..64, so the ordinary continuity predicate is false. The GCUT rectangle spans y=52..68 and x=48..68, fully covering the gap across the GATE width and overlapping both the lower segment y=52..56 and upper segment y=64..68 with positive area on x=56..60. This draws the source cut marker at the discontinuity.",
+        "The paired normal_bad uses the identical GATE gap but omits GCUT, while this exempt_good keeps the failed continuity predicate and adds the source-defined GCUT marking exemption."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "exempt_good",
+          "reason": "The GATE discontinuity is present, but a GCUT marker spans the gap and overlaps both GATE ends, scoping the source cut exemption to this failed continuity predicate.",
+          "pair_id": "gate_cut_pair"
+        },
+        "violation": null
+      }
+    }
+  ],
+  "unsupported": null
+}

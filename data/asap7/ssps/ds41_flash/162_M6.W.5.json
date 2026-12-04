@@ -1,0 +1,669 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 162,
+  "Rule ID": "M6.W.5",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum horizontal width of M6",
+    "Operator": ">=",
+    "Value": "44",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_good_rect",
+                "rects": [
+                  {
+                    "id": "m6_good_r1",
+                    "rc": [
+                      16,
+                      28,
+                      16,
+                      36
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_orth_support",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 28
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_horiz_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 36
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "M6.W.5 normal good: ordinary M6 rectangle outside any exempt region; horizontal x-span is 160 nm (20 indices), satisfying the >=44 nm horizontal-width check.",
+        "Vertical span is 96 nm as an orthogonal support dimension; all rectangle edges lie on the 32 nm M6 edge grid."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable M6 shape has no exemption and its horizontal width is 160 nm >= 44 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_bad_rect",
+                "rects": [
+                  {
+                    "id": "m6_bad_r1",
+                    "rc": [
+                      16,
+                      28,
+                      16,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_orth_support",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 28
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_horiz_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "M6.W.5 normal bad: ordinary M6 rectangle outside any exempt region; horizontal x-span is 32 nm (4 indices), violating the >=44 nm horizontal-width check.",
+        "Vertical span is kept at 96 nm >=44 nm support; the failure is isolated to the horizontal width."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable M6 shape has no exemption and horizontal width is 32 nm < 44 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "good_pair_left",
+                "rects": [
+                  {
+                    "id": "good_left_r1",
+                    "rc": [
+                      16,
+                      28,
+                      12,
+                      32
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "good_pair_right",
+                "rects": [
+                  {
+                    "id": "good_right_r1",
+                    "rc": [
+                      40,
+                      52,
+                      60,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_left_y_support",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 28
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_right_y_support",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 52
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_left_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_right_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "M6.W.5 normal good using a new paired-parallel-islands structural class: two disconnected rectangular M6 tracks rather than the accepted single-island form.",
+        "Each independent M6 island has a 160 nm horizontal x-span (20 indices) and satisfies the >=44 nm horizontal-width check; each has a 96 nm vertical support span.",
+        "All rectangle edges are on the 32 nm M6 edge grid under the frozen runtime frame; no bends, extra layers, or exemptions are used."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both applicable unexempt M6 islands have horizontal width 160 nm >= 44 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "bad_pair_left",
+                "rects": [
+                  {
+                    "id": "bad_left_r1",
+                    "rc": [
+                      16,
+                      28,
+                      12,
+                      16
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "bad_pair_right",
+                "rects": [
+                  {
+                    "id": "bad_right_r1",
+                    "rc": [
+                      40,
+                      52,
+                      60,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_left_y_support",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 28
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_right_y_support",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 52
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_right_width_support",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_left_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 16
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "M6.W.5 normal bad in the same paired-parallel-islands class: one disconnected M6 island is intentionally narrow while the other independent island remains valid.",
+        "The failing M6 island has a 32 nm horizontal x-span (4 indices) < 44 nm; the companion M6 island has a stabilized 160 nm width >= 44 nm, isolating a single failed universal leaf.",
+        "Each island has a 96 nm vertical support span; all edges are on the 32 nm M6 edge grid, with no bends, extra layers, or exemptions."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable unexempt M6 layout contains an island with horizontal width 32 nm < 44 nm while the companion island remains valid."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_t_good",
+                "rects": [
+                  {
+                    "id": "t_good_bar",
+                    "rc": [
+                      20,
+                      32,
+                      8,
+                      28
+                    ]
+                  },
+                  {
+                    "id": "t_good_stem",
+                    "rc": [
+                      8,
+                      24,
+                      12,
+                      24
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_bar_vertical_thickness_support",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_stem_exposed_length_support",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_bar_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 28
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_stem_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "M6.W.5 normal good using a new connected orthogonal T-branch structural class: a horizontal M6 bus with an attached vertical stem, distinct from the accepted isolated rectangle and paired disconnected islands.",
+        "The bar is 160 nm wide (x=8..28) and the exposed stem is 96 nm wide (x=12..24), both >=44 nm; orthogonal bar thickness and exposed stem length are stabilized at 96 nm.",
+        "All rectangle edges use 32 nm M6 edge-grid coordinates under the frozen runtime frame; no extra layers, markers, or exemptions are used."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable unexempt M6 T-branch has every horizontal width >=44 nm, with minimum horizontal width 96 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_t_bad",
+                "rects": [
+                  {
+                    "id": "t_bad_bar",
+                    "rc": [
+                      20,
+                      32,
+                      8,
+                      28
+                    ]
+                  },
+                  {
+                    "id": "t_bad_stem",
+                    "rc": [
+                      8,
+                      24,
+                      16,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_bar_vertical_thickness_support",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_stem_exposed_length_support",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_bar_horizontal_width_support",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 28
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_stem_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "M6.W.5 normal bad in the same new connected orthogonal T-branch class: the protruding stem is narrowed while the horizontal bus remains a wide valid branch.",
+        "The stem x-span is 32 nm (x=16..20) <44 nm, while the bar remains 160 nm wide (x=8..28); orthogonal bar thickness and exposed stem length remain >=44 nm, isolating one failed horizontal-width leaf.",
+        "All rectangle edges use 32 nm M6 edge-grid coordinates under the frozen runtime frame; no extra layers, markers, or exemptions are used."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable unexempt M6 T-branch has a protruding stem with horizontal width 32 nm <44 nm while the other M6 width remains valid."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

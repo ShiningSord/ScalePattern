@@ -1,0 +1,142 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 124,
+  "Rule ID": "M1.A.1",
+  "_rule_type": "A",
+  "source_rule": {
+    "Description": "Minimum M1 area",
+    "Operator": ">=",
+    "Value": "504",
+    "Units": "nm^2",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_area_shape",
+                "rects": [
+                  {
+                    "id": "m1_area_rect",
+                    "rc": [
+                      10,
+                      14,
+                      10,
+                      14
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m1_min_x_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m1_min_y_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "m1_area_pass",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              14
+            ],
+            [
+              14,
+              14
+            ],
+            [
+              14,
+              10
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 504,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "m1_area_violation",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              14
+            ],
+            [
+              14,
+              14
+            ],
+            [
+              14,
+              10
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 504,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "The target is a single M1 rectangle; its area measurement loop shares the rectangle's physical boundary coordinates. Both spans satisfy M1's 18 nm minimum width. A feasible pass assignment uses spans 18 nm by 28 nm (504 nm^2); a feasible violation assignment uses 18 nm by 20 nm (360 nm^2). The indices are interior to the declared 0–1024 nm frame, and these assignments fit its ordered coordinates. No SRAMDRC layer is drawable, so the allowed empty-marker witness satisfies the default non-interacting scope."
+      ]
+    }
+  ],
+  "unsupported": null
+}

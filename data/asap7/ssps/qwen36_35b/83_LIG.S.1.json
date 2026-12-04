@@ -1,0 +1,417 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 83,
+  "Rule ID": "LIG.S.1",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (side-to-side) spacing between two LIG layer polygons' edges, when both edges are > 36 nm",
+    "Operator": ">=",
+    "Value": "18",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "comp_good_1",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      0,
+                      100,
+                      0,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "comp_good_2",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      0,
+                      100,
+                      70,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "edge_len_gt_36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "spacing_ge_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "A: Two LIG polygons with facing vertical edges length 50 nm (>36 nm).",
+        "C: Side-to-side spacing >= 18 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Witness establishes applicability (edge length > 36 nm) and passes the 18 nm minimum spacing."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "comp_bad_1",
+                "rects": [
+                  {
+                    "id": "r3",
+                    "rc": [
+                      0,
+                      100,
+                      0,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "comp_bad_2",
+                "rects": [
+                  {
+                    "id": "r4",
+                    "rc": [
+                      0,
+                      100,
+                      45,
+                      75
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "edge_len_gt_36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "spacing_lt_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 45
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "A: Two LIG polygons with facing vertical edges length 50 nm (>36 nm).",
+        "C: Side-to-side spacing < 18 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Witness establishes applicability (edge length > 36 nm) and fails the 18 nm minimum spacing."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "comp_pass_L1",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      10,
+                      90,
+                      0,
+                      15
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "rc": [
+                      10,
+                      30,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "comp_pass_L2",
+                "rects": [
+                  {
+                    "id": "r5",
+                    "rc": [
+                      10,
+                      90,
+                      51,
+                      66
+                    ]
+                  },
+                  {
+                    "id": "r6",
+                    "rc": [
+                      60,
+                      90,
+                      51,
+                      91
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "edge_len_gt_36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "spacing_ge_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 15
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 51
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Structural difference: L-shaped polygons with horizontal extensions instead of simple rectangles.",
+        "A: Two L-shaped LIG polygons with facing vertical edges length 40 nm (>36 nm).",
+        "C: Side-to-side spacing >= 18 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Witness establishes applicability (edge length > 36 nm) and passes the 18 nm minimum spacing."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "comp_bad_L1",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      10,
+                      90,
+                      0,
+                      15
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "rc": [
+                      10,
+                      30,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "comp_bad_L2",
+                "rects": [
+                  {
+                    "id": "r3",
+                    "rc": [
+                      10,
+                      90,
+                      20,
+                      35
+                    ]
+                  },
+                  {
+                    "id": "r4",
+                    "rc": [
+                      60,
+                      90,
+                      5,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "edge_len_gt_36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "spacing_lt_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 15
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Structural difference: L-shaped polygons with horizontal extensions instead of simple rectangles.",
+        "A: Two L-shaped LIG polygons with facing vertical edges length 40 nm (>36 nm).",
+        "C: Side-to-side spacing < 18 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Witness establishes applicability (edge length > 36 nm) and fails the 18 nm minimum spacing."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

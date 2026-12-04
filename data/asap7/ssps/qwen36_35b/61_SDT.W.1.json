@@ -1,0 +1,391 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 61,
+  "Rule ID": "SDT.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum horizontal width of SDT",
+    "Operator": ">=",
+    "Value": "24",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_pass",
+                "rects": [
+                  {
+                    "id": "r_pass",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_pass_w",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary good witness: SDT horizontal width 25 nm satisfies >= 24 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "SDT horizontal width >= 24 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_bad",
+                "rects": [
+                  {
+                    "id": "r_bad",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_bad_w",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary bad witness: SDT horizontal width 5 nm fails >= 24 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "SDT horizontal width < 24 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_pass_l",
+                "rects": [
+                  {
+                    "id": "r_pass_v",
+                    "rc": [
+                      20,
+                      60,
+                      10,
+                      58
+                    ]
+                  },
+                  {
+                    "id": "r_pass_h",
+                    "rc": [
+                      30,
+                      50,
+                      58,
+                      106
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_pass_l_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 58
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "L-shaped SDT topology: two overlapping rectangles forming a vertical stem and horizontal foot. The vertical stem horizontal width is 30 nm, satisfying >= 24 nm. Structurally distinct from the prior single-rectangle witness."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "L-shaped SDT horizontal width 30 nm satisfies >= 24 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_bad_l",
+                "rects": [
+                  {
+                    "id": "r_bad_v",
+                    "rc": [
+                      20,
+                      60,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "r_bad_h",
+                    "rc": [
+                      30,
+                      50,
+                      30,
+                      78
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_bad_l_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "L-shaped SDT topology: narrow vertical stem with 10 nm horizontal width fails >= 24 nm, while the horizontal foot remains 24 nm wide. Single-fault violation on the stem."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "L-shaped SDT horizontal width 10 nm fails >= 24 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_pass_t",
+                "rects": [
+                  {
+                    "id": "r_top",
+                    "rc": [
+                      10,
+                      30,
+                      10,
+                      110
+                    ]
+                  },
+                  {
+                    "id": "r_stem",
+                    "rc": [
+                      30,
+                      80,
+                      35,
+                      85
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_pass_t",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 85
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Passes DRC. T-shaped SDT topology. The vertical stem has a horizontal width of 25 nm (50 DBU), satisfying the >= 24 nm requirement. Structurally distinct from prior single-rectangle and L-shaped witnesses."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "T-shaped SDT horizontal width 25 nm satisfies >= 24 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_bad_t",
+                "rects": [
+                  {
+                    "id": "r_top",
+                    "rc": [
+                      10,
+                      30,
+                      10,
+                      110
+                    ]
+                  },
+                  {
+                    "id": "r_stem",
+                    "rc": [
+                      30,
+                      80,
+                      35,
+                      75
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_bad_t",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 75
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Violates DRC. T-shaped SDT topology. The vertical stem has a horizontal width of 20 nm (40 DBU), failing the >= 24 nm requirement. Single-fault violation on the stem."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "T-shaped SDT horizontal width 20 nm fails >= 24 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

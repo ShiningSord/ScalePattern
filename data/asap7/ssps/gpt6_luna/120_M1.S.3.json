@@ -1,0 +1,845 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 120,
+  "Rule ID": "M1.S.3",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (tip-to-tip) spacing between two M1 layer polygons' edges, when both edges are >= 24 nm and <= 36 nm",
+    "Operator": ">=",
+    "Value": "27",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "lower_line",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      20,
+                      30,
+                      40,
+                      44
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_line",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      40,
+                      50,
+                      40,
+                      44
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "tip_width_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 44
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tip_width_max",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 44
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "tip_gap_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "The two vertical M1 rectangles have aligned, facing horizontal tip edges. Their shared x-boundary pair binds both tip lengths to the 24–36 nm applicability range; the y-boundary pair measures the positive tip-to-tip gap."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both tip edges meet the source length qualification and their gap is at least 27 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "lower_line",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      20,
+                      30,
+                      40,
+                      44
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_line",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      40,
+                      50,
+                      40,
+                      44
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "tip_width_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 44
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tip_width_max",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 44
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "tip_gap_fail",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The two vertical M1 rectangles have aligned, facing horizontal tip edges. Their shared x-boundary pair binds both tip lengths to the 24–36 nm applicability range; the y-boundary pair measures the positive tip-to-tip gap."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Both tip edges meet the source length qualification, but their positive tip-to-tip gap is below 27 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "lower_segment",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      20,
+                      30,
+                      30,
+                      34
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_segment",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      40,
+                      50,
+                      33,
+                      37
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "lower_tip_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 34
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_tip_max",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 34
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_tip_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 33
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 37
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_tip_max",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 33
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 37
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "facing_tip_gap_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: the two vertical M1 segments are laterally staggered, so their qualified facing horizontal tip edges overlap over only part of their spans; the accepted class has fully aligned tips. Each tip span is independently constrained to 24–36 nm. A feasible assignment gives each tip a 30 nm span, a positive partial transverse overlap, and a 30 nm vertical gap.",
+        "No optional construction case applies; the rule has no source-defined exemption."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both facing tip edges are 24–36 nm long and their tip-to-tip gap is at least 27 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "lower_segment",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      20,
+                      30,
+                      30,
+                      34
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_segment",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      40,
+                      50,
+                      33,
+                      37
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "lower_tip_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 34
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_tip_max",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 34
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_tip_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 33
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 37
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_tip_max",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 33
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 37
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "facing_tip_gap_fail",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class: the two vertical M1 segments are laterally staggered, so their qualified facing horizontal tip edges overlap over only part of their spans; the accepted class has fully aligned tips. Each tip span is independently constrained to 24–36 nm. A feasible assignment gives each tip a 30 nm span, a positive partial transverse overlap, and a positive vertical gap below 27 nm.",
+        "No optional construction case applies; the rule has no source-defined exemption."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Both facing tip edges are 24–36 nm long, but their positive tip-to-tip gap is below 27 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "left_bent_trace",
+                "rects": [
+                  {
+                    "id": "left_stem",
+                    "rc": [
+                      20,
+                      50,
+                      20,
+                      24
+                    ]
+                  },
+                  {
+                    "id": "left_arm",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_bent_trace",
+                "rects": [
+                  {
+                    "id": "right_stem",
+                    "rc": [
+                      20,
+                      50,
+                      50,
+                      54
+                    ]
+                  },
+                  {
+                    "id": "right_arm",
+                    "rc": [
+                      46,
+                      50,
+                      34,
+                      54
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_tip_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "left_tip_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_tip_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 46
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_tip_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 46
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "facing_tip_gap_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 34
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: two disconnected L-shaped M1 traces have horizontal arms whose qualified vertical tip edges face across a horizontal gap. This differs from the prior straight traces and laterally staggered straight segments. A feasible assignment gives both tips a 30 nm length and a 30 nm gap; the stems and arms join with positive overlap.",
+        "The rule has no source-defined exemption."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The facing tip edges are each 24–36 nm long and their gap is at least 27 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "left_bent_trace",
+                "rects": [
+                  {
+                    "id": "left_stem",
+                    "rc": [
+                      20,
+                      50,
+                      20,
+                      24
+                    ]
+                  },
+                  {
+                    "id": "left_arm",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_bent_trace",
+                "rects": [
+                  {
+                    "id": "right_stem",
+                    "rc": [
+                      20,
+                      50,
+                      50,
+                      54
+                    ]
+                  },
+                  {
+                    "id": "right_arm",
+                    "rc": [
+                      46,
+                      50,
+                      34,
+                      54
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_tip_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "left_tip_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_tip_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 46
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_tip_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 46
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "facing_tip_gap_fail",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 34
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class: two disconnected L-shaped M1 traces have horizontal arms whose qualified vertical tip edges face across a horizontal gap. This differs from the prior straight traces and laterally staggered straight segments. A feasible assignment gives both tips a 30 nm length and a positive gap below 27 nm; the stems and arms join with positive overlap.",
+        "The rule has no source-defined exemption."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Both facing tip edges are 24–36 nm long, but their positive tip-to-tip gap is below 27 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,208 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 170,
+  "Rule ID": "M6.AUX.3",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "M6 may not bend.",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "straight_pin",
+                "rects": [
+                  {
+                    "id": "r_pass",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Single straight rectangle on M6. No 90-degree turn present. Satisfies 'M6 may not bend'.",
+        "Topology alone establishes pass."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Simple rectangle on M6 has no directional change, satisfying the restriction."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "bent_lshape",
+                "rects": [
+                  {
+                    "id": "r_bad_h",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "r_bad_v",
+                    "rc": [
+                      20,
+                      30,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "L-shaped polygon on M6 formed by two adjacent rectangles.",
+        "The shared edge creates a 90-degree corner/jog, violating 'M6 may not bend'.",
+        "Topology alone establishes violation."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The L-shape introduces a jog/bend in the M6 polygon, directly violating the rule."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "straight_disjoint_pair",
+                "rects": [
+                  {
+                    "id": "r_pass_1",
+                    "rc": [
+                      20,
+                      22,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "r_pass_2",
+                    "rc": [
+                      20,
+                      22,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Two disconnected rectangles on M6 sharing the same transverse Y span, forming a straight horizontal routing segment with a gap. No directional change present.",
+        "Topology alone establishes pass. Structurally distinct from the accepted single-rectangle pass class."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Disjoint rectangles on the same horizontal track contain no bends or jogs."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "u_shape_bend",
+                "rects": [
+                  {
+                    "id": "r_u_left",
+                    "rc": [
+                      20,
+                      40,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "r_u_bottom",
+                    "rc": [
+                      20,
+                      40,
+                      20,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "r_u_right",
+                    "rc": [
+                      20,
+                      40,
+                      50,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "A U-shaped polygon on M6 formed by three adjacent rectangles. The geometry contains two 90-degree directional changes (jogs/bends) at the corners.",
+        "Topology alone establishes violation. Structurally distinct from the accepted L-shape violation class."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The U-shape introduces directional changes (bends/jogs) in the M6 routing path, directly violating the no-bend restriction."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

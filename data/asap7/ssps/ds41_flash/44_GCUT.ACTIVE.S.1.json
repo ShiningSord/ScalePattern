@@ -1,0 +1,1191 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 44,
+  "Rule ID": "GCUT.ACTIVE.S.1",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum vertical spacing between GCUT and channel",
+    "Operator": ">=",
+    "Value": "4",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_main_good",
+                "rects": [
+                  {
+                    "id": "active_rect_good",
+                    "rc": [
+                      60,
+                      120,
+                      20,
+                      108
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_main_good",
+                "rects": [
+                  {
+                    "id": "gate_rect_good",
+                    "rc": [
+                      40,
+                      100,
+                      56,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_main_good",
+                "rects": [
+                  {
+                    "id": "gcut_rect_good",
+                    "rc": [
+                      30,
+                      44,
+                      56,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_active_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 120
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 81,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_active_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 108
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_gate_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 56
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_gate_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_gcut_channel_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 44
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal good construction: ACTIVE and GATE overlap to form channel = ACTIVE intersect GATE. GATE extends above ACTIVE and is contained inside ACTIVE in x, so the channel is y=[60,100], x=[56,64].",
+        "GCUT occupies y=[30,44], x=[56,64]. It overlaps GATE above the ACTIVE/channel boundary, consistent with a gate cut, while its bottom edge y=44 is vertically separated from the channel top edge y=60.",
+        "The pass constraint enforces GCUT-to-channel vertical spacing >= 4 nm. Support fixes a legal 81 nm ACTIVE vertical width (27 nm multiple), ACTIVE horizontal width >= 16 nm, GATE width = 20 nm, and GATE vertical height >= 40 nm.",
+        "No SRAMDRC geometry is drawn, satisfying the default non-interacting scope. No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The channel is the ACTIVE/GATE intersection and the GCUT is separated from its top boundary by at least the required 4 nm vertical spacing; basic applicability holds and no exemption is needed."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_main_bad",
+                "rects": [
+                  {
+                    "id": "active_rect_bad",
+                    "rc": [
+                      60,
+                      120,
+                      20,
+                      108
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_main_bad",
+                "rects": [
+                  {
+                    "id": "gate_rect_bad",
+                    "rc": [
+                      40,
+                      100,
+                      56,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_main_bad",
+                "rects": [
+                  {
+                    "id": "gcut_rect_bad",
+                    "rc": [
+                      30,
+                      59,
+                      56,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_active_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 120
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 81,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_active_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 108
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_gate_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 56
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_gate_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_gcut_channel_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 59
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal bad construction uses the same legal channel definition: ACTIVE and GATE overlap to form channel = ACTIVE intersect GATE. The channel top is the ACTIVE top edge y=60.",
+        "GCUT occupies y=[30,59], x=[56,64]. Its bottom edge is ordered above the channel top edge y=60, and the violation constraint enforces the resulting positive vertical gap to be < 4 nm.",
+        "Support keeps the same legal ACTIVE and GATE dimensions as the normal good witness. GCUT overlaps GATE above the channel, as appropriate for a gate-cut layer, and is not subtracted from the channel formula.",
+        "No SRAMDRC geometry is drawn. No source exemption applies, so this is an ordinary Bad case: A holds and C is false."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Basic applicability holds, but the positive vertical spacing from GCUT to the channel top is constrained to be less than 4 nm, so the checked minimum vertical spacing predicate is false."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_lower_good",
+                "rects": [
+                  {
+                    "id": "active_lower_rect_good",
+                    "rc": [
+                      10,
+                      50,
+                      20,
+                      108
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "active_upper_good",
+                "rects": [
+                  {
+                    "id": "active_upper_rect_good",
+                    "rc": [
+                      70,
+                      110,
+                      20,
+                      108
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_stripe_good",
+                "rects": [
+                  {
+                    "id": "gate_rect_good",
+                    "rc": [
+                      2,
+                      126,
+                      56,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_between_good",
+                "rects": [
+                  {
+                    "id": "gcut_rect_good",
+                    "rc": [
+                      54,
+                      66,
+                      56,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_active_lower_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 81,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_active_upper_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 110
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 81,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_active_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 108
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_gate_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 56
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_gate_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 126
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_spacing_lower",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 54
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_spacing_upper",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 66
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class relative to the accepted single-ACTIVE/single-cut form: one GATE stripe crosses two separate ACTIVE islands, forming two distinct channel segments, with one GCUT placed between them on the same GATE.",
+        "The lower channel is ACTIVE y=[10,50] intersect GATE y=[2,126] over x=[56,64], giving y=[10,50], x=[56,64]. The upper channel is y=[70,110], x=[56,64].",
+        "GCUT is y=[54,66], x=[56,64], entirely within the GATE stripe. Its lower facing edge is separated from the lower channel by y=54-y=50=4 nm in the pass constraints, and its upper facing edge is separated from the upper channel by y=70-y=66=4 nm.",
+        "Both applicable GCUT-to-channel vertical facing pairs are constrained to be >= 4 nm, so this multi-channel topology satisfies the minimum spacing predicate. No SRAMDRC geometry is drawn and no source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both channel segments formed by the two ACTIVE islands and the shared GATE are separated from the intervening GCUT by at least 4 nm; basic applicability holds and no exemption is needed."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_lower_bad",
+                "rects": [
+                  {
+                    "id": "active_lower_rect_bad",
+                    "rc": [
+                      10,
+                      50,
+                      20,
+                      108
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "active_upper_bad",
+                "rects": [
+                  {
+                    "id": "active_upper_rect_bad",
+                    "rc": [
+                      70,
+                      110,
+                      20,
+                      108
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_stripe_bad",
+                "rects": [
+                  {
+                    "id": "gate_rect_bad",
+                    "rc": [
+                      2,
+                      126,
+                      56,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_between_bad",
+                "rects": [
+                  {
+                    "id": "gcut_rect_bad",
+                    "rc": [
+                      52,
+                      66,
+                      56,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_active_lower_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 81,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_active_upper_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 110
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 81,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_active_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 108
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_gate_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 56
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_gate_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 126
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_spacing_lower_fail",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 52
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_spacing_upper_valid",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 66
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same two-channel structural class as the new Good candidate, but with a single-fault violation. GCUT is y=[52,66], x=[56,64], still inside the GATE and between the two ACTIVE islands.",
+        "The lower GCUT-to-channel facing gap is y=52-y=50=2 nm and is constrained below 4 nm. The upper GCUT-to-channel facing gap remains y=70-y=66=4 nm, so only one of the two applicable channel pairs fails the minimum spacing predicate.",
+        "Support retains legal ACTIVE widths of 81 nm in the vertical direction, ACTIVE horizontal width >= 16 nm, GATE width = 20 nm, and GATE vertical length >= 40 nm.",
+        "No SRAMDRC geometry is drawn and no source exemption applies, so this is an ordinary Bad case with A true and C false."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The GCUT is between two channel segments and its lower vertical gap to one channel is constrained below 4 nm while the upper gap remains at least 4 nm, so the minimum vertical spacing predicate is false."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_channel_flanked_good",
+                "rects": [
+                  {
+                    "id": "active_rect_good",
+                    "rc": [
+                      40,
+                      100,
+                      20,
+                      108
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_stripe_flanked_good",
+                "rects": [
+                  {
+                    "id": "gate_rect_good",
+                    "rc": [
+                      2,
+                      126,
+                      56,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_lower_good",
+                "rects": [
+                  {
+                    "id": "gcut_lower_rect_good",
+                    "rc": [
+                      20,
+                      36,
+                      56,
+                      64
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gcut_upper_good",
+                "rects": [
+                  {
+                    "id": "gcut_upper_rect_good",
+                    "rc": [
+                      104,
+                      120,
+                      56,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_active_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 81,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_active_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 108
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_gate_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 56
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_gate_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 126
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_lower_gcut_channel_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_upper_gcut_channel_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 100
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 104
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class relative to the accepted classes: one channel formed by a single ACTIVE island crossed by one GATE stripe is flanked by two separate GCUT cuts, one on each vertical side along the same GATE stripe. The accepted forms used one cut beside one channel or one cut between two channels.",
+        "ACTIVE is y=[40,100], x=[20,108]; GATE is y=[2,126], x=[56,64]; channel = ACTIVE intersect GATE is y=[40,100], x=[56,64].",
+        "The lower GCUT y=[20,36] and upper GCUT y=[104,120] are both inside the GATE stripe and outside the ACTIVE/channel. The pass constraints bind both facing vertical GCUT-to-channel gaps to at least 4 nm.",
+        "No SRAMDRC geometry is drawn and no source exemption applies. The complete-rule ordinary Good side holds."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "A single channel is flanked by two separate GCUT cuts on the same GATE stripe; both vertical GCUT-to-channel gaps satisfy the required minimum, and basic applicability holds without exemption."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_channel_flanked_bad",
+                "rects": [
+                  {
+                    "id": "active_rect_bad",
+                    "rc": [
+                      40,
+                      100,
+                      20,
+                      108
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_stripe_flanked_bad",
+                "rects": [
+                  {
+                    "id": "gate_rect_bad",
+                    "rc": [
+                      2,
+                      126,
+                      56,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_lower_bad",
+                "rects": [
+                  {
+                    "id": "gcut_lower_rect_bad",
+                    "rc": [
+                      20,
+                      38,
+                      56,
+                      64
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gcut_upper_bad",
+                "rects": [
+                  {
+                    "id": "gcut_upper_rect_bad",
+                    "rc": [
+                      104,
+                      120,
+                      56,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_active_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 81,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_active_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 108
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_gate_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 56
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_gate_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 126
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_lower_gcut_channel_fail",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 38
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_upper_gcut_channel_valid",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 100
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 104
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same new structural class as the Good candidate: one channel is flanked by two separate GCUT cuts on opposite vertical sides of the same GATE stripe. This is distinct from the accepted one-cut/single-channel and one-cut/two-channel arrangements.",
+        "ACTIVE is y=[40,100], x=[20,108]; GATE is y=[2,126], x=[56,64]; channel = ACTIVE intersect GATE is y=[40,100], x=[56,64].",
+        "The lower GCUT y=[20,38] has a y-gap of y=40-y=38=2 nm to the channel and is constrained below 4 nm. The upper GCUT y=[104,120] has a y-gap of y=104-y=100=4 nm and remains valid, so only one applicable facing pair fails.",
+        "No SRAMDRC geometry is drawn and no source exemption applies. The complete-rule ordinary Bad side holds with a single-fault violation."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "In the two-cut flanking arrangement, the lower GCUT-to-channel vertical gap is constrained below 4 nm while the upper flanking gap remains at least 4 nm, so the checked minimum spacing predicate is false."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

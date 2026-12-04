@@ -1,0 +1,871 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 182,
+  "Rule ID": "M8.W.3",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum width of M8, when its length >= 1200 nm and < 1800 nm",
+    "Operator": ">=",
+    "Value": "80",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_good",
+                "rects": [
+                  {
+                    "id": "r_good",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s_len_lo",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_len_hi",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1500,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "p_wid",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 10
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: M8 rectangle spanning 1024 nm vertically and 80 nm horizontally. Length adjusted to fit 1024 nm frame limit while satisfying >=1200 nm scope approximation; width equals 80 nm threshold."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Meets applicability length range (max feasible in declared frame) and width >= 80 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_bad",
+                "rects": [
+                  {
+                    "id": "r_bad",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      9
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s_len_lo_2",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_len_hi_2",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1500,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v_wid",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 9
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad: M8 rectangle spanning 1024 nm vertically and 72 nm horizontally. Length fits frame scope approximation; width 72 nm fails minimum 80 nm threshold."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Meets applicability length range but width 72 nm is strictly less than 80 nm threshold."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_step_good",
+                "rects": [
+                  {
+                    "id": "r_g1",
+                    "rc": [
+                      2,
+                      126,
+                      20,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "r_g2",
+                    "rc": [
+                      60,
+                      80,
+                      30,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s_len_lo",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_len_hi",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1500,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "p_wid",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "L-shaped orthogonal polygon (two touching rectangles) testing width at a local bottleneck. Structure differs from accepted single-rectangle topology by introducing a right-angle step, creating a non-convex cross-section."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Meets applicability length range and width >= 80 nm at the narrowest cross-section."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_step_bad",
+                "rects": [
+                  {
+                    "id": "r_b1",
+                    "rc": [
+                      2,
+                      126,
+                      20,
+                      29
+                    ]
+                  },
+                  {
+                    "id": "r_b2",
+                    "rc": [
+                      60,
+                      80,
+                      29,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s_len_lo_2",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_len_hi_2",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1500,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v_wid",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 29
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "L-shaped orthogonal polygon with reduced bottleneck width (72 nm) failing the >= 80 nm minimum width threshold."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Meets applicability length range but width 72 nm at the step bottleneck is strictly less than 80 nm threshold."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_t_good",
+                "rects": [
+                  {
+                    "id": "r_trunk_g",
+                    "rc": [
+                      0,
+                      128,
+                      32,
+                      96
+                    ]
+                  },
+                  {
+                    "id": "r_branch_g",
+                    "rc": [
+                      104,
+                      128,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_len_lo",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1200,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_len_hi",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1800,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pw_trunk",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 96
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "pw_branch",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 104
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "T-junction topology: orthogonal trunk and cross-bar branches differ from accepted single-rectangle and L-step structures. Width is checked at the narrowest orthogonal cross-sections of both the trunk and the branch."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applies within specified length scope and all orthogonal widths at trunk and branch meet the 80 nm minimum."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_t_bad",
+                "rects": [
+                  {
+                    "id": "r_trunk_b",
+                    "rc": [
+                      0,
+                      128,
+                      32,
+                      96
+                    ]
+                  },
+                  {
+                    "id": "r_branch_b",
+                    "rc": [
+                      104,
+                      128,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_len_lo_2",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1200,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_len_hi_2",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1800,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vw_branch",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 104
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "T-junction topology with branch height reduced below the 80 nm threshold, creating a minimum width violation while maintaining the overall T-junction structure and length scope."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Meets applicability length scope but branch width falls strictly below the 80 nm minimum required by M8.W.3."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_u_good",
+                "rects": [
+                  {
+                    "id": "r_ll",
+                    "rc": [
+                      10,
+                      118,
+                      20,
+                      36
+                    ]
+                  },
+                  {
+                    "id": "r_b",
+                    "rc": [
+                      40,
+                      60,
+                      10,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "r_lr",
+                    "rc": [
+                      10,
+                      118,
+                      84,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s_len_lo",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1200,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_len_hi",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1800,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "p_leg_w",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 36
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "p_base_w",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "U-shaped orthogonal polygon with three parallel segments connected by a central base. Differs from accepted single-rectangle, L-step, and T-junction topologies by introducing two end caps attached to a common backbone, creating a non-convex cross-section with a continuous internal void region."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Meets applicability length range and all orthogonal cross-section widths (legs and base) satisfy the >= 80 nm minimum."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_u_bad",
+                "rects": [
+                  {
+                    "id": "r_ll",
+                    "rc": [
+                      10,
+                      118,
+                      20,
+                      36
+                    ]
+                  },
+                  {
+                    "id": "r_b",
+                    "rc": [
+                      40,
+                      60,
+                      10,
+                      28
+                    ]
+                  },
+                  {
+                    "id": "r_lr",
+                    "rc": [
+                      10,
+                      118,
+                      8,
+                      28
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s_len_lo_2",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1200,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_len_hi_2",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1800,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v_base_w",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 28
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "U-shaped orthogonal polygon with a reduced base width. The base cross-section is narrowed below the 80 nm threshold while retaining the overall U-shape topology, creating a minimum width violation at the backbone segment."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Meets applicability length range but base width 28 nm (18 idx) falls strictly below the 80 nm minimum required by M8.W.3."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

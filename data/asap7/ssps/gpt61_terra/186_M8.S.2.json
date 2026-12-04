@@ -1,0 +1,845 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 186,
+  "Rule ID": "M8.S.2",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (tip-to-side) spacing between two M8 layer polygons' edges, when one of the edges is < 80 nm and the other is >= 80 nm",
+    "Operator": ">=",
+    "Value": "43",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "side_wire",
+                "rects": [
+                  {
+                    "id": "side_rect",
+                    "rc": [
+                      1,
+                      8,
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "tip_wire",
+                "rects": [
+                  {
+                    "id": "tip_rect",
+                    "rc": [
+                      4,
+                      5,
+                      3,
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "side_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tip_wire_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 6
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 150,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "side_lower_margin",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 70,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tip_edge_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 5
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "side_upper_margin",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 5
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 8
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 70,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "tip_to_side_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "tip_to_side_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The horizontal wire's 60 nm vertical end faces the 200 nm vertical side of the vertical wire. The tip projects strictly within the side, with 70 nm clearance to each end of the side wire.",
+        "SRAMDRC is absent. An example feasible spacing is 43 nm for Good and 42 nm for Bad."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The qualifying tip-to-side spacing is at least 43 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The qualifying tip-to-side spacing is less than 43 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "side_wire",
+                "rects": [
+                  {
+                    "id": "side_rect",
+                    "rc": [
+                      3,
+                      4,
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "tip_wire",
+                "rects": [
+                  {
+                    "id": "tip_rect",
+                    "rc": [
+                      1,
+                      6,
+                      3,
+                      4
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "side_wire_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "side_edge_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 70,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tip_lower_overhang",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 15,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tip_upper_overhang",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 15,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tip_wire_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 200,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "tip_to_side_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "tip_to_side_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The 100 nm tip overhangs both ends of the facing 70 nm side. This reverses the edge-length roles and projection containment of the accepted structure.",
+        "SRAMDRC is absent. Spacings of 43 nm and 42 nm provide feasible Good and Bad assignments, respectively."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The qualifying tip-to-side spacing is at least 43 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The qualifying tip-to-side spacing is less than 43 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "bent_side_wire",
+                "rects": [
+                  {
+                    "id": "vertical_leg",
+                    "rc": [
+                      2,
+                      5,
+                      2,
+                      3
+                    ]
+                  },
+                  {
+                    "id": "foot",
+                    "rc": [
+                      1,
+                      2,
+                      1,
+                      3
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "tip_wire",
+                "rects": [
+                  {
+                    "id": "tip_rect",
+                    "rc": [
+                      3,
+                      4,
+                      4,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "vertical_leg_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "foot_extension",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "foot_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_margin",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 70,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tip_edge_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_margin",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 5
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 70,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tip_wire_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 5
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 150,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "tip_to_side_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "tip_to_side_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "An L-shaped M8 polygon presents a 240 nm continuous vertical side to the 60 nm tip of a horizontal wire. The tip projects within the side.",
+        "SRAMDRC is absent. Spacings of 43 nm and 42 nm give feasible Good and Bad instances."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The qualifying tip-to-side spacing is at least 43 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The qualifying tip-to-side spacing is less than 43 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "side_wire",
+                "rects": [
+                  {
+                    "id": "side_rect",
+                    "rc": [
+                      1,
+                      5,
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "bent_tip_wire",
+                "rects": [
+                  {
+                    "id": "horizontal_leg",
+                    "rc": [
+                      2,
+                      3,
+                      3,
+                      4
+                    ]
+                  },
+                  {
+                    "id": "vertical_leg",
+                    "rc": [
+                      2,
+                      4,
+                      4,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "side_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_projection_margin",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 70,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tip_edge_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bend_extension",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 70,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_projection_margin",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 5
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 70,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "horizontal_leg_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 150,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "vertical_leg_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 5
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 50,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "tip_to_side_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "tip_to_side_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The 60 nm end of an L-shaped wire faces the 270 nm side of a straight wire. The tip projects within the side.",
+        "SRAMDRC is absent. Feasible spacings are 43 nm for Good and 42 nm for Bad."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The qualifying tip-to-side spacing is at least 43 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The qualifying tip-to-side spacing is less than 43 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

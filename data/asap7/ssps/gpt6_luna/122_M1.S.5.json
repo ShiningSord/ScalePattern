@@ -1,0 +1,985 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 122,
+  "Rule ID": "M1.S.5",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (tip-to-tip) spacing between two M1 layer polygons' edges, when one of the edges is >= 24 nm and <= 36 nm, and the other is < 24 nm",
+    "Operator": ">=",
+    "Value": "31",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "wide_tip_polygon",
+                "rects": [
+                  {
+                    "id": "wide_tip_wire",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "narrow_tip_polygon",
+                "rects": [
+                  {
+                    "id": "narrow_tip_wire",
+                    "rc": [
+                      26,
+                      30,
+                      40,
+                      42
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "wide_tip_edge_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "wide_tip_edge_max",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "narrow_tip_edge_below_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 42
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "narrow_wire_min_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 42
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "tip_to_tip_spacing_at_least_31",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 26
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good for M1.S.5: the facing tips are the wide polygon's end edge and the narrow polygon's end edge. A feasible assignment gives the wide edge 32 nm, the narrow edge 20 nm, and their tip gap 32 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both tip-edge width qualifiers hold and the tip-to-tip gap is at least 31 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "wide_tip_polygon",
+                "rects": [
+                  {
+                    "id": "wide_tip_wire",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "narrow_tip_polygon",
+                "rects": [
+                  {
+                    "id": "narrow_tip_wire",
+                    "rc": [
+                      25,
+                      29,
+                      40,
+                      42
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "wide_tip_edge_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "wide_tip_edge_max",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "narrow_tip_edge_below_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 42
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "narrow_wire_min_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 42
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "tip_to_tip_spacing_below_31",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 25
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad for M1.S.5: the same qualified tip-edge widths are retained; only the facing tip gap fails. A feasible assignment gives the wide edge 32 nm, the narrow edge 20 nm, and their tip gap 16 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Both tip-edge width qualifiers hold, but the facing tip-to-tip gap is below 31 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "wide_tip_polygon",
+                "rects": [
+                  {
+                    "id": "wide_tip_wire",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "narrow_elbow_polygon",
+                "rects": [
+                  {
+                    "id": "narrow_tip_wire",
+                    "rc": [
+                      26,
+                      30,
+                      40,
+                      42
+                    ]
+                  },
+                  {
+                    "id": "elbow_extension",
+                    "rc": [
+                      28,
+                      34,
+                      42,
+                      46
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "wide_tip_edge_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "wide_tip_edge_max",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "narrow_tip_edge_below_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 42
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "narrow_wire_min_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 42
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "tip_to_tip_spacing_at_least_31",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 26
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good for M1.S.5. The narrow polygon is an elbow formed by a narrow tip rectangle joined along an edge to an extension; this connected jogged outline is structurally distinct from the accepted pair of straight rectangles. The qualified facing tips remain the wide polygon's y=24 end edge and the elbow's y=26 end edge. The extension is remote from this tip pair. A feasible assignment gives the wide tip edge 32 nm, the narrow tip edge 20 nm, the M1 minimum width 18 nm, and the tip gap 32 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The wide and narrow facing tip edges meet their stated size ranges, and their tip-to-tip gap is at least 31 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "wide_tip_polygon",
+                "rects": [
+                  {
+                    "id": "wide_tip_wire",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "narrow_elbow_polygon",
+                "rects": [
+                  {
+                    "id": "narrow_tip_wire",
+                    "rc": [
+                      25,
+                      29,
+                      40,
+                      42
+                    ]
+                  },
+                  {
+                    "id": "elbow_extension",
+                    "rc": [
+                      27,
+                      33,
+                      42,
+                      46
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "wide_tip_edge_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "wide_tip_edge_max",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "narrow_tip_edge_below_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 42
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "narrow_wire_min_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 42
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "tip_to_tip_spacing_below_31",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 25
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad for M1.S.5. The narrow polygon is an elbow formed by a narrow tip rectangle joined along an edge to an extension, a distinct connected jogged outline. The qualified facing tip edges retain the stated size ranges; only their y-directed tip gap fails. The extension is remote from this tip pair. A feasible assignment gives the wide tip edge 32 nm, the narrow tip edge 20 nm, the M1 minimum width 18 nm, and the tip gap 16 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The wide and narrow facing tip edges meet their stated size ranges, but their tip-to-tip gap is below 31 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "wide_tip_polygon",
+                "rects": [
+                  {
+                    "id": "wide_tip_wire",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "narrow_t_polygon",
+                "rects": [
+                  {
+                    "id": "narrow_tip_stem",
+                    "rc": [
+                      26,
+                      28,
+                      40,
+                      42
+                    ]
+                  },
+                  {
+                    "id": "t_crossbar",
+                    "rc": [
+                      28,
+                      30,
+                      38,
+                      44
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "wide_tip_edge_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "wide_tip_edge_max",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "narrow_tip_edge_below_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 42
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "narrow_stem_min_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 42
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "crossbar_min_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 38
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 44
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "crossbar_thickness_min_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 28
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "tip_to_tip_spacing_at_least_31",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 26
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good for M1.S.5. The narrow polygon is a connected T: its narrow stem ends in the qualified y=26 tip, while a wider transverse bar joins the stem at its far end. This branched union differs from both the accepted straight-rectangle pair and the accepted elbow. The bar is remote from the facing tip pair. A feasible assignment gives the wide tip edge 32 nm, the narrow tip edge 20 nm, both T-bar spans at least 18 nm, and a tip gap of 32 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The facing tip edges meet their stated size ranges and the tip-to-tip gap is at least 31 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "wide_tip_polygon",
+                "rects": [
+                  {
+                    "id": "wide_tip_wire",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "narrow_t_polygon",
+                "rects": [
+                  {
+                    "id": "narrow_tip_stem",
+                    "rc": [
+                      26,
+                      28,
+                      40,
+                      42
+                    ]
+                  },
+                  {
+                    "id": "t_crossbar",
+                    "rc": [
+                      28,
+                      30,
+                      38,
+                      44
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "wide_tip_edge_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "wide_tip_edge_max",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "narrow_tip_edge_below_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 42
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "narrow_stem_min_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 42
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "crossbar_min_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 38
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 44
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "crossbar_thickness_min_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 28
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "tip_to_tip_spacing_below_31",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 26
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad for M1.S.5. The connected T-shaped narrow polygon retains the qualified y=26 tip and its transverse bar at the far end. Only the facing tip-to-tip gap fails. A feasible assignment gives the wide tip edge 32 nm, the narrow tip edge 20 nm, both T-bar spans at least 18 nm, and a tip gap of 16 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The facing tip edges meet their stated size ranges, but their tip-to-tip gap is below 31 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

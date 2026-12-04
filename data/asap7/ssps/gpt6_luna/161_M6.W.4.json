@@ -1,0 +1,643 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 161,
+  "Rule ID": "M6.W.4",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "M6 vertical width, resulting in the polygon spanning an even number of minimum width routing tracks vertically, is not allowed.",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_shape",
+                "rects": [
+                  {
+                    "id": "m6_rect",
+                    "rc": [
+                      6,
+                      10,
+                      1,
+                      9
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "on_track_band_lower_edge",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "minimum_longitudinal_extent",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 9
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "minimum_transverse_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "golden_legal_width_member",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Source-faithful rectangular M6 routing form; no bend. No SRAMDRC geometry is drawn, satisfying the default non-interacting scope.",
+        "The runtime frame maps index 0 to 0 nm and index 6 to 48 nm; this binds the lower physical edge to the approved horizontal track-band phase. The rectangle occupies the [48,80] nm band.",
+        "The checked golden condition is FMOD(h−32 nm,64 nm)==0. Here h=32 nm, a legal member. The orthogonal longitudinal extent is 64 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "A holds and the checked vertical width is the legal 32 nm member."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_shape",
+                "rects": [
+                  {
+                    "id": "m6_rect",
+                    "rc": [
+                      6,
+                      14,
+                      1,
+                      9
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "on_track_band_lower_edge",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "minimum_longitudinal_extent",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 9
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "minimum_transverse_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "golden_illegal_width_nonmember",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 64,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Source-faithful rectangular M6 routing form; no bend. No SRAMDRC geometry is drawn, satisfying the default non-interacting scope.",
+        "The runtime frame maps index 0 to 0 nm and index 6 to 48 nm; this binds the lower physical edge to the approved horizontal track-band phase. The rectangle starts at the approved [48,80] nm band and extends through the next track-band location.",
+        "The checked golden condition is FMOD(h−32 nm,64 nm)==0. Here h=64 nm, so the remainder is 32 nm and the width is a nonmember. The orthogonal longitudinal extent is 64 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "A holds and h=64 nm has nonzero remainder modulo 64 nm after subtracting 32 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "left_polygon",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      6,
+                      10,
+                      1,
+                      9
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_polygon",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      6,
+                      10,
+                      15,
+                      23
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "track_band_lower_edge",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "left_minimum_longitudinal_extent",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 9
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_minimum_longitudinal_extent",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 15
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 23
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "left_transverse_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_transverse_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "positive_separation",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 9
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 15
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "left_legal_width_member",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_legal_width_member",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Distinct physical form: two disconnected, collinear M6 polygons with a positive x gap; the accepted single-polygon form has one polygon. Neither polygon bends, and no SRAMDRC geometry is drawn, satisfying the default non-interacting scope.",
+        "The runtime frame maps y index 0 to 0 nm and y index 6 to 48 nm, placing both lower edges at the approved horizontal track-band phase. A feasible assignment gives each polygon 32 nm transverse width and 64 nm longitudinal extent.",
+        "Each polygon independently satisfies the checked golden predicate FMOD(h−32 nm,64 nm)==0. Their shared track-band placement and distinct x spans preserve the source background and nondegenerate geometry."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both applicable polygons satisfy the golden width predicate, and the source applicability conditions hold."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "left_polygon",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      6,
+                      14,
+                      1,
+                      9
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_polygon",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      6,
+                      10,
+                      15,
+                      23
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "track_band_lower_edge",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "left_minimum_longitudinal_extent",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 9
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_minimum_longitudinal_extent",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 15
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 23
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "left_transverse_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_transverse_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "positive_separation",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 9
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 15
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "left_illegal_width_nonmember",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 64,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_legal_width_member",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Distinct physical form: two disconnected, collinear M6 polygons with a positive x gap; the accepted single-polygon form has one polygon. Neither polygon bends, and no SRAMDRC geometry is drawn, satisfying the default non-interacting scope.",
+        "The runtime frame maps y index 0 to 0 nm and y index 6 to 48 nm, placing both lower edges at the approved horizontal track-band phase. A feasible assignment gives the left polygon 64 nm transverse width and the right polygon 32 nm transverse width; each has 64 nm longitudinal extent.",
+        "The checked golden predicate is FMOD(h−32 nm,64 nm)==0. The left polygon's 64 nm width has remainder 32 nm and is a nonmember, while the right polygon remains a legal member; thus the violation is a single failed checked leaf with the other polygon stabilized."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The left applicable polygon has a 64 nm transverse width, a nonmember of the golden set; the right polygon and source applicability conditions remain valid."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

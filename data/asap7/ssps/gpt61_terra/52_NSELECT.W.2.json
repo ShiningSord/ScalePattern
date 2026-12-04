@@ -1,0 +1,428 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 52,
+  "Rule ID": "NSELECT.W.2",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum vertical width of NSELECT",
+    "Operator": ">=",
+    "Value": "54",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "rectangle",
+                "rects": [
+                  {
+                    "id": "body",
+                    "rc": [
+                      1,
+                      2,
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "horizontal_span",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "vertical_width_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 2
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "vertical_width_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 2
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "A single NSELECT rectangle has one vertical cross-section width. No SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The vertical width meets the minimum."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The vertical width is below the minimum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "stepped_shape",
+                "rects": [
+                  {
+                    "id": "lower_arm",
+                    "rc": [
+                      1,
+                      2,
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "id": "tall_arm",
+                    "rc": [
+                      1,
+                      3,
+                      2,
+                      3
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "lower_arm_horizontal_span",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tall_arm_horizontal_span",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tall_arm_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "lower_arm_vertical_width_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 2
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "lower_arm_vertical_width_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 2
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The edge-connected rectangles form one stepped NSELECT polygon. The lower arm and tall arm provide its two vertical cross-section widths. No SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both vertical cross-section widths meet the minimum."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The lower arm fails the vertical minimum while the tall arm meets it."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "u_shape",
+                "rects": [
+                  {
+                    "id": "bottom",
+                    "rc": [
+                      1,
+                      2,
+                      1,
+                      4
+                    ]
+                  },
+                  {
+                    "id": "left_arm",
+                    "rc": [
+                      2,
+                      3,
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "id": "right_arm",
+                    "rc": [
+                      2,
+                      3,
+                      3,
+                      4
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_arm_horizontal_span",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "opening_horizontal_span",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_arm_horizontal_span",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "arm_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "bottom_vertical_width_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 2
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "bottom_vertical_width_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 2
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The connected U-shaped NSELECT polygon has two arms separated by an open notch, a different physical form from a rectangle or a single stepped polygon. Vertical sections through the notch measure the bottom bar; sections through either arm measure the full height. No SRAMDRC marker is drawn.",
+        "A feasible assignment uses x coordinates 10, 70, 130, 190 nm and y coordinates 10, 70, 130 nm for the good case; for the bad case use y coordinates 10, 40, 100 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The bottom bar and both arms meet the vertical minimum."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The bottom bar is narrower than the vertical minimum while the arms meet it."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,933 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 87,
+  "Rule ID": "LIG.S.5",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (tip-to-tip) spacing between two LIG layer polygons' (lying completely outside the layer SRAMDRC) edges, when one of the edges is >= 24 nm and <= 36 nm, and the other is < 24 nm",
+    "Operator": ">=",
+    "Value": "31",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "qualifying_long_tip",
+                "rects": [
+                  {
+                    "id": "long_tip_polygon",
+                    "rc": [
+                      16,
+                      32,
+                      16,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "qualifying_short_tip",
+                "rects": [
+                  {
+                    "id": "short_tip_polygon",
+                    "rc": [
+                      48,
+                      64,
+                      16,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "long_tip_edge_24nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "short_tip_edge_16nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "long_polygon_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "short_polygon_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 64
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "tip_to_tip_spacing_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "The 24 nm and 16 nm horizontal end edges establish the two required tip-length qualifications; the 40 nm polygon lengths establish a shared longitudinal orientation. The 16 nm LIG dimension meets the applicable minimum-width guidance.",
+        "No SRAMDRC marker is drawn, selecting the documented finite witness for the default non-interacting scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both polygons meet the source edge-length qualifications and their tip-to-tip spacing is at least 31 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "qualifying_long_tip",
+                "rects": [
+                  {
+                    "id": "long_tip_polygon",
+                    "rc": [
+                      16,
+                      32,
+                      16,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "qualifying_short_tip",
+                "rects": [
+                  {
+                    "id": "short_tip_polygon",
+                    "rc": [
+                      48,
+                      64,
+                      16,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "long_tip_edge_24nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "short_tip_edge_16nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "long_polygon_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "short_polygon_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 64
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "tip_to_tip_spacing_violation",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The 24 nm and 16 nm horizontal end edges establish the two required tip-length qualifications; the 40 nm polygon lengths establish a shared longitudinal orientation. The 16 nm LIG dimension meets the applicable minimum-width guidance.",
+        "No SRAMDRC marker is drawn, selecting the documented finite witness for the default non-interacting scope."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Both polygons meet the source edge-length qualifications, but their tip-to-tip spacing is below 31 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "long_tip_bent_polygon",
+                "rects": [
+                  {
+                    "id": "long_tip_neck",
+                    "rc": [
+                      16,
+                      32,
+                      16,
+                      32
+                    ]
+                  },
+                  {
+                    "id": "long_tip_return",
+                    "rc": [
+                      0,
+                      16,
+                      16,
+                      32
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "short_tip_bent_polygon",
+                "rects": [
+                  {
+                    "id": "short_tip_neck",
+                    "rc": [
+                      48,
+                      64,
+                      16,
+                      32
+                    ]
+                  },
+                  {
+                    "id": "short_tip_return",
+                    "rc": [
+                      56,
+                      72,
+                      32,
+                      48
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "long_facing_tip_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "short_facing_tip_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "long_neck_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "short_neck_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "short_return_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "tip_to_tip_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: each LIG polygon has a connected orthogonal bend/return, so the rule-relevant facing tips belong to non-rectangular unions rather than two isolated rectangles. The long polygon presents a 24 nm facing tip and the short polygon a 16 nm facing tip; their necks and return are 16 nm wide. No SRAMDRC marker is drawn, selecting the documented finite witness for the default non-interacting scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The two bent LIG polygons meet the unequal tip-length qualifications and their tip-to-tip spacing is at least 31 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "long_tip_bent_polygon",
+                "rects": [
+                  {
+                    "id": "long_tip_neck",
+                    "rc": [
+                      16,
+                      32,
+                      16,
+                      32
+                    ]
+                  },
+                  {
+                    "id": "long_tip_return",
+                    "rc": [
+                      0,
+                      16,
+                      16,
+                      32
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "short_tip_bent_polygon",
+                "rects": [
+                  {
+                    "id": "short_tip_neck",
+                    "rc": [
+                      48,
+                      64,
+                      16,
+                      32
+                    ]
+                  },
+                  {
+                    "id": "short_tip_return",
+                    "rc": [
+                      56,
+                      72,
+                      32,
+                      48
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "long_facing_tip_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "short_facing_tip_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "long_neck_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "short_neck_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "short_return_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "tip_to_tip_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class: each LIG polygon has a connected orthogonal bend/return, so the rule-relevant facing tips belong to non-rectangular unions rather than two isolated rectangles. The long polygon presents a 24 nm facing tip and the short polygon a 16 nm facing tip; their necks and return are 16 nm wide. No SRAMDRC marker is drawn, selecting the documented finite witness for the default non-interacting scope."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The two bent LIG polygons meet the unequal tip-length qualifications, but their tip-to-tip spacing is below 31 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "long_t_bar_polygon",
+                "rects": [
+                  {
+                    "id": "long_bar",
+                    "rc": [
+                      16,
+                      32,
+                      16,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "long_stem",
+                    "rc": [
+                      0,
+                      16,
+                      20,
+                      36
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "short_tip_polygon",
+                "rects": [
+                  {
+                    "id": "short_tip",
+                    "rc": [
+                      48,
+                      64,
+                      16,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "long_facing_tip_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "short_facing_tip_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "long_stem_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 36
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "tip_to_tip_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: one qualifying polygon is a connected T-shaped union of a 24 nm crossbar and a 16 nm stem; the other is a rectangular 16 nm tip. Their facing horizontal tip edges are separated vertically. No SRAMDRC marker is drawn, selecting the documented finite witness for the default non-interacting scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The T-shaped and rectangular polygons meet the unequal tip-length qualifications and their tip-to-tip spacing is at least 31 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "long_t_bar_polygon",
+                "rects": [
+                  {
+                    "id": "long_bar",
+                    "rc": [
+                      16,
+                      32,
+                      16,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "long_stem",
+                    "rc": [
+                      0,
+                      16,
+                      20,
+                      36
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "short_tip_polygon",
+                "rects": [
+                  {
+                    "id": "short_tip",
+                    "rc": [
+                      48,
+                      64,
+                      16,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "long_facing_tip_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "short_facing_tip_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "long_stem_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 36
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "tip_to_tip_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class: one qualifying polygon is a connected T-shaped union of a 24 nm crossbar and a 16 nm stem; the other is a rectangular 16 nm tip. Their facing horizontal tip edges are separated vertically. No SRAMDRC marker is drawn, selecting the documented finite witness for the default non-interacting scope."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The T-shaped and rectangular polygons meet the unequal tip-length qualifications, but their tip-to-tip spacing is below 31 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

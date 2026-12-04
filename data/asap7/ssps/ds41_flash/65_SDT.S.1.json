@@ -1,0 +1,709 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 65,
+  "Rule ID": "SDT.S.1",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum horizontal spacing between two SDT layer polygons",
+    "Operator": ">=",
+    "Value": "30",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "full_left",
+                "rects": [
+                  {
+                    "id": "full_left_rect",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "full_right",
+                "rects": [
+                  {
+                    "id": "full_right_rect",
+                    "rc": [
+                      20,
+                      60,
+                      60,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "full_good_clear_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "full_good_vertical_overlap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "full_good_min_space",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 30,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Two rectangular SDT polygons with full vertical overlap.",
+        "Ordinary Good witness: the facing horizontal gap is at least 30 nm.",
+        "No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Two SDT polygons have full vertical overlap and a positive horizontal facing-edge gap of at least 30 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "full_left",
+                "rects": [
+                  {
+                    "id": "full_left_rect",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "full_right",
+                "rects": [
+                  {
+                    "id": "full_right_rect",
+                    "rc": [
+                      20,
+                      60,
+                      52,
+                      82
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "full_bad_positive_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 52
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "full_bad_vertical_overlap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "full_bad_too_close",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 52
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 30,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Two rectangular SDT polygons with full vertical overlap.",
+        "Ordinary Bad witness: the facing horizontal gap is positive but less than 30 nm.",
+        "No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Two SDT polygons have full vertical overlap and a positive horizontal facing-edge gap below 30 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "staggered_left",
+                "rects": [
+                  {
+                    "id": "staggered_left_rect",
+                    "rc": [
+                      10,
+                      50,
+                      20,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "staggered_right",
+                "rects": [
+                  {
+                    "id": "staggered_right_rect",
+                    "rc": [
+                      30,
+                      70,
+                      60,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "staggered_good_clear_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "staggered_good_vertical_overlap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "staggered_good_min_space",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 30,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Two rectangular SDT polygons with positive partial vertical overlap.",
+        "Ordinary Good witness for a staggered facing-edge configuration.",
+        "The horizontal gap is at least 30 nm; no source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Two staggered SDT polygons have positive vertical overlap and a horizontal facing-edge gap of at least 30 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "staggered_left",
+                "rects": [
+                  {
+                    "id": "staggered_left_rect",
+                    "rc": [
+                      10,
+                      50,
+                      20,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "staggered_right",
+                "rects": [
+                  {
+                    "id": "staggered_right_rect",
+                    "rc": [
+                      30,
+                      70,
+                      52,
+                      82
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "staggered_bad_positive_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 52
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "staggered_bad_vertical_overlap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "staggered_bad_too_close",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 52
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 30,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Two rectangular SDT polygons with positive partial vertical overlap.",
+        "Ordinary Bad witness for a staggered facing-edge configuration.",
+        "The horizontal gap is positive but less than 30 nm; no source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Two staggered SDT polygons have positive vertical overlap and a positive horizontal facing-edge gap below 30 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "u_shape_good",
+                "rects": [
+                  {
+                    "id": "u_base_good",
+                    "rc": [
+                      20,
+                      80,
+                      20,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "u_top_arm_good",
+                    "rc": [
+                      20,
+                      30,
+                      20,
+                      70
+                    ]
+                  },
+                  {
+                    "id": "u_bottom_arm_good",
+                    "rc": [
+                      70,
+                      80,
+                      20,
+                      70
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "insert_good",
+                "rects": [
+                  {
+                    "id": "insert_rect_good",
+                    "rc": [
+                      40,
+                      60,
+                      40,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "nested_good_positive_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "nested_good_face_overlap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "nested_good_min_space",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 30,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: a connected U-shaped (concave) SDT polygon formed by a base and two arms encloses a separate rectangular SDT insert within its cavity.",
+        "The checked horizontal spacing is from the concave inner sidewall at x=30 to the insert's left edge at x=40; no other U vertical edge has overlapping y with the insert.",
+        "Ordinary Good witness: the sole qualifying horizontal gap is at least 30 nm; no source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "A U-shaped SDT polygon and a separate rectangular SDT insert inside its cavity have positive vertical overlap along the inner sidewall and a horizontal gap of at least 30 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "u_shape_bad",
+                "rects": [
+                  {
+                    "id": "u_base_bad",
+                    "rc": [
+                      20,
+                      80,
+                      20,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "u_top_arm_bad",
+                    "rc": [
+                      20,
+                      30,
+                      20,
+                      70
+                    ]
+                  },
+                  {
+                    "id": "u_bottom_arm_bad",
+                    "rc": [
+                      70,
+                      80,
+                      20,
+                      70
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "insert_bad",
+                "rects": [
+                  {
+                    "id": "insert_rect_bad",
+                    "rc": [
+                      40,
+                      60,
+                      32,
+                      42
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "nested_bad_positive_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "nested_bad_face_overlap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "nested_bad_too_close",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 30,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class: a connected U-shaped (concave) SDT polygon formed by a base and two arms encloses a separate rectangular SDT insert within its cavity.",
+        "The checked horizontal spacing is from the concave inner sidewall at x=30 to the insert's left edge at x=32; no other U vertical edge has overlapping y with the insert.",
+        "Ordinary Bad witness: the sole qualifying horizontal gap is positive but below 30 nm; no source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "A U-shaped SDT polygon and a separate rectangular SDT insert inside its cavity have positive vertical overlap along the inner sidewall and a positive horizontal gap below 30 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

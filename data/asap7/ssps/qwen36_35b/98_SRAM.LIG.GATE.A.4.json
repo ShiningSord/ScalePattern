@@ -1,0 +1,427 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 98,
+  "Rule ID": "SRAM.LIG.GATE.A.4",
+  "_rule_type": "A",
+  "source_rule": {
+    "Description": "Minimum area of overlap between LIG (interacting with the layer SRAMDRC) and GATE (not cut using GCUT)",
+    "Operator": ">=",
+    "Value": "240",
+    "Units": "nm^2",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_main",
+                "rects": [
+                  {
+                    "id": "g1",
+                    "rc": [
+                      10,
+                      60,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_pass",
+                "rects": [
+                  {
+                    "id": "l1",
+                    "rc": [
+                      20,
+                      40,
+                      15,
+                      45
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "s1",
+                    "rc": [
+                      25,
+                      35,
+                      20,
+                      25
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "area_pass_overlap",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              15
+            ],
+            [
+              40,
+              15
+            ],
+            [
+              40,
+              30
+            ],
+            [
+              20,
+              30
+            ]
+          ],
+          "holes": [],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 240,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "GATE vertical span 50 idx (>=40nm equiv), horizontal span 20 idx. LIG spans 20x30 idx. Overlap region y[20,40] x[15,30] established by topology. SRAMDRC overlaps LIG establishing interaction. GCUT omitted to satisfy 'not cut' applicability."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Topology establishes LIG and GATE overlap of 300 index^2. Constraint enforces overlap area >= 240 nm^2. SRAMDRC interaction present. No GCUT cut applied."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_main",
+                "rects": [
+                  {
+                    "id": "g1",
+                    "rc": [
+                      10,
+                      60,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_fail",
+                "rects": [
+                  {
+                    "id": "l2",
+                    "rc": [
+                      20,
+                      32,
+                      15,
+                      45
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "s1",
+                    "rc": [
+                      25,
+                      35,
+                      20,
+                      25
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "area_viol_overlap",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              15
+            ],
+            [
+              32,
+              15
+            ],
+            [
+              32,
+              30
+            ],
+            [
+              20,
+              30
+            ]
+          ],
+          "holes": [],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 240,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "GATE unchanged. LIG reduced vertical span to 12 idx, shrinking overlap region to y[20,32] x[15,30]. Topology ensures SRAMDRC still interacts with LIG. GCUT omitted."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Topology establishes LIG and GATE overlap region. Constraint enforces overlap area < 240 nm^2, directly falsifying the minimum area predicate C while A remains true."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_main",
+                "rects": [
+                  {
+                    "id": "g1",
+                    "rc": [
+                      20,
+                      70,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_pass",
+                "rects": [
+                  {
+                    "id": "l1",
+                    "rc": [
+                      40,
+                      60,
+                      20,
+                      55
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "s1",
+                    "rc": [
+                      42,
+                      58,
+                      22,
+                      53
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "area_pass_overlap",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              40,
+              40
+            ],
+            [
+              60,
+              40
+            ],
+            [
+              60,
+              60
+            ],
+            [
+              40,
+              60
+            ]
+          ],
+          "holes": [],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 240,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "GATE vertical strip y[20,70] x[40,60]. LIG horizontal strip y[40,60] x[20,55]. SRAMDRC contained in LIG establishing interaction. GCUT omitted. Overlap region y[40,60] x[40,60] established by perpendicular intersection. Constraint enforces overlap area >= 240 nm^2. Structural difference: Previous accepted candidates used parallel vertical strips for GATE and LIG. This topology uses a perpendicular crossing arrangement where the horizontal LIG strip intersects the vertical GATE strip at a right angle, forming a T-junction geometry that changes the relative edge-alignment topology from collinear/parallel to orthogonal."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Topology establishes perpendicular LIG/GATE overlap. Constraint enforces overlap area >= 240 nm^2. SRAMDRC interaction present. No GCUT cut applied."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_main",
+                "rects": [
+                  {
+                    "id": "g1",
+                    "rc": [
+                      20,
+                      70,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_fail",
+                "rects": [
+                  {
+                    "id": "l2",
+                    "rc": [
+                      40,
+                      60,
+                      20,
+                      45
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "s1",
+                    "rc": [
+                      42,
+                      58,
+                      22,
+                      42
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "area_viol_overlap",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              40,
+              40
+            ],
+            [
+              45,
+              40
+            ],
+            [
+              45,
+              60
+            ],
+            [
+              40,
+              60
+            ]
+          ],
+          "holes": [],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 240,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "GATE vertical strip unchanged. LIG horizontal span reduced to x[20,45], shrinking perpendicular overlap region to y[40,60] x[40,45]. Topology ensures SRAMDRC still interacts with LIG. GCUT omitted. Constraint enforces overlap area < 240 nm^2, directly falsifying the minimum area predicate C while A remains true."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Topology establishes perpendicular LIG/GATE overlap region. Constraint enforces overlap area < 240 nm^2, directly falsifying the minimum area predicate C while A remains true."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

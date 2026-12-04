@@ -1,0 +1,701 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 188,
+  "Rule ID": "M8.S.4",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum spacing between two M8 layer polygons' edges, when one of the edges is >= 60 nm and < 80 nm",
+    "Operator": ">=",
+    "Value": "60",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "polygon_a",
+                "rects": [
+                  {
+                    "id": "a",
+                    "rc": [
+                      20,
+                      40,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "polygon_b",
+                "rects": [
+                  {
+                    "id": "b",
+                    "rc": [
+                      20,
+                      40,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "qualifying_edge_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "qualifying_edge_maximum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "minimum_spacing_met",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good for M8.S.4: two distinct, disjoint M8 polygons have aligned facing vertical edges whose shared edge length is 70 nm, satisfying the source edge-length qualifier; their spacing is at least 60 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The qualifying edge pair has spacing >= 60 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "polygon_a",
+                "rects": [
+                  {
+                    "id": "a",
+                    "rc": [
+                      20,
+                      40,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "polygon_b",
+                "rects": [
+                  {
+                    "id": "b",
+                    "rc": [
+                      20,
+                      40,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "qualifying_edge_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "qualifying_edge_maximum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "minimum_spacing_violated",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad for M8.S.4: the same construction form retains qualifying 70 nm facing edges, while their spacing is less than 60 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The qualifying edge pair has spacing < 60 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "l_shaped_polygon",
+                "rects": [
+                  {
+                    "id": "main_bar",
+                    "rc": [
+                      20,
+                      29,
+                      10,
+                      25
+                    ]
+                  },
+                  {
+                    "id": "perpendicular_leg",
+                    "rc": [
+                      29,
+                      35,
+                      10,
+                      19
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "facing_polygon",
+                "rects": [
+                  {
+                    "id": "bar",
+                    "rc": [
+                      20,
+                      29,
+                      33,
+                      48
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "qualifying_edge_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 29
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "qualifying_edge_maximum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 29
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "minimum_spacing_met",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 33
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good for M8.S.4. This form pairs an L-shaped M8 polygon, built from an attached perpendicular leg, with a separate facing bar. Their facing vertical edges span y=20 to y=29, meeting the 60 nm inclusive and 80 nm exclusive edge-length qualifier; spacing is at least 60 nm. The attached leg makes this physical arrangement distinct from the accepted two-rectangle pair.",
+        "Runtime frame assignment: x(10)=80 nm, x(19)=152 nm, x(25)=200 nm, x(33)=264 nm, x(48)=384 nm; y(20)=160 nm, y(29)=232 nm, y(35)=280 nm. The qualifying edge length is 72 nm and the measured spacing is 64 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The qualifying facing edges are 72 nm long and separated by 64 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "l_shaped_polygon",
+                "rects": [
+                  {
+                    "id": "main_bar",
+                    "rc": [
+                      20,
+                      29,
+                      10,
+                      25
+                    ]
+                  },
+                  {
+                    "id": "perpendicular_leg",
+                    "rc": [
+                      29,
+                      35,
+                      10,
+                      19
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "facing_polygon",
+                "rects": [
+                  {
+                    "id": "bar",
+                    "rc": [
+                      20,
+                      29,
+                      31,
+                      48
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "qualifying_edge_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 29
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "qualifying_edge_maximum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 29
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "minimum_spacing_violated",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 31
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad for M8.S.4. The L-shaped M8 polygon and separate facing bar retain 72 nm qualifying facing edges; their positive horizontal gap is 48 nm, below the 60 nm minimum. The perpendicular attached leg distinguishes this arrangement from the accepted two-rectangle pair.",
+        "Runtime frame assignment: x(10)=80 nm, x(19)=152 nm, x(25)=200 nm, x(31)=248 nm, x(48)=384 nm; y(20)=160 nm, y(29)=232 nm, y(35)=280 nm. The qualifying edge length is 72 nm and the measured spacing is 48 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The qualifying facing edges are 72 nm long but separated by only 48 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "t_shaped_polygon",
+                "rects": [
+                  {
+                    "id": "crossbar",
+                    "rc": [
+                      20,
+                      28,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "stem",
+                    "rc": [
+                      28,
+                      38,
+                      17,
+                      23
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "facing_polygon",
+                "rects": [
+                  {
+                    "id": "bar",
+                    "rc": [
+                      20,
+                      28,
+                      38,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "qualifying_edge_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 28
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "qualifying_edge_maximum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 28
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "minimum_spacing_met",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 38
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good for M8.S.4, T-shaped-polygon form. The T crossbar's facing vertical edge segment spans y=20 to y=28 and qualifies at 64 nm; the facing bar is separated by at least 60 nm. The attached stem extends from the crossbar's middle, making this physical union distinct from both the accepted two-rectangle pair and L-shaped polygon form.",
+        "Feasible runtime assignment: y(20)=160 nm, y(28)=224 nm; x(10)=80 nm, x(17)=136 nm, x(23)=184 nm, x(30)=240 nm, x(38)=304 nm, x(50)=400 nm. The qualifying segment is 64 nm and the measured gap is 64 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The qualifying facing edge segment is 64 nm long and the gap is 64 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "t_shaped_polygon",
+                "rects": [
+                  {
+                    "id": "crossbar",
+                    "rc": [
+                      20,
+                      28,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "stem",
+                    "rc": [
+                      28,
+                      38,
+                      17,
+                      23
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "facing_polygon",
+                "rects": [
+                  {
+                    "id": "bar",
+                    "rc": [
+                      20,
+                      28,
+                      36,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "qualifying_edge_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 28
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "qualifying_edge_maximum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 28
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "minimum_spacing_violated",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 36
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad for M8.S.4, T-shaped-polygon form. The qualifying 64 nm crossbar edge segment remains unchanged; its gap to the facing bar is 48 nm, below the 60 nm minimum. The stem attaches at the crossbar's middle, distinguishing this structure from the accepted rectangle pair and L-shaped form.",
+        "Feasible runtime assignment: y(20)=160 nm, y(28)=224 nm; x(10)=80 nm, x(17)=136 nm, x(23)=184 nm, x(30)=240 nm, x(36)=288 nm, x(50)=400 nm. The qualifying segment is 64 nm and the measured gap is 48 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The qualifying facing edge segment is 64 nm long and the gap is 48 nm, below 60 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

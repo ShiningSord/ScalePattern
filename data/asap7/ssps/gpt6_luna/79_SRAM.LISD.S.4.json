@@ -1,0 +1,511 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 79,
+  "Rule ID": "SRAM.LISD.S.4",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (tip-to-tip) spacing between two LISD layer polygons' (interacting with the layer SRAMDRC) edges, when both edges are <= 36 nm",
+    "Operator": ">=",
+    "Value": "27",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_pair",
+                "rects": [
+                  {
+                    "id": "left_lisd",
+                    "rc": [
+                      10,
+                      13,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "right_lisd",
+                    "rc": [
+                      10,
+                      13,
+                      34,
+                      54
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "marker",
+                    "rc": [
+                      5,
+                      20,
+                      5,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_tip_length_at_most_36nm",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 13
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_tip_length_at_most_36nm",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 13
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "tip_to_tip_spacing_at_least_27nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 34
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "tip_to_tip_spacing_below_27nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 34
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Applies the SRAMDRC-interacting scope by enclosing both LISD polygons inside the physical SRAMDRC marker with positive margins. The measured facing vertical edges are the two horizontal-axis tips; each tip length is bounded at 36 nm.",
+        "Candidate covers the aligned, parallel tip-to-tip form. A feasible assignment uses a 24 nm tip length, a 27 nm pass gap or a 26 nm violation gap, and marker margins that contain both polygons."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both qualifying tip edges are at most 36 nm and their spacing satisfies the 27 nm minimum."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Both qualifying tip edges are at most 36 nm, while their spacing is below 27 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "left_elbow",
+                "rects": [
+                  {
+                    "id": "left_arm",
+                    "rc": [
+                      10,
+                      13,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "left_branch",
+                    "rc": [
+                      13,
+                      18,
+                      10,
+                      13
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_elbow",
+                "rects": [
+                  {
+                    "id": "right_arm",
+                    "rc": [
+                      10,
+                      13,
+                      34,
+                      54
+                    ]
+                  },
+                  {
+                    "id": "right_branch",
+                    "rc": [
+                      13,
+                      18,
+                      51,
+                      54
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "marker",
+                    "rc": [
+                      5,
+                      25,
+                      5,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_facing_tip_length_at_most_36nm",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 13
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_facing_tip_length_at_most_36nm",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 13
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "facing_tip_spacing_at_least_27nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 34
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "facing_tip_spacing_below_27nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 34
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Both LISD elbows are physically connected unions of an arm and a perpendicular branch, unlike the accepted pair of plain rectangles. The arm end edges at x=30 and x=34 remain parallel facing tips; the branches extend away from that gap. The SRAMDRC marker contains both complete shapes with positive margins, establishing the interacting scope. The selected facing tip lengths are each at most 36 nm. A feasible assignment uses 24 nm tip lengths, a 27 nm pass gap or a 26 nm violation gap, and positive marker margins."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The interacting LISD polygons have qualifying facing tip edges at most 36 nm long and their gap is at least 27 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The interacting LISD polygons have qualifying facing tip edges at most 36 nm long, while their gap is below 27 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "left_dogleg",
+                "rects": [
+                  {
+                    "id": "left_tip_arm",
+                    "rc": [
+                      10,
+                      13,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "left_return",
+                    "rc": [
+                      13,
+                      20,
+                      27,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "left_outer_arm",
+                    "rc": [
+                      17,
+                      20,
+                      10,
+                      27
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_dogleg",
+                "rects": [
+                  {
+                    "id": "right_tip_arm",
+                    "rc": [
+                      10,
+                      13,
+                      34,
+                      54
+                    ]
+                  },
+                  {
+                    "id": "right_return",
+                    "rc": [
+                      13,
+                      20,
+                      34,
+                      37
+                    ]
+                  },
+                  {
+                    "id": "right_outer_arm",
+                    "rc": [
+                      17,
+                      20,
+                      37,
+                      54
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "marker",
+                    "rc": [
+                      5,
+                      25,
+                      5,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_facing_tip_length_at_most_36nm",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 13
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_facing_tip_length_at_most_36nm",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 13
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "facing_tip_spacing_at_least_27nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 34
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "facing_tip_spacing_below_27nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 34
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The two LISD polygons are connected doglegs with two bends apiece, forming a stepped return path rather than the accepted plain rectangles or single-bend elbows. Their facing terminal edges are the vertical ends of the upper arms at x=30 and x=34; each has a length of at most 36 nm.",
+        "The physical SRAMDRC marker contains both complete LISD polygons with positive margins, establishing the required interacting scope. A feasible assignment uses 24 nm tip lengths and a 27 nm pass gap or 26 nm violation gap; the remaining dogleg spans can be positive."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both interacting LISD polygons have facing tip edges no longer than 36 nm, and their tip-to-tip spacing is at least 27 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Both interacting LISD polygons have facing tip edges no longer than 36 nm, while their tip-to-tip spacing is below 27 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

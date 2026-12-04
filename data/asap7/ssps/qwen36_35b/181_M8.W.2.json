@@ -1,0 +1,523 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 181,
+  "Rule ID": "M8.W.2",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum width of M8, when its length >= 400 nm and < 1200 nm",
+    "Operator": ">=",
+    "Value": "60",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_pass",
+                "rects": [
+                  {
+                    "id": "r_pass",
+                    "rc": [
+                      0,
+                      8,
+                      0,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "len_support",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 400,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "width_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 8
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Pass witness: M8 width 64 nm (>=60 nm), length 480 nm (in applicability range)."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Width meets minimum 60 nm threshold while length is within applicability range."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_viol",
+                "rects": [
+                  {
+                    "id": "r_viol",
+                    "rc": [
+                      0,
+                      7,
+                      0,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "len_support",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 400,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "width_viol",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 7
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Violation witness: M8 width 56 nm (<60 nm), length 480 nm (in applicability range)."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Width fails minimum 60 nm threshold."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_lshape_pass",
+                "rects": [
+                  {
+                    "id": "r_h_arm",
+                    "rc": [
+                      0,
+                      8,
+                      0,
+                      55
+                    ]
+                  },
+                  {
+                    "id": "r_v_arm",
+                    "rc": [
+                      8,
+                      16,
+                      0,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "len_support",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 55
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 400,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "width_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 8
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Pass witness: L-shaped M8 polygon with 64 nm minimum width (8 dbu) and 440 nm length (55 dbu). The topology is an orthogonal L-shape, structurally distinct from a simple rectangle."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Width meets minimum 60 nm threshold while length is within applicability range."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_lshape_viol",
+                "rects": [
+                  {
+                    "id": "r_h_arm",
+                    "rc": [
+                      0,
+                      7,
+                      0,
+                      55
+                    ]
+                  },
+                  {
+                    "id": "r_v_arm",
+                    "rc": [
+                      7,
+                      14,
+                      0,
+                      18
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "len_support",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 55
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 400,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "width_viol",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 7
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Violation witness: L-shaped M8 polygon with 56 nm minimum width (7 dbu) and 440 nm length. Width constraint fails while length remains in applicability range."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Width fails minimum 60 nm threshold."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_t_pass",
+                "rects": [
+                  {
+                    "id": "r_top",
+                    "rc": [
+                      0,
+                      8,
+                      0,
+                      55
+                    ]
+                  },
+                  {
+                    "id": "r_stem",
+                    "rc": [
+                      8,
+                      40,
+                      15,
+                      31
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "len_support",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 55
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 400,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "w_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 8
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "w_stem",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "T-shaped M8 polygon with 64 nm minimum width (8 dbu) and 440 nm length (55 dbu). The topology features a horizontal bar joined centrally by a vertical stem, creating a degree-3 branching junction, structurally distinct from the rectangle and L-shape classes previously accepted."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Width meets minimum 60 nm threshold across all arms while length is within applicability range."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_t_viol",
+                "rects": [
+                  {
+                    "id": "r_top",
+                    "rc": [
+                      0,
+                      7,
+                      0,
+                      55
+                    ]
+                  },
+                  {
+                    "id": "r_stem",
+                    "rc": [
+                      7,
+                      40,
+                      15,
+                      31
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "len_support",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 55
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 400,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "w_viol",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 7
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "T-shaped M8 polygon with 56 nm minimum width (7 dbu) and 440 nm length. Width constraint fails while length remains in applicability range."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Width fails minimum 60 nm threshold."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

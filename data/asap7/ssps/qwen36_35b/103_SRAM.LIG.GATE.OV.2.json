@@ -1,0 +1,357 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 103,
+  "Rule ID": "SRAM.LIG.GATE.OV.2",
+  "_rule_type": "O",
+  "source_rule": {
+    "Description": "Minimum overlap of LIG (interacting with the layer SRAMDRC)  and GATE (not cut using GCUT)",
+    "Operator": ">=",
+    "Value": "15",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "comp_gate",
+                "rects": [
+                  {
+                    "id": "r_g1",
+                    "rc": [
+                      10,
+                      90,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "comp_lig",
+                "rects": [
+                  {
+                    "id": "r_l1",
+                    "rc": [
+                      10,
+                      90,
+                      15,
+                      55
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "comp_sram",
+                "rects": [
+                  {
+                    "id": "r_s1",
+                    "rc": [
+                      20,
+                      80,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Applicability A: LIG interacts with SRAMDRC marker, GATE present and uncut.",
+        "Checked predicate C: Linear overlap of LIG and GATE >= 15 nm.",
+        "Geometry: GATE width 20 nm, LIG width 20 nm. X-overlap is 17.5 nm (35 dbu)."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "X-overlap 17.5nm >= 15nm threshold."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "comp_gate",
+                "rects": [
+                  {
+                    "id": "r_g1",
+                    "rc": [
+                      10,
+                      90,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "comp_lig",
+                "rects": [
+                  {
+                    "id": "r_l2",
+                    "rc": [
+                      10,
+                      90,
+                      21,
+                      61
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "comp_sram",
+                "rects": [
+                  {
+                    "id": "r_s1",
+                    "rc": [
+                      20,
+                      80,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v_x_overlap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 21
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 15,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Applicability A: LIG interacts with SRAMDRC marker, GATE present and uncut.",
+        "Checked predicate C fails: Linear overlap of LIG and GATE < 15 nm.",
+        "Geometry: LIG shifted right. X-overlap reduced to 14.5 nm (29 dbu)."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "X-overlap 14.5nm < 15nm threshold fails C."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "comp_gate",
+                "rects": [
+                  {
+                    "id": "r_g1",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "comp_lig",
+                "rects": [
+                  {
+                    "id": "r_l1",
+                    "rc": [
+                      60,
+                      92,
+                      10,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "comp_sram",
+                "rects": [
+                  {
+                    "id": "r_s1",
+                    "rc": [
+                      60,
+                      92,
+                      40,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Applicability A: LIG overlaps SRAMDRC marker, GATE present and uncut by GCUT.",
+        "Checked predicate C: Linear overlap of LIG and GATE >= 15 nm.",
+        "Geometry: GATE width 20 nm (x:20-60), LIG width 16 nm (y:60-92). X-overlap is 40 dbu = 20.0 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "X-overlap 20.0 nm >= 15 nm threshold satisfies C."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "comp_gate",
+                "rects": [
+                  {
+                    "id": "r_g1",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "comp_lig",
+                "rects": [
+                  {
+                    "id": "r_l2",
+                    "rc": [
+                      60,
+                      92,
+                      31,
+                      81
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "comp_sram",
+                "rects": [
+                  {
+                    "id": "r_s1",
+                    "rc": [
+                      60,
+                      92,
+                      40,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v_x_overlap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 31
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 15,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Applicability A: LIG overlaps SRAMDRC marker, GATE present and uncut by GCUT.",
+        "Checked predicate C fails: Linear overlap of LIG and GATE < 15 nm.",
+        "Geometry: LIG shifted right. X-overlap is 29 dbu = 14.5 nm < 15 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "X-overlap 14.5 nm < 15 nm threshold fails C."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

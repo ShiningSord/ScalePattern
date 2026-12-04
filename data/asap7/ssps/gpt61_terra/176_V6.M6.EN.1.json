@@ -1,0 +1,244 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 176,
+  "Rule ID": "V6.M6.EN.1",
+  "_rule_type": "EN",
+  "source_rule": {
+    "Description": "Minimum enclosure of V6 by M6 on at least two opposite sides",
+    "Operator": ">=",
+    "Value": "11",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6",
+                "rects": [
+                  {
+                    "id": "m6_rect",
+                    "rc": [
+                      10,
+                      40,
+                      10,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V6": {
+            "components": [
+              {
+                "id": "v6",
+                "rects": [
+                  {
+                    "id": "v6_rect",
+                    "rc": [
+                      20,
+                      30,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m6_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m6_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "via_width_x",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "via_width_y",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_enclosure",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bottom_enclosure",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "top_enclosure",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "left_enclosure_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "left_enclosure_fail",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The rectangular V6 is contained in a horizontal rectangular M6. Both opposite-side pairs are checked under the undirected enclosure convention.",
+        "The three supported margins remain at least 11 nm in both outcomes; the left margin distinguishes them.",
+        "For example, with M6 lower-left at (100, 100) nm, V6 lower-left at (124, 111) nm gives a pass; at (105, 111) nm it gives a violation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "All four enclosure margins are at least 11 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The left enclosure is below 11 nm while the other three margins satisfy the minimum."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

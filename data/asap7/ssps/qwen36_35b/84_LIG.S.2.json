@@ -1,0 +1,311 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 84,
+  "Rule ID": "LIG.S.2",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (tip-to-side) spacing between two LIG layer polygons' edges, when one edge is <= 36 nm and the other edge is > 36 nm",
+    "Operator": ">=",
+    "Value": "25",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "comp_pass",
+                "rects": [
+                  {
+                    "id": "r_tip",
+                    "rc": [
+                      10,
+                      12,
+                      10,
+                      14
+                    ]
+                  },
+                  {
+                    "id": "r_side",
+                    "rc": [
+                      10,
+                      12,
+                      18,
+                      23
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "cd_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 14
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 18
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good. Tip polygon width 32 nm (<= 36 nm). Side polygon width 40 nm (> 36 nm). Tip-to-side spacing 32 nm (>= 25 nm)."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Meets minimum tip-to-side spacing with qualifying edge classes.",
+          "pair_id": "g1"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "comp_fail",
+                "rects": [
+                  {
+                    "id": "r_tip",
+                    "rc": [
+                      10,
+                      12,
+                      10,
+                      14
+                    ]
+                  },
+                  {
+                    "id": "r_side",
+                    "rc": [
+                      10,
+                      12,
+                      17,
+                      22
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "cd_fail",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 14
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 17
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad. Tip polygon width 32 nm (<= 36 nm). Side polygon width 40 nm (> 36 nm). Tip-to-side spacing 24 nm (< 25 nm)."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Spacing violates minimum requirement while maintaining qualifying edge classes.",
+          "pair_id": "g1"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "comp_side_L",
+                "rects": [
+                  {
+                    "id": "s_leg",
+                    "rc": [
+                      10,
+                      100,
+                      82,
+                      114
+                    ]
+                  },
+                  {
+                    "id": "s_hook",
+                    "rc": [
+                      100,
+                      120,
+                      50,
+                      82
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "comp_tip",
+                "rects": [
+                  {
+                    "id": "t_body",
+                    "rc": [
+                      50,
+                      82,
+                      0,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "cd_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 82
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Structurally distinct: uses an L-shaped side polygon with a concave inner corner rather than isolated parallel rectangles. The tip polygon faces the vertical leg of the L, testing tip-to-side spacing at a structural junction. Side inner edge length is 45 nm (> 36 nm); tip edge length is 16 nm (<= 36 nm). Spacing is exactly 25 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Meets minimum tip-to-side spacing with qualifying edge classes.",
+          "pair_id": "l1"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "comp_side_L",
+                "rects": [
+                  {
+                    "id": "s_leg",
+                    "rc": [
+                      10,
+                      100,
+                      82,
+                      114
+                    ]
+                  },
+                  {
+                    "id": "s_hook",
+                    "rc": [
+                      100,
+                      120,
+                      50,
+                      82
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "comp_tip",
+                "rects": [
+                  {
+                    "id": "t_body",
+                    "rc": [
+                      50,
+                      82,
+                      42,
+                      74
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "cd_fail",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 74
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 82
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same L-shaped topology. Tip positioned 4 nm from the side leg. Spacing violates the 25 nm minimum while maintaining qualifying edge classes."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Spacing violates minimum requirement while maintaining qualifying edge classes.",
+          "pair_id": "l1"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

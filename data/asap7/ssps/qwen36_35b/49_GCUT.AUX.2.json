@@ -1,0 +1,332 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 49,
+  "Rule ID": "GCUT.AUX.2",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "GCUT layer vertical edge may not lie inside, or coincide with, the GATE layer",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_comp",
+                "rects": [
+                  {
+                    "id": "gate_rect",
+                    "rc": [
+                      0,
+                      80,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "cut_good_comp",
+                "rects": [
+                  {
+                    "id": "cut_good_rect",
+                    "rc": [
+                      0,
+                      20,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: GCUT vertical edges at x=50 and x=70 are strictly outside GATE x-range [0,40]. No vertical edge lies inside or coincides with GATE."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical edges strictly outside GATE horizontal span"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_comp",
+                "rects": [
+                  {
+                    "id": "gate_rect",
+                    "rc": [
+                      0,
+                      80,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "cut_bad_comp",
+                "rects": [
+                  {
+                    "id": "cut_bad_rect",
+                    "rc": [
+                      0,
+                      20,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Ordinary Bad: GCUT vertical edges at x=10 and x=30 fall within GATE x-range [0,40]. Violates rule that vertical edges may not lie inside or coincide with GATE."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical edges inside GATE horizontal span"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_comp_full_span",
+                "rects": [
+                  {
+                    "id": "gate_rect",
+                    "rc": [
+                      0,
+                      80,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "cut_good_full_span",
+                "rects": [
+                  {
+                    "id": "cut_good_rect",
+                    "rc": [
+                      0,
+                      120,
+                      60,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bind_gate_origin",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 0
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bind_gcutter_origin",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 0
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "gap_verification",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 10,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Full-span vertical topology: GCUT rect spans the complete Y-range [0,120] of the frame, differing from partial-span accepted witnesses. Vertical edges at x=60 and x=100 are strictly outside GATE x-range [0,40]. Pass enforced by >=10nm separation constraint."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Full-span vertical edges strictly outside GATE horizontal span"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_comp_full_span",
+                "rects": [
+                  {
+                    "id": "gate_rect",
+                    "rc": [
+                      0,
+                      80,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "cut_bad_full_span",
+                "rects": [
+                  {
+                    "id": "cut_bad_rect",
+                    "rc": [
+                      0,
+                      120,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bind_gate_origin",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 0
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bind_gcutter_origin",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 0
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Full-span vertical topology: GCUT rect spans the complete Y-range [0,120]. Vertical edges at x=10 and x=30 fall entirely within GATE x-range [0,40]. Violation established by topology alone."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Full-span vertical edges inside GATE horizontal span"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

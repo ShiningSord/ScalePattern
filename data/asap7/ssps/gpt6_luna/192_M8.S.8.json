@@ -1,0 +1,626 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 192,
+  "Rule ID": "M8.S.8",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum spacing between two M8 layer polygons' edges, when one of the edges is >= 1000 nm",
+    "Operator": ">=",
+    "Value": "1000",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "left_polygon",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      16
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_polygon",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      0,
+                      128,
+                      20,
+                      36
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_facing_edge_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_facing_edge_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "minimum_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary rectangular parallel-edge spacing form; both facing M8 edges are 1024 nm long in the frozen coordinate frame."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The facing-edge gap is at least 1000 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "left_polygon",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      16
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_polygon",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      0,
+                      128,
+                      20,
+                      36
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_facing_edge_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_facing_edge_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "minimum_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary rectangular parallel-edge spacing form; both facing M8 edges are 1024 nm long in the frozen coordinate frame."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The facing-edge gap is less than 1000 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "stepped_polygon",
+                "rects": [
+                  {
+                    "id": "main_stem",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      16
+                    ]
+                  },
+                  {
+                    "id": "lower_step",
+                    "rc": [
+                      0,
+                      16,
+                      16,
+                      18
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "opposing_polygon",
+                "rects": [
+                  {
+                    "id": "opposing_bar",
+                    "rc": [
+                      0,
+                      128,
+                      20,
+                      36
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "qualifying_opposing_edge_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "minimum_edge_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 18
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New stepped-edge arrangement: one polygon is an L-shaped union with a short lower step, distinct from the accepted pair of rectangular parallel bars. The step's vertical edge at x=18 faces the opposing polygon at x=20; the opposing edge spans the full anchored frame and supplies the >=1000 nm applicability qualifier. The closest facing-edge gap is measured at the step."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The closest facing-edge gap at the lower step is at least 1000 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "stepped_polygon",
+                "rects": [
+                  {
+                    "id": "main_stem",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      16
+                    ]
+                  },
+                  {
+                    "id": "lower_step",
+                    "rc": [
+                      0,
+                      16,
+                      16,
+                      18
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "opposing_polygon",
+                "rects": [
+                  {
+                    "id": "opposing_bar",
+                    "rc": [
+                      0,
+                      128,
+                      20,
+                      36
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "qualifying_opposing_edge_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "minimum_edge_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 18
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New stepped-edge arrangement: one polygon is an L-shaped union with a short lower step, distinct from the accepted pair of rectangular parallel bars. The step's vertical edge at x=18 faces the opposing polygon at x=20; the opposing edge spans the full anchored frame and supplies the >=1000 nm applicability qualifier. The closest facing-edge gap is measured at the step."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The closest facing-edge gap at the lower step is less than 1000 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "t_shaped_polygon",
+                "rects": [
+                  {
+                    "id": "stem",
+                    "rc": [
+                      0,
+                      128,
+                      20,
+                      36
+                    ]
+                  },
+                  {
+                    "id": "crossbar",
+                    "rc": [
+                      60,
+                      68,
+                      36,
+                      48
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "opposing_polygon",
+                "rects": [
+                  {
+                    "id": "full_height_bar",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      16
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "qualifying_opposing_edge_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "minimum_edge_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New T-shaped arrangement: a full-height M8 stem has a transverse arm attached midway along its side, paired with a full-height opposing bar. The stem's uninterrupted left edge faces the opposing bar's right edge; the bar supplies the >=1000 nm qualifying edge length. This differs from the accepted parallel bars and L-shaped stepped pair.",
+        "A feasible pass assignment places the left bar's right edge at 10 nm and the T stem's left edge at 1010 nm, with remaining positive spans inside the 1024 nm frame."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The facing-edge gap is at least 1000 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "t_shaped_polygon",
+                "rects": [
+                  {
+                    "id": "stem",
+                    "rc": [
+                      0,
+                      128,
+                      20,
+                      36
+                    ]
+                  },
+                  {
+                    "id": "crossbar",
+                    "rc": [
+                      60,
+                      68,
+                      36,
+                      48
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "opposing_polygon",
+                "rects": [
+                  {
+                    "id": "full_height_bar",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      16
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "qualifying_opposing_edge_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "minimum_edge_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New T-shaped arrangement: a full-height M8 stem has a transverse arm attached midway along its side, paired with a full-height opposing bar. The stem's uninterrupted left edge faces the opposing bar's right edge; the bar supplies the >=1000 nm qualifying edge length. This differs from the accepted parallel bars and L-shaped stepped pair."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The facing-edge gap is less than 1000 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

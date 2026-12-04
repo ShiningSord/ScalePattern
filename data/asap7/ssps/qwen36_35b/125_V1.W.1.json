@@ -1,0 +1,351 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 125,
+  "Rule ID": "V1.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum width of a V1 instance along the length of M2",
+    "Operator": ">=",
+    "Value": "18",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "m2_body",
+                "rects": [
+                  {
+                    "id": "m2_1",
+                    "rc": [
+                      20,
+                      23,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "v1_witness_good",
+                "rects": [
+                  {
+                    "id": "v1_1",
+                    "rc": [
+                      20,
+                      23,
+                      20,
+                      23
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "cd_good_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 23
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Good witness: V1 shares Y-boundaries with M2 for transverse self-alignment. X-span is 3 indices (24 nm), satisfying the >=18 nm minimum width along M2 length (horizontal).",
+        "Applicability A satisfied by drawn M2/V1 pair and shared transverse coordinates. Checked predicate C verified by pass constraint."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "V1 width along M2 length equals 24 nm, meeting the >=18 nm threshold. Self-aligned in transverse direction.",
+          "pair_id": "v1_w_check"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "m2_body",
+                "rects": [
+                  {
+                    "id": "m2_2",
+                    "rc": [
+                      20,
+                      23,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "v1_witness_bad",
+                "rects": [
+                  {
+                    "id": "v1_2",
+                    "rc": [
+                      20,
+                      23,
+                      20,
+                      22
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "cd_bad_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 22
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Bad witness: V1 shares Y-boundaries with M2 for transverse self-alignment. X-span is 2 indices (16 nm), failing the >=18 nm minimum width along M2 length.",
+        "Violation established by single-fault in longitudinal dimension; transverse self-alignment remains valid support."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "V1 width along M2 length equals 16 nm, falling below the >=18 nm threshold. Self-aligned in transverse direction.",
+          "pair_id": "v1_w_check"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "m2_rail",
+                "rects": [
+                  {
+                    "id": "m2_rail_1",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m2_jog",
+                "rects": [
+                  {
+                    "id": "m2_jog_1",
+                    "rc": [
+                      10,
+                      20,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "v1_witness_good",
+                "rects": [
+                  {
+                    "id": "v1_1",
+                    "rc": [
+                      20,
+                      60,
+                      24,
+                      46
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "cd_good_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 46
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Structural difference: M2 contains a jogged branch (m2_jog) instead of a straight rail. V1 sits on the main rail segment, sharing transverse Y-boundaries with M2. X-span measures width along M2 length.",
+        "Good witness: V1 X-span is 22 indices (22 nm), satisfying >=18 nm threshold. Transverse self-alignment preserved."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "V1 width along M2 length is 22 nm, meeting threshold. Jogged M2 topology tested.",
+          "pair_id": "v1_jog_check"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "m2_rail",
+                "rects": [
+                  {
+                    "id": "m2_rail_2",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m2_jog",
+                "rects": [
+                  {
+                    "id": "m2_jog_2",
+                    "rc": [
+                      10,
+                      20,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "v1_witness_bad",
+                "rects": [
+                  {
+                    "id": "v1_2",
+                    "rc": [
+                      20,
+                      60,
+                      28,
+                      38
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "cd_bad_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 28
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 38
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Bad witness: V1 X-span is 10 indices (10 nm), failing >=18 nm threshold. Same jogged M2 support topology.",
+        "Violation by single-fault longitudinal dimension; transverse alignment to jogged M2 rail preserved."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "V1 width along M2 length is 10 nm, below threshold. Jogged M2 topology tested.",
+          "pair_id": "v1_jog_check"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

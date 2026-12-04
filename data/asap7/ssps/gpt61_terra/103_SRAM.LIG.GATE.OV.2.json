@@ -1,0 +1,621 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 103,
+  "Rule ID": "SRAM.LIG.GATE.OV.2",
+  "_rule_type": "O",
+  "source_rule": {
+    "Description": "Minimum overlap of LIG (interacting with the layer SRAMDRC)  and GATE (not cut using GCUT)",
+    "Operator": ">=",
+    "Value": "15",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate",
+                "rects": [
+                  {
+                    "id": "gate_rect",
+                    "rc": [
+                      3,
+                      7,
+                      3,
+                      4
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "lig",
+                "rects": [
+                  {
+                    "id": "lig_rect",
+                    "rc": [
+                      2,
+                      4,
+                      2,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      1,
+                      6,
+                      1,
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "gate_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "gate_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 7
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lig_left_extension",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 15,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lig_right_extension",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 5
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 15,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lig_below_gate",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 15,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "gate_above_lig",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 7
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 15,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "overlap_vertical_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 15,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "overlap_vertical_fail",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 15,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The marker contains the LIG, establishing SRAMDRC interaction. No GCUT is drawn, so the gate is uncut.",
+        "The LIG crosses the lower end of the straight gate. The intersection spans the full 20 nm gate width and the measured vertical overlap; the horizontal overlap therefore satisfies the 15 nm minimum in both polarities.",
+        "For example, choose x coordinates 10, 20, 35, 55, 70, 80 at indices 1 through 6. For pass choose y coordinates 10, 20, 35, 50, 60, 70, 90 at indices 1 through 7; for violation choose 10, 20, 35, 45, 50, 55, 75."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The uncut gate and SRAM-qualified LIG overlap by at least 15 nm in both dimensions."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The vertical overlap is below 15 nm while the horizontal overlap remains 20 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate",
+                "rects": [
+                  {
+                    "id": "gate_rect",
+                    "rc": [
+                      2,
+                      5,
+                      3,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "lig",
+                "rects": [
+                  {
+                    "id": "lig_rect",
+                    "rc": [
+                      3,
+                      4,
+                      2,
+                      4
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      1,
+                      6,
+                      1,
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "gate_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 5
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "gate_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 5
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "vertical_overlap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 15,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lig_left_extension",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 15,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "gate_below_lig",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 15,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "gate_above_lig",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 5
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 15,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "horizontal_overlap_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 15,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "horizontal_overlap_fail",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 15,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The LIG ends inside the side of the gate, with both LIG horizontal edges inside the gate's longitudinal extent. This side-entry arrangement differs structurally from the accepted crossing at the gate end.",
+        "The marker contains the LIG, and no GCUT is drawn. The vertical overlap is at least 15 nm in both polarities; the horizontal overlap is measured from the gate's left edge to the LIG's right edge.",
+        "For example, use x coordinates 10, 20, 35, 50, 55, 65 at indices 1 through 6 for pass, or 10, 20, 35, 45, 55, 65 for violation. Use y coordinates 10, 20, 35, 50, 65, 75 at indices 1 through 6 for both."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The SRAM-qualified LIG and uncut gate overlap by at least 15 nm in both dimensions."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The horizontal overlap is below 15 nm while the vertical overlap remains at least 15 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate",
+                "rects": [
+                  {
+                    "id": "gate_rect",
+                    "rc": [
+                      3,
+                      5,
+                      2,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "lig",
+                "rects": [
+                  {
+                    "id": "lig_rect",
+                    "rc": [
+                      2,
+                      6,
+                      3,
+                      4
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      1,
+                      7,
+                      1,
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "gate_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 5
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "gate_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 5
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "horizontal_overlap_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 15,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "horizontal_overlap_fail",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 15,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The LIG lies inside the gate width and extends beyond both gate ends. The overlap spans the full gate length and the LIG width. The marker contains the LIG; no GCUT is drawn.",
+        "For example, choose x indices 1 through 6 as 10, 20, 22, 38, 40, 50 nm for pass or 10, 20, 25, 35, 40, 50 nm for violation. Choose y indices 1 through 7 as 10, 20, 30, 50, 70, 80, 90 nm for both."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The uncut gate and SRAM-qualified LIG overlap by at least 15 nm in each dimension."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The horizontal overlap is less than 15 nm while the vertical overlap is at least 40 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,565 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 26,
+  "Rule ID": "ACTIVE.W.2",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "ACTIVE layer vertical width increment is an integer multiple of",
+    "Operator": "==",
+    "Value": "27",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "comp_good",
+                "rects": [
+                  {
+                    "id": "r_good",
+                    "rc": [
+                      0,
+                      54,
+                      0,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c_sup_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c_pass_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 54
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Vertical width is exactly 27 nm (54 dbu), satisfying the integer-multiple requirement. Horizontal width is 50 nm, exceeding the 16 nm minimum."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical width 27 nm is exactly 1x27 nm, fulfilling the discrete width rule.",
+          "pair_id": "pair1"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "comp_bad",
+                "rects": [
+                  {
+                    "id": "r_bad",
+                    "rc": [
+                      0,
+                      60,
+                      0,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c_sup_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_bad_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Vertical width is 30 nm (60 dbu). It exceeds the 27 nm minimum but is not an integer multiple of 27 nm, causing a violation."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical width 30 nm fails the discrete 27 nm multiple requirement.",
+          "pair_id": "pair1"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "L_good",
+                "rects": [
+                  {
+                    "id": "r_v_pass",
+                    "rc": [
+                      0,
+                      54,
+                      20,
+                      74
+                    ]
+                  },
+                  {
+                    "id": "r_h_pass",
+                    "rc": [
+                      22,
+                      54,
+                      74,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c_sup_h_narrow",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 74
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 120
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c_pass_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 54
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "L-shaped polygon formed by two adjacent rectangles. Vertical span is exactly 54 dbu (27 nm), satisfying the integer-multiple requirement. Structural difference from accepted plan: non-convex composite shape vs. simple rectangle. Horizontal widths of both legs (27 nm and 23 nm) exceed the 16 nm minimum."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical width 27 nm is exactly 1x27 nm, fulfilling the discrete width rule.",
+          "pair_id": "pair2"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "L_bad",
+                "rects": [
+                  {
+                    "id": "r_v_fail",
+                    "rc": [
+                      0,
+                      60,
+                      20,
+                      74
+                    ]
+                  },
+                  {
+                    "id": "r_h_fail",
+                    "rc": [
+                      28,
+                      60,
+                      74,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c_sup_h_narrow",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 74
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 120
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_fail_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "L-shaped topology with vertical span 60 dbu (30 nm). Exceeds 27 nm minimum but is not an integer multiple, causing violation. Horizontal widths remain valid. Structural difference: L-shaped composite vs. simple rectangle."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical width 30 nm fails the discrete 27 nm multiple requirement.",
+          "pair_id": "pair2"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "comp_step_good",
+                "rects": [
+                  {
+                    "id": "r_v1_good",
+                    "rc": [
+                      0,
+                      54,
+                      0,
+                      64
+                    ]
+                  },
+                  {
+                    "id": "r_v2_good",
+                    "rc": [
+                      54,
+                      108,
+                      32,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c_sup_h1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_sup_h2",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c_pass_v1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 54
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_pass_v2",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 54
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 108
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Offset vertical stack (step shape) topology. Vertical spans are exactly 54 dbu (27 nm) and 108 dbu (54 nm) combined, satisfying the integer-multiple-of-27 requirement. Horizontal spans are 64 dbu (32 nm) and 96 dbu (48 nm), exceeding the 16 nm minimum. Structural difference: non-convex offset stack vs. convex rectangle or L-shape."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical widths 27 nm and 54 nm are exact integer multiples of 27 nm, fulfilling the discrete width rule.",
+          "pair_id": "pair_step"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "comp_step_bad",
+                "rects": [
+                  {
+                    "id": "r_v1_bad",
+                    "rc": [
+                      0,
+                      60,
+                      0,
+                      64
+                    ]
+                  },
+                  {
+                    "id": "r_v2_bad",
+                    "rc": [
+                      60,
+                      114,
+                      32,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c_sup_h1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_sup_h2",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_fail_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Offset vertical stack topology with bottom vertical span 60 dbu (30 nm). Exceeds 27 nm minimum but is not an integer multiple of 27 nm, causing a violation. Structural difference: offset vertical stack vs. accepted rectangle/L-shape classes."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical width 30 nm fails the discrete 27 nm multiple requirement.",
+          "pair_id": "pair_step"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

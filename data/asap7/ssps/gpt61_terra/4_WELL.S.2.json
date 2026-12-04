@@ -1,0 +1,373 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 4,
+  "Rule ID": "WELL.S.2",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum horizontal spacing between WELL layer polygons",
+    "Operator": ">=",
+    "Value": "54",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "left_well",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      20,
+                      80,
+                      10,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_well",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      20,
+                      80,
+                      50,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "horizontal_spacing_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "horizontal_spacing_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The two disjoint WELL rectangles have overlapping vertical projections and facing vertical edges. Their only inter-polygon horizontal gap is measured at those edges.",
+        "No SRAMDRC marker is drawn, so the default non-interacting scope is satisfied."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The horizontal spacing between the two WELL polygons is at least 54 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The horizontal spacing between the two WELL polygons is positive and less than 54 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "stepped_well",
+                "rects": [
+                  {
+                    "id": "vertical_leg",
+                    "rc": [
+                      20,
+                      80,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "lower_projection",
+                    "rc": [
+                      20,
+                      50,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "opposing_well",
+                "rects": [
+                  {
+                    "id": "opposing_rect",
+                    "rc": [
+                      20,
+                      80,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "upper_gap_valid",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "lower_gap_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "lower_gap_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "One WELL polygon is L-shaped, producing two horizontal facing-edge gaps against the other polygon. This stepped boundary differs structurally from the previously accepted pair of rectangles.",
+        "The upper gap remains valid in both polarities; the lower gap is the checked single fault. No SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both horizontal gaps are at least 54 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The lower horizontal gap is positive and less than 54 nm while the upper gap remains valid."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_ring",
+                "rects": [
+                  {
+                    "id": "bottom",
+                    "rc": [
+                      10,
+                      30,
+                      10,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "top",
+                    "rc": [
+                      80,
+                      100,
+                      10,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "left",
+                    "rc": [
+                      30,
+                      80,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "right",
+                    "rc": [
+                      30,
+                      80,
+                      80,
+                      100
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "interior_well",
+                "rects": [
+                  {
+                    "id": "island",
+                    "rc": [
+                      40,
+                      70,
+                      40,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "right_gap_valid",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "left_gap_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "left_gap_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "A WELL island lies inside the physical opening of a separate WELL ring. This nested arrangement differs from both accepted side-by-side structures.",
+        "The left and right interior boundaries of the ring face the island horizontally. The right gap remains valid in both polarities; the left gap is the single checked fault.",
+        "No SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both horizontal gaps between the island and the ring are at least 54 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The left horizontal gap is positive and less than 54 nm while the right gap remains valid."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

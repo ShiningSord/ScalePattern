@@ -1,0 +1,519 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 61,
+  "Rule ID": "SDT.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum horizontal width of SDT",
+    "Operator": ">=",
+    "Value": "24",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_component",
+                "rects": [
+                  {
+                    "id": "sdt_rect",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "vertical_support",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "horizontal_width_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "SDT.W.1 checks horizontal width, measured along x; this rectangle's facing vertical edges are at x indices 0 and 128.",
+        "The applicability branch is the default non-SRAMDRC-interacting scope: no SRAMDRC geometry is drawn.",
+        "The vertical span is supported at >=27 nm, consistent with the non-interacting SDT context; sibling vertical-width predicates are not part of the checked horizontal condition."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The horizontal SDT width is at least 24 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_component",
+                "rects": [
+                  {
+                    "id": "sdt_rect",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      1
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "vertical_support",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "horizontal_width_violation",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 1
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "SDT.W.1 checks horizontal width, measured along x; this rectangle's facing vertical edges are at x indices 0 and 1.",
+        "The applicability branch is the default non-SRAMDRC-interacting scope: no SRAMDRC geometry is drawn.",
+        "The vertical span is supported at >=27 nm, so only the checked horizontal width fails."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The horizontal SDT width is less than 24 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_l_shape",
+                "rects": [
+                  {
+                    "id": "sdt_stem",
+                    "rc": [
+                      10,
+                      18,
+                      10,
+                      14
+                    ]
+                  },
+                  {
+                    "id": "sdt_foot",
+                    "rc": [
+                      14,
+                      18,
+                      14,
+                      19
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "vertical_support",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 18
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "horizontal_width_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "SDT.W.1 checks horizontal width along x. This connected L-shaped SDT union is structurally different from the accepted single rectangle: a stem joins an edge-touching foot, creating a reentrant corner.",
+        "The measured stem width is bound to its facing vertical boundaries at x indices 10 and 14; the foot is also at least 24 nm wide. The vertical stem span is supported at >=27 nm.",
+        "The default non-SRAMDRC-interacting applicability branch is used; no SRAMDRC geometry is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The L-shaped SDT has horizontal width at least 24 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_l_shape",
+                "rects": [
+                  {
+                    "id": "sdt_stem",
+                    "rc": [
+                      10,
+                      18,
+                      10,
+                      12
+                    ]
+                  },
+                  {
+                    "id": "sdt_foot",
+                    "rc": [
+                      14,
+                      18,
+                      12,
+                      19
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "vertical_support",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 18
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "horizontal_width_violation",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 12
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "SDT.W.1 checks horizontal width along x. This connected L-shaped SDT union has a stem joining an edge-touching foot, creating a reentrant corner; it is structurally different from the accepted solid rectangle.",
+        "Only the stem's horizontal width fails: its facing vertical boundaries are at x indices 10 and 12. The foot remains at least 24 nm wide, and the vertical stem span is supported at >=27 nm.",
+        "The default non-SRAMDRC-interacting applicability branch is used; no SRAMDRC geometry is drawn."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The L-shaped SDT stem has horizontal width less than 24 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_t_shape",
+                "rects": [
+                  {
+                    "id": "sdt_stem",
+                    "rc": [
+                      0,
+                      64,
+                      40,
+                      64
+                    ]
+                  },
+                  {
+                    "id": "sdt_crossbar",
+                    "rc": [
+                      64,
+                      128,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "vertical_support",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 64
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "horizontal_width_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Distinct physical form: a connected T-shaped SDT union, with a vertical stem meeting the middle of a horizontal crossbar. This junction structure differs from the accepted solid rectangle and reentrant L shape.",
+        "The stem's facing vertical edges are bound at x indices 40 and 64; its horizontal width is at least 24 nm. The crossbar width is supported by its x boundaries at indices 0 and 128. The crossbar's vertical span is supported at >=27 nm.",
+        "The default non-SRAMDRC-interacting applicability branch is used; no SRAMDRC geometry is drawn. The sibling vertical-width condition is not part of the checked horizontal predicate."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The T-shaped SDT has horizontal width at least 24 nm.",
+          "pair_id": "sdt_t_width"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_t_shape",
+                "rects": [
+                  {
+                    "id": "sdt_stem",
+                    "rc": [
+                      0,
+                      64,
+                      40,
+                      63
+                    ]
+                  },
+                  {
+                    "id": "sdt_crossbar",
+                    "rc": [
+                      64,
+                      128,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "vertical_support",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 64
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "horizontal_width_violation",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 63
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Distinct physical form: a connected T-shaped SDT union, with a vertical stem meeting the middle of a horizontal crossbar. This junction structure differs from the accepted solid rectangle and reentrant L shape.",
+        "Only the stem's horizontal width fails: its facing vertical edges are bound at x indices 40 and 63. The crossbar remains wide, and the crossbar's vertical span is supported at >=27 nm.",
+        "The default non-SRAMDRC-interacting applicability branch is used; no SRAMDRC geometry is drawn."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The T-shaped SDT stem has horizontal width less than 24 nm.",
+          "pair_id": "sdt_t_width"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

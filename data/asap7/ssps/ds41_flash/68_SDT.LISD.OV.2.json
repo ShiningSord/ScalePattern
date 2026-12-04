@@ -1,0 +1,841 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 68,
+  "Rule ID": "SDT.LISD.OV.2",
+  "_rule_type": "O",
+  "source_rule": {
+    "Description": "Minimum vertical overlap between SDT and LISD",
+    "Operator": ">=",
+    "Value": "27",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "straddling_lisd",
+                "rects": [
+                  {
+                    "id": "straddling_lisd_r",
+                    "rc": [
+                      20,
+                      60,
+                      30,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SDT": {
+            "components": [
+              {
+                "id": "straddling_sdt",
+                "rects": [
+                  {
+                    "id": "straddling_sdt_r",
+                    "rc": [
+                      40,
+                      80,
+                      50,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sg_strad_x_pos",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sg_strad_y_pos",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "sg_strad_vert_ge27",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Form straddling_overlap: LISD y=20..60 and SDT y=40..80 make the vertical overlap interval y=40..60; x intervals overlap on x=50..70.",
+        "The checked vertical overlap is min(top edges)-max(bottom edges)=y(60)-y(40), constrained >= 27 nm. No source exemption is declared."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both layers overlap in x and y; the vertical overlap interval is at least 27 nm.",
+          "pair_id": "straddling_overlap"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "straddling_lisd_bad",
+                "rects": [
+                  {
+                    "id": "straddling_lisd_bad_r",
+                    "rc": [
+                      20,
+                      60,
+                      30,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SDT": {
+            "components": [
+              {
+                "id": "straddling_sdt_bad",
+                "rects": [
+                  {
+                    "id": "straddling_sdt_bad_r",
+                    "rc": [
+                      40,
+                      80,
+                      50,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bg_strad_x_pos",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bg_strad_y_pos",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bg_strad_vert_lt27",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same straddling-overlap form with NOT C: the vertical overlap y(60)-y(40) is positive but less than 27 nm.",
+        "x overlap remains positive and y overlap is positive, so A and NOT C hold without any exemption."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Both layers overlap in x and y, but the vertical overlap interval is less than 27 nm.",
+          "pair_id": "straddling_overlap"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "contained_lisd",
+                "rects": [
+                  {
+                    "id": "contained_lisd_r",
+                    "rc": [
+                      40,
+                      70,
+                      30,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SDT": {
+            "components": [
+              {
+                "id": "contained_sdt",
+                "rects": [
+                  {
+                    "id": "contained_sdt_r",
+                    "rc": [
+                      20,
+                      100,
+                      50,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sg_contain_x_pos",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sg_contain_y_pos",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "sg_contain_vert_ge27",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Form lisd_contained_in_sdt: the SDT y-span 20..100 fully contains the LISD y-span 40..70, so the vertical overlap is the full LISD height y(70)-y(40).",
+        "The x spans overlap on x=50..80, and the contained vertical overlap is constrained >= 27 nm. No source exemption is declared."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The contained overlap interval has height at least 27 nm while both layers overlap in x and y.",
+          "pair_id": "lisd_contained_in_sdt"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "contained_lisd_bad",
+                "rects": [
+                  {
+                    "id": "contained_lisd_bad_r",
+                    "rc": [
+                      40,
+                      70,
+                      30,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SDT": {
+            "components": [
+              {
+                "id": "contained_sdt_bad",
+                "rects": [
+                  {
+                    "id": "contained_sdt_bad_r",
+                    "rc": [
+                      20,
+                      100,
+                      50,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bg_contain_x_pos",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bg_contain_y_pos",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bg_contain_vert_lt27",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same containment form with NOT C: the containing SDT still covers the LISD y-span, but the overlap height y(70)-y(40) is less than 27 nm.",
+        "Positive x overlap and positive y overlap preserve basic applicability."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The contained overlap height is positive but less than 27 nm.",
+          "pair_id": "lisd_contained_in_sdt"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "sdt_in_lisd_lisd",
+                "rects": [
+                  {
+                    "id": "sdt_in_lisd_lisd_r",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_in_lisd_sdt",
+                "rects": [
+                  {
+                    "id": "sdt_in_lisd_sdt_r",
+                    "rc": [
+                      40,
+                      70,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sg_rev_x_overlap_pos",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sg_rev_y_overlap_pos",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sg_rev_lisd_bottom_margin",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sg_rev_lisd_top_margin",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sg_rev_lisd_left_margin",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sg_rev_lisd_right_margin",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pg_rev_vert_overlap_ge27",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New form sdt_contained_in_lisd: the larger LISD rectangle y=20..100,x=20..100 fully contains the smaller SDT rectangle y=40..70,x=40..80; this is the reverse vertical-containment relation from the accepted SDT-containing-LISD class.",
+        "The checked vertical overlap is the full contained SDT y-span y(70)-y(40), constrained >=27 nm. Positive x overlap and positive containment margins establish applicability. No source exemption is declared."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The SDT is fully contained within the LISD and the full contained vertical span used for the overlap check is at least 27 nm.",
+          "pair_id": "sdt_contained_in_lisd"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "sdt_in_lisd_lisd_bad",
+                "rects": [
+                  {
+                    "id": "sdt_in_lisd_lisd_bad_r",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_in_lisd_sdt_bad",
+                "rects": [
+                  {
+                    "id": "sdt_in_lisd_sdt_bad_r",
+                    "rc": [
+                      40,
+                      70,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bg_rev_x_overlap_pos",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bg_rev_y_overlap_pos",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bg_rev_lisd_bottom_margin",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bg_rev_lisd_top_margin",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bg_rev_lisd_left_margin",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bg_rev_lisd_right_margin",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vg_rev_vert_overlap_lt27",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same new sdt_contained_in_lisd containment form with NOT C: the LISD still fully contains the SDT and x overlap remains positive, but the contained vertical span y(70)-y(40) is positive and less than 27 nm.",
+        "The failed checked predicate is isolated to the vertical overlap length while the basic containment applicability is preserved. No source exemption is declared."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The SDT is fully contained within the LISD, but the containing full vertical overlap span is positive and less than 27 nm.",
+          "pair_id": "sdt_contained_in_lisd"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

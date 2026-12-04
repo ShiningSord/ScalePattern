@@ -1,0 +1,367 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 64,
+  "Rule ID": "SRAM.SDT.W.4",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum vertical width of SDT (interacting with SRAMDRC)",
+    "Operator": ">=",
+    "Value": "17",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt",
+                "rects": [
+                  {
+                    "id": "sdt_rect",
+                    "rc": [
+                      40,
+                      70,
+                      30,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      20,
+                      90,
+                      10,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "horizontal_sdt_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "vertical_sdt_width_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 17,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "vertical_sdt_width_violation",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 17,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Contained-marker interacting form: SRAMDRC contains the SDT rectangle with positive margins.",
+        "The SDT horizontal width is stabilized at >=24 nm; the checked vertical width is measured between the SDT's actual horizontal boundaries."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The SDT interacts with SRAMDRC and its vertical width is at least 17 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The SDT interacts with SRAMDRC and its vertical width is below 17 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt",
+                "rects": [
+                  {
+                    "id": "sdt_rect",
+                    "rc": [
+                      40,
+                      70,
+                      30,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      55,
+                      90,
+                      60,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "horizontal_sdt_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "vertical_sdt_width_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 17,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "vertical_sdt_width_violation",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 17,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Partial-overlap interacting form: SRAMDRC and SDT have positive-area overlap without containment.",
+        "The SDT horizontal width is stabilized at >=24 nm; the checked vertical width is measured between the SDT's actual horizontal boundaries."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The SDT interacts with SRAMDRC and its vertical width is at least 17 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The SDT interacts with SRAMDRC and its vertical width is below 17 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt",
+                "rects": [
+                  {
+                    "id": "sdt_rect",
+                    "rc": [
+                      40,
+                      70,
+                      30,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      40,
+                      70,
+                      80,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "horizontal_sdt_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "vertical_sdt_width_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 17,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "vertical_sdt_width_violation",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 17,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Edge-contact interacting form: SDT and SRAMDRC share a positive-length boundary segment, with no containment or positive-area overlap. This is distinct from the accepted contained-marker and partial-overlap forms; the source definition includes non-single-vertex contact as interacting.",
+        "The horizontal SDT span is stabilized at >=24 nm. The checked vertical width is measured between the SDT's actual horizontal boundaries."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "SDT interacts with SRAMDRC by positive-length edge contact and its vertical width is at least 17 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "SDT interacts with SRAMDRC by positive-length edge contact and its vertical width is below 17 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

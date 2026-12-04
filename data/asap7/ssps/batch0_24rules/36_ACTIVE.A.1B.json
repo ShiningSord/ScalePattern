@@ -1,0 +1,151 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 36,
+  "Rule ID": "ACTIVE.A.1B",
+  "_rule_type": "A",
+  "source_rule": {
+    "Description": "Minimum enclosed area of an ACTIVE layer polygon that does not interact with layer SRAMDRC",
+    "Operator": ">=",
+    "Value": "864",
+    "Units": "nm^2",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_ring",
+                "rects": [
+                  {
+                    "id": "top",
+                    "rc": [
+                      20,
+                      22,
+                      20,
+                      52
+                    ]
+                  },
+                  {
+                    "id": "bottom",
+                    "rc": [
+                      49,
+                      51,
+                      20,
+                      52
+                    ]
+                  },
+                  {
+                    "id": "left",
+                    "rc": [
+                      22,
+                      49,
+                      20,
+                      22
+                    ]
+                  },
+                  {
+                    "id": "right",
+                    "rc": [
+                      22,
+                      49,
+                      50,
+                      52
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "marker",
+                    "rc": [
+                      80,
+                      82,
+                      80,
+                      82
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "enclosed_void_area_pass",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              22,
+              22
+            ],
+            [
+              22,
+              50
+            ],
+            [
+              49,
+              50
+            ],
+            [
+              49,
+              22
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 864,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "enclosed_void_area_violation",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              22,
+              22
+            ],
+            [
+              22,
+              50
+            ],
+            [
+              49,
+              50
+            ],
+            [
+              49,
+              22
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 864,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "The four edge-connected ACTIVE rectangles form a ring around a real void; the area loop follows the void boundary.",
+        "The SRAMDRC marker is separated from the ACTIVE ring in both axes, establishing noninteraction."
+      ]
+    }
+  ],
+  "unsupported": null
+}

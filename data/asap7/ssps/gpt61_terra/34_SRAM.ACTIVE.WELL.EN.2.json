@@ -1,0 +1,638 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 34,
+  "Rule ID": "SRAM.ACTIVE.WELL.EN.2",
+  "_rule_type": "EN",
+  "source_rule": {
+    "Description": "Minimum enclosure of ACTIVE (interacting with the layer SRAMDRC) by WELL is",
+    "Operator": ">=",
+    "Value": "13.5",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active",
+                "rects": [
+                  {
+                    "id": "active_rect",
+                    "rc": [
+                      4,
+                      5,
+                      4,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      3,
+                      6,
+                      3,
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "WELL": {
+            "components": [
+              {
+                "id": "well",
+                "rects": [
+                  {
+                    "id": "well_rect",
+                    "rc": [
+                      2,
+                      7,
+                      2,
+                      7
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "active_width_x",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 5
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "active_width_y",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 5
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_enclosure",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 5
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 7
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bottom_enclosure",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "top_enclosure",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 5
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 7
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "left_enclosure_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "left_enclosure_fail",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The marker contains the entire ACTIVE rectangle, establishing interaction. WELL contains ACTIVE; all four enclosure margins are measured at their physical boundaries. The violation fails only the left margin.",
+        "A feasible assignment in nm is x[2,3,4,5,6,7]=[100,105,110,130,135,145] for violation, or [100,110,115,135,140,150] for pass; y[2,3,4,5,6,7]=[100,110,115,142,147,157] for both."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "All four WELL enclosure margins meet 13.5 nm for the marker-interacting ACTIVE."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The left enclosure is below 13.5 nm while the other three margins meet the minimum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active",
+                "rects": [
+                  {
+                    "id": "active_rect",
+                    "rc": [
+                      4,
+                      6,
+                      4,
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      3,
+                      7,
+                      5,
+                      8
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "WELL": {
+            "components": [
+              {
+                "id": "well",
+                "rects": [
+                  {
+                    "id": "well_rect",
+                    "rc": [
+                      2,
+                      8,
+                      2,
+                      9
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "active_width_x",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 6
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "active_width_y",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_enclosure",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 9
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bottom_enclosure",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "top_enclosure",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 8
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "left_enclosure_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "left_enclosure_fail",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The SRAMDRC marker partially overlaps ACTIVE and extends beyond its right edge; unlike the accepted nested-marker arrangement, neither marker nor ACTIVE contains the other. Their positive-area overlap selects the whole ACTIVE for the enclosure check.",
+        "WELL contains ACTIVE, and the four constraints measure their actual opposing boundaries. The violation fails only the left enclosure.",
+        "Feasible coordinates in nm: for pass, x[2,4,5,6,8,9]=[100,115,125,145,150,160]; for violation, x[2,4,5,6,8,9]=[100,110,120,140,145,155]. For both, y[2,3,4,6,7,8]=[100,105,115,142,150,157]."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The marker-interacting ACTIVE has at least 13.5 nm of WELL enclosure on all four sides."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The marker-interacting ACTIVE has less than 13.5 nm of left WELL enclosure while the other sides meet the minimum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active",
+                "rects": [
+                  {
+                    "id": "active_rect",
+                    "rc": [
+                      3,
+                      7,
+                      3,
+                      7
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      4,
+                      6,
+                      4,
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "WELL": {
+            "components": [
+              {
+                "id": "well",
+                "rects": [
+                  {
+                    "id": "well_rect",
+                    "rc": [
+                      2,
+                      8,
+                      2,
+                      8
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "active_width_x",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 7
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "active_width_y",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 7
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_enclosure",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 7
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 8
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bottom_enclosure",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "top_enclosure",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 7
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 8
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "left_enclosure_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "left_enclosure_fail",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 3
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The marker lies strictly inside ACTIVE and selects the entire ACTIVE through positive-area interaction. WELL contains ACTIVE; the measurements bind to their physical boundaries.",
+        "Feasible coordinates in nm for indices [2,3,4,6,7,8]: x = [100,115,120,130,135,150] for pass and [100,110,115,125,130,145] for violation; y = [100,115,120,135,142,157] for both."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "All four WELL enclosure margins of the marker-interacting ACTIVE meet 13.5 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The left WELL enclosure is below 13.5 nm while the other three margins meet the minimum."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

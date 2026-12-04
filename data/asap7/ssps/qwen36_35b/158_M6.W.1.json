@@ -1,0 +1,433 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 158,
+  "Rule ID": "M6.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum vertical width of M6",
+    "Operator": ">=",
+    "Value": "32",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "comp_good",
+                "rects": [
+                  {
+                    "id": "rect_good",
+                    "rc": [
+                      0,
+                      64,
+                      0,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_good_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good witness. M6 rectangular patch with vertical span 64 dbu (512 nm). Horizontal span 100 dbu (800 nm) provided as stable support. No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Y-width >= 32 nm threshold met",
+          "pair_id": "witness_pair_1"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "comp_bad",
+                "rects": [
+                  {
+                    "id": "rect_bad",
+                    "rc": [
+                      0,
+                      2,
+                      0,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_bad_viol",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 2
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad witness. M6 rectangular patch with vertical span 2 dbu (16 nm) fails 32 nm threshold. Horizontal span 50 dbu (400 nm) maintained to isolate the single-fault violation to the vertical width predicate only."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Y-width < 32 nm threshold violated",
+          "pair_id": "witness_pair_1"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "comp_good_l",
+                "rects": [
+                  {
+                    "id": "rect_g1",
+                    "rc": [
+                      0,
+                      100,
+                      0,
+                      64
+                    ]
+                  },
+                  {
+                    "id": "rect_g2",
+                    "rc": [
+                      0,
+                      70,
+                      64,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_good_l_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Orthogonal L-shaped polygon composed of two rectangles, structurally distinct from the accepted single-rectangle class. Vertical widths are 70 dbu (35 nm) and 100 dbu (50 nm), both satisfying the 32 nm threshold. Horizontal spans are fixed at 64 dbu (32 nm) to maintain support and isolate the vertical width check."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "L-shape vertical widths (35 nm, 50 nm) meet 32 nm threshold",
+          "pair_id": "lshape_witness_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "comp_bad_l",
+                "rects": [
+                  {
+                    "id": "rect_b1",
+                    "rc": [
+                      0,
+                      100,
+                      0,
+                      64
+                    ]
+                  },
+                  {
+                    "id": "rect_b2",
+                    "rc": [
+                      0,
+                      50,
+                      64,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_bad_l_viol",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad witness for the orthogonal L-shape topology. The vertical width of the shorter leg is reduced to 50 dbu (25 nm), failing the 32 nm minimum. Horizontal width remains 64 dbu (32 nm) to preserve support and ensure the single-fault violation isolates to the vertical width predicate."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "L-shape vertical width (25 nm) falls below 32 nm threshold",
+          "pair_id": "lshape_witness_pair"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "comp_good_step",
+                "rects": [
+                  {
+                    "id": "rect_g1",
+                    "rc": [
+                      0,
+                      80,
+                      0,
+                      60
+                    ]
+                  },
+                  {
+                    "id": "rect_g2",
+                    "rc": [
+                      48,
+                      128,
+                      40,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_step_g1_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_step_g2_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Stepped staircase polygon composed of two offset rectangles sharing a diagonal overlap. Both steps maintain a vertical width of 80 dbu (40 nm), satisfying the 32 nm minimum. Horizontal offsets isolate the vertical width predicate. Structurally distinct from single rectangles and L-shapes."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Stepped polygon vertical widths (40 nm each) meet 32 nm threshold",
+          "pair_id": "step_witness_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "comp_bad_step",
+                "rects": [
+                  {
+                    "id": "rect_b1",
+                    "rc": [
+                      0,
+                      80,
+                      0,
+                      60
+                    ]
+                  },
+                  {
+                    "id": "rect_b2",
+                    "rc": [
+                      48,
+                      88,
+                      40,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_step_b1_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_step_b2_viol",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 88
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad witness for the stepped staircase topology. The upper step is narrowed to 40 dbu (20 nm), failing the 32 nm vertical width threshold. The lower step remains at 80 dbu (40 nm) to maintain structural support and isolate the single-fault violation to the upper step."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Stepped polygon upper step vertical width (20 nm) falls below 32 nm threshold",
+          "pair_id": "step_witness_pair"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

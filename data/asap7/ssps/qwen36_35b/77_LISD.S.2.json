@@ -1,0 +1,679 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 77,
+  "Rule ID": "LISD.S.2",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (tip-to-side) spacing between two LISD layer polygons' edges, when one edge is <= 36 nm and the other edge is > 36 nm",
+    "Operator": ">=",
+    "Value": "25",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "tip_poly",
+                "rects": [
+                  {
+                    "id": "rect_tip",
+                    "rc": [
+                      20,
+                      40,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "side_poly",
+                "rects": [
+                  {
+                    "id": "rect_side",
+                    "rc": [
+                      20,
+                      100,
+                      100,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_tip_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_side_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Tip poly width 20nm (<=36nm). Side poly width 40nm (>36nm). Tip-to-side spacing 25nm (>=25nm)."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Meets tip-to-side spacing minimum with qualifying edge widths."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "tip_poly",
+                "rects": [
+                  {
+                    "id": "rect_tip",
+                    "rc": [
+                      20,
+                      40,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "side_poly",
+                "rects": [
+                  {
+                    "id": "rect_side",
+                    "rc": [
+                      20,
+                      100,
+                      90,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_tip_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_side_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "violation_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 90
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Tip poly width 20nm (<=36nm). Side poly width 40nm (>36nm). Tip-to-side spacing 20nm (<25nm)."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Tip-to-side spacing fails minimum requirement at 20nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "tip_poly",
+                "rects": [
+                  {
+                    "id": "r_tip",
+                    "rc": [
+                      20,
+                      40,
+                      10,
+                      60
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "side_poly",
+                "rects": [
+                  {
+                    "id": "r_side",
+                    "rc": [
+                      90,
+                      128,
+                      50,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_tip_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_side_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Offset vertical configuration with lateral stagger. Tip poly width 25nm (<=36nm). Side poly width 39nm (>36nm). Vertical tip-to-side spacing 25nm (>=25nm)."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Meets tip-to-side spacing minimum with qualifying edge widths in vertical offset layout."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "tip_poly",
+                "rects": [
+                  {
+                    "id": "r_tip",
+                    "rc": [
+                      20,
+                      40,
+                      10,
+                      60
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "side_poly",
+                "rects": [
+                  {
+                    "id": "r_side",
+                    "rc": [
+                      60,
+                      128,
+                      50,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_tip_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_side_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "violation_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Offset vertical configuration with lateral stagger. Tip poly width 25nm (<=36nm). Side poly width 39nm (>36nm). Vertical tip-to-side spacing 10nm (<25nm)."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical tip-to-side spacing fails minimum requirement at 10nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "tip_poly",
+                "rects": [
+                  {
+                    "id": "r_tip",
+                    "rc": [
+                      10,
+                      18,
+                      10,
+                      14
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "side_poly",
+                "rects": [
+                  {
+                    "id": "r_side",
+                    "rc": [
+                      30,
+                      42,
+                      20,
+                      26
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_tip_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 14
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_side_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 26
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_gap_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 14
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "pass_gap_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 18
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Diagonal step layout with lateral and longitudinal offset. Tip poly short dimension 32nm (<=36nm). Side poly width 48nm (>36nm). Minimum spacing 48nm horizontally and 96nm vertically (>=25nm)."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Meets tip-to-side spacing minimum with qualifying edge widths in diagonal step configuration."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "tip_poly",
+                "rects": [
+                  {
+                    "id": "r_tip",
+                    "rc": [
+                      10,
+                      18,
+                      10,
+                      14
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "side_poly",
+                "rects": [
+                  {
+                    "id": "r_side",
+                    "rc": [
+                      30,
+                      42,
+                      15,
+                      21
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_tip_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 14
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_side_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 15
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 21
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_gap_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 14
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 15
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Diagonal step layout with reduced lateral gap. Tip poly short dimension 32nm (<=36nm). Side poly width 48nm (>36nm). Horizontal spacing fails at 8nm (<25nm)."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Diagonal tip-to-side spacing fails minimum requirement at 8nm horizontally."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

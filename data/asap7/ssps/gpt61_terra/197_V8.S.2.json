@@ -1,0 +1,371 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 197,
+  "Rule ID": "V8.S.2",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum corner-to- corner spacing between V8 instances",
+    "Operator": ">=",
+    "Value": "57",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "V8": {
+            "components": [
+              {
+                "id": "via_1",
+                "rects": [
+                  {
+                    "id": "rect_1",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "via_2",
+                "rects": [
+                  {
+                    "id": "rect_2",
+                    "rc": [
+                      30,
+                      40,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "corner_spacing_good",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            20
+          ],
+          "point_b": [
+            30,
+            30
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "corner_spacing_bad",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            20
+          ],
+          "point_b": [
+            30,
+            30
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The two V8 rectangles are diagonally separated; the measured points are their nearest physical corners. No SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The nearest corner-to-corner distance is at least 57 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The nearest corner-to-corner distance is less than 57 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V8": {
+            "components": [
+              {
+                "id": "via_1",
+                "rects": [
+                  {
+                    "id": "rect_1",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "via_2",
+                "rects": [
+                  {
+                    "id": "rect_2",
+                    "rc": [
+                      30,
+                      40,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "via_3",
+                "rects": [
+                  {
+                    "id": "rect_3",
+                    "rc": [
+                      50,
+                      60,
+                      50,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "second_pair_spacing",
+          "kind": "point_distance",
+          "point_a": [
+            40,
+            40
+          ],
+          "point_b": [
+            50,
+            50
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "first_pair_spacing_good",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            20
+          ],
+          "point_b": [
+            30,
+            30
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "first_pair_spacing_bad",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            20
+          ],
+          "point_b": [
+            30,
+            30
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Three diagonally ordered V8 instances form two neighboring corner-spacing pairs, unlike the accepted two-instance arrangement. The second pair remains compliant in both polarities; the first and third instances are farther apart than the second pair. No SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both neighboring pairs meet the minimum, and the remaining pair is farther apart."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The first neighboring pair violates the minimum while the other pairs remain compliant."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V8": {
+            "components": [
+              {
+                "id": "lower",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      10,
+                      20,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_left",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      30,
+                      40,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_right",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      30,
+                      40,
+                      50,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "right_pair_spacing",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            40
+          ],
+          "point_b": [
+            30,
+            50
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_pair_separation",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "left_pair_good",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            30
+          ],
+          "point_b": [
+            30,
+            20
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "left_pair_bad",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            30
+          ],
+          "point_b": [
+            30,
+            20
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Three V8 instances form a branching arrangement: the lower instance faces two upper instances on opposite sides, unlike the accepted diagonally ordered chain. The upper pair is separated horizontally by at least 57 nm, and the right diagonal pair remains compliant in both polarities. No SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both diagonal neighboring pairs meet the minimum, and the upper pair is separated by at least 57 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The left diagonal pair is closer than 57 nm while the other pairs remain compliant."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

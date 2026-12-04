@@ -1,0 +1,1716 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 175,
+  "Rule ID": "V6.S.3",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum corner-to-corner spacing between two V6 instances",
+    "Operator": ">=",
+    "Value": "45",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "V6": {
+            "components": [
+              {
+                "id": "normal_good_v6_a",
+                "rects": [
+                  {
+                    "id": "normal_good_v6_a_rect",
+                    "rc": [
+                      5,
+                      15,
+                      5,
+                      15
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "normal_good_v6_b",
+                "rects": [
+                  {
+                    "id": "normal_good_v6_b_rect",
+                    "rc": [
+                      115,
+                      125,
+                      115,
+                      125
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_x_gap_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 15
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 115
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_y_gap_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 15
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 115
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_corner_distance_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            15,
+            15
+          ],
+          "point_b": [
+            115,
+            115
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Two distinct rectangular V6 islands separated diagonally with positive x and y gaps.",
+        "The selected nearest corner pair is the lower-right corner of the first island at (y=15,x=15) and the upper-left corner of the second island at (y=115,x=115); all other corner pairs are farther in both axis orderings.",
+        "No source exemption applies. No SRAMDRC layer is drawn, preserving the default non-interacting scope. No M6/M7 or self-alignment companions are added because the target checks only V6 corner-to-corner spacing."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Two distinct V6 instances satisfy the minimum corner-to-corner spacing condition: the selected nearest qualifying corners are separated by at least 45 nm under the planned physical coordinate assignment."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V6": {
+            "components": [
+              {
+                "id": "normal_bad_v6_a",
+                "rects": [
+                  {
+                    "id": "normal_bad_v6_a_rect",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "normal_bad_v6_b",
+                "rects": [
+                  {
+                    "id": "normal_bad_v6_b_rect",
+                    "rc": [
+                      21,
+                      31,
+                      21,
+                      31
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_x_gap_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 21
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_y_gap_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 21
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_corner_distance_lt_45",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            20
+          ],
+          "point_b": [
+            21,
+            21
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Two distinct rectangular V6 islands are diagonally separated by a positive gap in both axes but the selected qualifying corner pair is closer than 45 nm.",
+        "The checked nearest corner pair is the lower-right corner of the first island at (y=20,x=20) and the upper-left corner of the second island at (y=21,x=21); distinct row and column indices make this a valid corner-to-corner diagonal witness.",
+        "No source exemption applies. No SRAMDRC layer is drawn, preserving the default non-interacting scope. No M6/M7 or self-alignment companions are added because the target checks only V6 corner-to-corner spacing."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Two distinct V6 instances violate the minimum corner-to-corner spacing condition: the selected nearest qualifying corners are separated by less than 45 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V6": {
+            "components": [
+              {
+                "id": "normal_good_L_v6",
+                "rects": [
+                  {
+                    "id": "normal_good_L_vertical",
+                    "rc": [
+                      20,
+                      120,
+                      20,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "normal_good_L_horizontal",
+                    "rc": [
+                      20,
+                      50,
+                      20,
+                      120
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "normal_good_rect_v6",
+                "rects": [
+                  {
+                    "id": "normal_good_rect",
+                    "rc": [
+                      70,
+                      90,
+                      70,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_L_notch_x_gap_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_L_notch_y_gap_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_a0_b0_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            20
+          ],
+          "point_b": [
+            70,
+            70
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_a0_b1_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            20
+          ],
+          "point_b": [
+            70,
+            90
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_a0_b2_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            20
+          ],
+          "point_b": [
+            90,
+            90
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_a0_b3_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            20
+          ],
+          "point_b": [
+            90,
+            70
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_a1_b0_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            120
+          ],
+          "point_b": [
+            70,
+            70
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_a1_b1_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            120
+          ],
+          "point_b": [
+            70,
+            90
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_a1_b2_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            120
+          ],
+          "point_b": [
+            90,
+            90
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_a1_b3_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            120
+          ],
+          "point_b": [
+            90,
+            70
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_a2_b0_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            50,
+            120
+          ],
+          "point_b": [
+            70,
+            70
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_a2_b1_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            50,
+            120
+          ],
+          "point_b": [
+            70,
+            90
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_a2_b2_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            50,
+            120
+          ],
+          "point_b": [
+            90,
+            90
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_a2_b3_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            50,
+            120
+          ],
+          "point_b": [
+            90,
+            70
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_a3_b0_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            50,
+            50
+          ],
+          "point_b": [
+            70,
+            70
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_a3_b1_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            50,
+            50
+          ],
+          "point_b": [
+            70,
+            90
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_a3_b2_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            50,
+            50
+          ],
+          "point_b": [
+            90,
+            90
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_a3_b3_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            50,
+            50
+          ],
+          "point_b": [
+            90,
+            70
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_a4_b0_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            120,
+            50
+          ],
+          "point_b": [
+            70,
+            70
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_a4_b1_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            120,
+            50
+          ],
+          "point_b": [
+            70,
+            90
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_a4_b2_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            120,
+            50
+          ],
+          "point_b": [
+            90,
+            90
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_a4_b3_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            120,
+            50
+          ],
+          "point_b": [
+            90,
+            70
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_a5_b0_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            120,
+            20
+          ],
+          "point_b": [
+            70,
+            70
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_a5_b1_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            120,
+            20
+          ],
+          "point_b": [
+            70,
+            90
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_a5_b2_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            120,
+            20
+          ],
+          "point_b": [
+            90,
+            90
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_a5_b3_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            120,
+            20
+          ],
+          "point_b": [
+            90,
+            70
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class relative to the accepted two-island rectangular pair: the first V6 instance is one connected L-shaped polygon formed by overlapping vertical and horizontal bars, with a reentrant corner at (y=50,x=50); the second V6 instance is a separate rectangle placed in the L notch.",
+        "The nearest corner pair is the L reentrant corner (50,50) and the rectangle lower-left corner (70,70). Positive x and y gaps keep the instances disjoint, and the selected corner pair is the minimum under the planned coordinate ordering.",
+        "All six boundary corners of the L and all four rectangle corners are enumerated with point_distance >= 45 nm, so the full pair set satisfies the minimum corner-to-corner spacing condition.",
+        "No source exemption applies. No SRAMDRC layer is drawn, preserving the default non-interacting scope. No M6/M7 or self-alignment companions are added because V6.S.3 checks only V6 corner-to-corner spacing."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "A connected L-shaped V6 instance and a separate rectangular V6 instance in its reentrant notch satisfy the minimum corner-to-corner spacing: every boundary-corner pair is at least 45 nm apart under the pass assignment."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V6": {
+            "components": [
+              {
+                "id": "normal_bad_L_v6",
+                "rects": [
+                  {
+                    "id": "normal_bad_L_vertical",
+                    "rc": [
+                      20,
+                      120,
+                      20,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "normal_bad_L_horizontal",
+                    "rc": [
+                      20,
+                      50,
+                      20,
+                      120
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "normal_bad_rect_v6",
+                "rects": [
+                  {
+                    "id": "normal_bad_rect",
+                    "rc": [
+                      51,
+                      71,
+                      51,
+                      71
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_L_notch_x_gap_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 51
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_L_notch_y_gap_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 51
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_reentrant_to_rect_corner_lt_45",
+          "kind": "point_distance",
+          "point_a": [
+            50,
+            50
+          ],
+          "point_b": [
+            51,
+            51
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same new structural class as the ordinary Good candidate: a connected L-shaped V6 instance with a reentrant corner at (50,50) and a separate rectangular V6 instance placed in the notch, unlike the accepted two-rectangle class.",
+        "The rectangle lower-left corner at (51,51) is diagonally offset from the reentrant corner with positive x and y gaps, but that qualifying corner pair is closer than 45 nm.",
+        "Single-fault violation: the selected actual corner pair fails the minimum corner-to-corner spacing while the two V6 instances remain disjoint and all basic applicability is retained.",
+        "No source exemption applies. No SRAMDRC layer is drawn, preserving the default non-interacting scope. No M6/M7 or self-alignment companions are added because V6.S.3 checks only V6 corner-to-corner spacing."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "A connected L-shaped V6 instance and a separate rectangular V6 instance in its reentrant notch violate the minimum corner-to-corner spacing: the selected reentrant-corner to convex-corner pair is closer than 45 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V6": {
+            "components": [
+              {
+                "id": "u_shape_v6",
+                "rects": [
+                  {
+                    "id": "u_left_bar_rect",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "u_bottom_bar_rect",
+                    "rc": [
+                      90,
+                      100,
+                      20,
+                      110
+                    ]
+                  },
+                  {
+                    "id": "u_right_bar_rect",
+                    "rc": [
+                      20,
+                      100,
+                      100,
+                      110
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "good_island_v6",
+                "rects": [
+                  {
+                    "id": "good_island_rect",
+                    "rc": [
+                      50,
+                      60,
+                      55,
+                      65
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_u_left_gap_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 55
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u_right_gap_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 65
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u_bottom_gap_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u_top_gap_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_u0_p0_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            20
+          ],
+          "point_b": [
+            50,
+            55
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u0_p1_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            20
+          ],
+          "point_b": [
+            50,
+            65
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u0_p2_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            20
+          ],
+          "point_b": [
+            60,
+            65
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u0_p3_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            20
+          ],
+          "point_b": [
+            60,
+            55
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u1_p0_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            30
+          ],
+          "point_b": [
+            50,
+            55
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u1_p1_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            30
+          ],
+          "point_b": [
+            50,
+            65
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u1_p2_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            30
+          ],
+          "point_b": [
+            60,
+            65
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u1_p3_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            30
+          ],
+          "point_b": [
+            60,
+            55
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u2_p0_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            90,
+            30
+          ],
+          "point_b": [
+            50,
+            55
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u2_p1_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            90,
+            30
+          ],
+          "point_b": [
+            50,
+            65
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u2_p2_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            90,
+            30
+          ],
+          "point_b": [
+            60,
+            65
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u2_p3_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            90,
+            30
+          ],
+          "point_b": [
+            60,
+            55
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u3_p0_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            90,
+            100
+          ],
+          "point_b": [
+            50,
+            55
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u3_p1_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            90,
+            100
+          ],
+          "point_b": [
+            50,
+            65
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u3_p2_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            90,
+            100
+          ],
+          "point_b": [
+            60,
+            65
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u3_p3_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            90,
+            100
+          ],
+          "point_b": [
+            60,
+            55
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u4_p0_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            100
+          ],
+          "point_b": [
+            50,
+            55
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u4_p1_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            100
+          ],
+          "point_b": [
+            50,
+            65
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u4_p2_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            100
+          ],
+          "point_b": [
+            60,
+            65
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u4_p3_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            100
+          ],
+          "point_b": [
+            60,
+            55
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u5_p0_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            110
+          ],
+          "point_b": [
+            50,
+            55
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u5_p1_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            110
+          ],
+          "point_b": [
+            50,
+            65
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u5_p2_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            110
+          ],
+          "point_b": [
+            60,
+            65
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u5_p3_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            110
+          ],
+          "point_b": [
+            60,
+            55
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u6_p0_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            100,
+            110
+          ],
+          "point_b": [
+            50,
+            55
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u6_p1_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            100,
+            110
+          ],
+          "point_b": [
+            50,
+            65
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u6_p2_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            100,
+            110
+          ],
+          "point_b": [
+            60,
+            65
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u6_p3_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            100,
+            110
+          ],
+          "point_b": [
+            60,
+            55
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u7_p0_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            100,
+            20
+          ],
+          "point_b": [
+            50,
+            55
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u7_p1_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            100,
+            20
+          ],
+          "point_b": [
+            50,
+            65
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u7_p2_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            100,
+            20
+          ],
+          "point_b": [
+            60,
+            65
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_u7_p3_ge_45",
+          "kind": "point_distance",
+          "point_a": [
+            100,
+            20
+          ],
+          "point_b": [
+            60,
+            55
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class relative to the accepted two-island rectangle pair and the accepted L-shaped notch plus rectangle: here the first V6 instance is a connected U-shaped polygon formed by three overlapping bars, with an open three-sided cavity, and the second V6 instance is an isolated rectangle fully inside that cavity.",
+        "The selected V6 corner set includes all eight U boundary corners and all four island corners; every cross-instance corner pair is bound with point_distance >= 45 nm, so the minimum corner-to-corner spacing condition passes.",
+        "The island is separated from the left and right inner walls and from the bottom inner wall by positive margins; no SRAMDRC layer is drawn, preserving the default non-interacting scope. No M6/M7 or self-alignment companions are added because V6.S.3 checks only V6 corner-to-corner spacing.",
+        "No source exemption applies; this is an ordinary Good witness."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "A connected U-shaped V6 instance and an isolated rectangular V6 island in its open cavity satisfy the minimum corner-to-corner spacing: every boundary-corner pair is at least 45 nm apart under the planned coordinate assignment."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V6": {
+            "components": [
+              {
+                "id": "u_shape_bad_v6",
+                "rects": [
+                  {
+                    "id": "bad_u_left_bar_rect",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "bad_u_bottom_bar_rect",
+                    "rc": [
+                      90,
+                      100,
+                      20,
+                      110
+                    ]
+                  },
+                  {
+                    "id": "bad_u_right_bar_rect",
+                    "rc": [
+                      20,
+                      100,
+                      100,
+                      110
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "bad_island_v6",
+                "rects": [
+                  {
+                    "id": "bad_island_rect",
+                    "rc": [
+                      81,
+                      89,
+                      31,
+                      39
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_u_left_gap_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 31
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_u_right_gap_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 39
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_u_bottom_gap_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 89
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_u_top_gap_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 81
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_u2_b3_corner_lt_45",
+          "kind": "point_distance",
+          "point_a": [
+            90,
+            30
+          ],
+          "point_b": [
+            89,
+            31
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same new U-cavity structural class as the ordinary Good candidate: a connected U-shaped V6 instance formed by three overlapping bars with an open three-sided cavity, and a separate rectangular V6 island inside that cavity.",
+        "The island is shifted near the U lower-left reentrant corner. The selected actual corner pair is the U inner corner (y=90,x=30) and the island bottom-left corner (y=89,x=31); both coordinates differ by one grid index, giving an approximately 11.3 nm Euclidean distance, less than 45 nm.",
+        "This is a single-fault corner-to-corner spacing violation: the other island corners are at least nine indices away from that U corner, and positive left/bottom gaps keep the two V6 instances disjoint.",
+        "No source exemption applies; no SRAMDRC layer is drawn, preserving the default non-interacting scope. No M6/M7 or self-alignment companions are added because V6.S.3 checks only V6 corner-to-corner spacing.",
+        "This ordinary Bad candidate provides the violation counterpart for the new U-cavity structural class."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "A connected U-shaped V6 instance and a separate rectangular V6 island in its cavity violate the minimum corner-to-corner spacing: the U inner corner and the island bottom-left corner are closer than 45 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

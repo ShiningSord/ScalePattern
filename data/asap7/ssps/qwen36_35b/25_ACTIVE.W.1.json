@@ -1,0 +1,484 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 25,
+  "Rule ID": "ACTIVE.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum vertical width of ACTIVE",
+    "Operator": ">=",
+    "Value": "27",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act_good",
+                "rects": [
+                  {
+                    "id": "r_good",
+                    "rc": [
+                      10,
+                      15,
+                      10,
+                      13
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_h_1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 13
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Vertical span 5 dbu = 40 nm satisfies >= 27 nm. Horizontal span 3 dbu = 24 nm satisfies >= 16 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Active rect vertical width 40 nm meets the 27 nm minimum."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act_bad",
+                "rects": [
+                  {
+                    "id": "r_bad",
+                    "rc": [
+                      10,
+                      13,
+                      10,
+                      13
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_h_2",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 13
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 13
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Vertical span 3 dbu = 24 nm fails the >= 27 nm requirement."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Active rect vertical width 24 nm is below the 27 nm minimum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "dual_pass_1",
+                "rects": [
+                  {
+                    "id": "r_pass_a",
+                    "rc": [
+                      10,
+                      14,
+                      10,
+                      13
+                    ]
+                  },
+                  {
+                    "id": "r_pass_b",
+                    "rc": [
+                      20,
+                      24,
+                      10,
+                      13
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_h_1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 13
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_v_1a",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "pass_v_1b",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Two disjoint rectangular blocks. Vertical spans are 4 dbu (32 nm) meeting >= 27 nm. Horizontal span is 3 dbu (24 nm) supporting >= 16 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both disjoint ACTIVE blocks satisfy the minimum vertical width."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "dual_mixed",
+                "rects": [
+                  {
+                    "id": "r_fail",
+                    "rc": [
+                      10,
+                      13,
+                      10,
+                      13
+                    ]
+                  },
+                  {
+                    "id": "r_pass_c",
+                    "rc": [
+                      20,
+                      24,
+                      10,
+                      13
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_h_2",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 13
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_v_1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 13
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Two disjoint rectangular blocks. The lower block has vertical span 3 dbu (24 nm) failing < 27 nm. The upper block passes. Horizontal span 3 dbu (24 nm) supports >= 16 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Lower ACTIVE block vertical width 24 nm is below the 27 nm minimum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act_lshape_good",
+                "rects": [
+                  {
+                    "id": "r_lg_vert",
+                    "rc": [
+                      10,
+                      15,
+                      10,
+                      13
+                    ]
+                  },
+                  {
+                    "id": "r_lg_horz",
+                    "rc": [
+                      14,
+                      18,
+                      12,
+                      16
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "pass_v_2a",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 15
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "pass_v_2b",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 14
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 18
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Distinct L-shaped topology formed by two overlapping rectangles. Vertical widths are 5 dbu (40 nm) and 4 dbu (32 nm), both satisfying >= 27 nm. Horizontal spans are 3 dbu (24 nm) and 4 dbu (32 nm), supporting the >= 16 nm horizontal requirement."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "L-shaped ACTIVE union vertical widths pass >= 27 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act_lshape_bad",
+                "rects": [
+                  {
+                    "id": "r_lb_vert",
+                    "rc": [
+                      10,
+                      13,
+                      10,
+                      13
+                    ]
+                  },
+                  {
+                    "id": "r_lb_horz",
+                    "rc": [
+                      12,
+                      16,
+                      12,
+                      16
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_v_2",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 13
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same L-shaped topology structure. Vertical width of the vertical leg is 3 dbu (24 nm), failing the >= 27 nm requirement. The horizontal leg passes. Horizontal spans satisfy support."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "L-shaped ACTIVE vertical leg width 24 nm is below the 27 nm minimum."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

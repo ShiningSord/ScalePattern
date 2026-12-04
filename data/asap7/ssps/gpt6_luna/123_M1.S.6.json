@@ -1,0 +1,469 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 123,
+  "Rule ID": "M1.S.6",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum corner-to-corner spacing between two M1 polygons",
+    "Operator": ">=",
+    "Value": "20",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_a",
+                "rects": [
+                  {
+                    "id": "rect_a",
+                    "rc": [
+                      10,
+                      13,
+                      10,
+                      13
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m1_b",
+                "rects": [
+                  {
+                    "id": "rect_b",
+                    "rc": [
+                      16,
+                      19,
+                      16,
+                      19
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "corner_spacing_good",
+          "kind": "point_distance",
+          "point_a": [
+            13,
+            13
+          ],
+          "point_b": [
+            16,
+            16
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Two separate M1 rectangles with positive gaps in both axes; the selected lower-right and upper-left corners are the nearest points. Each rectangle is 24 nm wide in both axes, meeting the 18 nm M1 minimum. No SRAMDRC marker is drawn, so the marker is empty."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The diagonal corner distance is sqrt(24^2+24^2) nm, at least 20 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_a",
+                "rects": [
+                  {
+                    "id": "rect_a",
+                    "rc": [
+                      10,
+                      13,
+                      10,
+                      13
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m1_b",
+                "rects": [
+                  {
+                    "id": "rect_b",
+                    "rc": [
+                      14,
+                      17,
+                      14,
+                      17
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "corner_spacing_bad",
+          "kind": "point_distance",
+          "point_a": [
+            13,
+            13
+          ],
+          "point_b": [
+            14,
+            14
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Two separate M1 rectangles with positive gaps in both axes; the selected lower-right and upper-left corners are the nearest points. Each rectangle is 24 nm wide in both axes, meeting the 18 nm M1 minimum. No SRAMDRC marker is drawn, so the marker is empty."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The diagonal corner distance is sqrt(8^2+8^2) nm, below 20 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_l_shape",
+                "rects": [
+                  {
+                    "id": "l_vertical",
+                    "rc": [
+                      10,
+                      16,
+                      10,
+                      13
+                    ]
+                  },
+                  {
+                    "id": "l_horizontal",
+                    "rc": [
+                      13,
+                      16,
+                      10,
+                      16
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m1_rectangle",
+                "rects": [
+                  {
+                    "id": "rectangle",
+                    "rc": [
+                      17,
+                      21,
+                      17,
+                      21
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "corner_spacing_bad",
+          "kind": "point_distance",
+          "point_a": [
+            16,
+            16
+          ],
+          "point_b": [
+            17,
+            17
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class: one connected L-shaped M1 polygon, formed by two overlapping rectangles, paired with a separate rectangular M1 polygon; this differs from the accepted rectangle-to-rectangle class. The selected outer corners [16,16] and [17,17] are diagonally separated and nearest; assigning 8 nm per index gives a distance of about 11.3 nm. The L arms and the second polygon are at least 24 nm wide. No SRAMDRC marker is drawn, satisfying the default scope."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The nearest selected corners are 8 nm apart in each axis, so their Euclidean distance is below 20 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_l_shape",
+                "rects": [
+                  {
+                    "id": "l_vertical",
+                    "rc": [
+                      10,
+                      16,
+                      10,
+                      13
+                    ]
+                  },
+                  {
+                    "id": "l_horizontal",
+                    "rc": [
+                      13,
+                      16,
+                      10,
+                      16
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m1_rectangle",
+                "rects": [
+                  {
+                    "id": "rectangle",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "corner_spacing_good",
+          "kind": "point_distance",
+          "point_a": [
+            16,
+            16
+          ],
+          "point_b": [
+            20,
+            20
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: one connected L-shaped M1 polygon, formed by two overlapping rectangles, paired with a separate rectangular M1 polygon; this differs from the accepted rectangle-to-rectangle class. The selected outer corners [16,16] and [20,20] are diagonally separated and nearest; assigning 8 nm per index gives a distance of about 45.3 nm. The L arms and the second polygon are at least 24 nm wide. No SRAMDRC marker is drawn, satisfying the default scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The nearest selected corners are 32 nm apart in each axis, so their Euclidean distance exceeds 20 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_t_shape",
+                "rects": [
+                  {
+                    "id": "t_bar",
+                    "rc": [
+                      10,
+                      13,
+                      10,
+                      16
+                    ]
+                  },
+                  {
+                    "id": "t_stem",
+                    "rc": [
+                      13,
+                      16,
+                      10,
+                      13
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m1_rectangle",
+                "rects": [
+                  {
+                    "id": "rectangle",
+                    "rc": [
+                      17,
+                      21,
+                      14,
+                      18
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "corner_spacing_bad",
+          "kind": "point_distance",
+          "point_a": [
+            16,
+            13
+          ],
+          "point_b": [
+            17,
+            14
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class: a connected T-shaped M1 polygon formed by a crossbar and stem, paired with a separate rectangle; this differs from both the accepted rectangle-to-rectangle and L-shape-to-rectangle classes. The selected nearest corners [16,13] and [17,14] are diagonally separated. At 8 nm per index, their distance is about 11.3 nm. The T arms and rectangle are at least 24 nm wide. No SRAMDRC marker is drawn, satisfying the default scope."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The selected nearest corners are 8 nm apart in each axis, so their Euclidean distance is below 20 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_t_shape",
+                "rects": [
+                  {
+                    "id": "t_bar",
+                    "rc": [
+                      10,
+                      13,
+                      10,
+                      16
+                    ]
+                  },
+                  {
+                    "id": "t_stem",
+                    "rc": [
+                      13,
+                      16,
+                      10,
+                      13
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m1_rectangle",
+                "rects": [
+                  {
+                    "id": "rectangle",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "corner_spacing_good",
+          "kind": "point_distance",
+          "point_a": [
+            16,
+            13
+          ],
+          "point_b": [
+            20,
+            20
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: a connected T-shaped M1 polygon formed by a crossbar and stem, paired with a separate rectangle; this differs from both the accepted rectangle-to-rectangle and L-shape-to-rectangle classes. The selected nearest corners [16,13] and [20,20] are diagonally separated. At 8 nm per index, their distance is about 64.5 nm. The T arms and rectangle are at least 24 nm wide. No SRAMDRC marker is drawn, satisfying the default scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The selected nearest corners are 32 nm apart in y and 56 nm apart in x, so their Euclidean distance exceeds 20 nm."
+        },
+        "violation": null
+      }
+    }
+  ],
+  "unsupported": null
+}

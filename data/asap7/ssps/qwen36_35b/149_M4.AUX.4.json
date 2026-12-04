@@ -1,0 +1,507 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 149,
+  "Rule ID": "M4.AUX.4",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "Outside edge of a wide M4 layer polygon may not touch a routing track edge.",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "m4_good",
+                "rects": [
+                  {
+                    "id": "rect_good",
+                    "rc": [
+                      84,
+                      108,
+                      24,
+                      72
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_c_wide",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 72
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_c_gap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 84
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Wide M4 polygon width 48 nm > 24 nm (A satisfied). Routing track band k=0 occupies y in [36, 60] nm. M4 bottom edge at y=84 nm maintains positive gap from track edge at y=60 nm. No topological touch. C satisfied."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Wide M4 polygon separated from routing track edge by positive gap, satisfying C."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "m4_bad",
+                "rects": [
+                  {
+                    "id": "rect_bad",
+                    "rc": [
+                      60,
+                      84,
+                      24,
+                      72
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_c_wide",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 72
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_c_touch",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Wide M4 polygon width 48 nm > 24 nm (A satisfied). Routing track band k=0 occupies y in [36, 60] nm. M4 bottom edge at y=60 nm coincides with track top edge. Positive length overlap in x from 24 to 72 nm. Outside edge touches track edge. C violated."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Wide M4 polygon shares edge with routing track band, positive length contact, violating C."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "m4_lshape_good",
+                "rects": [
+                  {
+                    "id": "r1_g",
+                    "rc": [
+                      84,
+                      120,
+                      0,
+                      24
+                    ]
+                  },
+                  {
+                    "id": "r2_g",
+                    "rc": [
+                      84,
+                      108,
+                      24,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_wide",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 96
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_gap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 84
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Structural difference: L-shaped polygon formed by two adjacent rectangles sharing a vertical edge, distinct from the previously accepted single rectangular polygon. The horizontal span of 96 indices (768 nm) satisfies the wide polygon applicability. The bottom edge at index 84 (672 nm) maintains a 192 nm positive gap from the routing track band top edge at index 60 (480 nm). No positive-length contact with the track. C satisfied."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Wide L-shaped M4 polygon separated from routing track edge by positive gap, satisfying C."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "m4_lshape_bad",
+                "rects": [
+                  {
+                    "id": "r1_b",
+                    "rc": [
+                      60,
+                      96,
+                      0,
+                      24
+                    ]
+                  },
+                  {
+                    "id": "r2_b",
+                    "rc": [
+                      60,
+                      84,
+                      24,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_wide",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 96
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_touch",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Structural difference: L-shaped polygon formed by two adjacent rectangles sharing a vertical edge, distinct from the previously accepted single rectangular polygon. The horizontal span of 96 indices (768 nm) satisfies the wide polygon applicability. The bottom edge at index 60 (480 nm) coincides with the routing track band top edge. The shared boundary from x=0 to 24 indices constitutes positive-length contact. C violated."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Wide L-shaped M4 polygon shares edge with routing track band, positive length contact, violating C."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "m4_tshape_good",
+                "rects": [
+                  {
+                    "id": "bar_g",
+                    "rc": [
+                      8,
+                      20,
+                      0,
+                      15
+                    ]
+                  },
+                  {
+                    "id": "stem_g",
+                    "rc": [
+                      20,
+                      32,
+                      4,
+                      11
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_wide",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 15
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_gap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 7
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Structural difference: T-shaped M4 polygon composed of a horizontal top bar and a vertical stem sharing a horizontal edge, distinct from the previously accepted rectangular and L-shaped topologies. The combined width of 15 indices (120 nm) satisfies the wide polygon applicability. The bottom edge at y=8 (64 nm) maintains an 8 nm positive gap from the routing track band top edge at y=7 (56 nm). No positive-length contact with the track. C satisfied."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Wide T-shaped M4 polygon separated from routing track edge by positive gap, satisfying C.",
+          "pair_id": "T-shape-witness-01"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "m4_tshape_bad",
+                "rects": [
+                  {
+                    "id": "bar_b",
+                    "rc": [
+                      7,
+                      19,
+                      0,
+                      15
+                    ]
+                  },
+                  {
+                    "id": "stem_b",
+                    "rc": [
+                      19,
+                      31,
+                      4,
+                      11
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_wide",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 15
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_touch",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 7
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 7
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Structural difference: T-shaped M4 polygon composed of a horizontal top bar and a vertical stem sharing a horizontal edge, distinct from the previously accepted rectangular and L-shaped topologies. The combined width of 15 indices (120 nm) satisfies the wide polygon applicability. The bottom edge at y=7 (56 nm) coincides exactly with the routing track band top edge. The shared boundary from x=0 to 15 indices constitutes positive-length contact. Outside edge touches track edge. C violated."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Wide T-shaped M4 polygon shares edge with routing track band, positive length contact, violating C.",
+          "pair_id": "T-shape-witness-01"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

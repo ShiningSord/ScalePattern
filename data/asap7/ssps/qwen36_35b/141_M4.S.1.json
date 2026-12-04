@@ -1,0 +1,151 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 141,
+  "Rule ID": "M4.S.1",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum vertical spacing between two M4 layer polygons' edges, regardless of the edge lengths and mask colors",
+    "Operator": ">=",
+    "Value": "24",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "M4_0",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "rc": [
+                      30,
+                      40,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_pass_1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good witness: vertical spacing between M4 edges is 10 indices (80 nm), satisfying >= 24 nm requirement."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical gap of 80 nm meets minimum 24 nm spacing.",
+          "pair_id": "pair_1"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "M4_0",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "rc": [
+                      22,
+                      32,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_viol_1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 22
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad witness: vertical spacing between M4 edges is 2 indices (16 nm), violating >= 24 nm requirement."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical gap of 16 nm fails minimum 24 nm spacing.",
+          "pair_id": "pair_1"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

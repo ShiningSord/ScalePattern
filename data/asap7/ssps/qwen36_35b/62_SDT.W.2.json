@@ -1,0 +1,333 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 62,
+  "Rule ID": "SDT.W.2",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum vertical width of SDT (not interacting with SRAMDRC)",
+    "Operator": ">=",
+    "Value": "27",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_main",
+                "rects": [
+                  {
+                    "id": "sdt_r1",
+                    "rc": [
+                      10,
+                      100,
+                      10,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_mark",
+                "rects": [
+                  {
+                    "id": "sramdrc_r1",
+                    "rc": [
+                      110,
+                      120,
+                      10,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "sdt_vert_width_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: SDT vertical width 45nm satisfies >=27nm threshold. Separated from SRAMDRC by 5nm gap, ensuring not-interacting applicability."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "SDT vertical span 45nm meets >=27nm requirement while maintaining non-interacting separation from SRAMDRC marker."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_main",
+                "rects": [
+                  {
+                    "id": "sdt_r1",
+                    "rc": [
+                      10,
+                      60,
+                      10,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_mark",
+                "rects": [
+                  {
+                    "id": "sramdrc_r1",
+                    "rc": [
+                      110,
+                      120,
+                      10,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "sdt_vert_width_fail",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad: SDT vertical width 25nm fails <27nm threshold. Separated from SRAMDRC by 5nm gap, preserving not-interacting applicability."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "SDT vertical span 25nm is strictly less than 27nm minimum, violating the checked predicate."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_lshape",
+                "rects": [
+                  {
+                    "id": "sdt_r1",
+                    "rc": [
+                      10,
+                      80,
+                      10,
+                      70
+                    ]
+                  },
+                  {
+                    "id": "sdt_r2",
+                    "rc": [
+                      80,
+                      100,
+                      20,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_mark",
+                "rects": [
+                  {
+                    "id": "sramdrc_r1",
+                    "rc": [
+                      15,
+                      95,
+                      80,
+                      95
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "sdt_vert_width_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: SDT forms an L-shaped polygon (two merged rectangles) with total vertical span 100 dbu (50 nm) satisfying >=27 nm. Horizontal width is >=30 nm throughout, meeting the >=24 nm baseline. A 10 dbu (5 nm) gap separates SDT from the SRAMDRC marker, ensuring not-interacting applicability."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "SDT vertical span 50 nm meets >=27 nm requirement while maintaining non-interacting separation from SRAMDRC marker."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_lshape",
+                "rects": [
+                  {
+                    "id": "sdt_r1",
+                    "rc": [
+                      10,
+                      50,
+                      10,
+                      70
+                    ]
+                  },
+                  {
+                    "id": "sdt_r2",
+                    "rc": [
+                      50,
+                      60,
+                      20,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_mark",
+                "rects": [
+                  {
+                    "id": "sramdrc_r1",
+                    "rc": [
+                      15,
+                      95,
+                      80,
+                      95
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "sdt_vert_width_fail",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad: SDT L-shape vertical span reduced to 50 dbu (25 nm) failing the >=27 nm check. Same non-interacting arrangement preserves applicability branch."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "SDT vertical span 25 nm is strictly less than 27 nm minimum, violating the checked predicate."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

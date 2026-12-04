@@ -1,0 +1,657 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 17,
+  "Rule ID": "GATE.S.3",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Every GATE (not cut by GCUT and not interacting with the layer SRAMDRC) must have at least one other GATE within 54 nm of its surrounding along the horizontal axis. The spacing being the distance between centers of the two GATE layer polygons.",
+    "Operator": "==",
+    "Value": "54",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_left",
+                "rects": [
+                  {
+                    "id": "gl_rect",
+                    "rc": [
+                      20,
+                      28,
+                      10,
+                      12
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gate_right",
+                "rects": [
+                  {
+                    "id": "gr_rect",
+                    "rc": [
+                      20,
+                      28,
+                      18,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_ref",
+                "rects": [
+                  {
+                    "id": "gc_ref",
+                    "rc": [
+                      0,
+                      2,
+                      0,
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_ref",
+                "rects": [
+                  {
+                    "id": "sr_ref",
+                    "rc": [
+                      0,
+                      2,
+                      4,
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "pc_center_distance",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 11
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 19
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good witness. A: GATE layer present; GCUT and SRAMDRC placed at row 0 ensuring no cut and no interacting boundary/area overlap. C: Horizontal center-to-center distance constrained to == 54 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicability satisfied by spatial separation from GCUT/SRAMDRC. Checked predicate satisfied via equal center distance constraint."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_left_bad",
+                "rects": [
+                  {
+                    "id": "glb_rect",
+                    "rc": [
+                      20,
+                      28,
+                      10,
+                      12
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gate_right_bad",
+                "rects": [
+                  {
+                    "id": "grb_rect",
+                    "rc": [
+                      20,
+                      28,
+                      22,
+                      24
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_ref_bad",
+                "rects": [
+                  {
+                    "id": "gc_ref_bad",
+                    "rc": [
+                      0,
+                      2,
+                      0,
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_ref_bad",
+                "rects": [
+                  {
+                    "id": "sr_ref_bad",
+                    "rc": [
+                      0,
+                      2,
+                      4,
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vc_center_distance",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 11
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 23
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad witness. A: Same non-interacting placement. C: Horizontal center-to-center distance > 54 nm, failing the == 54 nm requirement."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicability holds. Checked predicate fails as center distance exceeds 54 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_staggered_1",
+                "rects": [
+                  {
+                    "id": "gs1_rect",
+                    "rc": [
+                      20,
+                      100,
+                      10,
+                      18
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gate_staggered_2",
+                "rects": [
+                  {
+                    "id": "gs2_rect",
+                    "rc": [
+                      30,
+                      110,
+                      118,
+                      126
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_ref",
+                "rects": [
+                  {
+                    "id": "gc_ref",
+                    "rc": [
+                      0,
+                      5,
+                      0,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_ref",
+                "rects": [
+                  {
+                    "id": "sr_ref",
+                    "rc": [
+                      115,
+                      120,
+                      0,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "pc_center_distance_staggered",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 14
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 122
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good witness with staggered topology. Unlike the previously accepted co-linear alignment, this candidate offsets the two GATE polygons vertically (y-ranges 20..100 vs 30..110) while maintaining the required horizontal center-to-center distance. GCUT and SRAMDRC markers are placed at extreme vertical margins to guarantee non-interaction. C: Horizontal center distance == 54 nm satisfied."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicability satisfied by vertical separation from markers. Checked predicate satisfied via horizontal center distance constraint."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_staggered_1",
+                "rects": [
+                  {
+                    "id": "gs1_rect_v",
+                    "rc": [
+                      20,
+                      100,
+                      10,
+                      18
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gate_staggered_2",
+                "rects": [
+                  {
+                    "id": "gs2_rect_v",
+                    "rc": [
+                      30,
+                      110,
+                      118,
+                      126
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_ref_v",
+                "rects": [
+                  {
+                    "id": "gc_ref_v",
+                    "rc": [
+                      0,
+                      5,
+                      0,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_ref_v",
+                "rects": [
+                  {
+                    "id": "sr_ref_v",
+                    "rc": [
+                      115,
+                      120,
+                      0,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vc_center_distance_staggered",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 14
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 125
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad witness using the same staggered topology. C: Horizontal center distance > 54 nm, failing the exact == 54 nm requirement. Stability preserved via identical marker placement and vertical staggering."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicability holds. Checked predicate fails as horizontal center distance exceeds 54 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_left",
+                "rects": [
+                  {
+                    "id": "gl_rect",
+                    "rc": [
+                      40,
+                      80,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gate_right",
+                "rects": [
+                  {
+                    "id": "gr_rect",
+                    "rc": [
+                      60,
+                      100,
+                      70,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_ref",
+                "rects": [
+                  {
+                    "id": "gc_ref",
+                    "rc": [
+                      0,
+                      10,
+                      0,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_ref",
+                "rects": [
+                  {
+                    "id": "sr_ref",
+                    "rc": [
+                      110,
+                      120,
+                      110,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "pc_center_distance_shifted",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 90
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good witness with stepped topology featuring partial vertical overlap (y-ranges 40..80 vs 60..100) and horizontal shift. This structural arrangement differs from previously accepted co-linear alignment and fully staggered topologies. GCUT/SRAMDRC markers are placed at extreme margins to satisfy non-interacting applicability. Checked predicate satisfied via horizontal center-to-center distance constraint."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicability satisfied by marker separation. Checked predicate satisfied via equal center distance constraint.",
+          "pair_id": "shifted_stepped_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_left_bad",
+                "rects": [
+                  {
+                    "id": "glb_rect",
+                    "rc": [
+                      40,
+                      80,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gate_right_bad",
+                "rects": [
+                  {
+                    "id": "grb_rect",
+                    "rc": [
+                      60,
+                      100,
+                      70,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_ref_bad",
+                "rects": [
+                  {
+                    "id": "gc_ref_bad",
+                    "rc": [
+                      0,
+                      10,
+                      0,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_ref_bad",
+                "rects": [
+                  {
+                    "id": "sr_ref_bad",
+                    "rc": [
+                      110,
+                      120,
+                      110,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vc_center_distance_shifted",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 90
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad witness using the same stepped topology. C: Horizontal center-to-center distance > 54 nm, failing the exact == 54 nm requirement. Stability preserved via identical marker placement and partial vertical overlap arrangement."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicability holds. Checked predicate fails as center distance exceeds 54 nm.",
+          "pair_id": "shifted_stepped_pair"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

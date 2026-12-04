@@ -1,0 +1,157 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 41,
+  "Rule ID": "ACTIVE.AUX.3",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "A notch in ACTIVE along vertical axis is not allowed.",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "rect_pass",
+                "rects": [
+                  {
+                    "id": "r_pass_1",
+                    "rc": [
+                      0,
+                      54,
+                      0,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Pass topology: A single rectangular ACTIVE polygon (27nm vertical x 16nm horizontal). Meets minimum width rules and contains no concave corners or notches, satisfying the restriction."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Rectangular ACTIVE polygon has no concave corners, satisfying the prohibition on notches along the vertical axis."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "lshape_violation",
+                "rects": [
+                  {
+                    "id": "r_v1",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      32
+                    ]
+                  },
+                  {
+                    "id": "r_v2",
+                    "rc": [
+                      0,
+                      54,
+                      32,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Violation topology: An L-shaped ACTIVE polygon formed by two rectilinear components. The union creates a concave corner (notch) at local coordinates (32, 54), violating the rule."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "L-shaped ACTIVE polygon contains a concave corner constituting a prohibited notch. The violation_constraints are empty because the drawn topology itself establishes the notch."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "ushape_violation",
+                "rects": [
+                  {
+                    "id": "r_u1",
+                    "rc": [
+                      0,
+                      108,
+                      0,
+                      32
+                    ]
+                  },
+                  {
+                    "id": "r_u2",
+                    "rc": [
+                      0,
+                      108,
+                      64,
+                      96
+                    ]
+                  },
+                  {
+                    "id": "r_u3",
+                    "rc": [
+                      54,
+                      108,
+                      32,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "U-shaped ACTIVE polygon created by a central rectangular cutout at the base. This introduces two concave corners (dual notches) along the vertical axis, structurally distinct from the single-notch L-shape in prior history. Leg widths (32 dbu) and top-bar height (54 dbu) meet ACTIVE minimum dimensions."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "U-shaped ACTIVE polygon contains dual concave corners constituting prohibited notches. The violation_constraints are empty because the drawn topology itself establishes the notches."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

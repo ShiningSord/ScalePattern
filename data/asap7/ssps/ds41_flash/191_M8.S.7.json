@@ -1,0 +1,1209 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 191,
+  "Rule ID": "M8.S.7",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum spacing between two M8 layer polygons' edges, when one of the edges is >= 500 nm and < 1000 nm",
+    "Operator": ">=",
+    "Value": "500",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "c1_left",
+                "rects": [
+                  {
+                    "id": "c1_left_rect",
+                    "rc": [
+                      20,
+                      80,
+                      8,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "c1_right",
+                "rects": [
+                  {
+                    "id": "c1_right_rect",
+                    "rc": [
+                      20,
+                      80,
+                      64,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c1_len_lower",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c1_len_upper",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c1_gap_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c1_space_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "c1: two separate M8 polygons with fully overlapping facing vertical edges.",
+        "c1: facing vertical edge length is constrained into [500,1000) nm; horizontal clearance is at least 500 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Two separate M8 polygons have facing vertical edges in [500,1000) nm and horizontal spacing >=500 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "c2_left",
+                "rects": [
+                  {
+                    "id": "c2_left_rect",
+                    "rc": [
+                      20,
+                      80,
+                      8,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "c2_right",
+                "rects": [
+                  {
+                    "id": "c2_right_rect",
+                    "rc": [
+                      20,
+                      80,
+                      64,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c2_len_lower",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c2_len_upper",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c2_gap_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c2_space_lt_500",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "c2: two separate M8 polygons with fully overlapping facing vertical edges.",
+        "c2: facing vertical edge length is in [500,1000) nm; horizontal clearance is below 500 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Two separate M8 polygons have a qualifying vertical edge but horizontal spacing <500 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "c3_left",
+                "rects": [
+                  {
+                    "id": "c3_left_rect",
+                    "rc": [
+                      30,
+                      80,
+                      8,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "c3_right",
+                "rects": [
+                  {
+                    "id": "c3_right_rect",
+                    "rc": [
+                      20,
+                      90,
+                      64,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c3_left_len_lower",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c3_left_len_upper",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c3_right_len_not_qualifying",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c3_gap_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c3_space_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "c3: only the left facing vertical edge has length in [500,1000) nm; the right vertical edge is constrained to be >=1000 nm.",
+        "c3: the left edge is fully overlapped by the right polygon in y; horizontal clearance is at least 500 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "One facing vertical edge is in [500,1000) nm, the other is not, and horizontal spacing is >=500 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "c4_left",
+                "rects": [
+                  {
+                    "id": "c4_left_rect",
+                    "rc": [
+                      30,
+                      80,
+                      8,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "c4_right",
+                "rects": [
+                  {
+                    "id": "c4_right_rect",
+                    "rc": [
+                      20,
+                      90,
+                      64,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c4_left_len_lower",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c4_left_len_upper",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c4_right_len_not_qualifying",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c4_gap_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c4_space_lt_500",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "c4: only the left facing vertical edge has length in [500,1000) nm; the right vertical edge is constrained to be >=1000 nm.",
+        "c4: horizontal clearance is below 500 nm while the qualifying left edge is fully overlapped by the right polygon in y."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "One facing vertical edge is in [500,1000) nm but horizontal spacing is <500 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "c5_upper",
+                "rects": [
+                  {
+                    "id": "c5_upper_rect",
+                    "rc": [
+                      8,
+                      32,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "c5_lower",
+                "rects": [
+                  {
+                    "id": "c5_lower_rect",
+                    "rc": [
+                      64,
+                      88,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c5_len_lower",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c5_len_upper",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c5_gap_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c5_space_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "c5: two separate M8 polygons with fully overlapping facing horizontal edges.",
+        "c5: facing horizontal edge length is in [500,1000) nm; vertical clearance is at least 500 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Two separate M8 polygons have facing horizontal edges in [500,1000) nm and vertical spacing >=500 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "c6_upper",
+                "rects": [
+                  {
+                    "id": "c6_upper_rect",
+                    "rc": [
+                      8,
+                      32,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "c6_lower",
+                "rects": [
+                  {
+                    "id": "c6_lower_rect",
+                    "rc": [
+                      64,
+                      88,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c6_len_lower",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c6_len_upper",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c6_gap_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c6_space_lt_500",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 64
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "c6: two separate M8 polygons with fully overlapping facing horizontal edges.",
+        "c6: facing horizontal edge length is in [500,1000) nm; vertical clearance is below 500 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Two separate M8 polygons have a qualifying horizontal edge but vertical spacing <500 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "c7g_left_step",
+                "rects": [
+                  {
+                    "id": "c7g_left_bar",
+                    "rc": [
+                      20,
+                      88,
+                      8,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "c7g_left_step_ext",
+                    "rc": [
+                      60,
+                      88,
+                      36,
+                      48
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "c7g_right",
+                "rects": [
+                  {
+                    "id": "c7g_right_rect",
+                    "rc": [
+                      20,
+                      60,
+                      80,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c7g_target_len_lower",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c7g_target_len_upper",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c7g_step_len_nonqual",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 88
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c7g_left_full_nonqual",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 88
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c7g_step_protrusion_nonqual",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c7g_closest_gap_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c7g_target_space_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c7g_step_clearance_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "c7: new stepped-composite class. One M8 polygon is formed by overlapping a bar and a lower step extension, so the measured vertical edge x=40, y=20..60 is an exposed subsegment of the bar side, not a full side of a simple rectangle.",
+        "c7: the exposed edge length is constrained to [500,1000) nm. The lower step edge is nonqualifying (<500 nm), the full left side is >=1000 nm, and the step protrusion is <500 nm.",
+        "c7: in this Good witness the lower step is also held >=500 nm from the right rectangle (pass-only stabilization), so every polygon-to-polygon spacing is >=500 nm while the checked exposed-edge spacing is >=500 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "An exposed stepped-M8 edge has length in [500,1000) nm and its spacing to the facing separate M8 rectangle is >=500 nm; the closer composite-step clearance is also >=500 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "c7b_left_step",
+                "rects": [
+                  {
+                    "id": "c7b_left_bar",
+                    "rc": [
+                      20,
+                      88,
+                      8,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "c7b_left_step_ext",
+                    "rc": [
+                      60,
+                      88,
+                      36,
+                      48
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "c7b_right",
+                "rects": [
+                  {
+                    "id": "c7b_right_rect",
+                    "rc": [
+                      20,
+                      60,
+                      80,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c7b_target_len_lower",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c7b_target_len_upper",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c7b_step_len_nonqual",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 88
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c7b_left_full_nonqual",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 88
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c7b_step_protrusion_nonqual",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c7b_closest_gap_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c7b_target_space_lt_500",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "c7: same new stepped-composite class. The measured vertical edge x=40, y=20..60 is an exposed subsegment of the bar side created by the lower step extension, unlike the simple separated rectangles in c1-c6.",
+        "c7: the exposed edge length remains in [500,1000) nm, while the lower step and full left side are bound as non-target lengths.",
+        "c7: the facing separate rectangle is brought within <500 nm of the exposed qualifying edge, producing the ordinary Bad case."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "An exposed stepped-M8 edge has length in [500,1000) nm but its facing spacing to the separate M8 rectangle is <500 nm; the lower step is even closer, so the composite polygon spacing is also below the limit."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

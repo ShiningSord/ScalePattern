@@ -1,0 +1,617 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 92,
+  "Rule ID": "LIG.GATE.S.9B",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum horizontal spacing between LIG and GATE (not cut using GCUT) layer polygons",
+    "Operator": ">=",
+    "Value": "17",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_good_main",
+                "rects": [
+                  {
+                    "id": "lig_good_rect",
+                    "rc": [
+                      32,
+                      80,
+                      32,
+                      48
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_good_main",
+                "rects": [
+                  {
+                    "id": "gate_good_rect",
+                    "rc": [
+                      32,
+                      80,
+                      58,
+                      68
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "ordinary_good_space",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 58
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 17,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "No GCUT rectangle is drawn, so the GATE is uncut and satisfies the 'not cut using GCUT' applicability.",
+        "LIG and GATE have overlapping y extents; the closest facing vertical edges are separated by the required horizontal gap."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Uncut GATE and LIG have horizontal spacing at least 17 nm.",
+          "pair_id": "ordinary_pair_1"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_bad_main",
+                "rects": [
+                  {
+                    "id": "lig_bad_rect",
+                    "rc": [
+                      32,
+                      80,
+                      32,
+                      48
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_bad_main",
+                "rects": [
+                  {
+                    "id": "gate_bad_rect",
+                    "rc": [
+                      32,
+                      80,
+                      50,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "ordinary_bad_space",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 17,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "No GCUT rectangle is drawn, so the GATE is uncut and remains in the rule's applicability.",
+        "LIG and GATE have overlapping y extents and a positive horizontal gap smaller than 17 nm between the closest facing vertical edges."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Uncut GATE and LIG have horizontal spacing less than 17 nm.",
+          "pair_id": "ordinary_pair_1"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_center_good",
+                "rects": [
+                  {
+                    "id": "gate_center_good_rect",
+                    "rc": [
+                      40,
+                      80,
+                      60,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_left_good",
+                "rects": [
+                  {
+                    "id": "lig_left_good_rect",
+                    "rc": [
+                      40,
+                      80,
+                      50,
+                      55
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "lig_right_good",
+                "rects": [
+                  {
+                    "id": "lig_right_good_rect",
+                    "rc": [
+                      40,
+                      80,
+                      69,
+                      74
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "good_left_space",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 55
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 17,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_right_space",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 64
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 69
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 17,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class versus the accepted single-LIG/single-GATE side-by-side pair: one central uncut GATE is flanked by two disconnected LIG polygons on opposite sides.",
+        "No GCUT rectangle is drawn, so the GATE remains not cut using GCUT.",
+        "The LIG and GATE y extents coincide, giving two separate facing vertical-edge pairs; both horizontal gaps are constrained to at least 17 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Uncut central GATE is at least 17 nm from each of the two disconnected LIG polygons, so all LIG-GATE horizontal spacing pairs satisfy the rule.",
+          "pair_id": "ordinary_flank_pair_1"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_center_bad",
+                "rects": [
+                  {
+                    "id": "gate_center_bad_rect",
+                    "rc": [
+                      40,
+                      80,
+                      60,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_left_bad",
+                "rects": [
+                  {
+                    "id": "lig_left_bad_rect",
+                    "rc": [
+                      40,
+                      80,
+                      53,
+                      58
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "lig_right_bad",
+                "rects": [
+                  {
+                    "id": "lig_right_bad_rect",
+                    "rc": [
+                      40,
+                      80,
+                      69,
+                      74
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_left_space",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 58
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 17,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_right_space_preserved",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 64
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 69
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 17,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class versus the accepted single-LIG/single-GATE side-by-side pair: one central uncut GATE is flanked by two disconnected LIG polygons on opposite sides.",
+        "No GCUT rectangle is drawn, so the GATE remains not cut using GCUT.",
+        "Only the left LIG-GATE horizontal gap is below 17 nm; the right LIG-GATE gap is constrained to remain at least 17 nm, isolating the fault in the multi-pair arrangement."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The central uncut GATE is closer than 17 nm to the left LIG while its right LIG gap remains conformal, so the multi-pair horizontal spacing rule fails.",
+          "pair_id": "ordinary_flank_pair_1"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "u_lig_good",
+                "rects": [
+                  {
+                    "id": "left_arm_good",
+                    "rc": [
+                      28,
+                      80,
+                      49,
+                      55
+                    ]
+                  },
+                  {
+                    "id": "right_arm_good",
+                    "rc": [
+                      28,
+                      80,
+                      70,
+                      76
+                    ]
+                  },
+                  {
+                    "id": "bottom_bar_good",
+                    "rc": [
+                      24,
+                      32,
+                      49,
+                      76
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_u_good",
+                "rects": [
+                  {
+                    "id": "gate_u_good_rect",
+                    "rc": [
+                      40,
+                      80,
+                      60,
+                      65
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "u_good_left_space",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 55
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 17,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "u_good_right_space",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 65
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 17,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class relative to accepted history: the two LIG arms are joined by an actual LIG bottom bar into one connected U-shaped polygon around the single uncut GATE; this is a connected-wrap construction, not the accepted pair of disconnected LIG flanks.",
+        "No GCUT rectangle is drawn, so the single GATE is not cut using GCUT and remains in applicability A.",
+        "Both LIG arms overlap the GATE y-range and form the only facing vertical-edge pairs; the left and right horizontal gaps are each constrained to >= 17 nm.",
+        "The connecting bottom bar sits below the GATE with positive vertical separation, so it does not add a closer horizontal facing edge pair."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "A single connected U-shaped LIG has both left and right facing vertical-edge gaps to the uncut GATE at least 17 nm.",
+          "pair_id": "u_connected_pair_1"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "u_lig_bad",
+                "rects": [
+                  {
+                    "id": "left_arm_bad",
+                    "rc": [
+                      28,
+                      80,
+                      52,
+                      58
+                    ]
+                  },
+                  {
+                    "id": "right_arm_bad",
+                    "rc": [
+                      28,
+                      80,
+                      70,
+                      76
+                    ]
+                  },
+                  {
+                    "id": "bottom_bar_bad",
+                    "rc": [
+                      24,
+                      32,
+                      52,
+                      76
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_u_bad",
+                "rects": [
+                  {
+                    "id": "gate_u_bad_rect",
+                    "rc": [
+                      40,
+                      80,
+                      60,
+                      65
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "u_bad_left_space",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 58
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 17,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "u_bad_right_space_preserved",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 65
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 17,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class relative to accepted history: the two LIG arms are joined by an actual LIG bottom bar into one connected U-shaped polygon around the single uncut GATE; this is a connected-wrap construction, not the accepted pair of disconnected LIG flanks.",
+        "No GCUT rectangle is drawn, so the single GATE is not cut using GCUT and remains in applicability A.",
+        "The left LIG arm has a facing vertical edge less than 17 nm from the GATE left edge, while the right LIG arm preserves a compliant >= 17 nm gap.",
+        "The connecting bottom bar sits below the GATE with positive vertical separation, so only the intended left horizontal pair fails the checked spacing."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "In the connected U-shaped LIG, the left LIG-GATE horizontal facing gap is below 17 nm while the right gap remains compliant.",
+          "pair_id": "u_connected_pair_1"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

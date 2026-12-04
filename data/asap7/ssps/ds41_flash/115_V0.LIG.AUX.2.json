@@ -1,0 +1,779 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 115,
+  "Rule ID": "V0.LIG.AUX.2",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "An instance of V0 (interacting with LIG but not inside LIG and not inside LISD) with an edge (parallel to the LIG length) lying inside, or touching LIG, is not permitted.",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "g1_lig",
+                "rects": [
+                  {
+                    "id": "g1_lig_rect",
+                    "rc": [
+                      0,
+                      128,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "g1_v0",
+                "rects": [
+                  {
+                    "id": "g1_v0_rect",
+                    "rc": [
+                      40,
+                      60,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "g1_lig_length_vertical_full",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1024,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g1_lig_width_less_than_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1024,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g1_v0_extends_left_of_lig",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g1_v0_extends_right_of_lig",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g1_v0_positive_y_overlap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g1_lig_positive_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "LIG is a vertical rectangle y=0..128, x=40..80. Its y extent is the full 1024 nm frame and is greater than its x width, so the LIG length direction is vertical.",
+        "V0 spans x=0..128 and y=40..60. It overlaps LIG with positive area, but extends outside LIG on both x sides, so V0 is not inside LIG.",
+        "The only V0 edges parallel to the vertical LIG length are at x=0 and x=128; both have positive gaps to LIG x=40..80, so no parallel V0 edge lies inside or touches LIG.",
+        "No LISD geometry is drawn, so V0 is not inside LISD. No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "V0 crosses LIG, is not contained in it, and both V0 edges parallel to the LIG length are strictly outside LIG."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "g2_lig",
+                "rects": [
+                  {
+                    "id": "g2_lig_rect",
+                    "rc": [
+                      0,
+                      128,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "g2_v0",
+                "rects": [
+                  {
+                    "id": "g2_v0_rect",
+                    "rc": [
+                      40,
+                      60,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "g2_lig_length_vertical_full",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1024,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g2_lig_width_less_than_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1024,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g2_v0_outside_left",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g2_v0_overlap_x",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g2_v0_overlap_y",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "g2_inside_edge_left_margin",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g2_inside_edge_right_margin",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g2_inside_edge_bottom_margin",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g2_inside_edge_top_margin",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g2_inside_edge_positive_run",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "LIG has vertical length y=0..128 and width x=40..80; the length is greater than the width.",
+        "V0 x=20..60, y=40..60 overlaps LIG positively but extends left of LIG, so it interacts with LIG and is not inside LIG.",
+        "V0's vertical edge x=60, y=40..60 is parallel to the vertical LIG length and lies strictly inside LIG because 40 < 60 < 80 and 0 < 40 < 60 < 128.",
+        "No LISD geometry is drawn, so V0 is not inside LISD. No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "A V0 edge parallel to the LIG length lies strictly inside LIG while V0 only partially overlaps LIG and is not contained in it."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "g3_lig",
+                "rects": [
+                  {
+                    "id": "g3_lig_rect",
+                    "rc": [
+                      0,
+                      128,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "g3_v0",
+                "rects": [
+                  {
+                    "id": "g3_v0_rect",
+                    "rc": [
+                      40,
+                      60,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "g3_lig_length_vertical_full",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1024,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g3_lig_width_less_than_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1024,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g3_v0_outside_left",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g3_lig_positive_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g3_shared_edge_positive_run_support",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "g3_shared_edge_positive_run",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g3_shared_edge_within_lig_low",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g3_shared_edge_within_lig_high",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "LIG has vertical length y=0..128 and width x=40..80; the length is greater than the width.",
+        "V0 x=20..40, y=40..60 lies immediately left of LIG. Its right edge x=40 coincides with LIG's left boundary over the positive-length interval y=40..60, so V0 interacts by a non-single-vertex edge touch and is not inside LIG.",
+        "The touching V0 edge x=40, y=40..60 is parallel to the vertical LIG length. It touches LIG and is therefore forbidden.",
+        "No LISD geometry is drawn, so V0 is not inside LISD. No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "A V0 edge parallel to the LIG length shares a positive-length boundary segment with LIG, realizing the forbidden touching case while V0 is not contained in LIG."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "g4_lig",
+                "rects": [
+                  {
+                    "id": "g4_lig_rect",
+                    "rc": [
+                      0,
+                      128,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "g4_v0",
+                "rects": [
+                  {
+                    "id": "g4_v0_rect",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "g4_lig_length_vertical_full",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1024,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g4_lig_width_less_than_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1024,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g4_lig_inside_v0_left_margin",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g4_lig_inside_v0_right_margin",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g4_lig_positive_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "LIG has vertical length y=0..128 and width x=40..80; the length is greater than the width.",
+        "V0 x=0..128, y=0..128 contains LIG, so V0 interacts with LIG by containment/overlap but is not inside LIG because V0 extends beyond LIG in x.",
+        "The only V0 edges parallel to the vertical LIG length are x=0 and x=128. Both are strictly outside LIG x=40..80 with positive gaps, so no parallel V0 edge lies inside or touches LIG. The perpendicular V0 top/bottom edges are not the edges restricted by this rule.",
+        "No LISD geometry is drawn, so V0 is not inside LISD. No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "V0 contains LIG and has no edge parallel to the LIG length that lies inside or touches LIG; the parallel edges are both outside."
+        },
+        "violation": null
+      }
+    }
+  ],
+  "unsupported": null
+}

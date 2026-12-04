@@ -1,0 +1,677 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 6,
+  "Rule ID": "WELL.A.1B",
+  "_rule_type": "A",
+  "source_rule": {
+    "Description": "Minimum enclosed area of WELL",
+    "Operator": ">=",
+    "Value": "5832",
+    "Units": "nm^2",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_ring",
+                "rects": [
+                  {
+                    "id": "left",
+                    "rc": [
+                      10,
+                      90,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "right",
+                    "rc": [
+                      10,
+                      90,
+                      80,
+                      90
+                    ]
+                  },
+                  {
+                    "id": "bottom",
+                    "rc": [
+                      10,
+                      20,
+                      20,
+                      80
+                    ]
+                  },
+                  {
+                    "id": "top",
+                    "rc": [
+                      80,
+                      90,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "enclosed_void_area_min",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              80
+            ],
+            [
+              80,
+              80
+            ],
+            [
+              80,
+              20
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5832,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "The connected WELL ring encloses a real rectangular void; the area loop follows that void's physical boundary. The frame permits a feasible assignment with an 81 nm by 72 nm void.",
+        "No SRAMDRC geometry is drawn, satisfying the default non-interacting scope.",
+        "Ordinary Good for the enclosed-area predicate; paired with well_ring_bad."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The physical enclosed void has area at least 5832 nm^2.",
+          "pair_id": "well_ring_area_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_ring",
+                "rects": [
+                  {
+                    "id": "left",
+                    "rc": [
+                      10,
+                      90,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "right",
+                    "rc": [
+                      10,
+                      90,
+                      80,
+                      90
+                    ]
+                  },
+                  {
+                    "id": "bottom",
+                    "rc": [
+                      10,
+                      20,
+                      20,
+                      80
+                    ]
+                  },
+                  {
+                    "id": "top",
+                    "rc": [
+                      80,
+                      90,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "enclosed_void_area_below_min",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              80
+            ],
+            [
+              80,
+              80
+            ],
+            [
+              80,
+              20
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5832,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "The connected WELL ring encloses a real rectangular void; the area loop follows that void's physical boundary. The frame permits a feasible assignment with an 80 nm by 72 nm void.",
+        "No SRAMDRC geometry is drawn, satisfying the default non-interacting scope.",
+        "Ordinary Bad for the enclosed-area predicate; paired with well_ring_area_good."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The physical enclosed void has area below 5832 nm^2.",
+          "pair_id": "well_ring_area_pair"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_l_void",
+                "rects": [
+                  {
+                    "id": "top_wall",
+                    "rc": [
+                      20,
+                      30,
+                      20,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "bottom_wall",
+                    "rc": [
+                      90,
+                      100,
+                      20,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "left_wall",
+                    "rc": [
+                      30,
+                      90,
+                      20,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "right_wall",
+                    "rc": [
+                      30,
+                      90,
+                      90,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "inner_fill",
+                    "rc": [
+                      50,
+                      90,
+                      50,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "l_void_area_min",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              30,
+              30
+            ],
+            [
+              30,
+              90
+            ],
+            [
+              50,
+              90
+            ],
+            [
+              50,
+              50
+            ],
+            [
+              90,
+              50
+            ],
+            [
+              90,
+              30
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5832,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Distinct structural form: a connected WELL region surrounds an L-shaped physical void, with an interior fill rectangle joining the outer WELL material; the measured loop follows the void boundary.",
+        "The runtime frame permits a monotone assignment with the L-shaped void area above 5832 nm^2.",
+        "No SRAMDRC geometry is drawn, satisfying the default non-interacting scope.",
+        "Ordinary Good for the enclosed-area predicate; paired with well_l_void_bad."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The physical L-shaped enclosed void has area at least 5832 nm^2.",
+          "pair_id": "well_l_void_area_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_l_void",
+                "rects": [
+                  {
+                    "id": "top_wall",
+                    "rc": [
+                      20,
+                      30,
+                      20,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "bottom_wall",
+                    "rc": [
+                      90,
+                      100,
+                      20,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "left_wall",
+                    "rc": [
+                      30,
+                      90,
+                      20,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "right_wall",
+                    "rc": [
+                      30,
+                      90,
+                      90,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "inner_fill",
+                    "rc": [
+                      50,
+                      90,
+                      50,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "l_void_area_below_min",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              30,
+              30
+            ],
+            [
+              30,
+              90
+            ],
+            [
+              50,
+              90
+            ],
+            [
+              50,
+              50
+            ],
+            [
+              90,
+              50
+            ],
+            [
+              90,
+              30
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5832,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "Distinct structural form: a connected WELL region surrounds an L-shaped physical void, with an interior fill rectangle joining the outer WELL material; the measured loop follows the void boundary.",
+        "The runtime frame permits a monotone assignment with the L-shaped void area below 5832 nm^2.",
+        "No SRAMDRC geometry is drawn, satisfying the default non-interacting scope.",
+        "Ordinary Bad for the enclosed-area predicate; paired with well_l_void_good."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The physical L-shaped enclosed void has area below 5832 nm^2.",
+          "pair_id": "well_l_void_area_pair"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "notched_void_well",
+                "rects": [
+                  {
+                    "id": "left_wall",
+                    "rc": [
+                      10,
+                      120,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "right_wall",
+                    "rc": [
+                      10,
+                      120,
+                      110,
+                      120
+                    ]
+                  },
+                  {
+                    "id": "bottom_wall",
+                    "rc": [
+                      110,
+                      120,
+                      20,
+                      110
+                    ]
+                  },
+                  {
+                    "id": "top_wall",
+                    "rc": [
+                      10,
+                      20,
+                      20,
+                      110
+                    ]
+                  },
+                  {
+                    "id": "inward_tongue",
+                    "rc": [
+                      20,
+                      65,
+                      45,
+                      65
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "notched_void_area_at_least_min",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              45
+            ],
+            [
+              65,
+              45
+            ],
+            [
+              65,
+              65
+            ],
+            [
+              20,
+              65
+            ],
+            [
+              20,
+              110
+            ],
+            [
+              110,
+              110
+            ],
+            [
+              110,
+              20
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5832,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Distinct structural form: a connected WELL boundary has a tongue extending inward from its top wall, leaving one enclosed rectangular void with a top-entry notch. This is distinct from the accepted rectangular and L-shaped voids.",
+        "The area loop follows the physical void boundary, including the notch formed by the WELL tongue. A feasible frame assignment can give the void area at least 5832 nm^2.",
+        "No SRAMDRC geometry is drawn, satisfying the default non-interacting scope.",
+        "Ordinary Good for the enclosed-area predicate; paired with notched_void_well_bad."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The physical enclosed void area is at least 5832 nm^2.",
+          "pair_id": "notched_void_area_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "notched_void_well",
+                "rects": [
+                  {
+                    "id": "left_wall",
+                    "rc": [
+                      10,
+                      120,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "right_wall",
+                    "rc": [
+                      10,
+                      120,
+                      110,
+                      120
+                    ]
+                  },
+                  {
+                    "id": "bottom_wall",
+                    "rc": [
+                      110,
+                      120,
+                      20,
+                      110
+                    ]
+                  },
+                  {
+                    "id": "top_wall",
+                    "rc": [
+                      10,
+                      20,
+                      20,
+                      110
+                    ]
+                  },
+                  {
+                    "id": "inward_tongue",
+                    "rc": [
+                      20,
+                      65,
+                      45,
+                      65
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "notched_void_area_below_min",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              45
+            ],
+            [
+              65,
+              45
+            ],
+            [
+              65,
+              65
+            ],
+            [
+              20,
+              65
+            ],
+            [
+              20,
+              110
+            ],
+            [
+              110,
+              110
+            ],
+            [
+              110,
+              20
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5832,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "Distinct structural form: a connected WELL boundary has a tongue extending inward from its top wall, leaving one enclosed rectangular void with a top-entry notch. This is distinct from the accepted rectangular and L-shaped voids.",
+        "The area loop follows the physical void boundary, including the notch formed by the WELL tongue. A feasible monotone frame assignment can keep the enclosed void area below 5832 nm^2.",
+        "No SRAMDRC geometry is drawn, satisfying the default non-interacting scope.",
+        "Ordinary Bad for the enclosed-area predicate; paired with notched_void_well_good."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The physical enclosed void area is below 5832 nm^2.",
+          "pair_id": "notched_void_area_pair"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,271 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 53,
+  "Rule ID": "NSELECT.ACTIVE.EN.1",
+  "_rule_type": "EN",
+  "source_rule": {
+    "Description": "Minimum horizontal enclosure of ACTIVE (not interacting with SRAMDRC) by NSELECT",
+    "Operator": ">=",
+    "Value": "46",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active",
+                "rects": [
+                  {
+                    "id": "active_rect",
+                    "rc": [
+                      40,
+                      42,
+                      40,
+                      42
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "nselect",
+                "rects": [
+                  {
+                    "id": "nselect_rect",
+                    "rc": [
+                      35,
+                      47,
+                      35,
+                      45
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "sram_marker_rect",
+                    "rc": [
+                      40,
+                      42,
+                      80,
+                      82
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "active_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 42
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "active_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 42
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "nselect_bottom_enclosure",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "nselect_top_enclosure",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 42
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 47
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sram_marker_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 82
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "active_clear_of_sram_marker",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 42
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "left_horizontal_enclosure",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 46,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_horizontal_enclosure",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 42
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 45
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 46,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "left_horizontal_enclosure_fails",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 46,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_horizontal_enclosure_holds",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 42
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 45
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 46,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "ACTIVE has a 16 nm horizontal width and a 27 nm vertical width, satisfying the stated width conditions.",
+        "The ordered topology places NSELECT around ACTIVE vertically and on both horizontal sides; the two horizontal margins are checked together.",
+        "SRAMDRC is drawn as a separate marker with a positive horizontal gap from ACTIVE, establishing the not-interacting applicability condition.",
+        "A feasible coordinate assignment in nm is ACTIVE x=[100,116], y=[300,327]; NSELECT x=[54,162], y=[292,335] for pass or x=[55,162], y=[292,335] for violation; SRAMDRC x=[170,178], y=[300,327]."
+      ]
+    }
+  ],
+  "unsupported": null
+}

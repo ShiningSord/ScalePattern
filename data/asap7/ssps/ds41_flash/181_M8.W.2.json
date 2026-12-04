@@ -1,0 +1,827 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 181,
+  "Rule ID": "M8.W.2",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum width of M8, when its length >= 400 nm and < 1200 nm",
+    "Operator": ">=",
+    "Value": "60",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "m8_horizontal_wire",
+                "rects": [
+                  {
+                    "id": "m8_horizontal_wire_rect",
+                    "rc": [
+                      20,
+                      30,
+                      20,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "h_support_len_ge400",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 400,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "h_support_len_lt1200",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1200,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "h_support_short_lt400",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 400,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "h_pass_v_width_ge60",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "h_pass_h_width_ge60",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "h_bad_v_width_lt60",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "h_bad_h_width_ge60",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Horizontal rectangular M8 wire: x span is the longer length, constrained to [400,1200) nm; y span is kept below 400 nm so x is the length edge.",
+        "Normal Good has both cross-section widths at least 60 nm. Normal Bad has vertical width below 60 nm while horizontal span remains a valid length and width. No exemption applies, and no SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Horizontal M8 rectangle with length along x in [400,1200) nm and both cross-section widths at least 60 nm; satisfies applicability and checked minimum width."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Horizontal M8 rectangle with length along x in [400,1200) nm and horizontal span at least 60 nm, but vertical width below 60 nm; satisfies applicability and fails the checked minimum width."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "m8_vertical_wire",
+                "rects": [
+                  {
+                    "id": "m8_vertical_wire_rect",
+                    "rc": [
+                      10,
+                      110,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "v_support_len_ge400",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 400,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v_support_len_lt1200",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 110
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1200,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v_support_short_lt400",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 400,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "v_pass_h_width_ge60",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v_pass_v_width_ge60",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "v_bad_h_width_lt60",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v_bad_v_width_ge60",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Vertical rectangular M8 wire: y span is the longer length, constrained to [400,1200) nm; x span is kept below 400 nm so y is the length edge.",
+        "Normal Good has both cross-section widths at least 60 nm. Normal Bad has horizontal width below 60 nm while vertical span remains a valid length and width. No exemption applies, and no SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical M8 rectangle with length along y in [400,1200) nm and both cross-section widths at least 60 nm; satisfies applicability and checked minimum width."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical M8 rectangle with length along y in [400,1200) nm and vertical span at least 60 nm, but horizontal width below 60 nm; satisfies applicability and fails the checked minimum width."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "m8_l_bend",
+                "rects": [
+                  {
+                    "id": "m8_l_horizontal_arm_rect",
+                    "rc": [
+                      50,
+                      62,
+                      16,
+                      106
+                    ]
+                  },
+                  {
+                    "id": "m8_l_vertical_leg_rect",
+                    "rc": [
+                      10,
+                      62,
+                      16,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "l_support_x_span_ge600",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 106
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 600,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_support_x_span_lt1200",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 106
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1200,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_support_y_span_ge400",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 62
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 400,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_support_y_span_lt600",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 62
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 600,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_support_right_arm_ge400",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 106
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 400,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "l_pass_leg_width_ge60",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_pass_arm_thickness_ge60",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 62
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "l_bad_leg_width_lt60",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_bad_arm_thickness_ge60",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 62
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Bent L-shaped single connected M8 polygon formed by a long horizontal arm and an attached long vertical leg, creating an orthogonal re-entrant corner and a distinct local leg-width site; this is structurally different from the prior straight-rectangle wire classes.",
+        "Support binds the longer horizontal extent to [600,1200) nm and the shorter overall vertical extent to [400,600) nm, so the horizontal direction is the longer edge; the vertical leg itself is at least 400 nm long and the rightward arm beyond the bend is at least 400 nm, keeping the bend rule-relevant.",
+        "Normal Good has both local cross-section widths at least 60 nm: the vertical leg width and the horizontal arm thickness. Normal Bad narrows only the vertical leg below 60 nm while retaining the horizontal arm thickness at least 60 nm and all length/leg supports; no exemption applies and no SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Bent L-shaped M8 polygon with the longer horizontal length in [600,1200) nm, the shorter overall vertical extent in [400,600) nm, a rightward arm of at least 400 nm, and both local cross-section widths at least 60 nm; satisfies applicability and the checked minimum width with no exemption."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Same bent L-shaped M8 arrangement with long horizontal length in range, long vertical leg, and horizontal arm thickness at least 60 nm, but the vertical leg width is below 60 nm; satisfies applicability and fails the checked minimum width with no exemption."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "m8_t_junction",
+                "rects": [
+                  {
+                    "id": "m8_t_bar_rect",
+                    "rc": [
+                      20,
+                      28,
+                      10,
+                      120
+                    ]
+                  },
+                  {
+                    "id": "m8_t_stem_rect",
+                    "rc": [
+                      20,
+                      80,
+                      61,
+                      69
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "t_support_h_overall_ge600",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 120
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 600,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "t_support_h_overall_lt1200",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 120
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1200,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "t_support_v_overall_lt600",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 600,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "t_support_stem_protrusion_ge400",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 28
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 400,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "t_support_stem_protrusion_lt1200",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 28
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1200,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "t_support_left_arm_ge400",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 61
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 400,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "t_support_right_arm_ge400",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 69
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 120
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 400,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "t_pass_stem_width_ge60",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 61
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 69
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "t_pass_bar_thickness_ge60",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 28
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "t_bad_stem_width_lt60",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 61
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 69
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "t_bad_bar_thickness_ge60",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 28
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Distinct T-junction M8 structure: a horizontal crossbar with a centered downward vertical stem, forming two symmetric horizontal arms and one vertical branch. This is structurally different from the accepted straight horizontal/vertical rectangles and the single-bend L shape.",
+        "Support binds the overall horizontal extent to 600 nm <= length < 1200 nm and the overall vertical extent to < 600 nm, so the longer edge direction is horizontal. The left and right horizontal arms are each at least 400 nm, and the downward stem protrusion is in [400,1200) nm, keeping all relevant long branches in the rule's length range.",
+        "Normal Good keeps the stem width and crossbar thickness both at least 60 nm. Normal Bad narrows only the central stem width below 60 nm while preserving the crossbar thickness and all length supports. No source exemption is present, so only ordinary Good/Bad outcomes are intended and no SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "T-junction M8 shape with longer horizontal extent in [400,1200) nm, horizontal arms and vertical stem protrusion also in the supported length range, and both local cross-section widths at least 60 nm; satisfies applicability and the checked minimum width with no exemption."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Same T-junction structural class with the longer horizontal extent, arm lengths, and stem protrusion in the applicable length range, and crossbar thickness at least 60 nm, but the central stem width below 60 nm; satisfies applicability and fails the checked minimum width with no exemption."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

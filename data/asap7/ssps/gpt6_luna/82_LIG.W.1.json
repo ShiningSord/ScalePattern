@@ -1,0 +1,502 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 82,
+  "Rule ID": "LIG.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum width of LIG",
+    "Operator": ">=",
+    "Value": "16",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_pass",
+                "rects": [
+                  {
+                    "id": "lig_rect",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "lig_width_h_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lig_width_v_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good for a rectangular LIG form: both orthogonal spans meet the minimum width. No SRAMDRC geometry is drawn, satisfying the default non-interacting scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The LIG rectangle has horizontal and vertical spans of at least 16 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_bad",
+                "rects": [
+                  {
+                    "id": "lig_narrow_rect",
+                    "rc": [
+                      0,
+                      128,
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "lig_width_v_supported",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "lig_width_h_fail",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad for a rectangular LIG form: the horizontal span is below the minimum while the vertical span remains at least 16 nm. No SRAMDRC geometry is drawn, satisfying the default non-interacting scope."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The horizontal LIG span is below 16 nm while the orthogonal span is supported."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_l_good",
+                "rects": [
+                  {
+                    "id": "vertical_arm",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      4
+                    ]
+                  },
+                  {
+                    "id": "horizontal_arm",
+                    "rc": [
+                      124,
+                      128,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "vertical_arm_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "horizontal_arm_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 124
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good for a connected L-shaped LIG union: the vertical and horizontal arm thicknesses each meet the 16 nm minimum. The two rectangles overlap at the elbow; no SRAMDRC geometry is drawn, satisfying the default non-interacting scope. This differs structurally from the accepted single-rectangle form."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both LIG arm thicknesses are at least 16 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_l_bad",
+                "rects": [
+                  {
+                    "id": "narrow_vertical_arm",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "id": "horizontal_arm",
+                    "rc": [
+                      124,
+                      128,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "horizontal_arm_width_supported",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 124
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vertical_arm_width_fails",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 1
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad for a connected L-shaped LIG union: the vertical arm is below the minimum while the horizontal arm thickness remains supported. The rectangles overlap at the elbow; no SRAMDRC geometry is drawn, satisfying the default non-interacting scope. This differs structurally from the accepted single-rectangle form."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The vertical arm thickness is below 16 nm while the horizontal arm thickness remains at least 16 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_t_good",
+                "rects": [
+                  {
+                    "id": "stem",
+                    "rc": [
+                      0,
+                      126,
+                      63,
+                      65
+                    ]
+                  },
+                  {
+                    "id": "crossbar",
+                    "rc": [
+                      126,
+                      128,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "stem_width_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 63
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 65
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "crossbar_thickness_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 126
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good for a T-shaped LIG union: the stem width and crossbar thickness are each at least 16 nm. The stem meets the crossbar along an edge, forming a three-ended junction structurally distinct from the accepted rectangle and L-shaped union. No SRAMDRC geometry is drawn, satisfying the default non-interacting scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The T stem width and crossbar thickness both meet the 16 nm minimum."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_t_bad",
+                "rects": [
+                  {
+                    "id": "narrow_stem",
+                    "rc": [
+                      0,
+                      126,
+                      63,
+                      64
+                    ]
+                  },
+                  {
+                    "id": "crossbar",
+                    "rc": [
+                      126,
+                      128,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "crossbar_thickness_supported",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 126
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "stem_width_fail",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 63
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad for the same T-shaped LIG form: the stem is below 16 nm while the crossbar thickness remains at least 16 nm. The stem meets the crossbar along an edge; no SRAMDRC geometry is drawn, satisfying the default non-interacting scope."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The T stem width is below 16 nm while the crossbar thickness remains at least 16 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,491 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 86,
+  "Rule ID": "LIG.S.4",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (tip-to-tip) spacing between two LIG layer polygons' (lying completely outside the layer SRAMDRC) edges, when both edges are < 24 nm",
+    "Operator": ">=",
+    "Value": "31",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_tip_good",
+                "rects": [
+                  {
+                    "id": "r_a",
+                    "rc": [
+                      30,
+                      50,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "r_b",
+                    "rc": [
+                      30,
+                      50,
+                      92,
+                      112
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_excl",
+                "rects": [
+                  {
+                    "id": "s1",
+                    "rc": [
+                      80,
+                      100,
+                      80,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "edge_len_sup",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "spc_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 92
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Two LIG polygons with tip edges of 10 nm (< 24 nm applicability threshold). Horizontal tip-to-tip gap is 31 nm (>= 31 nm). Both polygons completely outside SRAMDRC marker."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Meets spacing >= 31 nm for tips < 24 nm outside SRAMDRC."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_tip_bad",
+                "rects": [
+                  {
+                    "id": "r_c",
+                    "rc": [
+                      30,
+                      50,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "r_d",
+                    "rc": [
+                      30,
+                      50,
+                      80,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_excl2",
+                "rects": [
+                  {
+                    "id": "s2",
+                    "rc": [
+                      80,
+                      100,
+                      80,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "edge_len_sup2",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "spc_viol",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Two LIG polygons with tip edges of 10 nm (< 24 nm applicability threshold). Horizontal tip-to-tip gap is 25 nm (< 31 nm). Both polygons completely outside SRAMDRC marker."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Fails spacing < 31 nm for tips < 24 nm outside SRAMDRC."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_bar",
+                "rects": [
+                  {
+                    "id": "r_bar",
+                    "rc": [
+                      40,
+                      60,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "lig_lshape",
+                "rects": [
+                  {
+                    "id": "r_l1",
+                    "rc": [
+                      10,
+                      30,
+                      30,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "r_l2",
+                    "rc": [
+                      30,
+                      50,
+                      50,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_excl",
+                "rects": [
+                  {
+                    "id": "s1",
+                    "rc": [
+                      80,
+                      100,
+                      80,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "tip_len_1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tip_len_2",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "gap_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Structural class distinct from accepted: one LIG polygon is a simple rectangle, the other is an L-shaped composite (two merged rectangles). Tip edges face each other vertically. Both tips are <24nm. Polygons are completely disjoint from the SRAMDRC marker. Vertical tip-to-tip gap is >=31nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Meets tip-to-tip spacing >= 31 nm for edges < 24 nm outside SRAMDRC."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_bar_bad",
+                "rects": [
+                  {
+                    "id": "r_bar_b",
+                    "rc": [
+                      20,
+                      40,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "lig_lshape_bad",
+                "rects": [
+                  {
+                    "id": "r_l1_b",
+                    "rc": [
+                      0,
+                      20,
+                      30,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "r_l2_b",
+                    "rc": [
+                      30,
+                      50,
+                      50,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_excl_bad",
+                "rects": [
+                  {
+                    "id": "s1_b",
+                    "rc": [
+                      80,
+                      100,
+                      80,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "tip_len_1_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tip_len_2_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 0
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "gap_viol",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 0
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same L-shape + rectangle topology as the Good case. Vertical tip-to-tip gap reduced to 0nm (<31nm), triggering a violation. Tips remain <24nm. Disjoint from SRAMDRC marker."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Fails tip-to-tip spacing < 31 nm for edges < 24 nm outside SRAMDRC."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

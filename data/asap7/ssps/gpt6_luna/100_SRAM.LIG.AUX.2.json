@@ -1,0 +1,275 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 100,
+  "Rule ID": "SRAM.LIG.AUX.2",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "LIG layer polygons, which are either completely outside the SRAMDRC layer or which do not intersect the SRAMDRC layer, may not touch the SRAMDRC layer",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig",
+                "rects": [
+                  {
+                    "id": "lig_poly",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "marker_poly",
+                    "rc": [
+                      20,
+                      24,
+                      26,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Applicability A: the LIG polygon is completely outside the SRAMDRC marker, with no area intersection. This ordinary Good has a positive gap, so the polygons do not touch."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "A holds and the positive gap satisfies the no-touch predicate."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig",
+                "rects": [
+                  {
+                    "id": "lig_poly",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "marker_poly",
+                    "rc": [
+                      20,
+                      24,
+                      24,
+                      28
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Applicability A: the LIG polygon is completely outside the SRAMDRC marker, with no area intersection. The polygons share a positive-length boundary, establishing touch without area overlap."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "A holds; the LIG polygon touches the SRAMDRC marker along a positive-length edge."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig",
+                "rects": [
+                  {
+                    "id": "lig_poly",
+                    "rc": [
+                      22,
+                      26,
+                      23,
+                      27
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker_u",
+                "rects": [
+                  {
+                    "id": "marker_left",
+                    "rc": [
+                      20,
+                      30,
+                      20,
+                      22
+                    ]
+                  },
+                  {
+                    "id": "marker_right",
+                    "rc": [
+                      20,
+                      30,
+                      28,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "marker_bottom",
+                    "rc": [
+                      28,
+                      30,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "The connected U-shaped SRAMDRC marker forms a notch containing the LIG polygon. LIG is completely outside the marker with a positive gap on every side, so it does not touch. This differs structurally from the accepted side-by-side rectangular arrangements."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The LIG polygon lies in the marker notch with positive gaps and no boundary contact."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig",
+                "rects": [
+                  {
+                    "id": "lig_poly",
+                    "rc": [
+                      22,
+                      26,
+                      22,
+                      26
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker_u",
+                "rects": [
+                  {
+                    "id": "marker_left",
+                    "rc": [
+                      20,
+                      30,
+                      20,
+                      22
+                    ]
+                  },
+                  {
+                    "id": "marker_right",
+                    "rc": [
+                      20,
+                      30,
+                      28,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "marker_bottom",
+                    "rc": [
+                      28,
+                      30,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "The connected U-shaped SRAMDRC marker forms a notch containing the LIG polygon. LIG remains outside the marker with no area intersection and shares a positive-length boundary with the notch's left edge, so it touches. This differs structurally from the accepted side-by-side rectangular arrangements."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The LIG polygon touches the SRAMDRC marker along a positive-length inner edge without area overlap."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

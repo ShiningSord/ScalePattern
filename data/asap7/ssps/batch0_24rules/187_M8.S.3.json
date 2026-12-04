@@ -1,0 +1,158 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 187,
+  "Rule ID": "M8.S.3",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (tip-to-tip) spacing between two M8 layer polygons' edges, when both edges are < 80 nm",
+    "Operator": ">=",
+    "Value": "46",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "left_m8_polygon",
+                "rects": [
+                  {
+                    "id": "left_horizontal_strip",
+                    "rc": [
+                      32,
+                      40,
+                      16,
+                      32
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_m8_polygon",
+                "rects": [
+                  {
+                    "id": "right_horizontal_strip",
+                    "rc": [
+                      32,
+                      40,
+                      96,
+                      112
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "tip_edge_length_under_80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "left_strip_length_over_80",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_strip_length_over_80",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 96
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 112
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "facing_tip_spacing_at_least_46",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 96
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 46,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "facing_tip_spacing_below_46",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 96
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 46,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The two M8 polygons are horizontal strips with identical y bounds. Their facing vertical end edges are the tip-to-tip pair; each tip edge is under 80 nm, and each strip is longer than 80 nm.",
+        "A feasible assignment is x[16,32,96,112]=[100,300,350,550] nm and y[32,40]=[200,240] nm, with frame endpoints at 0 and 1024 nm. This gives a 50 nm pass gap or a 30 nm violation gap while preserving positive separation.",
+        "Only the authorized M8 layer is drawn. No SRAMDRC geometry is present, satisfying the spacing-family default scope."
+      ]
+    }
+  ],
+  "unsupported": null
+}

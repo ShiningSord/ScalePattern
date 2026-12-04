@@ -1,0 +1,788 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 8,
+  "Rule ID": "WELL.GATE.EX.2",
+  "_rule_type": "EX",
+  "source_rule": {
+    "Description": "Minimum vertical extension of WELL past GATE (not cut by GCUT layer) that does not interact with SRAMDRC",
+    "Operator": ">=",
+    "Value": "7",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "good_gate_component",
+                "rects": [
+                  {
+                    "id": "good_gate_rect",
+                    "rc": [
+                      40,
+                      60,
+                      50,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "WELL": {
+            "components": [
+              {
+                "id": "good_well_component",
+                "rects": [
+                  {
+                    "id": "good_well_rect",
+                    "rc": [
+                      30,
+                      70,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "good_gcut_component",
+                "rects": [
+                  {
+                    "id": "good_gcut_rect",
+                    "rc": [
+                      5,
+                      15,
+                      105,
+                      115
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "good_sram_component",
+                "rects": [
+                  {
+                    "id": "good_sram_rect",
+                    "rc": [
+                      110,
+                      120,
+                      105,
+                      115
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_support_gcut_gate_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 105
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_support_gcut_well_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 105
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_support_sram_gate_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 105
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_support_sram_well_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 105
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_pass_bottom_extension",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_pass_top_extension",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Constructed native WELL enclosure witness; no construction references were supplied.",
+        "The GATE is uncut by separating GCUT from GATE; SRAMDRC is physically present but separated from both WELL and GATE.",
+        "Both bottom and top vertical margins are bound to at least 7 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Uncut GATE inside WELL with both vertical extensions at least 7 nm and no interaction with SRAMDRC."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "bad_gate_component",
+                "rects": [
+                  {
+                    "id": "bad_gate_rect",
+                    "rc": [
+                      40,
+                      60,
+                      50,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "WELL": {
+            "components": [
+              {
+                "id": "bad_well_component",
+                "rects": [
+                  {
+                    "id": "bad_well_rect",
+                    "rc": [
+                      40,
+                      70,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "bad_gcut_component",
+                "rects": [
+                  {
+                    "id": "bad_gcut_rect",
+                    "rc": [
+                      5,
+                      15,
+                      105,
+                      115
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "bad_sram_component",
+                "rects": [
+                  {
+                    "id": "bad_sram_rect",
+                    "rc": [
+                      110,
+                      120,
+                      105,
+                      115
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_support_gcut_gate_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 105
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_support_gcut_well_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 105
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_support_sram_gate_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 105
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_support_sram_well_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 105
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_violation_bottom_extension_short",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_violation_top_extension_valid",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Constructed native WELL enclosure violation witness; no construction references were supplied.",
+        "Single-fault NOT C: the bottom vertical extension is zero (< 7 nm), while the top vertical extension remains at least 7 nm.",
+        "The GATE remains uncut by GCUT and separated from SRAMDRC."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Uncut GATE inside WELL with bottom vertical extension 0 nm (< 7 nm) and top extension kept valid at at least 7 nm; GCUT and SRAMDRC are separated."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "exempt_cut_gate_component",
+                "rects": [
+                  {
+                    "id": "exempt_cut_gate_rect",
+                    "rc": [
+                      30,
+                      50,
+                      50,
+                      60
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "exempt_normal_gate_component",
+                "rects": [
+                  {
+                    "id": "exempt_normal_gate_rect",
+                    "rc": [
+                      40,
+                      60,
+                      70,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "WELL": {
+            "components": [
+              {
+                "id": "exempt_well_component",
+                "rects": [
+                  {
+                    "id": "exempt_well_rect",
+                    "rc": [
+                      30,
+                      80,
+                      40,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "exempt_gcut_component",
+                "rects": [
+                  {
+                    "id": "exempt_gcut_rect",
+                    "rc": [
+                      25,
+                      40,
+                      45,
+                      65
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "exempt_sram_component",
+                "rects": [
+                  {
+                    "id": "exempt_sram_rect",
+                    "rc": [
+                      110,
+                      120,
+                      115,
+                      125
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "exempt_support_gcut_covers_cut_gate_left",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 45
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "exempt_support_gcut_covers_cut_gate_right",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 65
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "exempt_support_gcut_extends_below_cut_gate",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "exempt_support_gcut_top_inside_cut_gate",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "exempt_support_gcut_normal_gate_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 65
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "exempt_support_sram_well_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 110
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 115
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "exempt_support_sram_cut_gate_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 115
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "exempt_support_sram_normal_gate_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 115
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "exempt_support_sram_gcut_gap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "exempt_pass_cut_gate_original_bottom_short",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "exempt_pass_cut_gate_top_valid",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "exempt_pass_cut_gate_postcut_bottom_valid",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "exempt_pass_normal_gate_bottom_valid",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "exempt_pass_normal_gate_top_valid",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class versus the accepted single-GATE pair: two disconnected GATE fingers share one WELL, with one GCUT-cut finger and one uncut finger.",
+        "The left GATE is cut by GCUT across its lower edge. Its original bottom WELL extension is 0 nm (<7 nm), but that short edge is the scoped GCUT-cut exemption; its top and post-cut remaining lower extension are bound to at least 7 nm.",
+        "The right GATE is uncut by GCUT and both its bottom and top WELL extensions are at least 7 nm, preserving the unwaived ordinary extension obligation.",
+        "SRAMDRC is physically separate from WELL and both GATE fingers by positive gaps, so the noninteraction applicability condition holds.",
+        "The cut finger is included to exhibit the source-scoped cut condition; no unrelated shapes are added."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "exempt_good",
+          "reason": "Two GATE fingers share one WELL. The left finger is cut by GCUT at its lower edge and its original short bottom extension is exempt, while its top and post-cut lower margins remain valid; the right uncut finger satisfies both vertical extensions at least 7 nm. SRAMDRC is separated. This is a complete-rule Good with a scoped GCUT-cut exemption, structurally distinct from the accepted single-GATE pair."
+        },
+        "violation": null
+      }
+    }
+  ],
+  "unsupported": null
+}

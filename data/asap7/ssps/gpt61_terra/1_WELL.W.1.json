@@ -1,0 +1,423 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 1,
+  "Rule ID": "WELL.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum horizontal width of WELL",
+    "Operator": ">=",
+    "Value": "108",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well",
+                "rects": [
+                  {
+                    "id": "well_rect",
+                    "rc": [
+                      32,
+                      96,
+                      32,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "vertical_support",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 96
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "horizontal_width_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 96
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "horizontal_width_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 96
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "A single rectangular N-well has a constant horizontal cross-section. No SRAMDRC marker is drawn, satisfying the default non-interaction scope.",
+        "For example, physical x boundaries at 200 and 308 nm give a good width; boundaries at 200 and 300 nm give a bad width. Physical y boundaries at 200 and 400 nm satisfy the shared support in either case."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The horizontal width is at least 108 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The horizontal width is below 108 nm while the vertical support remains at least 108 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well",
+                "rects": [
+                  {
+                    "id": "lower_bar",
+                    "rc": [
+                      20,
+                      50,
+                      20,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "upper_arm",
+                    "rc": [
+                      50,
+                      100,
+                      20,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "lower_bar_extension",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_bar_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_arm_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "upper_arm_width_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "upper_arm_width_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The connected L-shaped well has a reentrant corner and two different horizontal cross-sections, unlike the previously accepted rectangle. No SRAMDRC marker is drawn.",
+        "The upper arm has the narrower horizontal cross-section; the supported lower extension makes the lower cross-section wider. Both vertical sections have at least 108 nm of support.",
+        "For example, x coordinates at indices 20, 50, and 100 can be 200, 308, and 416 nm for Good, or 200, 300, and 408 nm for Bad. Y coordinates at indices 20, 50, and 100 can be 200, 308, and 416 nm for either side."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both horizontal cross-sections are at least 108 nm wide."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The upper arm is narrower than 108 nm while the lower cross-section and vertical support remain sufficient."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well",
+                "rects": [
+                  {
+                    "id": "base",
+                    "rc": [
+                      20,
+                      50,
+                      20,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "stem",
+                    "rc": [
+                      50,
+                      100,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "base_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "stem_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "base_left_extension",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "base_right_extension",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "stem_width_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "stem_width_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The connected T-shaped well has two reentrant corners, unlike the accepted rectangle and L-shaped well. No SRAMDRC marker is drawn.",
+        "The stem is the narrowest horizontal cross-section; the base is wider. The vertical sections are supported by the base and stem height constraints.",
+        "For example, x coordinates at indices 20, 40, 60 and 100 may be 100, 208, 316 and 424 nm for Good, or 100, 208, 308 and 416 nm for Bad. Y coordinates at indices 20, 50 and 100 may be 100, 208 and 316 nm for either side."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Every horizontal cross-section is at least 108 nm wide."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The stem's horizontal width is below 108 nm while the base width and vertical support remain sufficient."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

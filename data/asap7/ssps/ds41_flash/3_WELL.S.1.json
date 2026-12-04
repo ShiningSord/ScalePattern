@@ -1,0 +1,539 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 3,
+  "Rule ID": "WELL.S.1",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum vertical spacing between WELL layer polygons",
+    "Operator": ">=",
+    "Value": "108",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_lower_good",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      32,
+                      48,
+                      32,
+                      64
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "well_upper_good",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      64,
+                      80,
+                      32,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "gap_good_ge_108",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Two distinct WELL polygons with overlapping x projection; the checked vertical gap is bound at the facing y boundaries.",
+        "No SRAMDRC geometry is drawn, so the default WELL.S.1 non-interaction scope is satisfied."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical gap between separate WELL polygons satisfies the 108 nm minimum."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_lower_bad",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      32,
+                      48,
+                      32,
+                      64
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "well_upper_bad",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      61,
+                      77,
+                      32,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "gap_bad_lt_108",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 61
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Two distinct WELL polygons with overlapping x projection and a positive vertical gap below 108 nm.",
+        "No SRAMDRC geometry is drawn; the violation is solely the WELL.S.1 spacing predicate."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical gap between separate WELL polygons is less than the 108 nm minimum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_L_good",
+                "rects": [
+                  {
+                    "id": "lower_arm",
+                    "rc": [
+                      24,
+                      40,
+                      16,
+                      72
+                    ]
+                  },
+                  {
+                    "id": "tall_leg",
+                    "rc": [
+                      36,
+                      76,
+                      16,
+                      32
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "well_overhang_good",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      56,
+                      80,
+                      48,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "lower_arm_to_upper_gap_ge_108",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 56
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: a connected L-shaped WELL polygon formed by an overlapping lower arm and a taller left leg, plus a separate rectangular WELL polygon over the right-hand portion of the lower arm.",
+        "The checked vertical gap is the 16-index (128 nm) spacing from the lower-arm top at y=40 to the upper rectangle bottom at y=56; their x overlap is 48..72, while the upper rectangle is laterally offset from the taller leg by 16 indices (128 nm), so no closer facing pair is introduced.",
+        "No SRAMDRC geometry is drawn, so the default WELL.S.1 non-interaction scope is satisfied."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The separated upper WELL rectangle sits above the L-shaped WELL's lower arm with a 128 nm vertical gap, satisfying the 108 nm minimum; the lateral offset from the tall leg preserves the same clearance."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_L_bad",
+                "rects": [
+                  {
+                    "id": "lower_arm",
+                    "rc": [
+                      24,
+                      40,
+                      16,
+                      72
+                    ]
+                  },
+                  {
+                    "id": "tall_leg",
+                    "rc": [
+                      36,
+                      76,
+                      16,
+                      32
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "well_overhang_bad",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      53,
+                      77,
+                      48,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "lower_arm_to_upper_gap_lt_108",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 53
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same new L-shaped WELL construction class as the good case, with the separate upper rectangle lowered to create a 13-index (104 nm) vertical gap to the lower arm.",
+        "The x overlap remains 48..72 and the tall leg remains 16 indices (128 nm) from the upper rectangle laterally, so the intended lower-arm-to-upper-rectangle gap is the sole WELL.S.1 failure.",
+        "No SRAMDRC geometry is drawn; the violation is solely the intended vertical spacing predicate."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The separated upper WELL rectangle forms a 104 nm vertical gap to the L-shaped WELL's lower arm, below the 108 nm minimum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_c_shape_good",
+                "rects": [
+                  {
+                    "id": "c_lower_arm_good",
+                    "rc": [
+                      24,
+                      40,
+                      16,
+                      96
+                    ]
+                  },
+                  {
+                    "id": "c_upper_arm_good",
+                    "rc": [
+                      80,
+                      96,
+                      16,
+                      96
+                    ]
+                  },
+                  {
+                    "id": "c_spine_good",
+                    "rc": [
+                      24,
+                      96,
+                      16,
+                      32
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "well_island_good",
+                "rects": [
+                  {
+                    "id": "island_good",
+                    "rc": [
+                      54,
+                      66,
+                      48,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "cavity_lower_gap_good_ge_108",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 54
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "cavity_upper_gap_good_ge_108",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 66
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: one connected C-shaped WELL polygon formed by a left spine plus lower and upper arms, with a separate rectangular WELL island placed inside the open right-facing cavity.",
+        "Both qualifying vertical facing pairs are bound: lower-arm top y=40 to island bottom y=54, and island top y=66 to upper-arm bottom y=80; both line distances are required to be at least 108 nm.",
+        "The island is laterally clear of the C-shaped spine and does not touch the C-shape; no SRAMDRC geometry is drawn, satisfying the default WELL.S.1 non-interaction scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The separate WELL island preserves both vertical separations from the C-shaped WELL polygon at not less than the 108 nm minimum."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_c_shape_bad",
+                "rects": [
+                  {
+                    "id": "c_lower_arm_bad",
+                    "rc": [
+                      24,
+                      40,
+                      16,
+                      96
+                    ]
+                  },
+                  {
+                    "id": "c_upper_arm_bad",
+                    "rc": [
+                      80,
+                      96,
+                      16,
+                      96
+                    ]
+                  },
+                  {
+                    "id": "c_spine_bad",
+                    "rc": [
+                      24,
+                      96,
+                      16,
+                      32
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "well_island_bad",
+                "rects": [
+                  {
+                    "id": "island_bad",
+                    "rc": [
+                      52,
+                      66,
+                      48,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "cavity_lower_gap_bad_lt_108",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 52
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "cavity_upper_gap_bad_ge_108",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 66
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same new C-shaped-cavity construction class, with the separate island lowered so only the lower vertical spacing fails.",
+        "The lower-arm-top to island-bottom pair is required to be below 108 nm, while the island-top to upper-arm-bottom sibling pair is retained at or above 108 nm.",
+        "The island is laterally clear of the C-shaped spine and does not touch the C-shape; no SRAMDRC geometry is drawn, leaving the intended lower vertical gap as the sole WELL.S.1 failure."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The separate WELL island is closer than the 108 nm minimum to the lower arm of the C-shaped WELL polygon, while the other vertical separation remains valid."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

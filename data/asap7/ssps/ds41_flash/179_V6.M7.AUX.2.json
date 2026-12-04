@@ -1,0 +1,825 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 179,
+  "Rule ID": "V6.M7.AUX.2",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "V6 must exactly be the same width as M7 along the direction perpendicular to the M7 length",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M7": {
+            "components": [
+              {
+                "id": "m7_h_good",
+                "rects": [
+                  {
+                    "id": "m7_h_good_rect",
+                    "rc": [
+                      20,
+                      40,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V6": {
+            "components": [
+              {
+                "id": "v6_h_good",
+                "rects": [
+                  {
+                    "id": "v6_h_good_rect",
+                    "rc": [
+                      20,
+                      40,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "h_good_left_end_margin",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "h_good_right_end_margin",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "h_good_bottom_coincident",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "h_good_top_coincident",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Horizontal M7: length is along x (span 60 indices), and the transverse width is the y span 20..40.",
+        "V6 shares both y boundaries 20 and 40, so its width perpendicular to the M7 length exactly matches M7.",
+        "V6 lies inside M7 along x with positive margins and overlaps M7 with positive area. No source exemption applies; no SRAMDRC geometry is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "V6 and horizontal M7 have identical transverse y boundaries and therefore identical width perpendicular to M7 length, with positive overlap and no exemption."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M7": {
+            "components": [
+              {
+                "id": "m7_h_bad",
+                "rects": [
+                  {
+                    "id": "m7_h_bad_rect",
+                    "rc": [
+                      20,
+                      40,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V6": {
+            "components": [
+              {
+                "id": "v6_h_bad_narrow",
+                "rects": [
+                  {
+                    "id": "v6_h_bad_narrow_rect",
+                    "rc": [
+                      20,
+                      36,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "h_bad_left_end_margin",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "h_bad_right_end_margin",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "h_bad_bottom_equal",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "h_bad_top_mismatch",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Horizontal M7: length along x, transverse width y span 20..40.",
+        "V6 is fully contained within M7, but its y span is 20..36 while M7 is 20..40.",
+        "The bottom boundaries coincide while the top boundary is offset by 4 indices (32 nm), so V6 is narrower and exact width equality is false. No source exemption applies; no SRAMDRC geometry is drawn."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "V6 is narrower than horizontal M7 in the transverse y direction: bottom boundaries coincide but the top boundaries differ, so exact equal width is violated."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M7": {
+            "components": [
+              {
+                "id": "m7_v_good",
+                "rects": [
+                  {
+                    "id": "m7_v_good_rect",
+                    "rc": [
+                      20,
+                      80,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V6": {
+            "components": [
+              {
+                "id": "v6_v_good",
+                "rects": [
+                  {
+                    "id": "v6_v_good_rect",
+                    "rc": [
+                      40,
+                      60,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "v_good_bottom_length_margin",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v_good_top_length_margin",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "v_good_left_coincident",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v_good_right_coincident",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Vertical M7: length is along y (span 60 indices), and the transverse width is the x span 40..60.",
+        "V6 shares both x boundaries 40 and 60, so its width perpendicular to the M7 length exactly matches M7.",
+        "V6 lies inside M7 along y with positive margins and overlaps M7 with positive area. No source exemption applies; no SRAMDRC geometry is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "V6 and vertical M7 have identical transverse x boundaries and therefore identical width perpendicular to M7 length, with positive overlap and no exemption."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M7": {
+            "components": [
+              {
+                "id": "m7_v_bad",
+                "rects": [
+                  {
+                    "id": "m7_v_bad_rect",
+                    "rc": [
+                      20,
+                      80,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V6": {
+            "components": [
+              {
+                "id": "v6_v_bad_narrow",
+                "rects": [
+                  {
+                    "id": "v6_v_bad_narrow_rect",
+                    "rc": [
+                      40,
+                      60,
+                      40,
+                      56
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "v_bad_bottom_length_margin",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v_bad_top_length_margin",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v_bad_left_equal",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v_bad_right_mismatch",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 56
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Vertical M7: length along y, transverse width x span 40..60.",
+        "V6 is fully contained within M7, but its x span is 40..56 while M7 is 40..60.",
+        "The left boundaries coincide while the right boundary is offset by 4 indices (32 nm), so V6 is narrower and exact width equality is false. No source exemption applies; no SRAMDRC geometry is drawn."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "V6 is narrower than vertical M7 in the transverse x direction: left boundaries coincide but the right boundaries differ, so exact equal width is violated."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M7": {
+            "components": [
+              {
+                "id": "m7_l_good",
+                "rects": [
+                  {
+                    "id": "m7_l_good_arm",
+                    "rc": [
+                      20,
+                      40,
+                      20,
+                      80
+                    ]
+                  },
+                  {
+                    "id": "m7_l_good_stem",
+                    "rc": [
+                      20,
+                      80,
+                      80,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V6": {
+            "components": [
+              {
+                "id": "v6_l_good",
+                "rects": [
+                  {
+                    "id": "v6_l_good_rect",
+                    "rc": [
+                      20,
+                      40,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "l_good_left_arm_margin",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_good_branch_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "l_good_bottom_matches_local_arm",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_good_top_matches_local_arm",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class versus accepted one-rectangle M7 witnesses: M7 is an L-shaped union of a horizontal arm (y=20..40, x=20..80) and an orthogonal vertical stem (x=80..100, y=20..80) attached at x=80.",
+        "V6 at x=30..50 is wholly on the horizontal arm, with positive left margin to x=20 and positive x-gap to the stem/junction at x=80; therefore the local M7 length under V6 is along x and the checked transverse width is along y.",
+        "V6 shares both local-arm y boundaries y=20 and y=40, so its width perpendicular to the local M7 length exactly equals the local M7 width.",
+        "No source exemption applies and no SRAMDRC geometry is drawn; this is an ordinary normal-good witness."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "V6 shares both transverse y boundaries with the local horizontal arm of the L-shaped M7, satisfying exact local width equality with no exemption."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M7": {
+            "components": [
+              {
+                "id": "m7_l_bad",
+                "rects": [
+                  {
+                    "id": "m7_l_bad_arm",
+                    "rc": [
+                      20,
+                      40,
+                      20,
+                      80
+                    ]
+                  },
+                  {
+                    "id": "m7_l_bad_stem",
+                    "rc": [
+                      20,
+                      80,
+                      80,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V6": {
+            "components": [
+              {
+                "id": "v6_l_bad",
+                "rects": [
+                  {
+                    "id": "v6_l_bad_rect",
+                    "rc": [
+                      20,
+                      36,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "l_bad_left_arm_margin",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_bad_branch_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "l_bad_bottom_matches_local_arm",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "l_bad_top_mismatch",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Bad-side instance of the same new L-shaped local-arm structural class: M7 horizontal arm y=20..40 x=20..80 plus orthogonal stem x=80..100 y=20..80.",
+        "V6 at x=30..50 is separated from the stem and lies on the local horizontal arm; local M7 length is along x, so the checked transverse width is y.",
+        "V6 spans y=20..36: its bottom boundary matches the local arm at y=20, but its top boundary is short of the local arm top y=40; exact width equality is false while bottom-side alignment is stabilized.",
+        "No source exemption applies and no SRAMDRC geometry is drawn; this is an ordinary normal-bad witness."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "V6 is narrower than the local horizontal arm in the transverse y direction: bottom y=20 coincides while top y=36 differs from the M7 arm top y=40, so exact width equality fails with no exemption."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

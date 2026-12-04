@@ -1,0 +1,1081 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 62,
+  "Rule ID": "SDT.W.2",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum vertical width of SDT (not interacting with SRAMDRC)",
+    "Operator": ">=",
+    "Value": "27",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "a1_sdt_main",
+                "rects": [
+                  {
+                    "id": "a1_sdt_rect",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      28
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "a1_sram_marker",
+                "rects": [
+                  {
+                    "id": "a1_marker_rect",
+                    "rc": [
+                      80,
+                      84,
+                      80,
+                      84
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "a1_sdt_h_support",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 28
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "a1_marker_noninteraction_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 28
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "a1_vertical_width_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good rectangle form: one rectangular SDT shape.",
+        "A: SDT is physically separated from SRAMDRC by a positive gap, so it is not interacting.",
+        "C: vertical span is constrained to at least 27 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Rectangular SDT with vertical width >= 27 nm and no SRAMDRC interaction.",
+          "pair_id": "rect_form"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "a2_sdt_main",
+                "rects": [
+                  {
+                    "id": "a2_sdt_rect",
+                    "rc": [
+                      20,
+                      23,
+                      20,
+                      28
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "a2_sram_marker",
+                "rects": [
+                  {
+                    "id": "a2_marker_rect",
+                    "rc": [
+                      80,
+                      84,
+                      80,
+                      84
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "a2_sdt_h_support",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 28
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "a2_marker_noninteraction_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 28
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "a2_vertical_width_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 23
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad rectangle form: one rectangular SDT shape.",
+        "A: SDT is physically separated from SRAMDRC by a positive gap, so it is not interacting.",
+        "C fails: vertical span is constrained to be below 27 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Rectangular SDT with vertical width < 27 nm and no SRAMDRC interaction.",
+          "pair_id": "rect_form"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "a3_sdt_L",
+                "rects": [
+                  {
+                    "id": "a3_lower_bar",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "a3_riser",
+                    "rc": [
+                      20,
+                      36,
+                      32,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "a3_sram_marker",
+                "rects": [
+                  {
+                    "id": "a3_marker_rect",
+                    "rc": [
+                      80,
+                      84,
+                      80,
+                      84
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "a3_left_extension",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "a3_riser_h_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "a3_upper_extension",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 36
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "a3_marker_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "a3_lower_width_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "a3_riser_width_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 36
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good L-shaped orthogonal form: lower bar plus riser.",
+        "A: the full SDT union is physically separated from SRAMDRC, so it is not interacting.",
+        "C: both the lower-bar vertical section and the taller riser section are constrained to at least 27 nm; the lower bar is the minimum section."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "L-shaped SDT with all vertical cross-sections >= 27 nm and no SRAMDRC interaction.",
+          "pair_id": "L_form"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "a4_sdt_L",
+                "rects": [
+                  {
+                    "id": "a4_lower_bar",
+                    "rc": [
+                      20,
+                      23,
+                      20,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "a4_riser",
+                    "rc": [
+                      20,
+                      36,
+                      32,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "a4_sram_marker",
+                "rects": [
+                  {
+                    "id": "a4_marker_rect",
+                    "rc": [
+                      80,
+                      84,
+                      80,
+                      84
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "a4_left_extension",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "a4_riser_h_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "a4_upper_extension",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 23
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 36
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "a4_marker_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "a4_lower_width_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 23
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "a4_riser_width_ok_stabilized",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 36
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad L-shaped orthogonal form: lower bar plus riser.",
+        "A: the full SDT union is physically separated from SRAMDRC, so it is not interacting.",
+        "C fails at the lower bar with vertical width < 27 nm; the taller riser remains stabilized at >= 27 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "L-shaped SDT has a lower-bar vertical width < 27 nm while no SRAMDRC interaction occurs and the riser remains valid.",
+          "pair_id": "L_form"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "u1_sdt_body",
+                "rects": [
+                  {
+                    "id": "u1_bottom_bridge",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "u1_left_leg",
+                    "rc": [
+                      24,
+                      40,
+                      20,
+                      24
+                    ]
+                  },
+                  {
+                    "id": "u1_right_leg",
+                    "rc": [
+                      24,
+                      40,
+                      36,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "u1_sram_marker",
+                "rects": [
+                  {
+                    "id": "u1_marker_rect",
+                    "rc": [
+                      80,
+                      84,
+                      80,
+                      84
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "u1_marker_noninteraction_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "u1_left_leg_h_width_support",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "u1_right_leg_h_width_support",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "u1_interleg_gap_support",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 36
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "u1_leg_riser_height_support",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "u1_bottom_bridge_h_span_support",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "u1_left_leg_vertical_width_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "u1_center_bridge_vertical_width_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "u1_right_leg_vertical_width_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New U-shaped orthogonal SDT construction: a bottom bridge with two raised legs separated by an open central notch, distinct from the accepted plain-rectangle and L-shaped forms.",
+        "A: the entire SDT union is separated from SRAMDRC by a positive horizontal gap, so it is not interacting with SRAMDRC.",
+        "C: the vertical width is at least 27 nm in both leg cross-sections and in the central bottom-bridge cross-section between the legs."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "U-shaped SDT with every vertical cross-section at least 27 nm and no SRAMDRC interaction.",
+          "pair_id": "u_notched_form"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "u2_sdt_body",
+                "rects": [
+                  {
+                    "id": "u2_bottom_bridge",
+                    "rc": [
+                      20,
+                      23,
+                      20,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "u2_left_leg",
+                    "rc": [
+                      23,
+                      40,
+                      20,
+                      24
+                    ]
+                  },
+                  {
+                    "id": "u2_right_leg",
+                    "rc": [
+                      23,
+                      40,
+                      36,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "u2_sram_marker",
+                "rects": [
+                  {
+                    "id": "u2_marker_rect",
+                    "rc": [
+                      80,
+                      84,
+                      80,
+                      84
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "u2_marker_noninteraction_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "u2_left_leg_h_width_support",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "u2_right_leg_h_width_support",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "u2_interleg_gap_support",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 36
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "u2_leg_riser_height_support",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 23
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "u2_bottom_bridge_h_span_support",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "u2_center_bridge_vertical_width_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 23
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "u2_left_leg_vertical_width_ok_stabilized",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "u2_right_leg_vertical_width_ok_stabilized",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New U-shaped orthogonal SDT violation counterpart: the bottom bridge is thinner while the two raised legs retain valid vertical width, and the arrangement remains distinct from the accepted rectangle and L-shaped forms.",
+        "A: the entire SDT union is separated from SRAMDRC by a positive horizontal gap, so it is not interacting with SRAMDRC.",
+        "C fails only at the central bottom bridge, whose vertical width is less than 27 nm; both leg cross-sections are stabilized at or above 27 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "U-shaped SDT has a central bottom-bridge vertical width <27 nm while both leg cross-sections remain >=27 nm and no SRAMDRC interaction occurs.",
+          "pair_id": "u_notched_form"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,942 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 35,
+  "Rule ID": "ACTIVE.A.1A",
+  "_rule_type": "A",
+  "source_rule": {
+    "Description": "Minimum area of an ACTIVE layer polygon that does not interact with layer SRAMDRC",
+    "Operator": ">=",
+    "Value": "864",
+    "Units": "nm^2",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_gap_good",
+                "rects": [
+                  {
+                    "id": "active_rect",
+                    "rc": [
+                      20,
+                      27,
+                      20,
+                      36
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_gap_good",
+                "rects": [
+                  {
+                    "id": "sram_rect",
+                    "rc": [
+                      20,
+                      27,
+                      50,
+                      55
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c1_y27",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 27
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c1_x32",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 36
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c1_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c1_area_ge",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              36
+            ],
+            [
+              27,
+              36
+            ],
+            [
+              27,
+              20
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 864,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Rectangular ACTIVE polygon separated from the SRAMDRC marker by a positive horizontal gap; the active area is at least 864 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Non-interacting ACTIVE rectangle meets the minimum area."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_gap_bad",
+                "rects": [
+                  {
+                    "id": "active_rect",
+                    "rc": [
+                      20,
+                      27,
+                      20,
+                      36
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_gap_bad",
+                "rects": [
+                  {
+                    "id": "sram_rect",
+                    "rc": [
+                      20,
+                      27,
+                      50,
+                      55
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c2_y27",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 27
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c2_x31p5",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 36
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 31.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c2_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c2_area_lt",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              36
+            ],
+            [
+              27,
+              36
+            ],
+            [
+              27,
+              20
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 864,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad counterpart: separated ACTIVE rectangle has area below 864 nm^2 while remaining outside the SRAMDRC marker."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Non-interacting ACTIVE rectangle has area less than the minimum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_vertex_good",
+                "rects": [
+                  {
+                    "id": "active_rect",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_vertex_good",
+                "rects": [
+                  {
+                    "id": "sram_rect",
+                    "rc": [
+                      20,
+                      26,
+                      20,
+                      25
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c3_y27",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c3_x32",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c3_area_ge",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              10
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 864,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "ACTIVE rectangle meets minimum area and touches the SRAMDRC marker only at a single corner vertex; single-vertex contact is explicitly non-interacting."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Single-vertex contact with SRAMDRC remains non-interacting and the ACTIVE area meets the minimum."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_vertex_bad",
+                "rects": [
+                  {
+                    "id": "active_rect",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_vertex_bad",
+                "rects": [
+                  {
+                    "id": "sram_rect",
+                    "rc": [
+                      20,
+                      26,
+                      20,
+                      25
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c4_y27",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c4_x31p5",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 31.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c4_area_lt",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              10
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 864,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad counterpart for the single-vertex-touch construction: the ACTIVE area is below 864 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Single-vertex contact with SRAMDRC remains non-interacting, but the ACTIVE area is less than the minimum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_island_left_good",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      20,
+                      47,
+                      10,
+                      42
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "active_island_right_good",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      20,
+                      47,
+                      60,
+                      92
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker_good",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      20,
+                      27,
+                      110,
+                      115
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "g_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 47
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_width_left",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 42
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_width_right",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 92
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_gap_islands",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 42
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_gap_marker",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 92
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "g_area_left",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              10
+            ],
+            [
+              20,
+              42
+            ],
+            [
+              47,
+              42
+            ],
+            [
+              47,
+              10
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 864,
+            "units": "nm^2"
+          }
+        },
+        {
+          "id": "g_area_right",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              60
+            ],
+            [
+              20,
+              92
+            ],
+            [
+              47,
+              92
+            ],
+            [
+              47,
+              60
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 864,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: two disconnected ACTIVE islands, each independently subject to the minimum-area predicate; neither interacts with the SRAMDRC marker.",
+        "The left and right islands are each 27 nm tall and 32 nm wide (area 864 nm^2 at the threshold). The islands are separated from each other and from the marker by positive gaps."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both independent ACTIVE polygons are non-interacting with SRAMDRC and each has at least 864 nm^2.",
+          "pair_id": "two_island_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_island_left_bad",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      20,
+                      47,
+                      10,
+                      42
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "active_island_right_bad",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      20,
+                      47,
+                      60,
+                      92
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker_bad",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      20,
+                      27,
+                      110,
+                      115
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "b_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 47
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_width_left",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 42
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 31.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_width_right",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 92
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_gap_islands",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 42
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_gap_marker",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 92
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "b_area_left",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              10
+            ],
+            [
+              20,
+              42
+            ],
+            [
+              47,
+              42
+            ],
+            [
+              47,
+              10
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 864,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad counterpart for the same two-island structural class: the left ACTIVE island is below 864 nm^2 while the right island remains at the threshold, so a single failing polygon drives the outcome.",
+        "Both islands remain separated from each other and from the SRAMDRC marker by positive gaps, so the minimum-area predicate is applicable only to non-interacting ACTIVE polygons."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The left non-interacting ACTIVE island has area below 864 nm^2 while the right island is valid.",
+          "pair_id": "two_island_pair"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

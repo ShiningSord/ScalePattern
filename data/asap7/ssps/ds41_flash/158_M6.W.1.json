@@ -1,0 +1,730 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 158,
+  "Rule ID": "M6.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum vertical width of M6",
+    "Operator": ">=",
+    "Value": "32",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_good_bar",
+                "rects": [
+                  {
+                    "id": "good_bar_rect",
+                    "rc": [
+                      24,
+                      28,
+                      16,
+                      24
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_length_support_ge_32",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_vertical_width_ge_32",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 28
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "M6.W.1 is an explicit vertical-width check; this single rectangular M6 bar has vertical width at least 32 nm.",
+        "The longitudinal span is stabilized as witness support; no source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "M6 rectangle satisfies the minimum vertical width with no exemption present."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_bad_bar",
+                "rects": [
+                  {
+                    "id": "bad_bar_rect",
+                    "rc": [
+                      24,
+                      27,
+                      16,
+                      24
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_length_support_ge_32",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_vertical_width_lt_32",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 27
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "M6.W.1 without a source exemption; this ordinary M6 rectangle has vertical width below 32 nm.",
+        "The orthogonal span remains at least 32 nm as support so the violation isolates the checked vertical width."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "M6 rectangle fails the minimum vertical width and no exemption applies."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_l_good",
+                "rects": [
+                  {
+                    "id": "good_horizontal_arm",
+                    "rc": [
+                      24,
+                      31,
+                      16,
+                      48
+                    ]
+                  },
+                  {
+                    "id": "good_vertical_stem",
+                    "rc": [
+                      31,
+                      45,
+                      16,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_stem_horizontal_width_support_ge_32",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_stem_extension_support_ge_32",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 31
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 45
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_arm_exposed_length_support_ge_32",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_base_vertical_width_ge_32",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 31
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class relative to the accepted single rectangular bar: a connected L-shaped M6 union formed by a horizontal arm and an upward stem sharing a full edge.",
+        "The checked vertical width is bound across the horizontal arm; the stem's horizontal width and upward extension, plus the exposed arm length, are stabilized as non-target support.",
+        "No source exemption is present, so this is an ordinary Good with C true."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The L-shaped M6 union has its minimum vertical cross-section at least 32 nm, with no exemption present."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_l_bad",
+                "rects": [
+                  {
+                    "id": "bad_horizontal_arm",
+                    "rc": [
+                      24,
+                      29,
+                      16,
+                      48
+                    ]
+                  },
+                  {
+                    "id": "bad_vertical_stem",
+                    "rc": [
+                      29,
+                      45,
+                      16,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_stem_horizontal_width_support_ge_32",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_stem_extension_support_ge_32",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 29
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 45
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_arm_exposed_length_support_ge_32",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_base_vertical_width_lt_32",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 29
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same new L-shaped structural class, but the exposed horizontal arm has vertical width below 32 nm while the upward stem and its orthogonal support remain valid.",
+        "The failure is isolated to the narrow horizontal-arm cross-section; no source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The L-shaped M6 union has a narrow exposed horizontal arm with vertical width below 32 nm and no exemption present."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_t_union_good",
+                "rects": [
+                  {
+                    "id": "good_top_crossbar",
+                    "rc": [
+                      24,
+                      28,
+                      16,
+                      56
+                    ]
+                  },
+                  {
+                    "id": "good_center_stem",
+                    "rc": [
+                      28,
+                      44,
+                      32,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_left_overhang_support_ge_32",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_right_overhang_support_ge_32",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 56
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_center_stem_width_support_ge_32",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_center_stem_extension_support_ge_32",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 28
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 44
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_exposed_crossbar_vertical_width_ge_32",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 28
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_center_column_vertical_width_ge_32",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 44
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class relative to the accepted single rectangle and L-shaped union: a T-shaped M6 union with a horizontal crossbar and a central downward stem, leaving positive overhangs on both sides.",
+        "The checked minimum vertical width is bound across the exposed crossbar at 32 nm and across the wider central column; the overhangs, stem width, and stem extension are stabilized as non-target support.",
+        "No source exemption is present, so this is an ordinary Good with the vertical-width predicate satisfied."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The T-shaped M6 union has every instantiated vertical cross-section at least 32 nm wide and no exemption applies."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_t_union_bad",
+                "rects": [
+                  {
+                    "id": "bad_top_crossbar",
+                    "rc": [
+                      24,
+                      27,
+                      16,
+                      56
+                    ]
+                  },
+                  {
+                    "id": "bad_center_stem",
+                    "rc": [
+                      27,
+                      43,
+                      32,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_left_overhang_support_ge_32",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_right_overhang_support_ge_32",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 56
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_center_stem_width_support_ge_32",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_center_stem_extension_support_ge_32",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 27
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 43
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_center_column_width_support_ge_32",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 43
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_exposed_crossbar_vertical_width_lt_32",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 27
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same new T-shaped structural class as the Good witness, but the exposed horizontal crossbar has vertical width below 32 nm while the central stem remains a wider stabilized column.",
+        "The failure is isolated to the crossbar cross-section outside the stem; the central column, stem width, stem extension, and both overhangs remain at least 32 nm as support.",
+        "No source exemption applies, so this is an ordinary Bad with the vertical-width predicate violated."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The T-shaped M6 union has an exposed crossbar with vertical width below 32 nm and no exemption applies."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

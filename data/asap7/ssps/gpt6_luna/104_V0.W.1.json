@@ -1,0 +1,509 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 104,
+  "Rule ID": "V0.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum width of a V0 instance along the length of M1",
+    "Operator": ">=",
+    "Value": "18",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_line",
+                "rects": [
+                  {
+                    "id": "m1_rect",
+                    "rc": [
+                      0,
+                      128,
+                      20,
+                      23
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "v0_via",
+                "rects": [
+                  {
+                    "id": "v0_rect",
+                    "rc": [
+                      30,
+                      33,
+                      20,
+                      23
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "v0_length_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 33
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "The vertical M1 rectangle establishes the selected local length direction. V0 shares M1's transverse x boundaries and lies inside M1 with positive end-cap margins.",
+        "M1 transverse width is 24 nm; V0 longitudinal extent is 24 nm.",
+        "No selected construction references apply."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "V0's extent along the local M1 length is at least 18 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_line",
+                "rects": [
+                  {
+                    "id": "m1_rect",
+                    "rc": [
+                      0,
+                      128,
+                      20,
+                      23
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "v0_via",
+                "rects": [
+                  {
+                    "id": "v0_rect",
+                    "rc": [
+                      30,
+                      32,
+                      20,
+                      23
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v0_length_violation",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The vertical M1 rectangle establishes the selected local length direction. V0 shares M1's transverse x boundaries and lies inside M1 with positive end-cap margins.",
+        "M1 transverse width is 24 nm; V0 longitudinal extent is 16 nm.",
+        "No selected construction references apply."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "V0's extent along the local M1 length is below 18 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_l_shape",
+                "rects": [
+                  {
+                    "id": "m1_vertical_stem",
+                    "rc": [
+                      0,
+                      128,
+                      20,
+                      23
+                    ]
+                  },
+                  {
+                    "id": "m1_horizontal_branch",
+                    "rc": [
+                      0,
+                      3,
+                      23,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "v0_via",
+                "rects": [
+                  {
+                    "id": "v0_rect",
+                    "rc": [
+                      30,
+                      33,
+                      20,
+                      23
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "v0_length_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 33
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "The M1 union is L-shaped: a horizontal branch joins the vertical stem. The via lies on the stem's straight local segment, whose direction and transverse boundaries are explicit; it shares both transverse boundaries and has positive end-cap margins.",
+        "The via's longitudinal extent is 24 nm. The horizontal branch changes the physical M1 topology from the accepted single straight rectangle without changing the checked predicate.",
+        "No source-defined exemption or selected construction references apply."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The via's extent along the local vertical M1 stem is at least 18 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_l_shape",
+                "rects": [
+                  {
+                    "id": "m1_vertical_stem",
+                    "rc": [
+                      0,
+                      128,
+                      20,
+                      23
+                    ]
+                  },
+                  {
+                    "id": "m1_horizontal_branch",
+                    "rc": [
+                      0,
+                      3,
+                      23,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "v0_via",
+                "rects": [
+                  {
+                    "id": "v0_rect",
+                    "rc": [
+                      30,
+                      32,
+                      20,
+                      23
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v0_length_violation",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The M1 union is L-shaped: a horizontal branch joins the vertical stem. The via lies on the stem's straight local segment, whose direction and transverse boundaries are explicit; it shares both transverse boundaries and has positive end-cap margins.",
+        "The via's longitudinal extent is 16 nm, below the 18 nm threshold. The horizontal branch changes the physical M1 topology from the accepted single straight rectangle without changing the checked predicate.",
+        "No source-defined exemption or selected construction references apply."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The via's extent along the local vertical M1 stem is below 18 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_t_shape",
+                "rects": [
+                  {
+                    "id": "m1_vertical_stem",
+                    "rc": [
+                      0,
+                      128,
+                      20,
+                      23
+                    ]
+                  },
+                  {
+                    "id": "m1_midspan_branch",
+                    "rc": [
+                      60,
+                      63,
+                      23,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "v0_via",
+                "rects": [
+                  {
+                    "id": "v0_rect",
+                    "rc": [
+                      30,
+                      33,
+                      20,
+                      23
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "v0_length_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 33
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: the M1 branch joins one side of the vertical stem at an interior point, forming a T-junction; the accepted straight and L-shaped M1 classes do not have this midspan junction. The via lies on the straight stem away from the junction, shares both transverse boundaries with M1, and has positive end-cap margins.",
+        "M1 transverse width is 24 nm; V0 longitudinal extent is 24 nm. No source-defined exemption or selected construction references apply."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The via's extent along the local vertical M1 stem is at least 18 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_t_shape",
+                "rects": [
+                  {
+                    "id": "m1_vertical_stem",
+                    "rc": [
+                      0,
+                      128,
+                      20,
+                      23
+                    ]
+                  },
+                  {
+                    "id": "m1_midspan_branch",
+                    "rc": [
+                      60,
+                      63,
+                      23,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "v0_via",
+                "rects": [
+                  {
+                    "id": "v0_rect",
+                    "rc": [
+                      30,
+                      32,
+                      20,
+                      23
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v0_length_violation",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class: the branch joins one side of the vertical M1 stem at an interior point, forming a T-junction. The via lies on the straight stem away from the junction, shares both transverse boundaries with M1, and has positive end-cap margins.",
+        "M1 transverse width is 24 nm; V0 longitudinal extent is 16 nm, below 18 nm. No source-defined exemption or selected construction references apply."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The via's extent along the local vertical M1 stem is below 18 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

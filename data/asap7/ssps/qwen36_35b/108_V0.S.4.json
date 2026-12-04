@@ -1,0 +1,376 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 108,
+  "Rule ID": "V0.S.4",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum corner-to-corner spacing between two V0 instances—one with and another without, a 5 nm M1 end-cap",
+    "Operator": ">=",
+    "Value": "27",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_cap",
+                "rects": [
+                  {
+                    "id": "m1_r1",
+                    "rc": [
+                      0,
+                      70,
+                      15,
+                      55
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "v0_1",
+                "rects": [
+                  {
+                    "id": "v0_r1",
+                    "rc": [
+                      20,
+                      56,
+                      20,
+                      56
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v0_2",
+                "rects": [
+                  {
+                    "id": "v0_r2",
+                    "rc": [
+                      80,
+                      116,
+                      80,
+                      116
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "pd_good",
+          "kind": "point_distance",
+          "point_a": [
+            56,
+            20
+          ],
+          "point_b": [
+            80,
+            80
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "V0_1 has a 5 nm M1 end-cap (M1 overlaps V0_1 on top/bottom sides by 18 nm). V0_2 has no M1 end-cap.",
+        "Corner-to-corner spacing >= 27 nm (ordinary Good)."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Corner-to-corner Euclidean distance is approx 32.3 nm, satisfying >= 27 nm threshold.",
+          "pair_id": "pair_1"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_cap",
+                "rects": [
+                  {
+                    "id": "m1_r1",
+                    "rc": [
+                      0,
+                      70,
+                      15,
+                      55
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "v0_1",
+                "rects": [
+                  {
+                    "id": "v0_r1",
+                    "rc": [
+                      20,
+                      56,
+                      20,
+                      56
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v0_2",
+                "rects": [
+                  {
+                    "id": "v0_r2",
+                    "rc": [
+                      60,
+                      96,
+                      60,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "pd_bad",
+          "kind": "point_distance",
+          "point_a": [
+            56,
+            56
+          ],
+          "point_b": [
+            60,
+            60
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same end-cap configuration but V0_2 positioned closer.",
+        "Corner-to-corner spacing < 27 nm (ordinary Bad)."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Corner-to-corner Euclidean distance is approx 2.8 nm, failing >= 27 nm threshold.",
+          "pair_id": "pair_1"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_cap",
+                "rects": [
+                  {
+                    "id": "m1_r1",
+                    "rc": [
+                      30,
+                      86,
+                      10,
+                      46
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "v0_1",
+                "rects": [
+                  {
+                    "id": "v0_r1",
+                    "rc": [
+                      40,
+                      76,
+                      10,
+                      46
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v0_2",
+                "rects": [
+                  {
+                    "id": "v0_r2",
+                    "rc": [
+                      52,
+                      88,
+                      80,
+                      116
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "pd_good",
+          "kind": "point_distance",
+          "point_a": [
+            76,
+            46
+          ],
+          "point_b": [
+            52,
+            80
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Horizontally aligned V0 pair with a vertical stagger to satisfy diagonal measurement constraints, unlike the diagonally arranged pair in prior accepted plans.",
+        "V0_1 has a 5 nm M1 end-cap extending vertically (top and bottom by 10 indices). V0_2 is bare.",
+        "Corner-to-corner spacing >= 27 nm (ordinary Good)."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Euclidean distance between (76,46) and (52,80) is approx 42.8 nm, satisfying >= 27 nm threshold.",
+          "pair_id": "pair_1"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_cap",
+                "rects": [
+                  {
+                    "id": "m1_r1",
+                    "rc": [
+                      30,
+                      86,
+                      10,
+                      46
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "v0_1",
+                "rects": [
+                  {
+                    "id": "v0_r1",
+                    "rc": [
+                      40,
+                      76,
+                      10,
+                      46
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v0_2",
+                "rects": [
+                  {
+                    "id": "v0_r2",
+                    "rc": [
+                      52,
+                      88,
+                      52,
+                      88
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "pd_bad",
+          "kind": "point_distance",
+          "point_a": [
+            76,
+            46
+          ],
+          "point_b": [
+            52,
+            52
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same aligned structure but V0_2 shifted horizontally to reduce separation.",
+        "Corner-to-corner spacing < 27 nm (ordinary Bad)."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Euclidean distance between (76,46) and (52,52) is approx 24.7 nm, failing >= 27 nm threshold.",
+          "pair_id": "pair_1"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

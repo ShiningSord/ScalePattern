@@ -1,0 +1,348 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 141,
+  "Rule ID": "M4.S.1",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum vertical spacing between two M4 layer polygons' edges, regardless of the edge lengths and mask colors",
+    "Operator": ">=",
+    "Value": "24",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "lower_polygon",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      2,
+                      8,
+                      2,
+                      10
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_polygon",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      11,
+                      17,
+                      2,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "vertical_gap_meets_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 11
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "vertical_gap_below_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 11
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "One M4 rectangle per polygon; both have a 64 nm common horizontal projection and 48 nm transverse width. The vertical edge gap is 24 nm in the Good witness and 8 nm in the Bad witness, using the frozen 8 nm per-index frame mapping.",
+        "No SRAMDRC marker is drawn, satisfying the default scope for this finite witness. The source defines no exemption."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The facing horizontal edges have 24 nm vertical spacing, meeting the minimum."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The facing horizontal edges have 8 nm vertical spacing, below the minimum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "lower_polygon",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      2,
+                      8,
+                      2,
+                      10
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "offset_upper_polygon",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      11,
+                      17,
+                      5,
+                      13
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "vertical_gap_meets_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 11
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "vertical_gap_below_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The two M4 polygons are longitudinally staggered, so their horizontal projections overlap only partially; this differs structurally from the accepted fully aligned pair. Each rectangle retains a 48 nm transverse width and 64 nm longitudinal extent, and the positive shared projection makes the vertical edge gap the nearest separation. The frozen frame gives a 24 nm Good gap and a 16 nm Bad gap.",
+        "No SRAMDRC marker is drawn, satisfying the default scope. The source defines no exemption."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The partially overlapping facing horizontal edges are separated vertically by 24 nm, meeting the minimum."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The partially overlapping facing horizontal edges are separated vertically by 16 nm, below the minimum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "lower_polygon",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      2,
+                      10,
+                      2,
+                      10
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "middle_polygon",
+                "rects": [
+                  {
+                    "id": "middle_rect",
+                    "rc": [
+                      13,
+                      21,
+                      2,
+                      10
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_polygon",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      24,
+                      32,
+                      2,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "lower_middle_gap_meets_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 13
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "middle_upper_gap_meets_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 21
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "lower_middle_gap_below_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 13
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "middle_upper_gap_meets_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 21
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "This three-polygon stack is structurally distinct from the accepted two-polygon aligned and staggered pairs. All three polygons share a positive horizontal projection, so each adjacent vertical edge pair qualifies; the upper gap remains at least 24 nm in the violation witness while only the lower gap fails. Each rectangle is 64 nm long and 64 nm wide, and the frozen frame maps the Good gaps to 24 nm and the Bad lower gap to 8 nm.",
+        "No SRAMDRC marker is drawn, satisfying the default scope. The source defines no exemption."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both adjacent vertical gaps meet the 24 nm minimum; the nonadjacent pair is farther apart."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The lower adjacent pair has an 8 nm gap, while the middle to upper pair remains at least 24 nm apart."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

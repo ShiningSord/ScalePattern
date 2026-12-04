@@ -1,0 +1,371 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 51,
+  "Rule ID": "NSELECT.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum horizontal width of NSELECT",
+    "Operator": ">=",
+    "Value": "108",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "nselect",
+                "rects": [
+                  {
+                    "id": "rectangle",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "vertical_support",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "horizontal_width_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "horizontal_width_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The rectangle's horizontal span is the checked width; its vertical span is maintained as a support dimension.",
+        "SRAMDRC is absent, satisfying the default non-interaction scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The horizontal width is at least 108 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The horizontal width is less than 108 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "nselect_l",
+                "rects": [
+                  {
+                    "id": "base",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "upright",
+                    "rc": [
+                      20,
+                      30,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "base_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "base_vertical_span",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "upright_horizontal_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "upright_horizontal_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The connected L-shaped union has a reentrant corner and two horizontal cross-section widths, unlike the previously accepted rectangle.",
+        "The upright width is checked; the wider base cross-section and the minimum vertical cross-section are supported independently.",
+        "SRAMDRC is absent, satisfying the default non-interaction scope.",
+        "One feasible bad assignment in nm is x10=100, x20=200, x30=250, y10=100, y20=208, y30=300; a good assignment changes x20 to 208."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both horizontal cross-section widths are at least 108 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The upright horizontal cross-section is less than 108 nm while the base width remains at least 108 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "nselect_t",
+                "rects": [
+                  {
+                    "id": "base",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "upright",
+                    "rc": [
+                      20,
+                      30,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "base_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "base_vertical_span",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "upright_horizontal_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "upright_horizontal_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The connected T-shaped union has two reentrant corners, distinguishing it from the accepted rectangle and L-shaped union.",
+        "The upright horizontal cross-section is checked; the base horizontal span and minimum vertical cross-section are supported.",
+        "SRAMDRC is absent, satisfying the default non-interaction scope.",
+        "A feasible bad assignment in nm is x10=100, x20=150, x30=250, x40=300, y10=100, y20=208, y30=300. For a good assignment, set x30=258."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both horizontal cross-section widths are at least 108 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The upright horizontal cross-section is less than 108 nm while the base width remains at least 108 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

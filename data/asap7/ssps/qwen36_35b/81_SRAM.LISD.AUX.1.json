@@ -1,0 +1,319 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 81,
+  "Rule ID": "SRAM.LISD.AUX.1",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "LISD layer polygons, which are either completely outside the SRAMDRC layer or which do not intersect the SRAMDRC layer, may not touch the SRAMDRC layer.",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_ref",
+                "rects": [
+                  {
+                    "id": "sr1",
+                    "rc": [
+                      40,
+                      60,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_good",
+                "rects": [
+                  {
+                    "id": "l1",
+                    "rc": [
+                      62,
+                      64,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "pc_gap_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 62
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good witness. LISD polygon placed outside SRAMDRC marker with 16 nm positive vertical gap. No positive-length shared boundary satisfies the no-touch requirement."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "LISD is completely outside SRAMDRC; positive gap enforces no geometric touch.",
+          "pair_id": "touch_witness_01"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_ref",
+                "rects": [
+                  {
+                    "id": "sr1",
+                    "rc": [
+                      40,
+                      60,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_bad",
+                "rects": [
+                  {
+                    "id": "l2",
+                    "rc": [
+                      58,
+                      60,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vc_touch_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad witness. LISD polygon shares a 40-unit (320 nm) vertical boundary with SRAMDRC marker. Positive-length edge contact constitutes geometric touch, violating the rule."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Positive-length shared boundary between LISD and SRAMDRC enforces geometric touch, failing the no-touch predicate.",
+          "pair_id": "touch_witness_01"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_ref_h",
+                "rects": [
+                  {
+                    "id": "sr2",
+                    "rc": [
+                      40,
+                      80,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_good_h",
+                "rects": [
+                  {
+                    "id": "l1_h",
+                    "rc": [
+                      40,
+                      80,
+                      80,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "pc_gap_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 10,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good witness. Horizontal arrangement. LISD polygon placed completely outside SRAMDRC with a 10 nm positive gap. No shared boundary exists, satisfying the no-touch requirement."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "LISD is completely outside SRAMDRC; positive horizontal gap enforces no geometric touch.",
+          "pair_id": "touch_witness_02"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_ref_h",
+                "rects": [
+                  {
+                    "id": "sr2",
+                    "rc": [
+                      40,
+                      80,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_bad_h",
+                "rects": [
+                  {
+                    "id": "l2_h",
+                    "rc": [
+                      40,
+                      80,
+                      60,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vc_touch_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad witness. Horizontal arrangement. LISD polygon shares a 40-index (20 nm) vertical boundary with SRAMDRC. Positive-length edge contact constitutes geometric touch, violating the no-touch predicate."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Positive-length shared vertical boundary between LISD and SRAMDRC enforces geometric touch, failing the no-touch predicate.",
+          "pair_id": "touch_witness_02"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

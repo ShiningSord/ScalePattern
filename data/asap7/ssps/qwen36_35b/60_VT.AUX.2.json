@@ -1,0 +1,239 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 60,
+  "Rule ID": "VT.AUX.2",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "VT layers (LVT, SLVT, and SRAMVT) may not overlap",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LVT": {
+            "components": [
+              {
+                "id": "comp_lvt_g",
+                "rects": [
+                  {
+                    "id": "rect_lvt_g",
+                    "rc": [
+                      0,
+                      10,
+                      0,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SLVT": {
+            "components": [
+              {
+                "id": "comp_slvt_g",
+                "rects": [
+                  {
+                    "id": "rect_slvt_g",
+                    "rc": [
+                      12,
+                      22,
+                      12,
+                      22
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Good witness: LVT and SLVT are geometrically disjoint with a 2-index gap in both axes."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Disjoint VT layers satisfy the no-overlap restriction."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LVT": {
+            "components": [
+              {
+                "id": "comp_lvt_b",
+                "rects": [
+                  {
+                    "id": "rect_lvt_b",
+                    "rc": [
+                      0,
+                      10,
+                      0,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SLVT": {
+            "components": [
+              {
+                "id": "comp_slvt_b",
+                "rects": [
+                  {
+                    "id": "rect_slvt_b",
+                    "rc": [
+                      5,
+                      15,
+                      5,
+                      15
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Bad witness: LVT and SLVT overlap by a 5-index by 5-index area."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Geometric overlap violates the no-overlap restriction."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LVT": {
+            "components": [
+              {
+                "id": "comp_lvt_good2",
+                "rects": [
+                  {
+                    "id": "rect_lvt_good2",
+                    "rc": [
+                      2,
+                      8,
+                      2,
+                      8
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMVT": {
+            "components": [
+              {
+                "id": "comp_sramvt_good2",
+                "rects": [
+                  {
+                    "id": "rect_sramvt_good2",
+                    "rc": [
+                      12,
+                      18,
+                      12,
+                      18
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Good witness: Uses SRAMVT and LVT at geometrically disjoint coordinates, providing a distinct layer combination from the accepted LVT/SLVT plan."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Disjoint SRAMVT and LVT satisfy the no-overlap restriction."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LVT": {
+            "components": [
+              {
+                "id": "comp_lvt_bad2",
+                "rects": [
+                  {
+                    "id": "rect_lvt_bad2",
+                    "rc": [
+                      2,
+                      10,
+                      2,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMVT": {
+            "components": [
+              {
+                "id": "comp_sramvt_bad2",
+                "rects": [
+                  {
+                    "id": "rect_sramvt_bad2",
+                    "rc": [
+                      5,
+                      13,
+                      5,
+                      13
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Bad witness: Uses SRAMVT and LVT with a 5x5 index area overlap, providing a distinct layer combination from the accepted LVT/SLVT plan."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Geometric overlap between SRAMVT and LVT violates the no-overlap restriction."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

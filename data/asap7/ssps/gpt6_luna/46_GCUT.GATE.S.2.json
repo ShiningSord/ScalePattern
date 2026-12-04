@@ -1,0 +1,325 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 46,
+  "Rule ID": "GCUT.GATE.S.2",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum spacing of GCUT to GATE, when the former is not being used to cut a particular polygon drawn using the latter",
+    "Operator": ">=",
+    "Value": "17",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_component",
+                "rects": [
+                  {
+                    "id": "gate_polygon",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_component",
+                "rects": [
+                  {
+                    "id": "gcut_polygon",
+                    "rc": [
+                      30,
+                      50,
+                      41,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "positive_noncut_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 41
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "ordinary_spacing_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 41
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 17,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "ordinary_spacing_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 41
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 17,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary non-cut form: the GATE and GCUT rectangles have overlapping y-ranges and a positive horizontal gap, so GCUT is not cutting this GATE polygon. The measured x coordinates are their facing vertical edges."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The positive gap is at least 17 nm.",
+          "pair_id": "spacing_bad_cut_exempt"
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The positive gap is less than 17 nm.",
+          "pair_id": "spacing_bad_cut_exempt"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_component",
+                "rects": [
+                  {
+                    "id": "gate_polygon",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_component",
+                "rects": [
+                  {
+                    "id": "gcut_polygon",
+                    "rc": [
+                      30,
+                      50,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Cutting form: the GCUT rectangle crosses the GATE polygon, establishing that GCUT is used to cut this particular GATE polygon. The spacing predicate is false for the overlapping shapes, and this source-defined exemption waives it; no information-reference cases were supplied."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "exempt_good",
+          "reason": "The GCUT crosses and cuts the GATE polygon, so the spacing predicate is exempt while remaining false.",
+          "pair_id": "spacing_bad_cut_exempt"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_component",
+                "rects": [
+                  {
+                    "id": "gate_polygon",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "gcut_component",
+                "rects": [
+                  {
+                    "id": "gcut_polygon",
+                    "rc": [
+                      61,
+                      80,
+                      41,
+                      55
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "gate_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "gate_vertical_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "diagonal_corner_spacing_good",
+          "kind": "point_distance",
+          "point_a": [
+            60,
+            40
+          ],
+          "point_b": [
+            61,
+            41
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 17,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "diagonal_corner_spacing_bad",
+          "kind": "point_distance",
+          "point_a": [
+            60,
+            40
+          ],
+          "point_b": [
+            61,
+            41
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 17,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural form: the rectangles are separated in both row and column, so their nearest facing corners are diagonal; the prior ordinary form had overlapping row projections and a horizontal edge gap. The measured points are the GATE lower-right and GCUT upper-left corners. The runtime frame permits a finite assignment with diagonal distance on either side of 17 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The diagonal corner-to-corner separation is at least 17 nm.",
+          "pair_id": "diagonal_spacing_bad_cut_exempt"
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The diagonal corner-to-corner separation is less than 17 nm.",
+          "pair_id": "diagonal_spacing_bad_cut_exempt"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

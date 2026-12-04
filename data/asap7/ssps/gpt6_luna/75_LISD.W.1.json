@@ -1,0 +1,499 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 75,
+  "Rule ID": "LISD.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum width of LISD",
+    "Operator": ">=",
+    "Value": "24",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_rect",
+                "rects": [
+                  {
+                    "id": "lisd_shape",
+                    "rc": [
+                      10,
+                      40,
+                      10,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "width_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "width_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good witness for LISD.W.1: one rectangular LISD shape with both orthogonal spans at least 24 nm. No SRAMDRC geometry is drawn, satisfying the stated default non-interacting scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both rectangle spans satisfy the minimum-width predicate."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_rect",
+                "rects": [
+                  {
+                    "id": "lisd_shape",
+                    "rc": [
+                      10,
+                      40,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "width_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "width_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad witness for LISD.W.1: the horizontal span is below 24 nm while the vertical span remains at least 24 nm, isolating one failed minimum-width direction. No SRAMDRC geometry is drawn, satisfying the stated default non-interacting scope."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The horizontal cross-section width is below 24 nm while the orthogonal width satisfies the minimum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_l_shape",
+                "rects": [
+                  {
+                    "id": "vertical_leg",
+                    "rc": [
+                      10,
+                      50,
+                      10,
+                      34
+                    ]
+                  },
+                  {
+                    "id": "horizontal_leg",
+                    "rc": [
+                      26,
+                      50,
+                      10,
+                      58
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "vertical_leg_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 34
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "horizontal_leg_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 26
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good witness: the connected LISD union is an L-shaped arrangement of two overlapping rectangles, structurally distinct from the accepted single rectangle. Both leg thicknesses are at least 24 nm. No SRAMDRC geometry is drawn, satisfying the stated default non-interacting scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both orthogonal leg thicknesses meet the 24 nm minimum."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_l_shape",
+                "rects": [
+                  {
+                    "id": "vertical_leg",
+                    "rc": [
+                      10,
+                      50,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "horizontal_leg",
+                    "rc": [
+                      26,
+                      50,
+                      10,
+                      58
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vertical_leg_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "horizontal_leg_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 26
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad witness: the same L-shaped construction has a vertical leg narrower than 24 nm while the perpendicular horizontal leg remains at least 24 nm. This is a distinct structural class from the accepted single rectangle. No SRAMDRC geometry is drawn, satisfying the stated default non-interacting scope."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The vertical leg width is below 24 nm while the horizontal leg thickness remains at least 24 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_t_shape",
+                "rects": [
+                  {
+                    "id": "vertical_stem",
+                    "rc": [
+                      10,
+                      50,
+                      26,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "horizontal_bar",
+                    "rc": [
+                      10,
+                      34,
+                      10,
+                      66
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "stem_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 26
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bar_thickness",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 34
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good witness: the LISD union is a connected T-shaped arrangement, structurally distinct from the accepted rectangle and L shape. The stem width and bar thickness meet the 24 nm minimum. No SRAMDRC geometry is drawn, satisfying the stated default non-interacting scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The T stem width and horizontal bar thickness both meet the 24 nm minimum."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_t_shape",
+                "rects": [
+                  {
+                    "id": "vertical_stem",
+                    "rc": [
+                      10,
+                      50,
+                      26,
+                      36
+                    ]
+                  },
+                  {
+                    "id": "horizontal_bar",
+                    "rc": [
+                      10,
+                      34,
+                      10,
+                      66
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "stem_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 26
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 36
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bar_thickness",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 34
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad witness: the connected T-shaped LISD union has a stem narrower than 24 nm while the horizontal bar thickness remains at least 24 nm, isolating one failed minimum-width dimension. No SRAMDRC geometry is drawn, satisfying the stated default non-interacting scope."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The T stem width is below 24 nm while the horizontal bar thickness meets the minimum."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

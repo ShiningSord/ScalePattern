@@ -1,0 +1,773 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 35,
+  "Rule ID": "ACTIVE.A.1A",
+  "_rule_type": "A",
+  "source_rule": {
+    "Description": "Minimum area of an ACTIVE layer polygon that does not interact with layer SRAMDRC",
+    "Operator": ">=",
+    "Value": "864",
+    "Units": "nm^2",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_polygon",
+                "rects": [
+                  {
+                    "id": "active_rect",
+                    "rc": [
+                      0,
+                      1,
+                      0,
+                      1
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      0,
+                      1,
+                      2,
+                      3
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "active_vertical_width_legal_quantum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 1
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "active_horizontal_width_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 1
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "active_marker_positive_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "active_polygon_area_meets_minimum",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 864,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "The ACTIVE rectangle is the measured polygon. Its vertical span is 27 nm, a legal increment, and its horizontal span is at least 16 nm. The disjoint SRAMDRC rectangle is separated from ACTIVE by a positive gap, establishing the source-required noninteraction.",
+        "The pass witness uses a 27 nm by 32 nm ACTIVE rectangle, giving area 864 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable ACTIVE polygon is noninteracting with SRAMDRC and has area at least 864 nm^2."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_polygon",
+                "rects": [
+                  {
+                    "id": "active_rect",
+                    "rc": [
+                      0,
+                      1,
+                      0,
+                      1
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      0,
+                      1,
+                      2,
+                      3
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "active_vertical_width_legal_quantum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 1
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "active_horizontal_width_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 1
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "active_marker_positive_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "active_polygon_area_below_minimum",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 864,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "The ACTIVE rectangle is the measured polygon. Its vertical span is 27 nm, a legal increment, and its horizontal span is at least 16 nm. The disjoint SRAMDRC rectangle is separated from ACTIVE by a positive gap, establishing the source-required noninteraction.",
+        "The violation witness uses a 27 nm by 16 nm ACTIVE rectangle, giving area 432 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable ACTIVE polygon is noninteracting with SRAMDRC but has area below 864 nm^2."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_l_polygon",
+                "rects": [
+                  {
+                    "id": "active_square_junction",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      24
+                    ]
+                  },
+                  {
+                    "id": "active_horizontal_arm",
+                    "rc": [
+                      20,
+                      24,
+                      24,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      20,
+                      24,
+                      42,
+                      46
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "active_vertical_width_legal_quantum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "active_horizontal_width_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "marker_gap_from_active",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 42
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "l_polygon_area_meets_minimum",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              40
+            ],
+            [
+              24,
+              40
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              40,
+              24
+            ],
+            [
+              40,
+              20
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 864,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural form: the measured ACTIVE polygon is a connected L-shaped union of two rectangles, unlike the accepted single rectangle. The marker is separated by a positive gap, establishing noninteraction.",
+        "A feasible pass assignment gives the square junction 27 nm sides and the horizontal arm a 32 nm extension, for an L-union area of 27×(27+32)=1593 nm^2; the marker gap can be positive."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The applicable L-shaped ACTIVE polygon is noninteracting with SRAMDRC and has area at least 864 nm^2."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_l_polygon",
+                "rects": [
+                  {
+                    "id": "active_square_junction",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      24
+                    ]
+                  },
+                  {
+                    "id": "active_horizontal_arm",
+                    "rc": [
+                      20,
+                      24,
+                      24,
+                      26
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      20,
+                      24,
+                      28,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "active_vertical_width_legal_quantum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "active_horizontal_width_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "marker_gap_from_active",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 26
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 28
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "l_polygon_area_below_minimum",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              26
+            ],
+            [
+              24,
+              26
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              40,
+              24
+            ],
+            [
+              40,
+              20
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 864,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "This complementary witness uses the same connected L-shaped structural form, with a shorter horizontal arm; the SRAMDRC marker remains positively separated.",
+        "A feasible violation assignment gives the square junction 27 nm sides and the short arm a 1 nm extension, for an L-union area of 27×28=756 nm^2, below 864 nm^2. The marker gap can be positive."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The applicable L-shaped ACTIVE polygon is noninteracting with SRAMDRC and has area below 864 nm^2."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_t_polygon",
+                "rects": [
+                  {
+                    "id": "active_crossbar",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "active_stem",
+                    "rc": [
+                      24,
+                      40,
+                      26,
+                      34
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      20,
+                      24,
+                      42,
+                      46
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "active_vertical_width_legal_quantum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "active_horizontal_width_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 26
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "marker_positive_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 42
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "t_polygon_area_meets_minimum",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              40
+            ],
+            [
+              24,
+              40
+            ],
+            [
+              24,
+              34
+            ],
+            [
+              40,
+              34
+            ],
+            [
+              40,
+              26
+            ],
+            [
+              24,
+              26
+            ],
+            [
+              24,
+              20
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 864,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural form: ACTIVE is a connected T-shaped union of a crossbar and a centered stem, distinct from the accepted rectangle and L-shaped union. SRAMDRC is positively separated to the right of the crossbar, establishing noninteraction.",
+        "A feasible assignment gives the crossbar 54 nm horizontal span and 27 nm vertical span, and the stem 16 nm horizontal span and 54 nm extension. The T-union area is 27×54 + 16×54 = 2268 nm^2; the marker gap can be positive."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The applicable T-shaped ACTIVE polygon is noninteracting with SRAMDRC and has area at least 864 nm^2."
+        },
+        "violation": null
+      }
+    }
+  ],
+  "unsupported": null
+}

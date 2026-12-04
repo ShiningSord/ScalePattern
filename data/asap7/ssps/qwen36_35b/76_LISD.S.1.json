@@ -1,0 +1,507 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 76,
+  "Rule ID": "LISD.S.1",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (side-to-side) spacing between two LISD layer polygons' edges, when both edges are > 36 nm",
+    "Operator": ">=",
+    "Value": "18",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "good_spacing",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      10,
+                      25,
+                      10,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "rc": [
+                      28,
+                      43,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "edge_len",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "space_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 28
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: Two LISD polygons, facing edge length 320nm (>36nm), vertical spacing 24nm (>=18nm)."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Edge length > 36nm, spacing 24nm >= 18nm"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "bad_spacing",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      10,
+                      25,
+                      10,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "rc": [
+                      27,
+                      42,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "edge_len",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "space_viol",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 27
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad: Two LISD polygons, facing edge length 320nm (>36nm), vertical spacing 16nm (<18nm)."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Edge length > 36nm, spacing 16nm < 18nm"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "poly_staggered_A",
+                "rects": [
+                  {
+                    "id": "rA",
+                    "rc": [
+                      10,
+                      30,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "poly_staggered_B",
+                "rects": [
+                  {
+                    "id": "rB",
+                    "rc": [
+                      25,
+                      45,
+                      33,
+                      53
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "overlap_edge_len",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "space_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 33
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Staggered Good: Two LISD polygons offset in both axes. Facing vertical edges overlap over 40nm (>36nm). Horizontal spacing is 24nm (3 units) >= 18nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Staggered arrangement, overlap 40nm > 36nm, spacing 24nm >= 18nm",
+          "pair_id": "staggered_witness"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "poly_staggered_A",
+                "rects": [
+                  {
+                    "id": "rA",
+                    "rc": [
+                      10,
+                      30,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "poly_staggered_B",
+                "rects": [
+                  {
+                    "id": "rB",
+                    "rc": [
+                      25,
+                      45,
+                      32,
+                      52
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "overlap_edge_len",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "space_viol",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Staggered Bad: Same staggered topology. Facing vertical edges overlap over 40nm (>36nm). Horizontal spacing is 16nm (2 units) < 18nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Staggered arrangement, overlap 40nm > 36nm, spacing 16nm < 18nm",
+          "pair_id": "staggered_witness"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "diag_corner_A",
+                "rects": [
+                  {
+                    "id": "rA",
+                    "rc": [
+                      10,
+                      50,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "diag_corner_B",
+                "rects": [
+                  {
+                    "id": "rB",
+                    "rc": [
+                      30,
+                      70,
+                      30,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "corner_pass",
+          "kind": "point_distance",
+          "point_a": [
+            10,
+            50
+          ],
+          "point_b": [
+            30,
+            30
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Diagonal corner-to-corner spacing: Two LISD polygons offset in both axes. Closest approach is corner-to-corner. Euclidean distance is ~28.3nm (>=18nm). Structurally distinct from axial parallel or staggered edge spacing."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Diagonal corner-to-corner distance ~28.3nm >= 18nm",
+          "pair_id": "diag_corner"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "diag_corner_A",
+                "rects": [
+                  {
+                    "id": "rA",
+                    "rc": [
+                      10,
+                      50,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "diag_corner_B",
+                "rects": [
+                  {
+                    "id": "rB",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "corner_viol",
+          "kind": "point_distance",
+          "point_a": [
+            10,
+            50
+          ],
+          "point_b": [
+            20,
+            20
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Diagonal corner-to-corner spacing violation: Same diagonal topology but shifted closer. Closest corner distance is ~15.8nm (<18nm). Maintains orthogonal coordinate separation for Euclidean check."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Diagonal corner-to-corner distance ~15.8nm < 18nm",
+          "pair_id": "diag_corner"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,149 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 170,
+  "Rule ID": "M6.AUX.3",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "M6 may not bend.",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "straight_m6",
+                "rects": [
+                  {
+                    "id": "wire",
+                    "rc": [
+                      10,
+                      14,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Straight M6 segment; topology establishes no bend. No optional construction references apply."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The M6 geometry is a single straight rectangle."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "bent_m6",
+                "rects": [
+                  {
+                    "id": "vertical_arm",
+                    "rc": [
+                      10,
+                      50,
+                      20,
+                      24
+                    ]
+                  },
+                  {
+                    "id": "horizontal_arm",
+                    "rc": [
+                      46,
+                      50,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "The two M6 rectangles overlap with positive area, forming one connected L-shaped region with a bend. No optional construction references apply."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The connected M6 geometry contains a 90-degree bend."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "tee_m6",
+                "rects": [
+                  {
+                    "id": "stem",
+                    "rc": [
+                      10,
+                      50,
+                      38,
+                      42
+                    ]
+                  },
+                  {
+                    "id": "crossbar",
+                    "rc": [
+                      28,
+                      32,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "New T-junction arrangement: the stem meets a crossbar extending to both sides, producing a three-ended connected shape distinct from both the accepted straight segment and L-shaped bend. Positive-area overlap joins the rectangles. This is a bent M6 geometry; no optional construction references apply."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The connected M6 T-junction contains bends, violating the no-bend rule.",
+          "pair_id": "m6_topology_coverage"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

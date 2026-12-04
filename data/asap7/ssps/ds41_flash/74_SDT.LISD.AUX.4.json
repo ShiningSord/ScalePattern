@@ -1,0 +1,578 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 74,
+  "Rule ID": "SDT.LISD.AUX.4",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "SDT must always be inside LISD",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "LISD_good_component",
+                "rects": [
+                  {
+                    "id": "LISD_good_rect",
+                    "rc": [
+                      10,
+                      16,
+                      10,
+                      18
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SDT": {
+            "components": [
+              {
+                "id": "SDT_good_component",
+                "rects": [
+                  {
+                    "id": "SDT_good_rect",
+                    "rc": [
+                      11,
+                      15,
+                      11,
+                      17
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "good_left_containment",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 11
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_right_containment",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 18
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 17
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_bottom_containment",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 11
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_top_containment",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 15
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "normal_good case: LISD rectangle spans x=10..18, y=10..16; SDT rectangle spans x=11..17, y=11..15 (indices). The SDT is strictly inside LISD with positive left, right, bottom, and top margins. No source exemption applies to this rule."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "SDT is fully contained in LISD with positive containment margins on all four sides."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "LISD_bad_component",
+                "rects": [
+                  {
+                    "id": "LISD_bad_rect",
+                    "rc": [
+                      10,
+                      16,
+                      10,
+                      18
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SDT": {
+            "components": [
+              {
+                "id": "SDT_bad_component",
+                "rects": [
+                  {
+                    "id": "SDT_bad_rect",
+                    "rc": [
+                      11,
+                      15,
+                      11,
+                      19
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_left_inside",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 11
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_bottom_inside",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 11
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_top_inside",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 15
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_right_outside_extension",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 18
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 19
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "normal_bad case: LISD rectangle spans x=10..18, y=10..16; SDT rectangle spans x=11..19, y=11..15 (indices). The SDT left, bottom, and top margins are positive and inside LISD, while the SDT right edge at x=19 lies one grid step (8 nm) beyond the LISD right edge at x=18, so part of SDT is outside LISD. No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "SDT protrudes to the right beyond LISD while other sides remain inside, so SDT is not fully contained in LISD."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "LISD_left_arm_comp",
+                "rects": [
+                  {
+                    "id": "LISD_left_arm_rect",
+                    "rc": [
+                      14,
+                      22,
+                      4,
+                      16
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "LISD_center_stem_comp",
+                "rects": [
+                  {
+                    "id": "LISD_center_stem_rect",
+                    "rc": [
+                      8,
+                      28,
+                      14,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "LISD_right_arm_comp",
+                "rects": [
+                  {
+                    "id": "LISD_right_arm_rect",
+                    "rc": [
+                      14,
+                      22,
+                      18,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SDT": {
+            "components": [
+              {
+                "id": "SDT_spanning_comp",
+                "rects": [
+                  {
+                    "id": "SDT_spanning_rect",
+                    "rc": [
+                      16,
+                      20,
+                      10,
+                      26
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "new_left_margin_left_arm_x",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 10
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "new_left_overlap_left_arm_x",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 16
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "new_left_center_overlap_x",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 14
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 16
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "new_center_right_overlap_x",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 18
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "new_right_overlap_right_arm_x",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 18
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 26
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "new_right_margin_right_arm_x",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 26
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "new_left_arm_bottom_margin_y",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 14
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 16
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "new_left_arm_top_margin_y",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 22
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "new_center_bottom_margin_y",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 16
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "new_center_top_margin_y",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 28
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "new_right_arm_bottom_margin_y",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 14
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 16
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "new_right_arm_top_margin_y",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 22
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: one SDT rectangle spans a three-piece merged LISD coverage chain, from a left LISD arm through an overlapping central LISD stem to an overlapping right LISD arm.",
+        "The SDT is fully inside the LISD layer union, but no individual LISD rectangle contains the whole SDT. This is materially different from the accepted single-LISD-rectangle enclosure and single-edge protrusion cases, whose LISD was one rectangle.",
+        "The LISD arms at y=14..22 overlap the central stem at x=14..16 and x=18..20; together with the SDT y=16..20 interval, the merged LISD covers every x in the SDT span x=10..26.",
+        "No source exemption applies to SDT.LISD.AUX.4."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The SDT is completely covered by the union of overlapping LISD arms, although no single LISD rectangle contains it."
+        },
+        "violation": null
+      }
+    }
+  ],
+  "unsupported": null
+}

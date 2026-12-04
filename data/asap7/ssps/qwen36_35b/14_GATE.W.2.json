@@ -1,0 +1,589 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 14,
+  "Rule ID": "GATE.W.2",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum vertical GATE width",
+    "Operator": ">=",
+    "Value": "40",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_pass",
+                "rects": [
+                  {
+                    "id": "r_pass",
+                    "rc": [
+                      0,
+                      80,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c_hw_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c_vw_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Pass witness: GATE rectangle 20 nm wide, 40 nm tall. Vertical width meets >= 40 nm. Horizontal width stabilized at exact 20 nm per PDK knowledge."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical GATE width exactly 40 nm satisfies minimum 40 nm requirement. Horizontal width fixed at 20 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_viol",
+                "rects": [
+                  {
+                    "id": "r_viol",
+                    "rc": [
+                      0,
+                      60,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c_hw_viol",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_vw_viol",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Violation witness: GATE rectangle 20 nm wide, 30 nm tall. Vertical width 30 nm fails < 40 nm check. Horizontal width stabilized at exact 20 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical GATE width 30 nm is strictly less than required 40 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_p1",
+                "rects": [
+                  {
+                    "id": "r_p1",
+                    "rc": [
+                      0,
+                      80,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gate_p2",
+                "rects": [
+                  {
+                    "id": "r_p2",
+                    "rc": [
+                      0,
+                      80,
+                      48,
+                      88
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c_hw_p1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_hw_p2",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 88
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c_vw_p1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Multi-component discrete topology: two independent GATE rectangles side-by-side. Vertical width stabilized at 80 dbu (40 nm) >= 40 nm threshold. Horizontal width fixed at 40 dbu (20 nm) per PDK. Structure differs from previous single-body class by introducing spatially separated components with shared metric validation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical GATE width exactly 40 nm satisfies minimum 40 nm requirement across both discrete components. Horizontal width fixed at 20 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_v1",
+                "rects": [
+                  {
+                    "id": "r_v1",
+                    "rc": [
+                      0,
+                      60,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gate_v2",
+                "rects": [
+                  {
+                    "id": "r_v2",
+                    "rc": [
+                      62,
+                      122,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c_hw_v",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_vw_v1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_vw_v2",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 62
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 122
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Multi-component stacked topology: two independent GATE rectangles arranged vertically along the measurement axis. Each measures 20 nm wide by 30 nm tall, strictly failing the 40 nm minimum. Structure differs from previous single-body and side-by-side classes by introducing vertical stacking with a minimal 1 nm gap between components."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical GATE width 30 nm is strictly less than required 40 nm for both stacked components."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_l_pass",
+                "rects": [
+                  {
+                    "id": "r_v_pass",
+                    "rc": [
+                      0,
+                      80,
+                      0,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "r_h_pass",
+                    "rc": [
+                      40,
+                      60,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c_hw_1_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_hw_2_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c_vw_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "L-shaped single connected polygon composed of two Manhattan rectangles sharing a corner. Differs from previous single-body, side-by-side, and stacked topologies by introducing an orthogonal branch merging into a continuous non-rectangular footprint while preserving exact 20 nm horizontal cross-sections."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical extent is 80 dbu (40 nm), satisfying the minimum 40 nm requirement. Horizontal cross-sections are stabilized at exactly 20 nm.",
+          "pair_id": "l_shape_vw_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_l_viol",
+                "rects": [
+                  {
+                    "id": "r_v_viol",
+                    "rc": [
+                      0,
+                      40,
+                      0,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "r_h_viol",
+                    "rc": [
+                      20,
+                      40,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c_hw_1_viol",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_hw_2_viol",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_vw_viol",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "L-shaped single connected polygon composed of two Manhattan rectangles sharing a corner. Vertical extent is 40 dbu (20 nm), strictly failing the minimum 40 nm check. Horizontal cross-sections remain exactly 20 nm. Structure differs from prior accepted classes by using an orthogonal branch merge rather than discrete separation or simple stacking."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical GATE width 20 nm is strictly less than required 40 nm. Horizontal width stabilized at 20 nm.",
+          "pair_id": "l_shape_vw_pair"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

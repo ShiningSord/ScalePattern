@@ -1,0 +1,445 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 75,
+  "Rule ID": "LISD.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum width of LISD",
+    "Operator": ">=",
+    "Value": "24",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_good",
+                "rects": [
+                  {
+                    "id": "r_good",
+                    "rc": [
+                      0,
+                      48,
+                      0,
+                      48
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_h_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_v_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: 24 nm x 24 nm LISD rectangle meets minimum width >= 24 nm in both axes."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both horizontal and vertical spans are 24 nm, satisfying >= 24 nm threshold."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_bad",
+                "rects": [
+                  {
+                    "id": "r_bad",
+                    "rc": [
+                      0,
+                      16,
+                      0,
+                      48
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_v_viol",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 16
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad: 24 nm x 8 nm LISD rectangle fails minimum width check in the vertical dimension (8 nm < 24 nm)."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical span is 8 nm, which is less than the required >= 24 nm threshold."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_good_l",
+                "rects": [
+                  {
+                    "id": "r1_good",
+                    "rc": [
+                      0,
+                      24,
+                      0,
+                      48
+                    ]
+                  },
+                  {
+                    "id": "r2_good",
+                    "rc": [
+                      24,
+                      48,
+                      0,
+                      24
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_h_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_v_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "L-shaped topology composed of two orthogonal rectangles. Both arms maintain spans >= 24 nm in their respective axes, satisfying the minimum width rule structurally unlike simple rectangles."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "L-shape composed of two thick arms. Horizontal and vertical spans meet the >= 24 nm threshold across all cross-sections."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_bad_l",
+                "rects": [
+                  {
+                    "id": "r1_bad",
+                    "rc": [
+                      0,
+                      48,
+                      0,
+                      16
+                    ]
+                  },
+                  {
+                    "id": "r2_bad",
+                    "rc": [
+                      0,
+                      24,
+                      16,
+                      48
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_v_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 16
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "L-shaped topology composed of two orthogonal rectangles. The vertical arm spans only 16 nm vertically, causing a width violation distinct from simple rectangles."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The vertical arm of the L-shape spans only 16 nm, failing the >= 24 nm minimum width check in the vertical direction."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_t_good",
+                "rects": [
+                  {
+                    "id": "r_t_top",
+                    "rc": [
+                      48,
+                      96,
+                      0,
+                      96
+                    ]
+                  },
+                  {
+                    "id": "r_t_stem",
+                    "rc": [
+                      0,
+                      48,
+                      24,
+                      48
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_h_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 96
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_v_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 96
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "T-shaped topology composed of a horizontal top bar and a central vertical stem. Both arms maintain spans >= 24 nm in their respective axes, satisfying the minimum width rule structurally unlike rectangles or L-shapes."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "T-shape composed of a 48 nm wide top bar and a 24 nm high stem. All horizontal and vertical cross-sections meet the >= 24 nm threshold."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_t_bad",
+                "rects": [
+                  {
+                    "id": "r_t2_top",
+                    "rc": [
+                      48,
+                      96,
+                      0,
+                      96
+                    ]
+                  },
+                  {
+                    "id": "r_t2_stem",
+                    "rc": [
+                      0,
+                      48,
+                      24,
+                      48
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_h_viol",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "T-shaped topology composed of a horizontal top bar and a narrow central vertical stem. The stem spans only 12 nm horizontally, causing a width violation distinct from simple rectangles and L-shapes."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The vertical stem of the T-shape spans only 12 nm horizontally, failing the >= 24 nm minimum width check in the horizontal direction."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

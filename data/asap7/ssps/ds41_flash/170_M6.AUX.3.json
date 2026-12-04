@@ -1,0 +1,160 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 170,
+  "Rule ID": "M6.AUX.3",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "M6 may not bend.",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "good_straight_m6",
+                "rects": [
+                  {
+                    "id": "straight_segment",
+                    "rc": [
+                      40,
+                      48,
+                      24,
+                      88
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Single rectangular M6 feature: the drawn M6 union is a straight wire segment with no route-direction change.",
+        "The no-bend predicate is established by the rectangular topology itself; no unrelated M6 sibling rule is imported."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "A straight rectangular M6 shape satisfies the no-bend condition."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "bad_l_bend",
+                "rects": [
+                  {
+                    "id": "horizontal_arm",
+                    "rc": [
+                      40,
+                      48,
+                      24,
+                      80
+                    ]
+                  },
+                  {
+                    "id": "vertical_leg",
+                    "rc": [
+                      40,
+                      72,
+                      24,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "The two M6 rectangles overlap over a positive-area corner, producing a connected L-shaped M6 union with a 90-degree route bend.",
+        "No exemption is present; this is an ordinary violation of M6 may not bend."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The connected L-shaped M6 union contains a 90-degree bend."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "bad_z_jog",
+                "rects": [
+                  {
+                    "id": "left_horizontal_arm",
+                    "rc": [
+                      32,
+                      40,
+                      16,
+                      64
+                    ]
+                  },
+                  {
+                    "id": "vertical_jog",
+                    "rc": [
+                      32,
+                      56,
+                      56,
+                      64
+                    ]
+                  },
+                  {
+                    "id": "right_horizontal_arm",
+                    "rc": [
+                      48,
+                      56,
+                      56,
+                      104
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "The three M6 rectangles overlap at positive-area corner regions, producing one connected Z-shaped jogged M6 union.",
+        "The horizontal route changes direction twice through a vertical jog, so the no-bend predicate is false."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The connected Z-shaped M6 union contains a jog with multiple route-direction changes."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

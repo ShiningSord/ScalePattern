@@ -1,0 +1,407 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 93,
+  "Rule ID": "LIG.GATE.S.10",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum spacing between LIG and GATE (not cut using GCUT) forming a channel (GATE layer polygon over ACTIVE)",
+    "Operator": ">=",
+    "Value": "5",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act1",
+                "rects": [
+                  {
+                    "id": "r_act1",
+                    "rc": [
+                      0,
+                      90,
+                      10,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "gate1",
+                "rects": [
+                  {
+                    "id": "r_gate1",
+                    "rc": [
+                      0,
+                      80,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "lig1",
+                "rects": [
+                  {
+                    "id": "r_lig1",
+                    "rc": [
+                      0,
+                      40,
+                      90,
+                      122
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "spc_pass_1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "GATE spans 0-80 in y and 40-80 in x. ACTIVE spans 0-90 in y and 10-110 in x. Overlap establishes channel formation.",
+        "LIG spans 0-40 in y and 90-122 in x. Width 32 indices (16 nm) meets layer minimum.",
+        "GCUT is omitted; condition 'not cut using GCUT' is satisfied by absence.",
+        "Horizontal spacing between GATE right edge (x=80) and LIG left edge (x=90) is 10 indices (5 nm), satisfying >=5 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "LIG-GATE spacing is 5 nm, meeting the >=5 nm threshold. Channel is formed by ACTIVE/GATE overlap. GCUT absent ensures non-cut applicability.",
+          "pair_id": "LIG_GATE_S10"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act1",
+                "rects": [
+                  {
+                    "id": "r_act1",
+                    "rc": [
+                      0,
+                      90,
+                      10,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "gate1",
+                "rects": [
+                  {
+                    "id": "r_gate1",
+                    "rc": [
+                      0,
+                      80,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "lig1",
+                "rects": [
+                  {
+                    "id": "r_lig1",
+                    "rc": [
+                      0,
+                      40,
+                      88,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "spc_viol_1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 88
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "GATE and ACTIVE overlap identically to establish channel formation.",
+        "LIG spans 0-40 in y and 88-120 in x. Width 32 indices (16 nm) meets layer minimum.",
+        "GCUT is omitted; condition 'not cut using GCUT' is satisfied by absence.",
+        "Horizontal spacing between GATE right edge (x=80) and LIG left edge (x=88) is 8 indices (4 nm), violating the >=5 nm requirement."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "LIG-GATE spacing is 4 nm, failing the >=5 nm threshold. Channel is formed. GCUT absent ensures non-cut applicability.",
+          "pair_id": "LIG_GATE_S10"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act1",
+                "rects": [
+                  {
+                    "id": "r_act1",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "gate1",
+                "rects": [
+                  {
+                    "id": "r_gate1",
+                    "rc": [
+                      0,
+                      80,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "lig1",
+                "rects": [
+                  {
+                    "id": "r_lig1",
+                    "rc": [
+                      0,
+                      32,
+                      10,
+                      42
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "spc_pass_v1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Vertical stacking topology, structurally distinct from prior horizontal side-by-side arrangement.",
+        "ACTIVE spans 0-128 in both axes, fully overlapping GATE to form channel per formula.",
+        "GATE spans y:0-80 (40 nm), x:10-50 (20 nm), meeting layer specs.",
+        "LIG spans y:0-32 (16 nm), x:10-42 (16 nm), meeting layer specs.",
+        "GCUT omitted, satisfying 'not cut' applicability condition.",
+        "Vertical spacing between GATE top edge (y=0) and LIG bottom edge (y=32) is 32 indices (16 nm), satisfying >=5 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "LIG-GATE vertical spacing is 16 nm, meeting >=5 nm threshold. Channel formed by ACTIVE/GATE overlap. GCUT absent.",
+          "pair_id": "LIG_GATE_S10_V"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act1",
+                "rects": [
+                  {
+                    "id": "r_act1",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "gate1",
+                "rects": [
+                  {
+                    "id": "r_gate1",
+                    "rc": [
+                      30,
+                      110,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "lig1",
+                "rects": [
+                  {
+                    "id": "r_lig1",
+                    "rc": [
+                      0,
+                      32,
+                      10,
+                      42
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "spc_viol_v1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Vertical stacking topology, structurally distinct from prior horizontal side-by-side arrangement.",
+        "ACTIVE spans 0-128 in both axes, fully overlapping GATE to form channel per formula.",
+        "GATE spans y:30-110 (40 nm), x:10-50 (20 nm), meeting layer specs.",
+        "LIG spans y:0-32 (16 nm), x:10-42 (16 nm), meeting layer specs.",
+        "GCUT omitted, satisfying 'not cut' applicability condition.",
+        "Vertical spacing between GATE top edge (y=30) and LIG bottom edge (y=32) is 2 indices (1 nm), violating >=5 nm requirement."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "LIG-GATE vertical spacing is 1 nm, failing >=5 nm threshold. Channel formed. GCUT absent.",
+          "pair_id": "LIG_GATE_S10_V"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

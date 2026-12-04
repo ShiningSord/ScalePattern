@@ -1,0 +1,438 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 193,
+  "Rule ID": "M8.A.1",
+  "_rule_type": "A",
+  "source_rule": {
+    "Description": "Minimum area of M8",
+    "Operator": ">=",
+    "Value": "7520",
+    "Units": "nm^2",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_good",
+                "rects": [
+                  {
+                    "id": "r_good",
+                    "rc": [
+                      0,
+                      100,
+                      0,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Single M8 polygon within [0,128] frame. Passes M8 minimum area >= 7520 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "M8 area >= 7520 nm^2"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_bad",
+                "rects": [
+                  {
+                    "id": "r_bad",
+                    "rc": [
+                      0,
+                      50,
+                      0,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Single M8 polygon within [0,128] frame. Fails M8 minimum area >= 7520 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "M8 area < 7520 nm^2"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_Lshape",
+                "rects": [
+                  {
+                    "id": "r_L_arm1",
+                    "rc": [
+                      0,
+                      60,
+                      0,
+                      128
+                    ]
+                  },
+                  {
+                    "id": "r_L_arm2",
+                    "rc": [
+                      60,
+                      128,
+                      0,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "area_pass_L",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              128
+            ],
+            [
+              60,
+              128
+            ],
+            [
+              60,
+              60
+            ],
+            [
+              128,
+              60
+            ],
+            [
+              128,
+              0
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 7520,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "L-shaped M8 compound polygon formed by two orthogonal rectangles sharing a contact edge. Topologically distinct from prior single-square class. Passes minimum area >= 7520 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "M8 area >= 7520 nm^2"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_strip",
+                "rects": [
+                  {
+                    "id": "r_strip",
+                    "rc": [
+                      0,
+                      20,
+                      0,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "area_viol_strip",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              80
+            ],
+            [
+              20,
+              80
+            ],
+            [
+              20,
+              0
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 7520,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "Single thin M8 rectangle (20x80 DBU). Proves violation of minimum area requirement."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "M8 area < 7520 nm^2"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_u_pass",
+                "rects": [
+                  {
+                    "id": "r_u_base",
+                    "rc": [
+                      0,
+                      60,
+                      0,
+                      128
+                    ]
+                  },
+                  {
+                    "id": "r_u_left",
+                    "rc": [
+                      60,
+                      128,
+                      0,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "r_u_right",
+                    "rc": [
+                      60,
+                      128,
+                      78,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "area_pass_u",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              0,
+              0
+            ],
+            [
+              128,
+              0
+            ],
+            [
+              128,
+              60
+            ],
+            [
+              106,
+              60
+            ],
+            [
+              106,
+              128
+            ],
+            [
+              22,
+              128
+            ],
+            [
+              22,
+              60
+            ],
+            [
+              0,
+              60
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 7520,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "U-shaped M8 polygon formed by three orthogonal rectangles (base, left arm, right arm) sharing contact edges. Topologically distinct from prior single-square, L-shape, and strip classes. Passes minimum area >= 7520 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "M8 U-shaped area >= 7520 nm^2"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "comp_u_viol",
+                "rects": [
+                  {
+                    "id": "r_u2_base",
+                    "rc": [
+                      0,
+                      30,
+                      0,
+                      80
+                    ]
+                  },
+                  {
+                    "id": "r_u2_left",
+                    "rc": [
+                      30,
+                      100,
+                      0,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "r_u2_right",
+                    "rc": [
+                      30,
+                      100,
+                      50,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "area_viol_u",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              0,
+              0
+            ],
+            [
+              80,
+              0
+            ],
+            [
+              80,
+              30
+            ],
+            [
+              50,
+              30
+            ],
+            [
+              50,
+              100
+            ],
+            [
+              30,
+              100
+            ],
+            [
+              30,
+              30
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 7520,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "U-shaped M8 polygon (three arms). Topologically distinct from prior accepted classes. Area constrained to be less than 7520 nm^2, proving violation."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "M8 U-shaped area < 7520 nm^2"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

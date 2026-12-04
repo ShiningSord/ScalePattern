@@ -1,0 +1,517 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 142,
+  "Rule ID": "M4.S.2",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum horizontal spacing between two M4 layer polygons' edges, regardless of the edge lengths and mask colors",
+    "Operator": ">=",
+    "Value": "40",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "left_m4",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      4,
+                      10,
+                      4,
+                      12
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_m4",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      4,
+                      10,
+                      17,
+                      25
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "horizontal_gap_at_least_40nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 17
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "A: two M4 rectangles have facing vertical edges with shared y extent; no SRAMDRC geometry is drawn, satisfying the supplied default scope.",
+        "C: the facing-edge horizontal gap is 40 nm. The rectangles have equal edge lengths and aligned y extents."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The applicable horizontal spacing meets the 40 nm minimum.",
+          "pair_id": "aligned_rectangles"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "left_m4",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      4,
+                      10,
+                      4,
+                      12
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_m4",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      4,
+                      10,
+                      16,
+                      24
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "horizontal_gap_below_40nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 16
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "A: two M4 rectangles have facing vertical edges with shared y extent; no SRAMDRC geometry is drawn, satisfying the supplied default scope.",
+        "C fails only at the measured facing-edge pair: its horizontal gap is 32 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The applicable horizontal spacing is below the 40 nm minimum.",
+          "pair_id": "aligned_rectangles"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "left_m4",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      4,
+                      10,
+                      4,
+                      12
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_m4",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      8,
+                      14,
+                      17,
+                      25
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "horizontal_gap_at_least_40nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 17
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "A: two M4 rectangles have facing vertical edges whose y projections overlap; no SRAMDRC geometry is drawn, satisfying the supplied default scope.",
+        "C: the facing-edge horizontal gap is 40 nm despite the partial y overlap of the edge extents."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The applicable horizontal spacing meets the 40 nm minimum with partial edge overlap.",
+          "pair_id": "partial_edge_overlap"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "left_m4",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      4,
+                      10,
+                      4,
+                      12
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_m4",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      8,
+                      14,
+                      16,
+                      24
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "horizontal_gap_below_40nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 16
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "A: two M4 rectangles have facing vertical edges whose y projections overlap; no SRAMDRC geometry is drawn, satisfying the supplied default scope.",
+        "C fails only at the measured facing-edge pair: its horizontal gap is 32 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The applicable horizontal spacing is below the 40 nm minimum with partial edge overlap.",
+          "pair_id": "partial_edge_overlap"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "left_m4",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      4,
+                      12,
+                      4,
+                      10
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "middle_m4",
+                "rects": [
+                  {
+                    "id": "middle_rect",
+                    "rc": [
+                      4,
+                      12,
+                      15,
+                      21
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_m4",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      4,
+                      12,
+                      26,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "left_middle_gap_at_least_40nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 15
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "middle_right_gap_at_least_40nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 21
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 26
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "A: three disjoint M4 rectangles share a y projection, and no SRAMDRC geometry is drawn, satisfying the supplied default scope.",
+        "C: both adjacent facing-edge gaps meet the 40 nm minimum; these measurements bind to the actual rectangle boundaries.",
+        "Structural difference: this three-object collinear arrangement has two adjacent spacing pairs, unlike the accepted two-rectangle arrangements."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both adjacent applicable horizontal gaps meet the 40 nm minimum.",
+          "pair_id": "three_object_row"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "left_m4",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      4,
+                      12,
+                      4,
+                      10
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "middle_m4",
+                "rects": [
+                  {
+                    "id": "middle_rect",
+                    "rc": [
+                      4,
+                      12,
+                      15,
+                      21
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_m4",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      4,
+                      12,
+                      26,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "left_middle_gap_below_40nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 15
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "middle_right_gap_at_least_40nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 21
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 26
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "A: three disjoint M4 rectangles share a y projection, and no SRAMDRC geometry is drawn, satisfying the supplied default scope.",
+        "C fails at the left-to-middle facing-edge gap; the middle-to-right gap remains at least 40 nm.",
+        "Structural difference: this three-object collinear arrangement has two adjacent spacing pairs, unlike the accepted two-rectangle arrangements."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The left-to-middle applicable horizontal gap is below 40 nm while the other adjacent gap meets the minimum.",
+          "pair_id": "three_object_row"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

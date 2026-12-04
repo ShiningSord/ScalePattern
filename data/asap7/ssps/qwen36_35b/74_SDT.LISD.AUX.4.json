@@ -1,0 +1,324 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 74,
+  "Rule ID": "SDT.LISD.AUX.4",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "SDT must always be inside LISD",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "LISD_1",
+                "rects": [
+                  {
+                    "id": "R_L1",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SDT": {
+            "components": [
+              {
+                "id": "SDT_1",
+                "rects": [
+                  {
+                    "id": "R_S1",
+                    "rc": [
+                      20,
+                      108,
+                      20,
+                      108
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: SDT strictly contained within LISD boundaries.",
+        "All four enclosure margins are positive (20 steps / 10 nm).",
+        "Topology establishes full containment without exception."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "SDT fully inside LISD, satisfying the 'always inside' enclosure predicate.",
+          "pair_id": "enc_pair_1"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "LISD_2",
+                "rects": [
+                  {
+                    "id": "R_L2",
+                    "rc": [
+                      0,
+                      100,
+                      0,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SDT": {
+            "components": [
+              {
+                "id": "SDT_2",
+                "rects": [
+                  {
+                    "id": "R_S2",
+                    "rc": [
+                      20,
+                      80,
+                      20,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Ordinary Bad: SDT right edge (index 120) exceeds LISD right edge (index 100).",
+        "Contains boundary crossing violation on the right side.",
+        "Topology establishes containment failure."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "SDT protrudes beyond LISD boundary, falsifying the inside predicate.",
+          "pair_id": "enc_pair_1"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "LISD_full",
+                "rects": [
+                  {
+                    "id": "R_L1",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SDT": {
+            "components": [
+              {
+                "id": "SDT_centered",
+                "rects": [
+                  {
+                    "id": "R_S1",
+                    "rc": [
+                      40,
+                      88,
+                      40,
+                      88
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "margin_v_bottom",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 0
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 320,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "margin_v_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 128
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 88
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 320,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "margin_h_left",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 0
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 320,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "margin_h_right",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 128
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 88
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 320,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: SDT fully contained within LISD with explicit positive enclosure margins.",
+        "Structural difference: Introduces explicit line_distance constraints to bind physical margins rather than relying solely on implicit index containment.",
+        "All four margins equal 40 indices (320 nm) and satisfy the >= 320 nm threshold."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "SDT strictly inside LISD boundaries; explicit margin constraints verify enclosure.",
+          "pair_id": "enc_pair_2"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "LISD_partial",
+                "rects": [
+                  {
+                    "id": "R_L2",
+                    "rc": [
+                      0,
+                      96,
+                      0,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SDT": {
+            "components": [
+              {
+                "id": "SDT_protruding",
+                "rects": [
+                  {
+                    "id": "R_S2",
+                    "rc": [
+                      24,
+                      104,
+                      24,
+                      104
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Ordinary Bad: SDT top edge (index 104) exceeds LISD top edge (index 96).",
+        "SDT right edge (index 104) exceeds LISD right edge (index 96).",
+        "Topology explicitly demonstrates containment failure on both positive axes."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "SDT protrudes beyond LISD boundaries, falsifying the 'always inside' predicate.",
+          "pair_id": "enc_pair_2"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

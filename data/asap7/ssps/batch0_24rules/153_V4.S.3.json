@@ -1,0 +1,100 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 153,
+  "Rule ID": "V4.S.3",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum corner-to-corner spacing between two V4 instances",
+    "Operator": ">=",
+    "Value": "33",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "V4": {
+            "components": [
+              {
+                "id": "v4_instance_a",
+                "rects": [
+                  {
+                    "id": "via_a",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v4_instance_b",
+                "rects": [
+                  {
+                    "id": "via_b",
+                    "rc": [
+                      30,
+                      40,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "minimum_corner_spacing_pass",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            20
+          ],
+          "point_b": [
+            30,
+            30
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 33,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "minimum_corner_spacing_violation",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            20
+          ],
+          "point_b": [
+            30,
+            30
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 33,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The two disconnected V4 rectangles are the two instances. Their northeast diagonal placement gives positive gaps in both axes; [20,20] and [30,30] are their unique closest corners, so the measured pair is the minimum corner-to-corner distance.",
+        "No SRAMDRC marker is drawn, satisfying the default scope. The target does not require additional metal layers for via self-alignment."
+      ]
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,751 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 34,
+  "Rule ID": "SRAM.ACTIVE.WELL.EN.2",
+  "_rule_type": "EN",
+  "source_rule": {
+    "Description": "Minimum enclosure of ACTIVE (interacting with the layer SRAMDRC) by WELL is",
+    "Operator": ">=",
+    "Value": "13.5",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act_ok",
+                "rects": [
+                  {
+                    "id": "act_r1",
+                    "rc": [
+                      30,
+                      50,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_ok",
+                "rects": [
+                  {
+                    "id": "sram_r1",
+                    "rc": [
+                      25,
+                      55,
+                      25,
+                      55
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "WELL": {
+            "components": [
+              {
+                "id": "well_ok",
+                "rects": [
+                  {
+                    "id": "well_r1",
+                    "rc": [
+                      3,
+                      77,
+                      3,
+                      77
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "enc_lo",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_ri",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 77
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_bo",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_to",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 77
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Pass candidate establishes A (ACTIVE interacts with SRAMDRC via containment) and C (WELL encloses ACTIVE by exactly 13.5 nm / 27 DBU on all four sides)."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Topological enclosure meets the minimum 13.5 nm threshold on all sides while satisfying the SRAMDRC interaction prerequisite."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act_viol",
+                "rects": [
+                  {
+                    "id": "act_r2",
+                    "rc": [
+                      30,
+                      50,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_viol",
+                "rects": [
+                  {
+                    "id": "sram_r2",
+                    "rc": [
+                      25,
+                      55,
+                      25,
+                      55
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "WELL": {
+            "components": [
+              {
+                "id": "well_viol",
+                "rects": [
+                  {
+                    "id": "well_r2",
+                    "rc": [
+                      35,
+                      65,
+                      35,
+                      65
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "enc_lo_v",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 35
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Violation candidate establishes A (ACTIVE interacts with SRAMDRC via containment) but fails C: the left-side WELL enclosure is only 2.5 nm (< 13.5 nm), while maintaining valid topological bounds."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The drawn topology satisfies the applicability marker interaction but reduces the left-side WELL-to-ACTIVE margin to 2.5 nm, directly falsifying the minimum enclosure threshold C."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act_bar",
+                "rects": [
+                  {
+                    "id": "act_r1",
+                    "rc": [
+                      30,
+                      80,
+                      30,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_bar",
+                "rects": [
+                  {
+                    "id": "sram_r1",
+                    "rc": [
+                      25,
+                      85,
+                      25,
+                      95
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "WELL": {
+            "components": [
+              {
+                "id": "well_bar",
+                "rects": [
+                  {
+                    "id": "well_r1",
+                    "rc": [
+                      0,
+                      110,
+                      0,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "enc_h_left",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_h_right",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 90
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 120
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_v_bottom",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_v_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Elongated horizontal-bar topology. NORMAL GOOD: ACTIVE and SRAMDRC form a horizontal strip; WELL encloses them with >= 15 nm (30 DBU) margins on all sides, satisfying the >= 13.5 nm enclosure rule."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Topology establishes SRAM applicability via containment and achieves >= 15 nm physical enclosure on all four axes, clearing the 13.5 nm threshold."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act_bar_v",
+                "rects": [
+                  {
+                    "id": "act_r2",
+                    "rc": [
+                      30,
+                      80,
+                      30,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_bar_v",
+                "rects": [
+                  {
+                    "id": "sram_r2",
+                    "rc": [
+                      25,
+                      85,
+                      25,
+                      95
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "WELL": {
+            "components": [
+              {
+                "id": "well_bar_v",
+                "rects": [
+                  {
+                    "id": "well_r2",
+                    "rc": [
+                      0,
+                      110,
+                      0,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "enc_h_right_v",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 90
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Elongated horizontal-bar topology. NORMAL BAD: Maintains the same horizontal strip arrangement but shifts the WELL right boundary inward, reducing the right-side margin to 10 nm (< 13.5 nm), violating the enclosure requirement while preserving applicability."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Topology satisfies SRAM marker interaction but fails the checked enclosure predicate on the right side, where the physical margin is 10 nm, strictly less than the 13.5 nm required threshold."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act_l",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      30,
+                      70,
+                      30,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "rc": [
+                      30,
+                      45,
+                      50,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_l",
+                "rects": [
+                  {
+                    "id": "r3",
+                    "rc": [
+                      32,
+                      68,
+                      32,
+                      48
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "WELL": {
+            "components": [
+              {
+                "id": "well_l",
+                "rects": [
+                  {
+                    "id": "r4",
+                    "rc": [
+                      3,
+                      97,
+                      3,
+                      107
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "enc_l",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_r",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 107
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_b",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_t",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 97
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "L-shaped topology: ACTIVE is formed by two adjacent rectangles creating a concave inner corner. SRAMDRC sits inside the main body. WELL encloses the entire union with exactly 13.5 nm margins on all four outer axes, satisfying the enclosure rule despite the non-rectangular geometry."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "L-shaped ACTIVE topology with SRAMDRC interaction, achieving exactly 13.5 nm WELL enclosure on all outer boundaries."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act_l_v",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      30,
+                      70,
+                      30,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "rc": [
+                      30,
+                      45,
+                      50,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_l_v",
+                "rects": [
+                  {
+                    "id": "r3",
+                    "rc": [
+                      32,
+                      68,
+                      32,
+                      48
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "WELL": {
+            "components": [
+              {
+                "id": "well_l_v",
+                "rects": [
+                  {
+                    "id": "r4",
+                    "rc": [
+                      3,
+                      97,
+                      3,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "enc_r_v",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "L-shaped topology with reduced right margin. Maintains SRAMDRC interaction and all other margins at 13.5 nm, but shifts WELL right boundary inward to 20 DBU (10 nm), violating the enclosure requirement."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "L-shaped ACTIVE topology satisfies applicability but fails C on the right side where the physical margin is 10 nm, strictly less than the 13.5 nm required threshold."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

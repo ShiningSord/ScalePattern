@@ -1,0 +1,101 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 3,
+  "Rule ID": "WELL.S.1",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum vertical spacing between WELL layer polygons",
+    "Operator": ">=",
+    "Value": "108",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "lower_well",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      16,
+                      32,
+                      32,
+                      96
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_well",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      48,
+                      64,
+                      32,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "vertical_spacing_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "vertical_spacing_violation",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The two WELL rectangles have a positive vertical gap and a shared positive x projection, establishing disjoint polygons with vertical facing edges and PRL. Their shared x boundaries stabilize the projection in both polarities."
+      ]
+    }
+  ],
+  "unsupported": null
+}

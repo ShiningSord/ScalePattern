@@ -1,0 +1,107 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 5,
+  "Rule ID": "WELL.A.1A",
+  "_rule_type": "A",
+  "source_rule": {
+    "Description": "Minimum area of WELL",
+    "Operator": ">=",
+    "Value": "5832",
+    "Units": "nm^2",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_region",
+                "rects": [
+                  {
+                    "id": "well_rect",
+                    "rc": [
+                      10,
+                      90,
+                      10,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "well_area_min",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              90
+            ],
+            [
+              90,
+              90
+            ],
+            [
+              90,
+              10
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5832,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "well_area_min",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              90
+            ],
+            [
+              90,
+              90
+            ],
+            [
+              90,
+              10
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5832,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "No SRAMDRC geometry is drawn, so the empty SRAMDRC marker satisfies the area-rule interaction scope.",
+        "The measurement loop follows the WELL rectangle boundary and measures its drawn area.",
+        "A feasible pass assignment gives the rectangle 100 nm by 100 nm; a feasible violation assignment gives it 50 nm by 50 nm."
+      ]
+    }
+  ],
+  "unsupported": null
+}

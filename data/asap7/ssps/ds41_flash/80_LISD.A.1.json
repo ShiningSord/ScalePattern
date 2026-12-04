@@ -1,0 +1,599 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 80,
+  "Rule ID": "LISD.A.1",
+  "_rule_type": "A",
+  "source_rule": {
+    "Description": "Minimum LISD area",
+    "Operator": ">=",
+    "Value": "648",
+    "Units": "nm^2",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "rect_min_good",
+                "rects": [
+                  {
+                    "id": "rect_min_good_body",
+                    "rc": [
+                      0,
+                      2,
+                      0,
+                      1
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_width_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 1
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_height_27",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_area_ge_648",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 648,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: single filled LISD rectangle with 24 nm by 27 nm area, exactly the 648 nm^2 minimum; no SRAMDRC geometry is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Area is 648 nm^2, satisfying the minimum LISD area >= 648 nm^2 with no exemption."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "rect_bad",
+                "rects": [
+                  {
+                    "id": "rect_bad_body",
+                    "rc": [
+                      0,
+                      3,
+                      0,
+                      1
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_width_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 1
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_height_26",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 26,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_area_lt_648",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 648,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad: single filled LISD rectangle with 24 nm by 26 nm area = 624 nm^2, below the 648 nm^2 minimum; no SRAMDRC geometry is drawn."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Area is 624 nm^2, failing the minimum LISD area >= 648 nm^2 with no exemption."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "l_shape_good_component",
+                "rects": [
+                  {
+                    "id": "l_good_stem",
+                    "rc": [
+                      10,
+                      30,
+                      10,
+                      16
+                    ]
+                  },
+                  {
+                    "id": "l_good_foot",
+                    "rc": [
+                      10,
+                      16,
+                      14,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "l_shape_good_area_ge_648",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              30
+            ],
+            [
+              16,
+              30
+            ],
+            [
+              16,
+              16
+            ],
+            [
+              30,
+              16
+            ],
+            [
+              30,
+              10
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 648,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: connected L-shaped LISD formed by overlapping stem and foot rectangles; the outer boundary area is constrained to at least 648 nm^2; no SRAMDRC geometry is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The connected L-shaped LISD structure has total planar area at least 648 nm^2 with no exemption."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "l_shape_bad_component",
+                "rects": [
+                  {
+                    "id": "l_bad_stem",
+                    "rc": [
+                      10,
+                      30,
+                      10,
+                      16
+                    ]
+                  },
+                  {
+                    "id": "l_bad_foot",
+                    "rc": [
+                      10,
+                      16,
+                      14,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "l_shape_bad_area_lt_648",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              30
+            ],
+            [
+              16,
+              30
+            ],
+            [
+              16,
+              16
+            ],
+            [
+              30,
+              16
+            ],
+            [
+              30,
+              10
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 648,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad: connected L-shaped LISD formed by overlapping stem and foot rectangles; the outer boundary area is constrained to be below 648 nm^2; no SRAMDRC geometry is drawn."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The connected L-shaped LISD structure has total planar area below 648 nm^2, violating the minimum with no exemption."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "plus_good_component",
+                "rects": [
+                  {
+                    "id": "plus_good_horizontal_bar",
+                    "rc": [
+                      20,
+                      30,
+                      10,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "plus_good_vertical_bar",
+                    "rc": [
+                      10,
+                      40,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "plus_good_area_ge_648",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              20
+            ],
+            [
+              10,
+              30
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              20,
+              40
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              30,
+              30
+            ],
+            [
+              40,
+              30
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              30,
+              20
+            ],
+            [
+              30,
+              10
+            ],
+            [
+              20,
+              10
+            ],
+            [
+              20,
+              20
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 648,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Expansion structural class: connected plus/cross-shaped LISD union with four arms and four concave corners around a central junction, distinct from the accepted single-rectangle and L-shaped classes. No SRAMDRC geometry is drawn, preserving the default non-interacting applicability. Ordinary Good: the filled connected plus-shaped union is constrained to have area at least 648 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The connected plus-shaped LISD union has filled planar area at least 648 nm^2 and no exemption applies."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "plus_bad_component",
+                "rects": [
+                  {
+                    "id": "plus_bad_horizontal_bar",
+                    "rc": [
+                      20,
+                      30,
+                      10,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "plus_bad_vertical_bar",
+                    "rc": [
+                      10,
+                      40,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "plus_bad_area_lt_648",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              20
+            ],
+            [
+              10,
+              30
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              20,
+              40
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              30,
+              30
+            ],
+            [
+              40,
+              30
+            ],
+            [
+              40,
+              20
+            ],
+            [
+              30,
+              20
+            ],
+            [
+              30,
+              10
+            ],
+            [
+              20,
+              10
+            ],
+            [
+              20,
+              20
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 648,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "Expansion structural class: connected plus/cross-shaped LISD union with four arms and four concave corners around a central junction, distinct from the accepted single-rectangle and L-shaped classes. No SRAMDRC geometry is drawn, preserving the default non-interacting applicability. Ordinary Bad: the filled connected plus-shaped union is constrained to have area below 648 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The connected plus-shaped LISD union has filled planar area below 648 nm^2, violating the minimum with no exemption."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

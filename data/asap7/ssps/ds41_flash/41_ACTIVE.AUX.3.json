@@ -1,0 +1,478 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 41,
+  "Rule ID": "ACTIVE.AUX.3",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "A notch in ACTIVE along vertical axis is not allowed.",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "ordinary_good_rectangle",
+                "rects": [
+                  {
+                    "id": "rect_active",
+                    "rc": [
+                      10,
+                      118,
+                      10,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "ordinary Good: a single connected rectangular ACTIVE region has no concave self-notch and therefore no vertical-axis notch."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The ACTIVE polygon is a simple rectangle; no same-polygon inward notch with vertical-axis self-spacing exists."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "ordinary_bad_vertical_notch_left",
+                "rects": [
+                  {
+                    "id": "bottom_leg",
+                    "rc": [
+                      10,
+                      40,
+                      10,
+                      120
+                    ]
+                  },
+                  {
+                    "id": "back_bridge",
+                    "rc": [
+                      40,
+                      90,
+                      40,
+                      120
+                    ]
+                  },
+                  {
+                    "id": "top_leg",
+                    "rc": [
+                      90,
+                      118,
+                      10,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "notch_vertical_gap_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "notch_horizontal_depth_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "ordinary Bad: a connected U-shaped ACTIVE polygon forms a left-opening vertical-axis notch; the horizontal edges at y=40 and y=90 face across the positive unfilled slot and belong to the same merged polygon."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The ACTIVE union contains an inward notch whose facing horizontal edges are separated along the vertical axis."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "ordinary_bad_vertical_notch_right",
+                "rects": [
+                  {
+                    "id": "bottom_leg",
+                    "rc": [
+                      10,
+                      40,
+                      10,
+                      120
+                    ]
+                  },
+                  {
+                    "id": "left_bridge",
+                    "rc": [
+                      40,
+                      90,
+                      10,
+                      80
+                    ]
+                  },
+                  {
+                    "id": "top_leg",
+                    "rc": [
+                      90,
+                      118,
+                      10,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "notch_vertical_gap_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "notch_horizontal_depth_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 120
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "ordinary Bad: mirror right-opening U-shaped ACTIVE witness for the same vertical-axis notch condition."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The connected ACTIVE polygon contains a right-opening inward notch measured between facing horizontal edges along the vertical axis."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "ordinary_bad_undercut_keyhole_notch",
+                "rects": [
+                  {
+                    "id": "bottom_slab",
+                    "rc": [
+                      10,
+                      40,
+                      10,
+                      120
+                    ]
+                  },
+                  {
+                    "id": "top_slab",
+                    "rc": [
+                      80,
+                      120,
+                      10,
+                      120
+                    ]
+                  },
+                  {
+                    "id": "left_lower_jamb",
+                    "rc": [
+                      40,
+                      55,
+                      10,
+                      70
+                    ]
+                  },
+                  {
+                    "id": "left_upper_jamb",
+                    "rc": [
+                      65,
+                      80,
+                      10,
+                      70
+                    ]
+                  },
+                  {
+                    "id": "back_wall",
+                    "rc": [
+                      40,
+                      80,
+                      100,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "keyhole_chamber_vertical_gap_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "keyhole_neck_opening_height_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 55
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 65
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "keyhole_lower_chamber_extension_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 55
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "keyhole_upper_chamber_extension_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 65
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "keyhole_bottom_leg_height_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "keyhole_top_leg_height_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 120
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "keyhole_neck_depth_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "keyhole_chamber_horizontal_extent_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "keyhole_back_wall_thickness_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 100
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 120
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Bounded structural expansion ordinal 1: this is a keyhole/undercut ACTIVE concavity, with a narrow left mouth opening into a wider interior chamber, unlike the accepted simple rectangular U-shaped notch.",
+        "The rectangles form one edge-connected ACTIVE union; the inner empty region remains open to the left through the positive-width mouth and is not an enclosed hole.",
+        "The chamber's horizontal walls at y=40 and y=80 face each other across a positive vertical-axis gap inside the same connected ACTIVE polygon."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The connected ACTIVE polygon contains an undercut keyhole notch: a left-open narrow mouth widens into an interior cavity whose top and bottom horizontal walls face across a positive vertical-axis self-spacing."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

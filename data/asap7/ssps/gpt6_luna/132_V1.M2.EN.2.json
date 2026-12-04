@@ -1,0 +1,547 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 132,
+  "Rule ID": "V1.M2.EN.2",
+  "_rule_type": "EN",
+  "source_rule": {
+    "Description": "Minimum enclosure of V1 by M2 on two opposite sides",
+    "Operator": ">=",
+    "Value": "(5 & 5) | (5 & 0)",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "m2_segment",
+                "rects": [
+                  {
+                    "id": "m2_rect",
+                    "rc": [
+                      40,
+                      80,
+                      35,
+                      65
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "v1_via",
+                "rects": [
+                  {
+                    "id": "v1_rect",
+                    "rc": [
+                      40,
+                      80,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m2_width_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v1_length_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "left_end_cap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_end_cap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 65
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "left_end_cap_below_five",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_end_cap_below_five",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 65
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "This construction uses the preferred horizontal M2 segment. The V1 shares M2's transverse y boundaries, establishing upper-metal self-alignment; the x margins are the longitudinal end caps. The source value is parsed as either (5 nm, 5 nm) or (5 nm, 0 nm) on the opposite end-cap pair, with mirrored assignments allowed. Both caps at least 5 nm satisfy the first branch. Both caps below 5 nm falsify both branches and their mirrors; choose positive margins to keep the via contained.",
+        "Feasible monotone assignment: y=40,80 map to 400,600 nm; x=35,40,60,65 map to 300,305,505,510 nm. Thus M2 width is 200 nm, V1 length is 200 nm, and both end caps are 5 nm. For the violation polarity, assign x=35,40,60,65 to 300,304,504,508 nm, giving positive 4 nm caps while preserving support."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both longitudinal end-cap margins meet 5 nm; transverse self-alignment and minimum dimensions hold."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Both longitudinal end-cap margins are positive but below 5 nm, falsifying each source branch and its mirror."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "m2_t_junction",
+                "rects": [
+                  {
+                    "id": "m2_horizontal_run",
+                    "rc": [
+                      40,
+                      70,
+                      20,
+                      60
+                    ]
+                  },
+                  {
+                    "id": "m2_branch",
+                    "rc": [
+                      20,
+                      50,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "v1_on_run",
+                "rects": [
+                  {
+                    "id": "v1_rect",
+                    "rc": [
+                      40,
+                      70,
+                      24,
+                      56
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m2_width_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v1_length_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 56
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "left_end_cap_at_least_five",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_end_cap_at_least_five",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 56
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "left_end_cap_below_five",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_end_cap_below_five",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 56
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Structural difference: M2 is a connected T junction with a perpendicular branch attached to the horizontal run; V1 lies on the run away from that junction. This is a branched metal arrangement, not an isolated rectangular M2 segment. The V1 shares the run's transverse y boundaries. Its longitudinal margins are measured from the horizontal run's x ends. Both 5 nm margins meet the (5 & 5) branch; two positive margins below 5 nm falsify both source branches and their mirrored assignments.",
+        "Feasible monotone assignment: set y=20,40,50,70 to 200,300,400,500 nm and x=20,24,40,50,56,60 to 200,204,350,400,496,500 nm. For pass, x=20,24,56,60 yield 4,92 nm end caps; for violation, map them to 200,203,497,500 nm, yielding positive 3 nm caps. M2 width and V1 length remain above 18 nm in both assignments."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The T-junction metal supports a horizontal self-aligned V1 with both longitudinal end caps at least 5 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Both positive longitudinal margins are below 5 nm, falsifying the source configurations and mirrors."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "m2_cross",
+                "rects": [
+                  {
+                    "id": "m2_horizontal_run",
+                    "rc": [
+                      50,
+                      70,
+                      20,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "m2_vertical_run",
+                    "rc": [
+                      20,
+                      100,
+                      55,
+                      75
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "v1_on_horizontal_run",
+                "rects": [
+                  {
+                    "id": "v1_rect",
+                    "rc": [
+                      50,
+                      70,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m2_horizontal_width_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v1_length_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "left_end_cap_at_least_five",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_end_cap_at_least_five",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "left_end_cap_below_five",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_end_cap_below_five",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Structural difference: M2 is a connected cross with perpendicular runs extending on both sides of the intersection; V1 lies on the horizontal run away from the crossing. This is a four-arm junction, distinct from the accepted isolated segment and T junction. V1 shares the horizontal run's transverse boundaries. Its end caps are measured from the horizontal run's outer x edges. Both caps at least 5 nm satisfy the (5 & 5) branch; both positive caps below 5 nm falsify the source branches and their mirrored assignments.",
+        "Feasible monotone assignment: map y=20,50,55,70,75,100 to 160,300,340,460,500,800 nm and x=20,30,50,55,75,100 to 200,300,500,540,700,900 nm for pass. The M2 width and V1 length are 160 nm; end caps are 100 nm and 400 nm. For violation, map x=20,30,50,100 to 400,404,600,604 nm, producing positive 4 nm caps while retaining the 200 nm V1 length and 160 nm M2 width."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both longitudinal end caps meet 5 nm; the cross junction provides a horizontal self-aligned V1 with required dimensions."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Both positive longitudinal end caps are below 5 nm, falsifying the source configurations and their mirrors while preserving transverse alignment and minimum dimensions."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

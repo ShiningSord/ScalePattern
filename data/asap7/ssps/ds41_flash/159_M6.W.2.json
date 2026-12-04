@@ -1,0 +1,538 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 159,
+  "Rule ID": "M6.W.2",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Maximum vertical width of M6",
+    "Operator": "<=",
+    "Value": "640",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_good_component",
+                "rects": [
+                  {
+                    "id": "m6_good_rect",
+                    "rc": [
+                      24,
+                      100,
+                      8,
+                      104
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_support_m6_x_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 104
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 768,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_vwidth_exact",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 608,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_vwidth_limit",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 640,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal good: one finite rectangular M6 shape. The vertical (y) width is stabilized at 608 nm by the shared y-boundary pair, which satisfies the maximum vertical width limit of 640 nm.",
+        "The orthogonal M6 run length is fixed at 768 nm for a non-degenerate horizontal-routing rectangle; it is not part of the checked maximum vertical width predicate.",
+        "No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The M6 vertical width is 608 nm, which is less than or equal to the 640 nm maximum."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_bad_component",
+                "rects": [
+                  {
+                    "id": "m6_bad_rect",
+                    "rc": [
+                      16,
+                      108,
+                      8,
+                      104
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_support_m6_x_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 104
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 768,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_vwidth_exact",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 108
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 672,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_vwidth_exceeds",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 108
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 640,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal bad: the same single rectangular M6 construction form, with vertical (y) width stabilized at 672 nm by the shared y-boundary pair.",
+        "672 nm exceeds the 640 nm maximum vertical width, so the checked predicate is false.",
+        "The orthogonal M6 run length remains 768 nm and is not the failing predicate.",
+        "No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The M6 vertical width is 672 nm, which exceeds the 640 nm maximum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "pg_left_island",
+                "rects": [
+                  {
+                    "id": "pg_left_rect",
+                    "rc": [
+                      24,
+                      100,
+                      8,
+                      56
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "pg_right_island",
+                "rects": [
+                  {
+                    "id": "pg_right_rect",
+                    "rc": [
+                      24,
+                      100,
+                      72,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "pg_left_x_len_384",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 56
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 384,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "pg_right_x_len_384",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 72
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 120
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 384,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pg_left_vwidth_608",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 608,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "pg_left_vwidth_le640",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 640,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "pg_right_vwidth_608",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 608,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "pg_right_vwidth_le640",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 640,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class relative to the accepted single-rectangle class: this witness uses two disjoint M6 rectangular islands in the same vertical routing band, rather than one isolated rectangle or a subdivision of one connected union.",
+        "Both M6 islands share the y-boundaries 24 and 100, so each has vertical width 608 nm and the entire M6 bounding band is also 608 nm; both satisfy the 640 nm maximum vertical width.",
+        "The x-gap between columns 56 and 72 keeps the two islands physically disjoint. Their 384 nm horizontal run lengths are support dimensions, not part of the checked maximum vertical width predicate.",
+        "No source exemption applies; this is an ordinary Good multi-island construction."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Two disjoint M6 islands in a multi-island arrangement each have vertical width 608 nm, satisfying the 640 nm maximum; the overall vertical band is also 608 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "pb_left_island",
+                "rects": [
+                  {
+                    "id": "pb_left_rect",
+                    "rc": [
+                      16,
+                      100,
+                      8,
+                      56
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "pb_right_island",
+                "rects": [
+                  {
+                    "id": "pb_right_rect",
+                    "rc": [
+                      24,
+                      100,
+                      72,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "pb_left_x_len_384",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 56
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 384,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "pb_right_x_len_384",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 72
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 120
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 384,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "pb_left_vwidth_672",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 672,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "pb_left_vwidth_gt640",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 640,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "pb_right_vwidth_608",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 608,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "pb_right_vwidth_le640",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 640,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class: the same two-disjoint-island M6 arrangement as the paired Good, with the checked island enlarged vertically rather than changing the accepted single-rectangle topology.",
+        "The left M6 island spans y=16 through y=100, giving vertical width 672 nm, which exceeds the 640 nm maximum and makes the checked predicate false.",
+        "The right M6 island remains a 608 nm-wide compliant companion within the same overall arrangement, isolating the failing island while preserving the unwaived maximum-width obligation on the other M6 polygon.",
+        "The 384 nm horizontal run lengths are support dimensions only. No source exemption applies; this is an ordinary Bad multi-island construction."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "In a two-island M6 arrangement, the left island has vertical width 672 nm, exceeding the 640 nm maximum; the right island remains compliant at 608 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,1707 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 84,
+  "Rule ID": "LIG.S.2",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (tip-to-side) spacing between two LIG layer polygons' edges, when one edge is <= 36 nm and the other edge is > 36 nm",
+    "Operator": ">=",
+    "Value": "25",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "tip_line_h",
+                "rects": [
+                  {
+                    "id": "r_tip",
+                    "rc": [
+                      48,
+                      52,
+                      16,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "side_line_v",
+                "rects": [
+                  {
+                    "id": "r_side",
+                    "rc": [
+                      32,
+                      64,
+                      44,
+                      48
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "g_tip_len_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 52
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_tip_len_le36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 52
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_tip_body_gt36",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_side_len_gt36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 64
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_side_width_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 44
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_side_width_le36",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 44
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_positive_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 44
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "g_space_ge25",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 44
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: a horizontal LIG line end with a 16-36 nm tip edge faces a vertical LIG side edge longer than 36 nm.",
+        "The measured tip-to-side gap is the facing vertical-edge separation and is constrained to be at least 25 nm.",
+        "The horizontal line body is longer than 36 nm, and both LIG body widths are kept at least 16 nm.",
+        "No source exemption is present; no SRAMDRC marker is drawn, so the default non-interacting scope is retained by absence."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "LIG.S.2 is satisfied: one facing edge length is <=36 nm, the other is >36 nm, and their spacing is >=25 nm, with no exemption.",
+          "pair_id": "LIG.S.2.tip_side.ordinary.1"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "tip_line_h",
+                "rects": [
+                  {
+                    "id": "r_tip",
+                    "rc": [
+                      48,
+                      52,
+                      16,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "side_line_v",
+                "rects": [
+                  {
+                    "id": "r_side",
+                    "rc": [
+                      32,
+                      64,
+                      43,
+                      47
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "b_tip_len_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 52
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_tip_len_le36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 52
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_tip_body_gt36",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_side_len_gt36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 64
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_side_width_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 43
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 47
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_side_width_le36",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 43
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 47
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_positive_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 43
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "b_space_lt25",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 43
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad: the same atomic tip-to-side construction has one facing edge length <=36 nm and the other >36 nm.",
+        "The measured tip-to-side gap is positive but constrained below 25 nm, so the checked spacing predicate fails.",
+        "The horizontal line body and vertical side length remain longer than 36 nm; LIG widths remain at least 16 nm.",
+        "No source exemption is present; no SRAMDRC marker is drawn, so the default non-interacting scope is retained by absence."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "LIG.S.2 is violated: an applicable short-edge-to-long-side pair has spacing below 25 nm, with no exemption.",
+          "pair_id": "LIG.S.2.tip_side.ordinary.1"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "u_shaped_side",
+                "rects": [
+                  {
+                    "id": "u_left_wall",
+                    "rc": [
+                      32,
+                      72,
+                      40,
+                      44
+                    ]
+                  },
+                  {
+                    "id": "u_right_wall",
+                    "rc": [
+                      32,
+                      72,
+                      68,
+                      72
+                    ]
+                  },
+                  {
+                    "id": "u_floor",
+                    "rc": [
+                      32,
+                      36,
+                      40,
+                      72
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "central_tip",
+                "rects": [
+                  {
+                    "id": "tip_line",
+                    "rc": [
+                      52,
+                      56,
+                      48,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "g_tip_edge_len_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 52
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 56
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_tip_edge_len_le36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 52
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 56
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_tip_body_gt36",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_left_wall_width_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 44
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_left_wall_width_le36",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 44
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_right_wall_width_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 68
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 72
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_right_wall_width_le36",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 68
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 72
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_floor_thickness_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 36
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_floor_thickness_le36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 36
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_left_inner_side_len_gt36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 72
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_right_inner_side_len_gt36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 72
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "g_left_tip_side_space_ge25",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 44
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_right_tip_side_space_ge25",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 64
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 68
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: a single U-shaped LIG side polygon with a reentrant slot, and one separate horizontal LIG tip placed inside the slot. This differs from the accepted simple opposing-side two-rectangle arrangement.",
+        "Both short endcaps of the same central tip face long inner side edges of the same U-shaped polygon.",
+        "Both tip-to-side gaps are 32 nm in this witness, so every applicable pair satisfies the >=25 nm check.",
+        "The tip endcap length is 32 nm (<=36 nm), while both inner side edges and the tip body are >36 nm; LIG widths/thicknesses are at least 16 nm.",
+        "No source exemption is present; no SRAMDRC marker is drawn, retaining the default non-interacting scope by absence."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "LIG.S.2 is satisfied in a U-slot topology: both short central-tip endcaps face long inner U-shaped side edges, and both applicable tip-to-side gaps are >=25 nm with no exemption.",
+          "pair_id": "LIG.S.2.u_slot_multi_pair.1"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "u_shaped_side",
+                "rects": [
+                  {
+                    "id": "u_left_wall",
+                    "rc": [
+                      32,
+                      72,
+                      42,
+                      46
+                    ]
+                  },
+                  {
+                    "id": "u_right_wall",
+                    "rc": [
+                      32,
+                      72,
+                      68,
+                      72
+                    ]
+                  },
+                  {
+                    "id": "u_floor",
+                    "rc": [
+                      32,
+                      36,
+                      42,
+                      72
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "central_tip",
+                "rects": [
+                  {
+                    "id": "tip_line",
+                    "rc": [
+                      52,
+                      56,
+                      48,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "b_tip_edge_len_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 52
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 56
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_tip_edge_len_le36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 52
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 56
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_tip_body_gt36",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_left_wall_width_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 42
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 46
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_left_wall_width_le36",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 42
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 46
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_right_wall_width_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 68
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 72
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_right_wall_width_le36",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 68
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 72
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_floor_thickness_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 36
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_floor_thickness_le36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 36
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_left_inner_side_len_gt36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 72
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_right_inner_side_len_gt36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 72
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_left_gap_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 46
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_right_pair_space_ge25",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 64
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 68
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "b_left_pair_space_lt25",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 46
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class: a single U-shaped LIG side polygon with a reentrant slot and a central horizontal LIG tip inside that slot, differing from the accepted simple opposing-side arrangement.",
+        "The left short tip endcap faces its long inner U side across 16 nm, which is below the 25 nm minimum, while the right short tip endcap faces the other long inner U side across 32 nm and remains valid.",
+        "Only the left applicable tip-to-side leaf fails; the sibling right-side pair is stabilized at >=25 nm.",
+        "The tip endcap length is 32 nm (<=36 nm), while both inner side edges and the tip body are >36 nm; LIG widths/thicknesses are at least 16 nm.",
+        "No source exemption is present; no SRAMDRC marker is drawn, retaining the default non-interacting scope by absence."
+      ],
+      "scenario_intent": {
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "LIG.S.2 is violated in the U-slot topology: one applicable short-tip-to-long-U-side gap is 16 nm (<25 nm), while the sibling pair remains compliant and no exemption applies.",
+          "pair_id": "LIG.S.2.u_slot_multi_pair.1"
+        },
+        "pass": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "l_corner_side",
+                "rects": [
+                  {
+                    "id": "l_vertical",
+                    "rc": [
+                      24,
+                      80,
+                      44,
+                      48
+                    ]
+                  },
+                  {
+                    "id": "l_foot",
+                    "rc": [
+                      24,
+                      28,
+                      44,
+                      72
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "tip_left_horizontal",
+                "rects": [
+                  {
+                    "id": "tipA",
+                    "rc": [
+                      52,
+                      56,
+                      16,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "tip_above_foot_vertical",
+                "rects": [
+                  {
+                    "id": "tipB",
+                    "rc": [
+                      32,
+                      68,
+                      60,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "p_tipA_edge_len_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 52
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 56
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "p_tipA_edge_len_le36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 52
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 56
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "p_tipA_body_gt36",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "p_tipB_edge_len_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "p_tipB_edge_len_le36",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "p_tipB_body_gt36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 68
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "p_l_vertical_width_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 44
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "p_l_foot_thickness_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 28
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "p_l_vertical_side_len_gt36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "p_l_foot_top_side_len_gt36",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 72
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "p_tipA_to_L_vertical_side_ge25",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 44
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "p_tipB_to_L_foot_top_ge25",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 28
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "p_tipA_to_tipB_side_ge25",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: a connected L-shaped LIG side polygon with an integral foot, plus two separate line-end tips on orthogonal exterior sides. This is not the accepted simple straight-side pair and not the accepted U-slot construction.",
+        "The L-shaped side is rule-relevant rather than an unrelated decoration: its long left vertical edge is the measured side for the horizontal tip, and the long top edge of its foot is the measured side for the vertical tip.",
+        "Normal Good: the left horizontal tip has a 16-36 nm end edge and faces the L-side's long vertical edge across 32 nm; the upper vertical tip has a 16-36 nm end edge and faces the L-foot's long top edge across 32 nm.",
+        "One additional applicable short-tip-to-long-side pair exists between the left tip and the upper tip; its spacing is 160 nm, so all applicable tip-to-side pairs satisfy the >=25 nm check.",
+        "All LIG widths/thicknesses are kept at least 16 nm. No source exemption is present; no SRAMDRC marker is drawn, retaining the default non-interacting scope by absence."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "LIG.S.2 is satisfied in an L-corner two-tip topology: every applicable short-edge-to-long-side pair has spacing >=25 nm, including perpendicular horizontal and vertical tip-to-side pairs, with no exemption.",
+          "pair_id": "LIG.S.2.L_corner_two_tips.1"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "l_corner_side",
+                "rects": [
+                  {
+                    "id": "l_vertical",
+                    "rc": [
+                      24,
+                      80,
+                      44,
+                      48
+                    ]
+                  },
+                  {
+                    "id": "l_foot",
+                    "rc": [
+                      24,
+                      28,
+                      44,
+                      72
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "tip_left_horizontal",
+                "rects": [
+                  {
+                    "id": "tipA",
+                    "rc": [
+                      52,
+                      56,
+                      16,
+                      42
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "tip_above_foot_vertical",
+                "rects": [
+                  {
+                    "id": "tipB",
+                    "rc": [
+                      32,
+                      68,
+                      60,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "b_tipA_edge_len_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 52
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 56
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_tipA_edge_len_le36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 52
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 56
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_tipA_body_gt36",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 42
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_tipB_edge_len_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_tipB_edge_len_le36",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_tipB_body_gt36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 68
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_l_vertical_width_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 44
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_l_foot_thickness_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 28
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_l_vertical_side_len_gt36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_l_foot_top_side_len_gt36",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 72
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_tipA_to_L_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 42
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 44
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_tipB_to_L_foot_ge25",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 28
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_tipA_to_tipB_side_ge25",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 42
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "b_tipA_to_L_vertical_side_lt25",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 42
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 44
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class: the same connected L-shaped LIG side with an integral foot and two orthogonal tips; the left horizontal tip is brought closer to the L-side's long vertical edge.",
+        "Normal Bad: the applicable left tip-to-side gap is 16 nm, below the 25 nm minimum. This is a single-fault violation of that pair while all other applicable pairs remain valid.",
+        "The sibling upper-tip-to-L-foot gap remains 32 nm, and the short-tip-to-long-side pair between the two tips remains 144 nm.",
+        "The left tip edge remains 16-36 nm, the L vertical side remains >36 nm, and all LIG widths/thicknesses remain at least 16 nm.",
+        "No source exemption is present; no SRAMDRC marker is drawn, retaining the default non-interacting scope by absence."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "LIG.S.2 is violated in the L-corner two-tip topology: one applicable short-tip-to-long-L-side spacing is 16 nm (<25 nm), while the sibling orthogonal pair and the tip-to-tip applicable pair remain compliant and no exemption applies.",
+          "pair_id": "LIG.S.2.L_corner_two_tips.1"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

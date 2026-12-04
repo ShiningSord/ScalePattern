@@ -1,0 +1,904 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 157,
+  "Rule ID": "V4.M5.AUX.2",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "V4 must exactly be the same width as M5 along the direction perpendicular to the M5 length",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M5": {
+            "components": [
+              {
+                "id": "m5_wire",
+                "rects": [
+                  {
+                    "id": "m5_main",
+                    "rc": [
+                      32,
+                      48,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V4": {
+            "components": [
+              {
+                "id": "v4_via",
+                "rects": [
+                  {
+                    "id": "v4_main",
+                    "rc": [
+                      32,
+                      48,
+                      32,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_m5_length_anchor",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 1024,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_m5_transverse_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 100,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_v4_left_endcap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 256,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_v4_right_endcap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 96
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 256,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_v4_longitudinal_span",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 96
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 512,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_v4_width_match_100",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 100,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: the M5 segment is horizontal with its longer edge along x (1024 nm by 100 nm), so the checked transverse direction is y.",
+        "The V4 rectangle shares both transverse y boundaries with M5 at y=32 and y=48; its transverse width is therefore exactly the common 100 nm width.",
+        "Positive x end-cap margins place V4 inside the selected M5 length segment. SRAMDRC is intentionally absent, so no SRAM interaction scope is added."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "C holds: V4 transverse width equals M5 transverse width, with both transverse boundaries coincident; A is established by the M5 local length direction and positive along-length containment."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M5": {
+            "components": [
+              {
+                "id": "m5_wire_bad",
+                "rects": [
+                  {
+                    "id": "m5_main_bad",
+                    "rc": [
+                      32,
+                      48,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V4": {
+            "components": [
+              {
+                "id": "v4_via_bad",
+                "rects": [
+                  {
+                    "id": "v4_main_bad",
+                    "rc": [
+                      34,
+                      46,
+                      32,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_m5_length_anchor",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 1024,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_m5_transverse_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 100,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_v4_left_endcap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 256,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_v4_right_endcap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 96
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 256,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_v4_longitudinal_span",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 96
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 512,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_v4_bottom_inset",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 34
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_v4_top_inset",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 46
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_v4_width_actual_50",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 34
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 46
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 50,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_v4_width_ne_m5_100",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 34
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 46
+          },
+          "op_literal": "!=",
+          "threshold_literal": {
+            "value": 100,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad: the same horizontal M5 segment has transverse width 100 nm, while V4 is centered inside it with transverse width 50 nm.",
+        "The V4 bottom and top boundaries are inset 25 nm from the corresponding M5 boundaries, so both transverse boundaries are noncoincident and the exact-width predicate is false.",
+        "Positive x end-cap margins keep V4 inside the selected M5 length segment; SRAMDRC is intentionally absent, so no SRAM interaction scope is added."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "NOT C: the measured V4 transverse width is 50 nm while the M5 transverse width is 100 nm, and the transverse boundaries are not coincident."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M5": {
+            "components": [
+              {
+                "id": "m5_elbow_good",
+                "rects": [
+                  {
+                    "id": "m5_horizontal_arm_good",
+                    "rc": [
+                      32,
+                      48,
+                      8,
+                      88
+                    ]
+                  },
+                  {
+                    "id": "m5_vertical_branch_good",
+                    "rc": [
+                      32,
+                      80,
+                      72,
+                      88
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V4": {
+            "components": [
+              {
+                "id": "v4_aligned_good",
+                "rects": [
+                  {
+                    "id": "v4_main_good",
+                    "rc": [
+                      32,
+                      48,
+                      32,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_m5_h_arm_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 88
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 640,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_m5_h_arm_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 100,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_m5_v_branch_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 384,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_m5_v_branch_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 72
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 88
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 128,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_v4_left_margin",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 192,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_v4_longitudinal_span",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 256,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_v4_right_clearance_to_bend",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 64
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 72
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 64,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_v4_transverse_width_matches_m5",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 100,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Expansion structural class: M5 is an L-shaped union of a long horizontal arm and a connected vertical branch at its right end, rather than the accepted single straight rectangular bar.",
+        "V4 is placed entirely on the pre-bend horizontal arm: its x-span 32..64 ends with positive 64 nm clearance to the branch start at x=72, so the selected local M5 length is x and the checked transverse direction is y; the overall L bounding box is not used for orientation.",
+        "Ordinary Good: the V4 y-edges coincide with the local horizontal-arm y-edges at y=32 and y=48, so both transverse boundaries coincide and the local M5 and V4 transverse widths are exactly the same 100 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "C holds: the V4 shares both transverse y-boundaries of the selected pre-bend horizontal M5 arm, giving exact transverse width and boundary coincidence; A is established by the explicit local horizontal arm and positive along-length containment."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M5": {
+            "components": [
+              {
+                "id": "m5_elbow_bad",
+                "rects": [
+                  {
+                    "id": "m5_horizontal_arm_bad",
+                    "rc": [
+                      32,
+                      48,
+                      8,
+                      88
+                    ]
+                  },
+                  {
+                    "id": "m5_vertical_branch_bad",
+                    "rc": [
+                      32,
+                      80,
+                      72,
+                      88
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V4": {
+            "components": [
+              {
+                "id": "v4_equal_offset_bad",
+                "rects": [
+                  {
+                    "id": "v4_main_bad",
+                    "rc": [
+                      34,
+                      50,
+                      32,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_m5_h_arm_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 88
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 640,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_m5_h_arm_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 100,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_m5_v_branch_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 384,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_m5_v_branch_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 72
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 88
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 128,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_v4_left_margin",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 192,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_v4_longitudinal_span",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 256,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_v4_right_clearance_to_bend",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 64
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 72
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 64,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_v4_equal_numeric_width_100",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 34
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 100,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_v4_bottom_boundary_offset_25",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 34
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_v4_top_boundary_offset_25",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_v4_bottom_boundary_not_coincident",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 34
+          },
+          "op_literal": "!=",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_v4_top_boundary_not_coincident",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": "!=",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Expansion structural class: this candidate uses the same new L-shaped M5 family, with V4 localized on the pre-bend horizontal arm; the bend remains separated from the V4 x-span by the 64 nm clearance constraint.",
+        "Ordinary Bad: the V4 numeric transverse width is 100 nm, equal to the local horizontal-arm M5 width, but its y-edges are y=34 and y=50 while the M5 arm edges are y=32 and y=48.",
+        "Both transverse boundaries are therefore shifted by 25 nm and fail the self-aligned boundary-coincidence requirement. This is the source-described equal-width lateral-offset failure, distinct from the accepted narrower centered violation.",
+        "The along-length V4 containment and local horizontal-arm selection remain valid, so only the transverse exact-boundary leaf of C fails."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "NOT C: V4 has the same numeric 100 nm transverse width as the local M5 arm, but its transverse edges are offset by 25 nm at both sides, so the exact same-width boundary-coincidence predicate is false while A remains established on the pre-bend horizontal arm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

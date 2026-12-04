@@ -1,0 +1,496 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 37,
+  "Rule ID": "SRAM.ACTIVE.A.2A",
+  "_rule_type": "A",
+  "source_rule": {
+    "Description": "Minimum area of an ACTIVE layer polygon that interacts with layer SRAMDRC",
+    "Operator": ">=",
+    "Value": "432",
+    "Units": "nm^2",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active",
+                "rects": [
+                  {
+                    "id": "body",
+                    "rc": [
+                      2,
+                      4,
+                      2,
+                      4
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker",
+                "rects": [
+                  {
+                    "id": "marker_body",
+                    "rc": [
+                      1,
+                      5,
+                      1,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "active_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "active_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 432,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "active_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 432,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "The marker contains the entire rectangular ACTIVE polygon, establishing interaction; the measured region is the complete ACTIVE polygon.",
+        "At height 27 nm, widths of 16 nm and 15 nm give areas of 432 nm^2 and 405 nm^2, respectively. The independent horizontal-width rule is not conjoined with this area target."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The interacting ACTIVE polygon has area at least 432 nm^2."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The interacting ACTIVE polygon has area below 432 nm^2."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active",
+                "rects": [
+                  {
+                    "id": "lower",
+                    "rc": [
+                      2,
+                      3,
+                      2,
+                      5
+                    ]
+                  },
+                  {
+                    "id": "upper",
+                    "rc": [
+                      3,
+                      5,
+                      2,
+                      4
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker",
+                "rects": [
+                  {
+                    "id": "marker_body",
+                    "rc": [
+                      1,
+                      6,
+                      1,
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "active_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 5
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "active_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              2
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 432,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "active_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              2
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 432,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "The two ACTIVE rectangles share an edge and form one L-shaped polygon. The marker contains it, and the measurement follows its complete outer boundary.",
+        "For example, a 27 nm high, 20 nm wide bounding box with a 5 nm by 5 nm missing corner gives 515 nm^2; a 16 nm wide bounding box with the same missing corner gives 407 nm^2. Independent ACTIVE width predicates are not conjoined with this area target."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The interacting L-shaped ACTIVE polygon has area at least 432 nm^2."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The interacting L-shaped ACTIVE polygon has area below 432 nm^2."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active",
+                "rects": [
+                  {
+                    "id": "base",
+                    "rc": [
+                      2,
+                      3,
+                      2,
+                      5
+                    ]
+                  },
+                  {
+                    "id": "left_arm",
+                    "rc": [
+                      3,
+                      5,
+                      2,
+                      3
+                    ]
+                  },
+                  {
+                    "id": "right_arm",
+                    "rc": [
+                      3,
+                      5,
+                      4,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker",
+                "rects": [
+                  {
+                    "id": "marker_body",
+                    "rc": [
+                      1,
+                      6,
+                      1,
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "active_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 5
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "active_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              2
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 432,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "active_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              2
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 432,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "The three rectangles form one U-shaped ACTIVE polygon. SRAMDRC contains the polygon, and the measurement follows its complete boundary.",
+        "With a 10 nm base height and 5 nm arm widths, bounding widths of 30 nm and 20 nm yield areas of 470 nm^2 and 370 nm^2, respectively. Independent ACTIVE width predicates are not conjoined with this area target."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The interacting U-shaped ACTIVE polygon has area at least 432 nm^2."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The interacting U-shaped ACTIVE polygon has area below 432 nm^2."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

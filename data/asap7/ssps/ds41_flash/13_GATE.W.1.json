@@ -1,0 +1,831 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 13,
+  "Rule ID": "GATE.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Exact horizontal GATE width",
+    "Operator": "==",
+    "Value": "20",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "good_exact20_gate",
+                "rects": [
+                  {
+                    "id": "good_exact20_rect",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c1_support_vertical_width_ge40nm",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c1_pass_horizontal_width_eq20nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary good witness: one rectangular GATE with exact horizontal width 20 nm.",
+        "Vertical span is constrained to at least 40 nm as a legal orthogonal support dimension.",
+        "No source-scoped exemption is present; the rectangle also has no bend."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Horizontal GATE width is exactly 20 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "narrow_gate_bad",
+                "rects": [
+                  {
+                    "id": "narrow_gate_bad_rect",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c2_support_vertical_width_ge40nm",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c2_violation_horizontal_width_eq19p5nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 19.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary bad witness on the narrow side: exact horizontal GATE width is 19.5 nm.",
+        "Vertical span remains at least 40 nm, so only the exact-width checked predicate is violated.",
+        "No source-scoped exemption is present."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Horizontal GATE width is 19.5 nm instead of the required exact 20 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "wide_gate_bad",
+                "rects": [
+                  {
+                    "id": "wide_gate_bad_rect",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c3_support_vertical_width_ge40nm",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c3_violation_horizontal_width_eq20p5nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary bad witness on the wide side: exact horizontal GATE width is 20.5 nm.",
+        "Vertical span remains at least 40 nm, so only the exact-width checked predicate is violated.",
+        "No source-scoped exemption is present."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Horizontal GATE width is 20.5 nm instead of the required exact 20 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "left_gate",
+                "rects": [
+                  {
+                    "id": "left_gate_rect",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_gate",
+                "rects": [
+                  {
+                    "id": "right_gate_rect",
+                    "rc": [
+                      20,
+                      60,
+                      74,
+                      94
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c1_support_shared_vertical_span_ge40nm",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c1_pass_left_gate_horizontal_width_eq20nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c1_pass_right_gate_horizontal_width_eq20nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 74
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 94
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class versus the accepted single-rectangle GATE witnesses: two disconnected, parallel GATE rectangles share the same longitudinal span and are independent exact-width targets.",
+        "Both GATE rectangles have horizontal width exactly 20 nm, and their shared vertical span is at least 40 nm.",
+        "Each physical GATE component is rectangular, preserving the no-bend condition; no source-scoped exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both independent GATE objects satisfy the exact horizontal width of 20 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "left_gate",
+                "rects": [
+                  {
+                    "id": "left_gate_rect",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_gate",
+                "rects": [
+                  {
+                    "id": "right_gate_rect",
+                    "rc": [
+                      20,
+                      60,
+                      74,
+                      94
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c2_support_shared_vertical_span_ge40nm",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c2_violation_left_gate_horizontal_width_eq19p5nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 19.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c2_stabilize_right_gate_horizontal_width_eq20nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 74
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 94
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same new dual-disconnected-GATE class, not the accepted single-rectangle class.",
+        "The left GATE object has horizontal width 19.5 nm while the right GATE object remains exactly 20 nm wide.",
+        "The shared vertical span remains at least 40 nm, and the single-fault narrow-side violation is isolated to one independent GATE object."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "One independent GATE object has horizontal width 19.5 nm instead of the required exact 20 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "left_gate",
+                "rects": [
+                  {
+                    "id": "left_gate_rect",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_gate",
+                "rects": [
+                  {
+                    "id": "right_gate_rect",
+                    "rc": [
+                      20,
+                      60,
+                      74,
+                      94
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c3_support_shared_vertical_span_ge40nm",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c3_violation_left_gate_horizontal_width_eq20p5nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c3_stabilize_right_gate_horizontal_width_eq20nm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 74
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 94
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same dual-disconnected-GATE class with the opposite exact-width deviation.",
+        "The left GATE object has horizontal width 20.5 nm while the right GATE object remains exactly 20 nm wide.",
+        "The shared vertical span remains at least 40 nm, and the single-fault wide-side violation is isolated to one independent GATE object."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "One independent GATE object has horizontal width 20.5 nm instead of the required exact 20 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "staggered_left_gate",
+                "rects": [
+                  {
+                    "id": "staggered_left_rect",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "staggered_right_gate",
+                "rects": [
+                  {
+                    "id": "staggered_right_rect",
+                    "rc": [
+                      30,
+                      70,
+                      74,
+                      94
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_stag_left_vspan_ge40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_stag_right_vspan_ge40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_stag_left_width_eq20",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_stag_right_width_eq20",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 74
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 94
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: two disconnected GATE rectangles with staggered longitudinal spans (different y extents), distinct from the accepted single-rectangle class and the accepted pair sharing one common longitudinal span.",
+        "Each independent rectangular GATE object has exact horizontal width 20 nm; both vertical spans are at least 40 nm, and neither object has a bend.",
+        "No source-scoped exemption applies; no SRAMDRC marker is drawn, preserving the default scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both staggered independent GATE rectangles have exact horizontal width 20 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "staggered_left_gate",
+                "rects": [
+                  {
+                    "id": "staggered_left_rect",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "staggered_right_gate",
+                "rects": [
+                  {
+                    "id": "staggered_right_rect",
+                    "rc": [
+                      30,
+                      70,
+                      74,
+                      94
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_stag_left_vspan_ge40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_stag_right_vspan_ge40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_stag_left_width_eq19p5",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 19.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_stag_right_width_stabilized_eq20",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 74
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 94
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same new staggered-pair structural class as the corresponding good witness: two disconnected GATE rectangles with different longitudinal spans, not the accepted aligned pair.",
+        "The staggered left GATE object has horizontal width 19.5 nm, so the exact-width checked predicate is false for one independent object; the staggered right GATE object remains exactly 20 nm wide.",
+        "Both vertical spans remain at least 40 nm, neither object has a bend, and no source-scoped exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "One independent GATE object in the staggered pair has horizontal width 19.5 nm instead of the required exact 20 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

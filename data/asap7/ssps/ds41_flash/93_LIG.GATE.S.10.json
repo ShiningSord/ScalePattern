@@ -1,0 +1,1386 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 93,
+  "Rule ID": "LIG.GATE.S.10",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum spacing between LIG and GATE (not cut using GCUT) forming a channel (GATE layer polygon over ACTIVE)",
+    "Operator": ">=",
+    "Value": "5",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "c1_active_channel",
+                "rects": [
+                  {
+                    "id": "c1_active_rect",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "c1_gate_channel",
+                "rects": [
+                  {
+                    "id": "c1_gate_rect",
+                    "rc": [
+                      30,
+                      90,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "c1_lig_side",
+                "rects": [
+                  {
+                    "id": "c1_lig_rect",
+                    "rc": [
+                      40,
+                      70,
+                      90,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c1_active_vw_54",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c1_active_hw_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c1_gate_hw_eq20",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c1_gate_vw_ge40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c1_lig_hw_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 90
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c1_lig_vw_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c1_side_gap_ge5",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Horizontal side-spacing ordinary-good form: the GATE rectangle is strictly contained within ACTIVE, so the drawn ACTIVE intersects GATE and establishes an uncut channel.",
+        "No GCUT geometry is drawn, so the channel GATE is not cut using GCUT.",
+        "The checked nearest boundary pair is the GATE right edge at x=60 and the LIG left edge at x=90; LIG y=[40,70] is strictly inside GATE y=[30,90], so the nearest distance is the facing horizontal gap.",
+        "Support binds GATE horizontal width exactly 20 nm, GATE vertical width at least 40 nm, ACTIVE vertical width exactly 54 nm, ACTIVE horizontal width at least 16 nm, and LIG widths at least 16 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable uncut channel gate with LIG-to-GATE facing-edge spacing at least 5 nm.",
+          "pair_id": "side_horizontal_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "c2_active_channel",
+                "rects": [
+                  {
+                    "id": "c2_active_rect",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "c2_gate_channel",
+                "rects": [
+                  {
+                    "id": "c2_gate_rect",
+                    "rc": [
+                      30,
+                      90,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "c2_lig_side",
+                "rects": [
+                  {
+                    "id": "c2_lig_rect",
+                    "rc": [
+                      40,
+                      70,
+                      90,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c2_active_vw_54",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c2_active_hw_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c2_gate_hw_eq20",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c2_gate_vw_ge40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c2_lig_hw_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 90
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c2_lig_vw_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c2_side_gap_lt5",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 90
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Horizontal side-spacing ordinary-bad form paired with c1: the same strictly contained GATE-in-ACTIVE topology establishes an uncut channel, and no GCUT geometry is drawn.",
+        "The violation constraint asserts that the GATE right edge at x=60 is separated from the LIG left edge at x=90 by less than 5 nm.",
+        "LIG y=[40,70] lies strictly inside GATE y=[30,90], so the LIG-to-GATE nearest distance is the measured facing horizontal gap.",
+        "All non-target support dimensions are kept identical to the paired ordinary-good witness."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable uncut channel gate with LIG-to-GATE facing-edge spacing less than 5 nm.",
+          "pair_id": "side_horizontal_pair"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "c3_active_channel",
+                "rects": [
+                  {
+                    "id": "c3_active_rect",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "c3_gate_channel",
+                "rects": [
+                  {
+                    "id": "c3_gate_rect",
+                    "rc": [
+                      30,
+                      90,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "c3_lig_corner",
+                "rects": [
+                  {
+                    "id": "c3_lig_rect",
+                    "rc": [
+                      105,
+                      125,
+                      90,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c3_active_vw_54",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c3_active_hw_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c3_gate_hw_eq20",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c3_gate_vw_ge40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c3_lig_hw_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 90
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c3_lig_vw_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 105
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 125
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c3_corner_ge5",
+          "kind": "point_distance",
+          "point_a": [
+            90,
+            60
+          ],
+          "point_b": [
+            105,
+            90
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Diagonal corner-to-corner ordinary-good form: the GATE rectangle is strictly contained within ACTIVE, establishing the uncut channel required by applicability.",
+        "No GCUT geometry is drawn, so the channel GATE is not cut using GCUT.",
+        "GATE and LIG have positive separations on both axes, with LIG y=[105,125] below GATE y=[30,90] and LIG x=[90,110] right of GATE x=[40,60].",
+        "The checked nearest corners are the GATE bottom-right corner [90,60] and the LIG top-left corner [105,90]; the point distance is constrained to be at least 5 nm.",
+        "Support binds the GATE, ACTIVE, and LIG dimensions used by the topology."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable uncut channel gate with diagonal LIG-to-GATE corner distance at least 5 nm.",
+          "pair_id": "diagonal_corner_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "c4_active_channel",
+                "rects": [
+                  {
+                    "id": "c4_active_rect",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "c4_gate_channel",
+                "rects": [
+                  {
+                    "id": "c4_gate_rect",
+                    "rc": [
+                      30,
+                      90,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "c4_lig_corner",
+                "rects": [
+                  {
+                    "id": "c4_lig_rect",
+                    "rc": [
+                      105,
+                      125,
+                      90,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c4_active_vw_54",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c4_active_hw_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c4_gate_hw_eq20",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c4_gate_vw_ge40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c4_lig_hw_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 90
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c4_lig_vw_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 105
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 125
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c4_corner_lt5",
+          "kind": "point_distance",
+          "point_a": [
+            90,
+            60
+          ],
+          "point_b": [
+            105,
+            90
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Diagonal corner-to-corner ordinary-bad form paired with c3: the GATE remains strictly contained within ACTIVE and no GCUT geometry is drawn, so the channel gate is uncut.",
+        "The GATE bottom-right corner [90,60] and the LIG top-left corner [105,90] are the nearest physical corners; both x and y coordinates differ.",
+        "The violation constraint asserts their Euclidean corner distance is less than 5 nm.",
+        "All support dimensions match the paired diagonal ordinary-good witness."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable uncut channel gate with diagonal LIG-to-GATE corner distance less than 5 nm.",
+          "pair_id": "diagonal_corner_pair"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "n1_active_channel_pair",
+                "rects": [
+                  {
+                    "id": "n1_active_rect",
+                    "rc": [
+                      20,
+                      100,
+                      10,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "n1_gate_left",
+                "rects": [
+                  {
+                    "id": "n1_gate_left_rect",
+                    "rc": [
+                      30,
+                      90,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "n1_gate_right",
+                "rects": [
+                  {
+                    "id": "n1_gate_right_rect",
+                    "rc": [
+                      30,
+                      90,
+                      74,
+                      94
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "n1_lig_between",
+                "rects": [
+                  {
+                    "id": "n1_lig_rect",
+                    "rc": [
+                      40,
+                      70,
+                      49,
+                      65
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "n1_active_vw_eq54",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "n1_active_hw_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "n1_gate_left_hw_eq20",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "n1_gate_right_hw_eq20",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 74
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 94
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "n1_gate_pitch_left_edges_eq54",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 74
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "n1_gate_shared_vw_ge40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "n1_lig_hw_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 49
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 65
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "n1_lig_vw_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "n1_left_corridor_gap_ge5",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 49
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "n1_right_corridor_gap_ge5",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 65
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 74
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class relative to the accepted single-GATE side and diagonal forms: one LIG is placed in the corridor between two separate uncut channel GATE fingers, so the checked predicate is the conjunction over two simultaneous LIG-to-GATE nearest gaps.",
+        "Both GATE rectangles are strictly inside the same ACTIVE rectangle by coordinate order, establishing two channel regions ACTIVE AND GATE; no GCUT is drawn, so both channel gates remain uncut.",
+        "The two GATE fingers share y=[30,90] and are separated by an exact 54 nm left-edge pitch; because both horizontal GATE widths are exactly 20 nm, this also fixes their centerline pitch at 54 nm, consistent with the GATE layer support.",
+        "Pass witness: LIG y=[40,70] overlaps both GATE y extents, so the nearest pairs are the left GATE right edge x=40 to LIG left x=49 and LIG right x=65 to right GATE left x=74; both horizontal gaps are constrained to be at least 5 nm.",
+        "Support binds ACTIVE vertical width 54 nm and horizontal width at least 16 nm, each GATE horizontal width exactly 20 nm, shared GATE vertical width at least 40 nm, and LIG horizontal and vertical widths at least 16 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "New two-gate corridor form: an uncut channel LIG between two uncut channel GATE fingers has both LIG-to-GATE nearest gaps at least 5 nm.",
+          "pair_id": "two_gate_corridor_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "n2_active_channel_pair",
+                "rects": [
+                  {
+                    "id": "n2_active_rect",
+                    "rc": [
+                      20,
+                      100,
+                      10,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "n2_gate_left",
+                "rects": [
+                  {
+                    "id": "n2_gate_left_rect",
+                    "rc": [
+                      30,
+                      90,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "n2_gate_right",
+                "rects": [
+                  {
+                    "id": "n2_gate_right_rect",
+                    "rc": [
+                      30,
+                      90,
+                      74,
+                      94
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "n2_lig_between_shifted",
+                "rects": [
+                  {
+                    "id": "n2_lig_rect",
+                    "rc": [
+                      40,
+                      70,
+                      44,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "n2_active_vw_eq54",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "n2_active_hw_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "n2_gate_left_hw_eq20",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "n2_gate_right_hw_eq20",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 74
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 94
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "n2_gate_pitch_left_edges_eq54",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 74
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "n2_gate_shared_vw_ge40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "n2_lig_hw_ge16",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 44
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "n2_lig_vw_ge16",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "n2_left_corridor_gap_lt5",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 44
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "n2_right_corridor_gap_ge5",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 74
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class paired with n1: the same two-GATE corridor arrangement is retained, but the single LIG is shifted toward the left uncut channel GATE so exactly one of the two simultaneous LIG-to-GATE nearest gaps violates the 5 nm minimum while the other remains compliant.",
+        "Both GATE rectangles remain strictly inside the common ACTIVE rectangle, forming two uncut channels with no GCUT geometry drawn.",
+        "The failed checked pair is left GATE right edge x=40 to LIG left x=44, constrained to be less than 5 nm. The other applicable pair, LIG right x=60 to right GATE left x=74, is stabilized at at least 5 nm.",
+        "All GATE pitch, GATE width, ACTIVE, and LIG dimension supports match the paired ordinary-good witness; only the LIG lateral position changes.",
+        "No source exemption applies, so this is an ordinary-bad witness for the same two-gate corridor form."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "New two-gate corridor form: one uncut channel GATE finger is closer than 5 nm to the LIG while the opposite corridor gap remains at least 5 nm.",
+          "pair_id": "two_gate_corridor_pair"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

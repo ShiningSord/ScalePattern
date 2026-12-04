@@ -1,0 +1,1678 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 165,
+  "Rule ID": "M6.S.3",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum tip-to-tip spacing between two M6 layer polygons— that do not share a parallel run length—on adjacent tracks",
+    "Operator": ">=",
+    "Value": "40",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_lower_left_wire",
+                "rects": [
+                  {
+                    "id": "r_lower_left",
+                    "rc": [
+                      50,
+                      60,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m6_upper_right_wire",
+                "rects": [
+                  {
+                    "id": "r_upper_right",
+                    "rc": [
+                      70,
+                      80,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s_y_lower_bottom",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_y_lower_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_y_upper_bottom",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 112,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_y_upper_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 144,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_x_left_start",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 96,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_x_left_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 192,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_x_right_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 192,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_no_parallel_run_positive_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "p_tip_spacing_ge_40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "M6.S.3 normal-good witness for tip-to-tip spacing on adjacent phase-0 horizontal M6 tracks.",
+        "A: lower wire occupies track band y=48..80 nm (k=0); upper wire occupies adjacent track band y=112..144 nm (k=1). Both bands are fully inside the runtime frame y=48..1024 nm. Each transverse width is 32 nm and each longitudinal extent is 192 nm.",
+        "No parallel run length: the lower wire's x interval ends at x20 and the upper wire's x interval starts at x30, with support enforcing a strictly positive x gap; therefore the x intervals are disjoint and projected side-edge overlap is zero.",
+        "C: the horizontal tip-to-tip metric is between the lower wire's right vertical end edge (x=20) and the upper wire's left vertical end edge (x=30). The pass constraint enforces >= 40 nm. A feasible sketch uses x intervals [96,288] and [352,544], giving 64 nm tip-to-tip spacing.",
+        "No SRAMDRC layer or marker is drawn, so the default non-interacting scope is not violated."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable adjacent-track, no-PRL M6 pair with horizontal tip-to-tip spacing at least 40 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_lower_left_wire",
+                "rects": [
+                  {
+                    "id": "r_lower_left",
+                    "rc": [
+                      50,
+                      60,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m6_upper_right_wire",
+                "rects": [
+                  {
+                    "id": "r_upper_right",
+                    "rc": [
+                      70,
+                      80,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s_y_lower_bottom",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_y_lower_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_y_upper_bottom",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 112,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_y_upper_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 144,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_x_left_start",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 96,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_x_left_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 192,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_x_right_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 192,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_no_parallel_run_positive_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v_tip_spacing_lt_40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "M6.S.3 normal-bad witness for tip-to-tip spacing on adjacent phase-0 horizontal M6 tracks.",
+        "A: lower wire occupies track band y=48..80 nm (k=0); upper wire occupies adjacent track band y=112..144 nm (k=1). Both bands lie inside the runtime frame y=48..1024 nm. Each transverse width is 32 nm and each longitudinal extent is 192 nm.",
+        "No parallel run length: a support constraint keeps a strictly positive x gap between the lower wire's right edge and the upper wire's left edge, so the x intervals are disjoint and projected side-edge overlap is zero.",
+        "C: the horizontal tip-to-tip metric is between the lower wire's right vertical end edge (x=20) and the upper wire's left vertical end edge (x=30). The violation constraint enforces < 40 nm while the support keeps it positive. A feasible sketch uses x intervals [96,288] and [320,512], giving 32 nm tip-to-tip spacing.",
+        "No SRAMDRC layer or marker is drawn, so the default non-interacting scope is not violated."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable adjacent-track, no-PRL M6 pair with horizontal tip-to-tip spacing below 40 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_track0_left_wire",
+                "rects": [
+                  {
+                    "id": "r_track0",
+                    "rc": [
+                      50,
+                      60,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m6_track1_mid_wire",
+                "rects": [
+                  {
+                    "id": "r_track1",
+                    "rc": [
+                      70,
+                      80,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m6_track2_right_wire",
+                "rects": [
+                  {
+                    "id": "r_track2",
+                    "rc": [
+                      90,
+                      100,
+                      50,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s_y_t0_bottom",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_y_t0_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_y_t1_bottom",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 112,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_y_t1_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 144,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_y_t2_bottom",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 176,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_y_t2_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 208,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_x_t0_start",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 96,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_x_t0_len",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 192,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_x_t1_len",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 192,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_x_t2_len",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 192,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_gap01_pos",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_gap12_pos",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "p_pair01_ge40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "p_pair12_ge40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class D1: a three-polygon staircase/chain on three consecutive phase-0 M6 track bands (k=0,1,2), not the accepted isolated two-polygon pair. The middle wire participates in two independent adjacent-track no-PRL tip-to-tip checks.",
+        "A: track bands y=48..80 nm (k=0), y=112..144 nm (k=1), and y=176..208 nm (k=2) are consecutive horizontal M6 routing tracks fully inside the frozen runtime frame y=0..1024 nm. Each wire has 32 nm transverse width and 192 nm x extent, satisfying M6 longitudinal extent >=44 nm.",
+        "Each adjacent pair has disjoint x intervals: W0 x10..x20, W1 x30..x40, W2 x50..x60, with positive gaps x20->x30 and x40->x50 enforced in support. Thus both applicable pairs have zero parallel run length. W0 and W2 are separated by one intervening track and are not on adjacent tracks.",
+        "C: both applicable adjacent-track tip-to-tip spacings are at least 40 nm. A feasible sketch: W0 x=96..288 nm, W1 x=352..544 nm, W2 x=608..800 nm, giving two 64 nm tip-to-tip gaps. All x coordinates remain inside 0..1024 nm.",
+        "No SRAMDRC layer or marker is drawn, so the default non-interacting scope is satisfied."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Three-wire staircase has two applicable adjacent-track no-PRL tip-to-tip pairs, and both spacings are at least 40 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_track0_left_wire",
+                "rects": [
+                  {
+                    "id": "r_track0",
+                    "rc": [
+                      50,
+                      60,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m6_track1_mid_wire",
+                "rects": [
+                  {
+                    "id": "r_track1",
+                    "rc": [
+                      70,
+                      80,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m6_track2_right_wire",
+                "rects": [
+                  {
+                    "id": "r_track2",
+                    "rc": [
+                      90,
+                      100,
+                      50,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s_y_t0_bottom",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_y_t0_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_y_t1_bottom",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 112,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_y_t1_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 144,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_y_t2_bottom",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 176,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_y_t2_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 208,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_x_t0_start",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 96,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_x_t0_len",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 192,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_x_t1_len",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 192,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_x_t2_len",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 192,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_gap01_pos",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_gap12_pos",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v_pair01_lt40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v_pair12_stable_ge40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class D1, violation side: the same three-wire staircase/chain on consecutive phase-0 M6 tracks (k=0,1,2), not the accepted isolated two-polygon pair. The middle wire creates two adjacent-track no-PRL checks, and exactly one is failed.",
+        "A: track bands y=48..80 nm (k=0), y=112..144 nm (k=1), and y=176..208 nm (k=2) are consecutive horizontal M6 routing tracks inside the runtime frame. Each wire has 32 nm transverse width and 192 nm x extent, satisfying M6 longitudinal extent >=44 nm.",
+        "Both adjacent pairs have disjoint x intervals, with support enforcing positive x gaps. Hence both applicable checks have zero parallel run length. W0 and W2 are non-adjacent tracks and are not checked together.",
+        "C is universal over the two applicable pairs: both tip-to-tip spacings must be >=40 nm. NOT C is realized by failing only pair W0-W1: its spacing is constrained to 0 < gap < 40 nm, while the other pair W1-W2 is stabilized at >=40 nm in the violation constraints.",
+        "A feasible sketch: W0 x=96..288 nm, W1 x=320..512 nm, W2 x=576..768 nm, giving a 32 nm failing gap and a 64 nm compliant gap. All coordinates remain inside 0..1024 nm.",
+        "No SRAMDRC marker is drawn, so the default non-interacting scope is satisfied."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Three-wire staircase has two applicable adjacent-track no-PRL tip-to-tip pairs; one spacing is below 40 nm, causing the minimum-spacing rule to fail."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_track0_left_wire",
+                "rects": [
+                  {
+                    "id": "r_track0_left",
+                    "rc": [
+                      50,
+                      60,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m6_track1_center_wire",
+                "rects": [
+                  {
+                    "id": "r_track1_center",
+                    "rc": [
+                      70,
+                      80,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m6_track0_right_wire",
+                "rects": [
+                  {
+                    "id": "r_track0_right",
+                    "rc": [
+                      50,
+                      60,
+                      50,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s_y_t0_bottom",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_y_t0_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_y_t1_bottom",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 112,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_y_t1_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 144,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_x_left_start",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 96,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_x_left_len",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 192,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_x_center_len",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 192,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_x_right_len",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 192,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_gap_left_center_pos",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_gap_center_right_pos",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "p_fan_left_center_ge40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "p_fan_center_right_ge40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class D2: two-track fork. Two separate M6 wires on track k=0 flank one M6 wire on the adjacent track k=1 in x, forming two independent adjacent-track no-PRL tip-to-tip checks. This differs from the accepted isolated two-wire pair and the accepted three-wire staircase on three consecutive tracks.",
+        "A: the lower wires occupy phase-0 track band y=48..80 nm (k=0); the center wire occupies the adjacent phase-0 band y=112..144 nm (k=1). Support binds both bands inside the runtime frame y=48..1024 nm. Each wire has 32 nm transverse width and 192 nm x extent, satisfying M6 longitudinal extent >=44 nm.",
+        "No PRL: lower-left x10..x20 is strictly left of center x30..x40, and center x30..x40 is strictly left of lower-right x50..x60; support enforces positive gaps x20->x30 and x40->x50. Thus both applicable adjacent-track pairs have zero projected side-edge overlap. The two lower wires share track k=0 and are not on adjacent tracks, so they are not a target pair.",
+        "C: both applicable adjacent-track tip-to-tip spacings must be >=40 nm. Pass constraints enforce gap x20->x30 >=40 nm and gap x40->x50 >=40 nm. A feasible sketch uses lower-left x=96..288 nm, center x=352..544 nm, lower-right x=608..800 nm, giving two 64 nm gaps and remaining inside 0..1024 nm.",
+        "No SRAMDRC layer or marker is drawn, so the default non-interacting scope is satisfied."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Two-track fork has two applicable adjacent-track no-PRL tip-to-tip pairs, and both spacings are at least 40 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_track0_left_wire",
+                "rects": [
+                  {
+                    "id": "r_track0_left",
+                    "rc": [
+                      50,
+                      60,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m6_track1_center_wire",
+                "rects": [
+                  {
+                    "id": "r_track1_center",
+                    "rc": [
+                      70,
+                      80,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m6_track0_right_wire",
+                "rects": [
+                  {
+                    "id": "r_track0_right",
+                    "rc": [
+                      50,
+                      60,
+                      50,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "s_y_t0_bottom",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_y_t0_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_y_t1_bottom",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 112,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_y_t1_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 144,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_x_left_start",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 96,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_x_left_len",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 192,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_x_center_len",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 192,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_x_right_len",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 192,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_gap_left_center_pos",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s_gap_center_right_pos",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v_fan_left_center_lt40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v_fan_center_right_stable_ge40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class D2 violation side: the same two-track fork, with two lower-track wires flanking one upper adjacent-track wire in x. This is not the accepted isolated pair or the accepted three-wire staircase across three consecutive tracks.",
+        "A: the lower wires occupy phase-0 track band y=48..80 nm (k=0); the center wire occupies the adjacent phase-0 band y=112..144 nm (k=1). Support binds both bands inside the runtime frame y=48..1024 nm. Each wire has 32 nm transverse width and 192 nm x extent, satisfying M6 longitudinal extent >=44 nm.",
+        "Both applicable adjacent-track pairs have disjoint x intervals with positive support gaps, so both have zero parallel run length. The two lower wires are on the same track and do not form an adjacent-track target pair.",
+        "C is universal over the two applicable pairs: both tip-to-tip spacings must be >=40 nm. NOT C is realized by failing only the left-center pair: support keeps its gap positive, the violation constraint makes it <40 nm, and the center-right pair is stabilized at >=40 nm. A feasible sketch uses lower-left x=96..288 nm, center x=320..512 nm, lower-right x=576..768 nm, giving a 32 nm failing gap and a 64 nm compliant gap, all inside 0..1024 nm.",
+        "No SRAMDRC layer or marker is drawn, so the default non-interacting scope is satisfied."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Two-track fork has two applicable adjacent-track no-PRL tip-to-tip pairs; one spacing is below 40 nm, causing the minimum-spacing rule to fail."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

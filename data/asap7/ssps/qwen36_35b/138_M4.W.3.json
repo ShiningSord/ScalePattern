@@ -1,0 +1,525 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 138,
+  "Rule ID": "M4.W.3",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "M4 vertical width may not be an even integer multiple of its minimum width.",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "M4_Good",
+                "rects": [
+                  {
+                    "id": "r_good",
+                    "rc": [
+                      0,
+                      3,
+                      0,
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_long",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 6
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good witness. M4 vertical span is 3 indices (24 nm), representing 1x minimum width. 24 nm is not an even integer multiple of 24 nm. Horizontal span is 48 nm, satisfying longitudinal extent >= 44 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical width 24 nm passes the parity check (odd multiple of min width)."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "M4_Bad",
+                "rects": [
+                  {
+                    "id": "r_bad",
+                    "rc": [
+                      0,
+                      6,
+                      0,
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_long",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 6
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad witness. M4 vertical span is 6 indices (48 nm), representing 2x minimum width. 48 nm is an even integer multiple of 24 nm, violating the rule."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical width 48 nm is an even integer multiple of 24 nm, triggering violation."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "M4_LGood",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      0,
+                      48,
+                      0,
+                      48
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "rc": [
+                      0,
+                      48,
+                      48,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_long",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 96
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Structural difference: Previous accepted witnesses used single rectangular strips. This candidate uses an L-shaped topology formed by two orthogonal rectangles sharing a corner segment, creating a compact block shape while preserving M4 connectivity. Vertical width 24 nm equals 1x minimum width (odd multiple), passing the parity check. Horizontal extent constrained to >= 44 nm for longitudinal support."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical width 24 nm is 1x minimum width (odd multiple), satisfying the parity rule."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "M4_LBad",
+                "rects": [
+                  {
+                    "id": "r3",
+                    "rc": [
+                      0,
+                      96,
+                      0,
+                      48
+                    ]
+                  },
+                  {
+                    "id": "r4",
+                    "rc": [
+                      0,
+                      96,
+                      48,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_long",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 96
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 96
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Structural difference: L-shaped topology instead of single strip. Vertical width 48 nm equals 2x minimum width (even integer multiple), triggering the rule violation. Horizontal extent constrained to >= 44 nm for longitudinal support."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical width 48 nm is 2x minimum width (even integer multiple), triggering the rule violation."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "M4_U_Good",
+                "rects": [
+                  {
+                    "id": "leg_L",
+                    "rc": [
+                      0,
+                      48,
+                      0,
+                      24
+                    ]
+                  },
+                  {
+                    "id": "leg_R",
+                    "rc": [
+                      0,
+                      48,
+                      96,
+                      120
+                    ]
+                  },
+                  {
+                    "id": "base",
+                    "rc": [
+                      0,
+                      24,
+                      24,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 120
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Structural difference: Previous accepted witnesses used solid horizontal strips and L-shaped blocks. This candidate introduces a U-shaped (bracket) topology with two vertical legs connected by a horizontal base, creating an open interior void between the legs while maintaining a single connected component. Vertical width 24 nm equals 1x minimum width (odd multiple), passing the parity check. Horizontal extent constrained to >= 44 nm for longitudinal support."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical width 24 nm is 1x minimum width (odd multiple), satisfying the parity rule.",
+          "pair_id": "U1"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M4": {
+            "components": [
+              {
+                "id": "M4_U_Bad",
+                "rects": [
+                  {
+                    "id": "leg_L",
+                    "rc": [
+                      0,
+                      96,
+                      0,
+                      24
+                    ]
+                  },
+                  {
+                    "id": "leg_R",
+                    "rc": [
+                      0,
+                      96,
+                      96,
+                      120
+                    ]
+                  },
+                  {
+                    "id": "base",
+                    "rc": [
+                      0,
+                      48,
+                      24,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 120
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 96
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Structural difference: U-shaped (bracket) topology instead of solid strips or L-shapes. Vertical width 48 nm equals 2x minimum width (even integer multiple), triggering the rule violation. Horizontal extent constrained to >= 44 nm for longitudinal support."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical width 48 nm is 2x minimum width (even integer multiple), triggering the rule violation.",
+          "pair_id": "U1"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

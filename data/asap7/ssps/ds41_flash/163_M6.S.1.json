@@ -1,0 +1,451 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 163,
+  "Rule ID": "M6.S.1",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum vertical spacing between two M6 layer polygons' edges, regardless of the edge lengths and mask colors",
+    "Operator": ">=",
+    "Value": "32",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "A_lower",
+                "rects": [
+                  {
+                    "id": "A_lower_rect",
+                    "rc": [
+                      40,
+                      48,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "A_upper",
+                "rects": [
+                  {
+                    "id": "A_upper_rect",
+                    "rc": [
+                      56,
+                      64,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "A_good_gap_ge_32",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 56
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Form A normal good: two equal-length M6 rectangles with full x overlap; vertical gap is measured from the lower top edge y=48 to the upper bottom edge y=56.",
+        "No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Two disjoint M6 rectangles have a vertical edge gap satisfying the >=32 nm minimum.",
+          "pair_id": "A"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "A_lower",
+                "rects": [
+                  {
+                    "id": "A_lower_rect",
+                    "rc": [
+                      40,
+                      48,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "A_upper",
+                "rects": [
+                  {
+                    "id": "A_upper_rect",
+                    "rc": [
+                      50,
+                      58,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "A_bad_gap_lt_32",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Form A normal bad: same equal-length full-overlap arrangement, but the facing horizontal edges are closer than 32 nm vertically.",
+        "No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The vertical edge gap between the two M6 rectangles is <32 nm.",
+          "pair_id": "A"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "B_lower_long",
+                "rects": [
+                  {
+                    "id": "B_lower_long_rect",
+                    "rc": [
+                      30,
+                      38,
+                      20,
+                      100
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "B_upper_short",
+                "rects": [
+                  {
+                    "id": "B_upper_short_rect",
+                    "rc": [
+                      54,
+                      62,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "B_good_gap_ge_32",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 38
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 54
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Form B normal good: different horizontal edge lengths with the short upper M6 rectangle fully projected inside the long lower M6 rectangle; vertical gap >=32 nm.",
+        "The edge-length difference does not affect the spacing criterion."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Different-length M6 polygons still satisfy the vertical spacing minimum over their overlapping x projection.",
+          "pair_id": "B"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "B_lower_long",
+                "rects": [
+                  {
+                    "id": "B_lower_long_rect",
+                    "rc": [
+                      30,
+                      38,
+                      20,
+                      100
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "B_upper_short",
+                "rects": [
+                  {
+                    "id": "B_upper_short_rect",
+                    "rc": [
+                      40,
+                      48,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "B_bad_gap_lt_32",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 38
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Form B normal bad: different horizontal edge lengths with the short upper M6 rectangle fully projected inside the long lower rectangle, but the vertical gap is <32 nm.",
+        "No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The minimum vertical gap between the overlapping projections of two different-length M6 polygons is <32 nm.",
+          "pair_id": "B"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "C_lower_left",
+                "rects": [
+                  {
+                    "id": "C_lower_left_rect",
+                    "rc": [
+                      60,
+                      68,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "C_upper_right",
+                "rects": [
+                  {
+                    "id": "C_upper_right_rect",
+                    "rc": [
+                      84,
+                      92,
+                      60,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "C_good_gap_ge_32",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 68
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 84
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Form C normal good: horizontally offset M6 rectangles with only partial overlap of their x projections; the facing horizontal edges overlap in the common region and are separated vertically by >=32 nm.",
+        "Partial edge overlap does not change the vertical spacing rule."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Two partially overlapping M6 rectangles satisfy the vertical spacing minimum in their common x-overlap.",
+          "pair_id": "C"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "C_lower_left",
+                "rects": [
+                  {
+                    "id": "C_lower_left_rect",
+                    "rc": [
+                      60,
+                      68,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "C_upper_right",
+                "rects": [
+                  {
+                    "id": "C_upper_right_rect",
+                    "rc": [
+                      70,
+                      78,
+                      60,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "C_bad_gap_lt_32",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 68
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Form C normal bad: same horizontally offset partial-overlap construction, but the vertical gap in the overlapping x region is <32 nm.",
+        "No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The vertical gap of the partially overlapping M6 polygons is <32 nm.",
+          "pair_id": "C"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

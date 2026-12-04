@@ -1,0 +1,531 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 159,
+  "Rule ID": "M6.W.2",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Maximum vertical width of M6",
+    "Operator": "<=",
+    "Value": "640",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_width_good",
+                "rects": [
+                  {
+                    "id": "m6_rect_good",
+                    "rc": [
+                      10,
+                      90,
+                      10,
+                      16
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m6_longitudinal_extent",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 16
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m6_minimum_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "m6_vertical_width_within_maximum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 640,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "A: one straight Manhattan M6 rectangle; no SRAMDRC geometry is drawn, satisfying the default non-interacting scope. The horizontal extent is 48 nm and the vertical width is 640 nm.",
+        "C: maximum vertical width is <= 640 nm. The runtime frame maps indices 10 and 90 to 80 nm and 720 nm, respectively."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The 640 nm vertical width satisfies the maximum."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_width_bad",
+                "rects": [
+                  {
+                    "id": "m6_rect_bad",
+                    "rc": [
+                      10,
+                      91,
+                      10,
+                      16
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m6_longitudinal_extent",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 16
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m6_minimum_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 91
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "m6_vertical_width_exceeds_maximum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 91
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 640,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "A: one straight Manhattan M6 rectangle; no SRAMDRC geometry is drawn, satisfying the default non-interacting scope. The horizontal extent is 48 nm and the vertical width is 648 nm.",
+        "C is false: runtime-frame indices 10 and 91 map to 80 nm and 728 nm, giving a vertical width of 648 nm, above the 640 nm maximum."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The 648 nm vertical width exceeds the maximum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "parallel_trace_a",
+                "rects": [
+                  {
+                    "id": "trace_a",
+                    "rc": [
+                      10,
+                      90,
+                      10,
+                      16
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "parallel_trace_b",
+                "rects": [
+                  {
+                    "id": "trace_b",
+                    "rc": [
+                      10,
+                      90,
+                      24,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "trace_a_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 16
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "trace_b_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "trace_a_minimum_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "trace_b_minimum_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "trace_a_within_maximum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 640,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "trace_b_within_maximum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 640,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "A: two disconnected, parallel straight M6 traces form a multi-feature arrangement, structurally distinct from the accepted single-rectangle class. No SRAMDRC geometry is drawn, satisfying the default non-interacting scope. Both traces share the same vertical boundaries; each has a separately supported longitudinal extent of at least 44 nm.",
+        "C: both trace widths are at most 640 nm; the shared width can be assigned 640 nm within the runtime frame."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both qualifying M6 traces have vertical width no greater than 640 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "parallel_trace_a",
+                "rects": [
+                  {
+                    "id": "trace_a",
+                    "rc": [
+                      10,
+                      91,
+                      10,
+                      16
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "parallel_trace_b",
+                "rects": [
+                  {
+                    "id": "trace_b",
+                    "rc": [
+                      10,
+                      90,
+                      24,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "trace_a_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 16
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "trace_b_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 44,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "trace_a_minimum_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 91
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "trace_b_minimum_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "trace_b_within_maximum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 640,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "trace_a_exceeds_maximum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 91
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 640,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "A: two disconnected, parallel straight M6 traces form a multi-feature arrangement, structurally distinct from the accepted single-rectangle class. No SRAMDRC geometry is drawn, satisfying the default non-interacting scope. Both traces have longitudinal extent of at least 44 nm and width of at least 32 nm.",
+        "C is false: trace A has a vertical width above 640 nm; trace B remains within the maximum, stabilizing the other qualifying feature."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Trace A exceeds the maximum vertical width while trace B remains compliant."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,545 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 177,
+  "Rule ID": "V6.M7.EN.2",
+  "_rule_type": "EN",
+  "source_rule": {
+    "Description": "Minimum enclosure of V6 by M7 on two opposite sides",
+    "Operator": ">=",
+    "Value": "11",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M7": {
+            "components": [
+              {
+                "id": "m7_p",
+                "rects": [
+                  {
+                    "id": "m7_1",
+                    "rc": [
+                      10,
+                      76,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V6": {
+            "components": [
+              {
+                "id": "v6_p",
+                "rects": [
+                  {
+                    "id": "v6_1",
+                    "rc": [
+                      32,
+                      54,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "pass_bottom",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "pass_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 76
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 54
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Vertical opposite-side enclosure witness. M7 fully overlaps V6. Both bottom and top gaps are exactly 11nm (22 dbu). Self-alignment is satisfied along the horizontal axis where V6 and M7 boundaries differ, leaving the vertical pair as the constrained direction."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both vertical opposite sides of V6 meet the 11nm minimum enclosure by M7."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M7": {
+            "components": [
+              {
+                "id": "m7_v",
+                "rects": [
+                  {
+                    "id": "m7_2",
+                    "rc": [
+                      10,
+                      59,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V6": {
+            "components": [
+              {
+                "id": "v6_v",
+                "rects": [
+                  {
+                    "id": "v6_2",
+                    "rc": [
+                      32,
+                      54,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "violation_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 59
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 54
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Violation witness preserving the compliant bottom enclosure (22 units / 11nm). The top enclosure gap is reduced to 5 units (2.5nm), failing the minimum requirement on one of the two opposite sides."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Top enclosure gap is 2.5nm, which is less than the 11nm minimum, triggering a violation on the required opposite-side pair."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M7": {
+            "components": [
+              {
+                "id": "m7_clamp_top",
+                "rects": [
+                  {
+                    "id": "m7_top",
+                    "rc": [
+                      60,
+                      82,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m7_clamp_bot",
+                "rects": [
+                  {
+                    "id": "m7_bot",
+                    "rc": [
+                      18,
+                      40,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V6": {
+            "components": [
+              {
+                "id": "v6_clamp",
+                "rects": [
+                  {
+                    "id": "v6_1",
+                    "rc": [
+                      40,
+                      60,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "pass_bot",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 18
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "pass_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 82
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Clamped topology with disjoint M7 rectangles above and below V6, horizontally aligned via shared x-bounds, enforcing self-alignment through edge coincidence rather than full overlap. Both vertical enclosure gaps are exactly 11nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both vertical opposite sides of V6 meet the 11nm minimum enclosure by M7 in a clamped configuration."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M7": {
+            "components": [
+              {
+                "id": "m7_clamp_top_v",
+                "rects": [
+                  {
+                    "id": "m7_top_v",
+                    "rc": [
+                      60,
+                      70,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m7_clamp_bot_v",
+                "rects": [
+                  {
+                    "id": "m7_bot_v",
+                    "rc": [
+                      18,
+                      40,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V6": {
+            "components": [
+              {
+                "id": "v6_clamp_v",
+                "rects": [
+                  {
+                    "id": "v6_2",
+                    "rc": [
+                      40,
+                      60,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "violation_top",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Clamped topology preserving the compliant bottom clamp (11nm). The top clamp is shifted to leave a 5nm gap, failing the minimum enclosure on one of the two required opposite sides."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Top enclosure gap is 5nm, which is less than the 11nm minimum, triggering a violation on the required opposite-side pair."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M7": {
+            "components": [
+              {
+                "id": "m7_h_pass",
+                "rects": [
+                  {
+                    "id": "m7_1",
+                    "rc": [
+                      30,
+                      50,
+                      10,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V6": {
+            "components": [
+              {
+                "id": "v6_h_pass",
+                "rects": [
+                  {
+                    "id": "v6_1",
+                    "rc": [
+                      30,
+                      50,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "pass_left",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 10
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "pass_right",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 90
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Horizontal opposite-side enclosure witness. M7 and V6 share exact transverse (Y) bounds to satisfy self-alignment. Enclosure is checked on the longitudinal (X) sides. Left and right margins are 30 dbu (15 nm), satisfying the >= 11 nm minimum on both opposite sides."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both horizontal opposite sides of V6 meet the 11 nm minimum enclosure by M7 in a transverse-aligned configuration."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M7": {
+            "components": [
+              {
+                "id": "m7_h_viol",
+                "rects": [
+                  {
+                    "id": "m7_2",
+                    "rc": [
+                      30,
+                      50,
+                      10,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V6": {
+            "components": [
+              {
+                "id": "v6_h_viol",
+                "rects": [
+                  {
+                    "id": "v6_2",
+                    "rc": [
+                      30,
+                      50,
+                      69,
+                      89
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "violation_right",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 90
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 89
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 11,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Horizontal enclosure violation witness preserving exact transverse alignment. The left margin is 59 dbu (29.5 nm), compliant. The right margin is reduced to 1 dbu (0.5 nm), failing the >= 11 nm minimum on the required opposite side."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Right enclosure gap is 0.5 nm, which is less than the 11 nm minimum, triggering a violation on the required horizontal opposite-side pair."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

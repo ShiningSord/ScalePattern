@@ -1,0 +1,267 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 20,
+  "Rule ID": "GATE.ACTIVE.AUX.3",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "ACTIVE layer vertical edge may not lie inside, or coincide with, the GATE layer",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_poly",
+                "rects": [
+                  {
+                    "id": "a1",
+                    "rc": [
+                      30,
+                      84,
+                      80,
+                      112
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_poly",
+                "rects": [
+                  {
+                    "id": "g1",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good. ACTIVE vertical edges at x=80 and x=112 are strictly separated from GATE's horizontal span [20, 60] by a positive gap. No vertical edge lies inside or coincides with GATE."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Positive horizontal separation prevents any ACTIVE vertical edge from contacting the GATE layer."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_poly",
+                "rects": [
+                  {
+                    "id": "a1",
+                    "rc": [
+                      30,
+                      84,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_poly",
+                "rects": [
+                  {
+                    "id": "g1",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Ordinary Bad. ACTIVE vertical right edge at x=40 lies strictly inside GATE's horizontal span [20, 60] and overlaps vertically in y=[30, 84]. This violates the 'may not lie inside or coincide' predicate."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "An ACTIVE vertical edge falls within the GATE layer boundaries."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_top",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      16,
+                      32,
+                      0,
+                      80
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "active_stem",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      32,
+                      96,
+                      16,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_poly",
+                "rects": [
+                  {
+                    "id": "g1",
+                    "rc": [
+                      16,
+                      96,
+                      88,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "T-shaped ACTIVE polygon formed by two rectangular components. Right vertical edge at x=64 is strictly outside GATE's horizontal span [88, 128]. No vertical edge lies inside or coincides with GATE. Satisfies layer width/height constraints."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Positive horizontal separation and edge placement outside GATE bounds ensures compliance."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_top",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      16,
+                      32,
+                      0,
+                      80
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "active_stem",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      32,
+                      96,
+                      16,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_poly",
+                "rects": [
+                  {
+                    "id": "g1",
+                    "rc": [
+                      16,
+                      96,
+                      32,
+                      72
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "T-shaped ACTIVE polygon. Right vertical edge at x=64 falls strictly inside GATE's horizontal span [32, 72] and overlaps vertically in y=[32, 96]. This triggers the 'may not lie inside or coincide' violation. Satisfies layer width/height constraints."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "An ACTIVE vertical edge lies inside the GATE layer boundaries."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

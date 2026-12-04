@@ -1,0 +1,505 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 117,
+  "Rule ID": "M1.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum width of M1",
+    "Operator": ">=",
+    "Value": "18",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_width_witness",
+                "rects": [
+                  {
+                    "id": "m1_rect",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      13
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m1_y_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "m1_x_width_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 13
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Rectangular M1 construction. The x and y spans are 24 nm and 80 nm under the frozen coordinate frame, so both minimum-width directions pass. No SRAMDRC geometry is drawn, satisfying the default scope for this finite witness."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The M1 rectangle is in scope and both orthogonal widths meet the 18 nm minimum."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_width_witness",
+                "rects": [
+                  {
+                    "id": "m1_rect",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      12
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m1_y_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "m1_x_width_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 12
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Rectangular M1 construction. Its x span is 16 nm, below the 18 nm minimum, while its y span is 80 nm. No SRAMDRC geometry is drawn, satisfying the default scope for this finite witness."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The in-scope M1 rectangle violates the minimum width in x while its orthogonal width remains valid."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_l_shape",
+                "rects": [
+                  {
+                    "id": "horizontal_arm",
+                    "rc": [
+                      20,
+                      23,
+                      20,
+                      35
+                    ]
+                  },
+                  {
+                    "id": "vertical_arm",
+                    "rc": [
+                      20,
+                      35,
+                      20,
+                      23
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "horizontal_arm_thickness",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 23
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "vertical_arm_thickness_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 23
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "The M1 material is an L-shaped union of overlapping horizontal and vertical arms, structurally distinct from the accepted single rectangle. The arms meet at a shared 24 nm by 24 nm corner; both leg thicknesses meet the 18 nm minimum. No SRAMDRC geometry is drawn, satisfying the default scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The in-scope L-shaped M1 has 24 nm thickness in each arm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_l_shape",
+                "rects": [
+                  {
+                    "id": "horizontal_arm",
+                    "rc": [
+                      20,
+                      23,
+                      20,
+                      35
+                    ]
+                  },
+                  {
+                    "id": "vertical_arm",
+                    "rc": [
+                      20,
+                      35,
+                      20,
+                      22
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "horizontal_arm_thickness",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 23
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vertical_arm_thickness_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 22
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The M1 material is an L-shaped union of overlapping horizontal and vertical arms, structurally distinct from the accepted single rectangle. The horizontal arm remains 24 nm thick, while the vertical arm is 16 nm thick and violates the minimum width. No SRAMDRC geometry is drawn, satisfying the default scope."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The in-scope L-shaped M1 has a 16 nm vertical arm, below the 18 nm minimum, while the horizontal arm remains valid."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_t_shape",
+                "rects": [
+                  {
+                    "id": "crossbar",
+                    "rc": [
+                      20,
+                      23,
+                      20,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "stem",
+                    "rc": [
+                      23,
+                      40,
+                      28,
+                      31
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "crossbar_thickness",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 23
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "stem_width_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 28
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 31
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "The T-shaped M1 union is structurally distinct from the accepted rectangle and L shape: a centered stem joins one side of a crossbar. The crossbar is 24 nm thick and the stem is 24 nm wide, meeting the 18 nm minimum. No SRAMDRC geometry is drawn, satisfying the default scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The in-scope T-shaped M1 has a 24 nm crossbar thickness and 24 nm stem width."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_t_shape",
+                "rects": [
+                  {
+                    "id": "crossbar",
+                    "rc": [
+                      20,
+                      23,
+                      20,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "stem",
+                    "rc": [
+                      23,
+                      40,
+                      28,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "crossbar_thickness",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 23
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "stem_width_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 28
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The T-shaped M1 union is structurally distinct from the accepted rectangle and L shape. The crossbar remains 24 nm thick while the stem is 16 nm wide, providing a single minimum-width failure. No SRAMDRC geometry is drawn, satisfying the default scope."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The in-scope T-shaped M1 has a 16 nm stem width, below the 18 nm minimum, while the crossbar remains valid."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

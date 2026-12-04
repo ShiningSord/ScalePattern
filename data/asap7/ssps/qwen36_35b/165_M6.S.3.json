@@ -1,0 +1,511 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 165,
+  "Rule ID": "M6.S.3",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum tip-to-tip spacing between two M6 layer polygons— that do not share a parallel run length—on adjacent tracks",
+    "Operator": ">=",
+    "Value": "40",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "track1_segment",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      6,
+                      10,
+                      12,
+                      16
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "track2_segment",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      14,
+                      18,
+                      22,
+                      26
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 22
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good witness. Two M6 horizontal segments on adjacent routing bands (y=48..80 nm and y=112..144 nm). Tip-to-tip horizontal spacing is 48 nm (indices 16 to 22), satisfying >= 40 nm. No parallel run length shared."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Tip-to-tip spacing 48 nm >= 40 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "track1_segment",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      6,
+                      10,
+                      12,
+                      16
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "track2_segment",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      14,
+                      18,
+                      18,
+                      22
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_viol",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 18
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad witness. Two M6 horizontal segments on adjacent routing bands (y=48..80 nm and y=112..144 nm). Tip-to-tip horizontal spacing is 16 nm (indices 16 to 18), failing < 40 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Tip-to-tip spacing 16 nm < 40 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "L_ok_A",
+                "rects": [
+                  {
+                    "id": "rg1",
+                    "rc": [
+                      24,
+                      50,
+                      20,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "rg2",
+                    "rc": [
+                      50,
+                      80,
+                      20,
+                      22
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "L_ok_B",
+                "rects": [
+                  {
+                    "id": "rg3",
+                    "rc": [
+                      56,
+                      80,
+                      80,
+                      120
+                    ]
+                  },
+                  {
+                    "id": "rg4",
+                    "rc": [
+                      56,
+                      68,
+                      118,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_pass_L",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good witness. Two L-shaped M6 polygons on adjacent tracks (y=24..50 and y=56..80). Tip-to-tip horizontal spacing is 40 index units (indices 40 to 80), satisfying >= 40 nm. Horizontal arms do not overlap in x, ensuring zero PRL. Structurally distinct from the accepted rectangular segments by introducing a transverse leg on each polygon, changing the geometric class from simple line-ends to routed L-branches."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Tip-to-tip spacing 40 units >= 40 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "L_bad_A",
+                "rects": [
+                  {
+                    "id": "rb1",
+                    "rc": [
+                      24,
+                      50,
+                      20,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "rb2",
+                    "rc": [
+                      50,
+                      80,
+                      20,
+                      22
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "L_bad_B",
+                "rects": [
+                  {
+                    "id": "rb3",
+                    "rc": [
+                      56,
+                      80,
+                      60,
+                      80
+                    ]
+                  },
+                  {
+                    "id": "rb4",
+                    "rc": [
+                      56,
+                      68,
+                      78,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_viol_L",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad witness. Two L-shaped M6 polygons on adjacent tracks (y=24..50 and y=56..80). Tip-to-tip horizontal spacing is 20 index units (indices 40 to 60), failing < 40 nm. No PRL shared. Structurally distinct from accepted rectangles by using L-shapes with transverse legs."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Tip-to-tip spacing 20 units < 40 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "T_good_A",
+                "rects": [
+                  {
+                    "id": "rt1",
+                    "rc": [
+                      6,
+                      10,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "rt2",
+                    "rc": [
+                      2,
+                      6,
+                      18,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "T_good_B",
+                "rects": [
+                  {
+                    "id": "rt3",
+                    "rc": [
+                      14,
+                      18,
+                      30,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "rt4",
+                    "rc": [
+                      18,
+                      22,
+                      38,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_pass_T",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "T-shaped M6 polygons on adjacent routing bands (y=48..80 and y=112..144). Tip-to-tip horizontal spacing is 80 nm (indices 20 to 30), satisfying >= 40 nm. No parallel run length shared. Structurally distinct from accepted rectangles and L-shapes by introducing a transverse leg at the termination end of each horizontal run, forming a T-branch topology."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Tip-to-tip spacing 80 nm >= 40 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "T_bad_A",
+                "rects": [
+                  {
+                    "id": "rt1",
+                    "rc": [
+                      6,
+                      10,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "rt2",
+                    "rc": [
+                      2,
+                      6,
+                      18,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "T_bad_B",
+                "rects": [
+                  {
+                    "id": "rt3",
+                    "rc": [
+                      14,
+                      18,
+                      22,
+                      32
+                    ]
+                  },
+                  {
+                    "id": "rt4",
+                    "rc": [
+                      18,
+                      22,
+                      30,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_viol_T",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 22
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "T-shaped M6 polygons on adjacent routing bands (y=48..80 and y=112..144). Tip-to-tip horizontal spacing is 16 nm (indices 20 to 22), failing < 40 nm. No parallel run length shared. Structurally distinct from accepted rectangles and L-shapes by using T-shapes with transverse legs at the tips."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Tip-to-tip spacing 16 nm < 40 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

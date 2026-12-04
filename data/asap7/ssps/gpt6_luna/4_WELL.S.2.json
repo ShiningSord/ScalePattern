@@ -1,0 +1,599 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 4,
+  "Rule ID": "WELL.S.2",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum horizontal spacing between WELL layer polygons",
+    "Operator": ">=",
+    "Value": "54",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_a",
+                "rects": [
+                  {
+                    "id": "rect_a",
+                    "rc": [
+                      20,
+                      40,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "well_b",
+                "rects": [
+                  {
+                    "id": "rect_b",
+                    "rc": [
+                      20,
+                      40,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "positive_common_projection",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "horizontal_spacing_meets_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "One applicable construction form: two separate WELL rectangles with positive common projection and a positive horizontal gap. No optional construction references apply.",
+        "The x=30 and x=40 lines bind the facing vertical boundaries; the frozen coordinate frame gives an 80 nm gap.",
+        "No SRAMDRC marker is drawn, satisfying the rule-type default scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The facing WELL edges have 80 nm horizontal spacing, meeting the 54 nm minimum."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_a",
+                "rects": [
+                  {
+                    "id": "rect_a",
+                    "rc": [
+                      20,
+                      40,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "well_b",
+                "rects": [
+                  {
+                    "id": "rect_b",
+                    "rc": [
+                      20,
+                      40,
+                      31,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "positive_common_projection",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "horizontal_spacing_below_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 31
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "One applicable construction form: two separate WELL rectangles with positive common projection and a positive horizontal gap. No optional construction references apply.",
+        "The x=30 and x=31 lines bind the facing vertical boundaries; the frozen coordinate frame gives an 8 nm gap.",
+        "No SRAMDRC marker is drawn, satisfying the rule-type default scope."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The facing WELL edges have 8 nm horizontal spacing, below the 54 nm minimum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_rectangle",
+                "rects": [
+                  {
+                    "id": "rectangle_a",
+                    "rc": [
+                      20,
+                      40,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "well_l_shape",
+                "rects": [
+                  {
+                    "id": "l_vertical",
+                    "rc": [
+                      20,
+                      60,
+                      40,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "l_foot",
+                    "rc": [
+                      50,
+                      60,
+                      50,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "positive_common_projection",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "horizontal_spacing_meets_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Distinct construction form: one WELL rectangle faces a connected L-shaped WELL polygon made from a vertical leg and an edge-connected foot; this changes the physical arrangement rather than subdividing a rectangle.",
+        "The facing vertical boundaries are x=30 and x=40 across the common y projection from 20 to 40. The frozen frame gives an 80 nm horizontal gap. The L foot extends away from the opposing rectangle.",
+        "No SRAMDRC marker is drawn, satisfying the default scope. No optional construction references apply."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The facing WELL edges have 80 nm horizontal spacing, meeting the 54 nm minimum."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_rectangle",
+                "rects": [
+                  {
+                    "id": "rectangle_a",
+                    "rc": [
+                      20,
+                      40,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "well_l_shape",
+                "rects": [
+                  {
+                    "id": "l_vertical",
+                    "rc": [
+                      20,
+                      60,
+                      31,
+                      41
+                    ]
+                  },
+                  {
+                    "id": "l_foot",
+                    "rc": [
+                      50,
+                      60,
+                      41,
+                      51
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "positive_common_projection",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "horizontal_spacing_below_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 31
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Distinct construction form: one WELL rectangle faces a connected L-shaped WELL polygon made from a vertical leg and an edge-connected foot; this changes the physical arrangement rather than subdividing a rectangle.",
+        "The facing vertical boundaries are x=30 and x=31 across the common y projection from 20 to 40. The frozen frame gives an 8 nm horizontal gap. The L foot extends away from the opposing rectangle.",
+        "No SRAMDRC marker is drawn, satisfying the default scope. No optional construction references apply."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The facing WELL edges have 8 nm horizontal spacing, below the 54 nm minimum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_rectangle",
+                "rects": [
+                  {
+                    "id": "rectangle_a",
+                    "rc": [
+                      20,
+                      40,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "well_t_shape",
+                "rects": [
+                  {
+                    "id": "t_stem",
+                    "rc": [
+                      20,
+                      50,
+                      40,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "t_crossbar",
+                    "rc": [
+                      50,
+                      60,
+                      30,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "positive_common_projection",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "horizontal_spacing_meets_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Distinct construction form: one WELL rectangle faces a connected T-shaped WELL polygon formed by a vertical stem and an edge-connected crossbar. The crossbar lies beyond the rectangle's y span, so the stem's facing vertical edge defines the horizontal spacing over the positive common projection.",
+        "The facing edges are x=30 and x=40 over y=20..40; the frozen coordinate frame gives an 80 nm gap. No SRAMDRC marker is drawn, satisfying the default scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The facing WELL edges have 80 nm horizontal spacing, meeting the 54 nm minimum."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_rectangle",
+                "rects": [
+                  {
+                    "id": "rectangle_a",
+                    "rc": [
+                      20,
+                      40,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "well_t_shape",
+                "rects": [
+                  {
+                    "id": "t_stem",
+                    "rc": [
+                      20,
+                      50,
+                      31,
+                      41
+                    ]
+                  },
+                  {
+                    "id": "t_crossbar",
+                    "rc": [
+                      50,
+                      60,
+                      21,
+                      51
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "positive_common_projection",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "horizontal_spacing_below_minimum",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 31
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Distinct construction form: one WELL rectangle faces a connected T-shaped WELL polygon formed by a vertical stem and an edge-connected crossbar. The crossbar lies beyond the rectangle's y span, so the stem's facing vertical edge defines the horizontal spacing over the positive common projection.",
+        "The facing edges are x=30 and x=31 over y=20..40; the frozen coordinate frame gives an 8 nm gap. No SRAMDRC marker is drawn, satisfying the default scope."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The facing WELL edges have 8 nm horizontal spacing, below the 54 nm minimum."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

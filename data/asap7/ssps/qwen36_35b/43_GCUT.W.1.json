@@ -1,0 +1,269 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 43,
+  "Rule ID": "GCUT.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum vertical width of GCUT",
+    "Operator": ">=",
+    "Value": "17",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GCUT": {
+            "components": [
+              {
+                "id": "comp_good",
+                "rects": [
+                  {
+                    "id": "r_good",
+                    "rc": [
+                      0,
+                      34,
+                      0,
+                      34
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good: Both V and H spans equal 17nm (34 DBU), satisfying width rule."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both orthogonal spans meet the 17nm minimum width threshold"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GCUT": {
+            "components": [
+              {
+                "id": "comp_bad",
+                "rects": [
+                  {
+                    "id": "r_bad",
+                    "rc": [
+                      0,
+                      34,
+                      0,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 17,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad: H span is 15nm (<17nm), violating minimum width while V span supports 17nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Horizontal span falls below the 17nm threshold"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GCUT": {
+            "components": [
+              {
+                "id": "comp_L_good",
+                "rects": [
+                  {
+                    "id": "r_L1",
+                    "rc": [
+                      0,
+                      4,
+                      0,
+                      4
+                    ]
+                  },
+                  {
+                    "id": "r_L2",
+                    "rc": [
+                      4,
+                      8,
+                      0,
+                      3
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "L-shaped topology. Both orthogonal arms have physical widths of 24nm (3 DBU), satisfying the 17nm minimum width rule. Differs from prior rectangular class."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "L-shape topology ensures all local widths >= 24nm"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GCUT": {
+            "components": [
+              {
+                "id": "comp_L_bad",
+                "rects": [
+                  {
+                    "id": "r_L3",
+                    "rc": [
+                      0,
+                      4,
+                      0,
+                      4
+                    ]
+                  },
+                  {
+                    "id": "r_L4",
+                    "rc": [
+                      4,
+                      6,
+                      0,
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v_L1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 17,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "L-shaped topology. Vertical width of the top arm is 16nm (2 DBU), violating the 17nm minimum width rule. Differs from prior rectangular class."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "L-shape top arm vertical span falls below 17nm threshold"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GCUT": {
+            "components": [
+              {
+                "id": "comp_T_good",
+                "rects": [
+                  {
+                    "id": "r_T1",
+                    "rc": [
+                      0,
+                      3,
+                      0,
+                      6
+                    ]
+                  },
+                  {
+                    "id": "r_T2",
+                    "rc": [
+                      3,
+                      7,
+                      2,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "T-shaped topology. All local widths are 24nm (3 DBU), satisfying the 17nm minimum width rule. Differs from prior rectangular and L-shaped classes."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "T-shape topology ensures all local widths >= 24nm"
+        },
+        "violation": null
+      }
+    }
+  ],
+  "unsupported": null
+}

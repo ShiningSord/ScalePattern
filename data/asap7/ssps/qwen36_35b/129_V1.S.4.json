@@ -1,0 +1,397 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 129,
+  "Rule ID": "V1.S.4",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum corner-to-corner spacing between two V1 instances—one with and another without, a 5 nm M2 end- cap",
+    "Operator": ">=",
+    "Value": "27",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "m2_top",
+                "rects": [
+                  {
+                    "id": "m2_1",
+                    "rc": [
+                      10,
+                      46,
+                      0,
+                      60
+                    ]
+                  },
+                  {
+                    "id": "m2_2",
+                    "rc": [
+                      90,
+                      126,
+                      70,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "v1_group",
+                "rects": [
+                  {
+                    "id": "v1_endcap",
+                    "rc": [
+                      10,
+                      46,
+                      10,
+                      46
+                    ]
+                  },
+                  {
+                    "id": "v1_no_endcap",
+                    "rc": [
+                      90,
+                      126,
+                      90,
+                      126
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "corr_good",
+          "kind": "point_distance",
+          "point_a": [
+            46,
+            46
+          ],
+          "point_b": [
+            90,
+            90
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "V1 self-aligns to M2 transversely (y-bounds match). V1 length (x) >= 18nm. M2 width (y) = 18nm. V1_endcap has M2 extension >=5nm on both x-sides. V1_no_endcap has M2 extension <5nm on right x-side. Diagonal corner-to-corner spacing uses distinct row and col indices."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Diagonal corner spacing between V1 with M2 end-cap and V1 without meets >=27nm minimum.",
+          "pair_id": "v1_spacing_s4"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "m2_top",
+                "rects": [
+                  {
+                    "id": "m2_1",
+                    "rc": [
+                      10,
+                      46,
+                      0,
+                      60
+                    ]
+                  },
+                  {
+                    "id": "m2_2",
+                    "rc": [
+                      90,
+                      126,
+                      70,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "v1_group",
+                "rects": [
+                  {
+                    "id": "v1_endcap",
+                    "rc": [
+                      10,
+                      46,
+                      10,
+                      46
+                    ]
+                  },
+                  {
+                    "id": "v1_no_endcap_bad",
+                    "rc": [
+                      60,
+                      96,
+                      90,
+                      126
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "corr_bad",
+          "kind": "point_distance",
+          "point_a": [
+            46,
+            46
+          ],
+          "point_b": [
+            60,
+            90
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same end-cap topology configuration. V1s shifted vertically to reduce diagonal separation to <27nm while maintaining distinct row/col indices for corner-to-corner measurement."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Diagonal corner spacing between V1 with M2 end-cap and V1 without falls below 27nm minimum.",
+          "pair_id": "v1_spacing_s4"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "m2_1",
+                "rects": [
+                  {
+                    "id": "m2_1a",
+                    "rc": [
+                      10,
+                      46,
+                      0,
+                      60
+                    ]
+                  },
+                  {
+                    "id": "m2_2a",
+                    "rc": [
+                      30,
+                      66,
+                      80,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "v1_endcap",
+                "rects": [
+                  {
+                    "id": "v1_1",
+                    "rc": [
+                      10,
+                      46,
+                      10,
+                      46
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v1_no_endcap",
+                "rects": [
+                  {
+                    "id": "v1_2",
+                    "rc": [
+                      30,
+                      66,
+                      80,
+                      116
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "corner_dist_good",
+          "kind": "point_distance",
+          "point_a": [
+            46,
+            46
+          ],
+          "point_b": [
+            66,
+            116
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Horizontally offset M2 strips with non-overlapping x-ranges, differing from the vertically stacked layout in accepted candidates. V1 instances are placed diagonally across different row bands. V1_1 has M2 end-cap (>=5nm both sides). V1_2 has no end-cap. Diagonal corner-to-corner spacing uses distinct row/col indices."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Diagonal corner spacing between V1 with M2 end-cap and V1 without meets >=27nm minimum.",
+          "pair_id": "v1_spacing_s4_new"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "m2_1",
+                "rects": [
+                  {
+                    "id": "m2_1b",
+                    "rc": [
+                      10,
+                      46,
+                      0,
+                      60
+                    ]
+                  },
+                  {
+                    "id": "m2_2b",
+                    "rc": [
+                      30,
+                      66,
+                      25,
+                      71
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "v1_endcap",
+                "rects": [
+                  {
+                    "id": "v1_1",
+                    "rc": [
+                      10,
+                      46,
+                      10,
+                      46
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v1_no_endcap",
+                "rects": [
+                  {
+                    "id": "v1_2",
+                    "rc": [
+                      30,
+                      66,
+                      25,
+                      61
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "corner_dist_bad",
+          "kind": "point_distance",
+          "point_a": [
+            46,
+            46
+          ],
+          "point_b": [
+            66,
+            61
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same horizontal offset topology. V1_2 shifted horizontally to reduce corner-to-corner distance below 27nm while maintaining distinct row/col indices. End-cap configuration unchanged."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Diagonal corner spacing between V1 with M2 end-cap and V1 without falls below 27nm minimum.",
+          "pair_id": "v1_spacing_s4_new"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,821 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 2,
+  "Rule ID": "WELL.W.2",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum vertical width of WELL",
+    "Operator": ">=",
+    "Value": "54",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_good_rect",
+                "rects": [
+                  {
+                    "id": "g_rect",
+                    "rc": [
+                      20,
+                      32,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_good_h_span",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_good_v_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "WELL.W.2 normal good: a single rectangular WELL has facing horizontal boundaries at y=20 and y=32 constrained to a vertical separation of at least 54 nm.",
+        "The orthogonal horizontal span x=20 to x=40 is stabilized at at least 54 nm. No exemption or SRAMDRC marker is drawn, so the default non-interaction scope is trivially satisfied."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The vertical WELL width is at least 54 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_bad_rect",
+                "rects": [
+                  {
+                    "id": "b_rect",
+                    "rc": [
+                      60,
+                      64,
+                      60,
+                      78
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_bad_h_span",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 78
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_v_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 64
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "WELL.W.2 normal bad: the rectangular WELL has facing horizontal boundaries at y=60 and y=64 constrained to a vertical separation below 54 nm.",
+        "The orthogonal horizontal span is held at at least 54 nm so the intended failure is the vertical-width check rather than collapse or an unrelated support change."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The vertical WELL width is less than 54 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_L_good",
+                "rects": [
+                  {
+                    "id": "trunk_good",
+                    "rc": [
+                      20,
+                      44,
+                      20,
+                      34
+                    ]
+                  },
+                  {
+                    "id": "lower_arm_good",
+                    "rc": [
+                      20,
+                      28,
+                      20,
+                      62
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_good_trunk_h_span",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 34
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_good_arm_protrusion_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 34
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 62
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_good_lower_band_h_span",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 62
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_good_trunk_v_span",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 44
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_good_arm_v_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 28
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "WELL.W.2 normal good using a new L-shaped branched WELL union: a vertical trunk and a thinner lower horizontal arm create a concave step, unlike the previously accepted single-rectangle class.",
+        "The support constraints keep the trunk vertical span, trunk horizontal span, arm protrusion, and lower-band horizontal span at least the rule threshold. The exposed lower-arm vertical width is separately constrained to be at least 54 nm.",
+        "All vertical cross-sections are covered by the trunk span or the lower-arm span, so the minimum vertical WELL width satisfies the rule. No SRAMDRC or exemption marker is drawn, so the default non-interaction scope is trivially satisfied."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The L-shaped WELL has both the lower arm and trunk vertical widths at least 54 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_L_bad",
+                "rects": [
+                  {
+                    "id": "trunk_bad",
+                    "rc": [
+                      20,
+                      44,
+                      20,
+                      34
+                    ]
+                  },
+                  {
+                    "id": "lower_arm_bad",
+                    "rc": [
+                      20,
+                      26,
+                      20,
+                      62
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_bad_trunk_h_span",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 34
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_bad_arm_protrusion_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 34
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 62
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_bad_lower_band_h_span",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 62
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_bad_trunk_v_span",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 44
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_arm_v_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 26
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "WELL.W.2 normal bad using the same new L-shaped branched WELL class: the vertical trunk remains a wider section while the lower horizontal arm is intentionally thinner, creating a local nonrectangular branch.",
+        "The lower-arm vertical width is constrained below 54 nm, while support keeps the trunk vertical span, trunk horizontal span, arm protrusion, and lower-band horizontal span valid at or above the rule threshold. Thus only the arm vertical-width leaf fails.",
+        "No SRAMDRC or exemption marker is drawn, so the default non-interaction scope is trivially satisfied."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The lower arm of the L-shaped WELL has vertical width less than 54 nm while the trunk remains at least 54 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_U_channel_good",
+                "rects": [
+                  {
+                    "id": "bottom_bridge_good",
+                    "rc": [
+                      30,
+                      40,
+                      20,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "left_leg_good",
+                    "rc": [
+                      30,
+                      100,
+                      20,
+                      32
+                    ]
+                  },
+                  {
+                    "id": "right_leg_good",
+                    "rc": [
+                      30,
+                      100,
+                      88,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_Ugood_bridge_full_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_Ugood_left_leg_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_Ugood_inner_opening_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 88
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_Ugood_right_leg_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 88
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_Ugood_left_leg_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_Ugood_right_leg_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_Ugood_bridge_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "WELL.W.2 normal good using a new U-shaped/channel WELL union: a bottom bridge joins two upward legs and creates two concave inner corners, structurally distinct from the accepted single-rectangle and L-shaped classes.",
+        "The exposed bottom bridge has vertical width constrained at least 54 nm. Support keeps both leg vertical spans, both leg horizontal widths, the full bridge width, and the open channel width at least 54 nm, so the U-shaped WELL has no narrower critical section.",
+        "No SRAMDRC or exemption marker is drawn, so the default non-interaction scope is trivially satisfied."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The U-shaped WELL has all critical vertical and horizontal widths at least 54 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_U_channel_bad",
+                "rects": [
+                  {
+                    "id": "bottom_bridge_bad",
+                    "rc": [
+                      30,
+                      36,
+                      20,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "left_leg_bad",
+                    "rc": [
+                      30,
+                      100,
+                      20,
+                      32
+                    ]
+                  },
+                  {
+                    "id": "right_leg_bad",
+                    "rc": [
+                      30,
+                      100,
+                      88,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_Ubad_bridge_full_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_Ubad_left_leg_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_Ubad_inner_opening_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 88
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_Ubad_right_leg_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 88
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_Ubad_left_leg_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_Ubad_right_leg_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_Ubad_bridge_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 36
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "WELL.W.2 normal bad using the same new U-shaped/channel structural class as the associated good witness, with a deliberately thin bottom bridge joining two otherwise valid upward legs.",
+        "Only the exposed bottom-bridge vertical width is constrained below 54 nm. Support keeps both leg vertical spans, both leg horizontal widths, the full bridge width, and the open channel width at least 54 nm, so the single intended width failure is isolated.",
+        "No SRAMDRC or exemption marker is drawn, so the default non-interaction scope is trivially satisfied."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The U-shaped WELL has an exposed bottom-bridge vertical width below 54 nm while the other critical dimensions remain valid."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

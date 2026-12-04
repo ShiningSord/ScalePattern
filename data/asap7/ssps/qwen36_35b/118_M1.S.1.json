@@ -1,0 +1,605 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 118,
+  "Rule ID": "M1.S.1",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (side-to-side) spacing between two M1 layer polygons' edges, when both edges are > 36 nm",
+    "Operator": ">=",
+    "Value": "18",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "M1_shape",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      0,
+                      80,
+                      0,
+                      36
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "rc": [
+                      0,
+                      80,
+                      72,
+                      108
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 72
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good: Two M1 rectangles, 18nm wide, 40nm long. Facing edges >36nm. Spacing exactly 18nm (>=18nm)."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Spacing meets minimum 18nm for edges >36nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "M1_shape",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      0,
+                      80,
+                      0,
+                      36
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "rc": [
+                      0,
+                      80,
+                      66,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_viol",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 66
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad: Same geometry but spacing reduced to 15nm (<18nm), violating the rule."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Spacing 15nm fails >=18nm check for edges >36nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "M1_bottom",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      0,
+                      36,
+                      0,
+                      80
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "M1_top",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      72,
+                      108,
+                      0,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_pass_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 72
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Vertical Good: Two M1 rectangles stacked vertically, 18nm high, 40nm wide. Facing horizontal edges are 40nm (>36nm condition met). Vertical spacing exactly 18nm (>=18nm). Structurally differs from prior side-by-side layout by using orthogonal vertical stacking and V-axis spacing measurement."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical spacing meets minimum 18nm for edges >36nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "M1_bottom",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      0,
+                      36,
+                      0,
+                      80
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "M1_top",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      66,
+                      102,
+                      0,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_viol_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 66
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Vertical Bad: Stacked geometry with vertical spacing reduced to 15nm (<18nm), violating the rule."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical spacing 15nm fails >=18nm check for edges >36nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "M1_Lower",
+                "rects": [
+                  {
+                    "id": "r_bot",
+                    "rc": [
+                      0,
+                      40,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "M1_Upper",
+                "rects": [
+                  {
+                    "id": "r_top",
+                    "rc": [
+                      60,
+                      100,
+                      60,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_step_H",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_step_V",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Staggered 2D-offset Good: Two 40nm x 40nm M1 squares shifted diagonally. Both facing vertical and horizontal edges are 40nm long (>36nm threshold met). Horizontal and vertical gaps are exactly 20nm (>=18nm). Structurally distinct from prior 1D alignments by introducing independent offset on both axes, testing multi-directional spacing enforcement simultaneously."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "2D staggered layout passes spacing >=18nm on both axes for edges >36nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "M1_Lower",
+                "rects": [
+                  {
+                    "id": "r_bot",
+                    "rc": [
+                      0,
+                      40,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "M1_Upper",
+                "rects": [
+                  {
+                    "id": "r_top",
+                    "rc": [
+                      50,
+                      90,
+                      50,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_step_V_fail",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c_step_H_fail",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Staggered 2D-offset Bad: Same diagonal arrangement reduced so vertical gap is 10nm and horizontal gap is 10nm (both <18nm). Fails the spacing rule on both axes while maintaining >36nm edge lengths. Structurally mirrors the Good candidate's 2D offset topology but violates the metric."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "2D staggered layout fails spacing <18nm on both axes."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "M1_A",
+                "rects": [
+                  {
+                    "id": "rA",
+                    "rc": [
+                      0,
+                      36,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "M1_B",
+                "rects": [
+                  {
+                    "id": "rB",
+                    "rc": [
+                      72,
+                      108,
+                      55,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_gap_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 72
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Partial-Overlap Staggered Good: Two 18nm x 64nm M1 rectangles arranged in a staggered parallel layout. The longer edges overlap by 36.5nm (>36nm threshold), triggering the spacing rule on that facing segment. Vertical gap is exactly 18nm (>=18nm). Structurally distinct from prior 1D alignments and diagonal offsets by testing controlled partial-edge overlap geometry."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Partial overlap geometry passes spacing >=18nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "M1_A",
+                "rects": [
+                  {
+                    "id": "rA",
+                    "rc": [
+                      0,
+                      36,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "M1_B",
+                "rects": [
+                  {
+                    "id": "rB",
+                    "rc": [
+                      54,
+                      90,
+                      55,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_gap_viol",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 54
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Partial-Overlap Staggered Bad: Same staggered parallel layout reduced vertical gap to 9nm (<18nm), violating the rule on the facing segment. Maintains >36nm edge overlap condition."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Partial overlap spacing 9nm fails >=18nm check."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

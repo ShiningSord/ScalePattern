@@ -1,0 +1,1129 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 97,
+  "Rule ID": "LIG.GATE.A.3",
+  "_rule_type": "A",
+  "source_rule": {
+    "Description": "Minimum area of overlap between LIG (lying completely outside the layer SRAMDRC) and GATE (not cut using GCUT)",
+    "Operator": ">=",
+    "Value": "320",
+    "Units": "nm^2",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "f1g_gate_comp",
+                "rects": [
+                  {
+                    "id": "f1g_gate_rect",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "f1g_lig_comp",
+                "rects": [
+                  {
+                    "id": "f1g_lig_rect",
+                    "rc": [
+                      40,
+                      80,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "f1g_gcut_comp",
+                "rects": [
+                  {
+                    "id": "f1g_gcut_rect",
+                    "rc": [
+                      20,
+                      100,
+                      0,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "f1g_sram_comp",
+                "rects": [
+                  {
+                    "id": "f1g_sram_rect",
+                    "rc": [
+                      0,
+                      120,
+                      100,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "f1g_lig_outside_sram",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f1g_gate_not_cut",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f1g_overlap_positive",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              40,
+              30
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              80,
+              50
+            ],
+            [
+              80,
+              30
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "f1g_area_ge_320",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              40,
+              30
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              80,
+              50
+            ],
+            [
+              80,
+              30
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 320,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Form 1: LIG is wholly contained in uncut GATE, so the checked overlap region is the full LIG rectangle.",
+        "Applicability is established by a positive horizontal separation from LIG to SRAMDRC and from GCUT to GATE.",
+        "The area loop is bound to the actual LIG-GATE intersection rectangle and is at least 320 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "LIG is outside SRAMDRC, GATE is not cut by GCUT, and the LIG-GATE overlap area is at least 320 nm^2."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "f1b_gate_comp",
+                "rects": [
+                  {
+                    "id": "f1b_gate_rect",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "f1b_lig_comp",
+                "rects": [
+                  {
+                    "id": "f1b_lig_rect",
+                    "rc": [
+                      40,
+                      70,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "f1b_gcut_comp",
+                "rects": [
+                  {
+                    "id": "f1b_gcut_rect",
+                    "rc": [
+                      20,
+                      100,
+                      0,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "f1b_sram_comp",
+                "rects": [
+                  {
+                    "id": "f1b_sram_rect",
+                    "rc": [
+                      0,
+                      120,
+                      100,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "f1b_lig_outside_sram",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f1b_gate_not_cut",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f1b_overlap_positive",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              40,
+              30
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              70,
+              50
+            ],
+            [
+              70,
+              30
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "f1b_area_lt_320",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              40,
+              30
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              70,
+              50
+            ],
+            [
+              70,
+              30
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 320,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "Form 1: LIG remains wholly contained in uncut GATE, but the LIG extent is reduced so the checked overlap area is below 320 nm^2.",
+        "Applicability is retained by the same positive LIG-SRAMDRC and GCUT-GATE separations.",
+        "The area loop is the actual LIG-GATE intersection rectangle and is strictly below 320 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "LIG is outside SRAMDRC and GATE is not cut by GCUT, but the LIG-GATE overlap area is below 320 nm^2."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "f2g_gate_comp",
+                "rects": [
+                  {
+                    "id": "f2g_gate_rect",
+                    "rc": [
+                      20,
+                      100,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "f2g_lig_comp",
+                "rects": [
+                  {
+                    "id": "f2g_lig_rect",
+                    "rc": [
+                      10,
+                      30,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "f2g_gcut_comp",
+                "rects": [
+                  {
+                    "id": "f2g_gcut_rect",
+                    "rc": [
+                      20,
+                      100,
+                      0,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "f2g_sram_comp",
+                "rects": [
+                  {
+                    "id": "f2g_sram_rect",
+                    "rc": [
+                      0,
+                      40,
+                      100,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "f2g_lig_outside_sram",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f2g_gate_not_cut",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f2g_overlap_positive",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              40
+            ],
+            [
+              20,
+              60
+            ],
+            [
+              30,
+              60
+            ],
+            [
+              30,
+              40
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "f2g_area_ge_320",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              40
+            ],
+            [
+              20,
+              60
+            ],
+            [
+              30,
+              60
+            ],
+            [
+              30,
+              40
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 320,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Form 2: LIG crosses the full GATE width but only overlaps a positive strip along one GATE end, so the intersection width is bounded by GATE.",
+        "Applicability is retained by positive LIG-SRAMDRC and GCUT-GATE separations.",
+        "The area loop is bound to the actual strip intersection and is at least 320 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "LIG is outside SRAMDRC, GATE is uncut, and the strip overlap has area at least 320 nm^2."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "f2b_gate_comp",
+                "rects": [
+                  {
+                    "id": "f2b_gate_rect",
+                    "rc": [
+                      20,
+                      100,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "f2b_lig_comp",
+                "rects": [
+                  {
+                    "id": "f2b_lig_rect",
+                    "rc": [
+                      10,
+                      25,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "f2b_gcut_comp",
+                "rects": [
+                  {
+                    "id": "f2b_gcut_rect",
+                    "rc": [
+                      20,
+                      100,
+                      0,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "f2b_sram_comp",
+                "rects": [
+                  {
+                    "id": "f2b_sram_rect",
+                    "rc": [
+                      0,
+                      40,
+                      100,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "f2b_lig_outside_sram",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f2b_gate_not_cut",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f2b_overlap_positive",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              40
+            ],
+            [
+              20,
+              60
+            ],
+            [
+              25,
+              60
+            ],
+            [
+              25,
+              40
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "f2b_area_lt_320",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              40
+            ],
+            [
+              20,
+              60
+            ],
+            [
+              25,
+              60
+            ],
+            [
+              25,
+              40
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 320,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "Form 2: LIG overlaps only a short strip along one GATE end, with intersection width bounded by GATE.",
+        "Applicability remains established by positive LIG-SRAMDRC and GCUT-GATE separations.",
+        "The strip intersection is the measured region and is below 320 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "LIG is outside SRAMDRC and GATE is uncut, but the strip overlap area is below 320 nm^2."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "f3g_gate_comp",
+                "rects": [
+                  {
+                    "id": "f3g_gate_rect",
+                    "rc": [
+                      40,
+                      100,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "f3g_lig_comp",
+                "rects": [
+                  {
+                    "id": "f3g_lig_rect",
+                    "rc": [
+                      20,
+                      70,
+                      20,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "f3g_gcut_comp",
+                "rects": [
+                  {
+                    "id": "f3g_gcut_rect",
+                    "rc": [
+                      40,
+                      100,
+                      0,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "f3g_sram_comp",
+                "rects": [
+                  {
+                    "id": "f3g_sram_rect",
+                    "rc": [
+                      0,
+                      60,
+                      80,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "f3g_lig_outside_sram",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f3g_gate_not_cut",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f3g_overlap_positive",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              40,
+              40
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              70,
+              50
+            ],
+            [
+              70,
+              40
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "f3g_area_ge_320",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              40,
+              40
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              70,
+              50
+            ],
+            [
+              70,
+              40
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 320,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Form 3: LIG approaches GATE at a corner; the intersection has one pair of sides from GATE and the other from LIG.",
+        "Applicability is retained by positive LIG-SRAMDRC and GCUT-GATE separations.",
+        "The measured corner intersection is at least 320 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "LIG is outside SRAMDRC, GATE is uncut, and the corner overlap area is at least 320 nm^2."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "f3b_gate_comp",
+                "rects": [
+                  {
+                    "id": "f3b_gate_rect",
+                    "rc": [
+                      40,
+                      100,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "f3b_lig_comp",
+                "rects": [
+                  {
+                    "id": "f3b_lig_rect",
+                    "rc": [
+                      20,
+                      55,
+                      20,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "f3b_gcut_comp",
+                "rects": [
+                  {
+                    "id": "f3b_gcut_rect",
+                    "rc": [
+                      40,
+                      100,
+                      0,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "f3b_sram_comp",
+                "rects": [
+                  {
+                    "id": "f3b_sram_rect",
+                    "rc": [
+                      0,
+                      60,
+                      80,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "f3b_lig_outside_sram",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f3b_gate_not_cut",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f3b_overlap_positive",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              40,
+              40
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              55,
+              50
+            ],
+            [
+              55,
+              40
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "f3b_area_lt_320",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              40,
+              40
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              55,
+              50
+            ],
+            [
+              55,
+              40
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 320,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "Form 3: LIG overlaps only a corner of GATE, with one intersection side pair supplied by GATE and the other by LIG.",
+        "Applicability remains established by positive LIG-SRAMDRC and GCUT-GATE separations.",
+        "The measured corner intersection is positive but below 320 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "LIG is outside SRAMDRC and GATE is uncut, but the corner overlap area is below 320 nm^2."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,601 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 37,
+  "Rule ID": "SRAM.ACTIVE.A.2A",
+  "_rule_type": "A",
+  "source_rule": {
+    "Description": "Minimum area of an ACTIVE layer polygon that interacts with layer SRAMDRC",
+    "Operator": ">=",
+    "Value": "432",
+    "Units": "nm^2",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_good",
+                "rects": [
+                  {
+                    "id": "active_rect_good",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker_good",
+                "rects": [
+                  {
+                    "id": "marker_rect_good",
+                    "rc": [
+                      19,
+                      25,
+                      19,
+                      25
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "active_area_good",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              24
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              24,
+              20
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 432,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Rectangular ACTIVE polygon; SRAMDRC marker overlaps it to establish the source-required interaction."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The interacting ACTIVE polygon meets the 432 nm^2 minimum area."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_bad",
+                "rects": [
+                  {
+                    "id": "active_rect_bad",
+                    "rc": [
+                      20,
+                      23,
+                      20,
+                      23
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker_bad",
+                "rects": [
+                  {
+                    "id": "marker_rect_bad",
+                    "rc": [
+                      19,
+                      24,
+                      19,
+                      24
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "active_area_bad",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              23
+            ],
+            [
+              23,
+              23
+            ],
+            [
+              23,
+              20
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 432,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "Rectangular ACTIVE polygon; SRAMDRC marker overlaps it to establish the source-required interaction."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The interacting ACTIVE polygon is below the 432 nm^2 minimum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_l_good",
+                "rects": [
+                  {
+                    "id": "active_horizontal_good",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      32
+                    ]
+                  },
+                  {
+                    "id": "active_vertical_good",
+                    "rc": [
+                      24,
+                      36,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker_good",
+                "rects": [
+                  {
+                    "id": "marker_rect_good",
+                    "rc": [
+                      19,
+                      37,
+                      19,
+                      33
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "active_l_area_good",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              32
+            ],
+            [
+              24,
+              32
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              36,
+              24
+            ],
+            [
+              36,
+              20
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 432,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: an L-shaped ACTIVE polygon formed by two edge-connected rectangles, rather than the accepted single rectangle. The SRAMDRC marker overlaps the complete ACTIVE shape to establish interaction; area is measured on the L-shaped union boundary."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The interacting L-shaped ACTIVE polygon has area at least 432 nm^2."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_l_bad",
+                "rects": [
+                  {
+                    "id": "active_horizontal_bad",
+                    "rc": [
+                      50,
+                      54,
+                      50,
+                      58
+                    ]
+                  },
+                  {
+                    "id": "active_vertical_bad",
+                    "rc": [
+                      54,
+                      58,
+                      50,
+                      54
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker_bad",
+                "rects": [
+                  {
+                    "id": "marker_rect_bad",
+                    "rc": [
+                      49,
+                      59,
+                      49,
+                      59
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "active_l_area_bad",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              50,
+              50
+            ],
+            [
+              50,
+              58
+            ],
+            [
+              54,
+              58
+            ],
+            [
+              54,
+              54
+            ],
+            [
+              58,
+              54
+            ],
+            [
+              58,
+              50
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 432,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class: an L-shaped ACTIVE polygon formed by two edge-connected rectangles, rather than the accepted single rectangle. The SRAMDRC marker overlaps the complete ACTIVE shape to establish interaction; area is measured on the L-shaped union boundary."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The interacting L-shaped ACTIVE polygon has area below 432 nm^2."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_t_good",
+                "rects": [
+                  {
+                    "id": "active_t_bar_good",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      36
+                    ]
+                  },
+                  {
+                    "id": "active_t_stem_good",
+                    "rc": [
+                      24,
+                      36,
+                      26,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker_t_good",
+                "rects": [
+                  {
+                    "id": "marker_rect_t_good",
+                    "rc": [
+                      19,
+                      37,
+                      19,
+                      37
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "active_t_area_good",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              36
+            ],
+            [
+              24,
+              36
+            ],
+            [
+              24,
+              30
+            ],
+            [
+              36,
+              30
+            ],
+            [
+              36,
+              26
+            ],
+            [
+              24,
+              26
+            ],
+            [
+              24,
+              20
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 432,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: a T-shaped ACTIVE polygon made from an edge-connected bar and centered stem. Its connected union has a branched outline, distinct from the accepted rectangle and L-shaped polygon. SRAMDRC overlaps the complete ACTIVE shape to establish interaction; the area loop follows the T-shaped union boundary."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The interacting T-shaped ACTIVE polygon has area at least 432 nm^2."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_t_bad",
+                "rects": [
+                  {
+                    "id": "active_t_bar_bad",
+                    "rc": [
+                      50,
+                      54,
+                      50,
+                      62
+                    ]
+                  },
+                  {
+                    "id": "active_t_stem_bad",
+                    "rc": [
+                      54,
+                      58,
+                      52,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker_t_bad",
+                "rects": [
+                  {
+                    "id": "marker_rect_t_bad",
+                    "rc": [
+                      49,
+                      59,
+                      49,
+                      63
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "active_t_area_bad",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              50,
+              50
+            ],
+            [
+              50,
+              62
+            ],
+            [
+              54,
+              62
+            ],
+            [
+              54,
+              60
+            ],
+            [
+              58,
+              60
+            ],
+            [
+              58,
+              52
+            ],
+            [
+              54,
+              52
+            ],
+            [
+              54,
+              50
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 432,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class: a T-shaped ACTIVE polygon made from an edge-connected bar and centered stem. Its connected union has a branched outline, distinct from the accepted rectangle and L-shaped polygon. SRAMDRC overlaps the complete ACTIVE shape to establish interaction; the area loop follows the T-shaped union boundary."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The interacting T-shaped ACTIVE polygon has area below 432 nm^2."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

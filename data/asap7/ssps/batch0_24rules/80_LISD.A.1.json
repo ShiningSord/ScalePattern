@@ -1,0 +1,144 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 80,
+  "Rule ID": "LISD.A.1",
+  "_rule_type": "A",
+  "source_rule": {
+    "Description": "Minimum LISD area",
+    "Operator": ">=",
+    "Value": "648",
+    "Units": "nm^2",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_component",
+                "rects": [
+                  {
+                    "id": "lisd_rect",
+                    "rc": [
+                      1,
+                      2,
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "lisd_x_min_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lisd_y_min_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 2
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "lisd_area_pass",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 648,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "lisd_area_violation",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 648,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "The single LISD rectangle is the measured metal structure; the area loop shares its boundaries and measures its physical area.",
+        "Both rectangle spans are constrained to at least 24 nm, satisfying the supplied LISD minimum-width guidance in both polarities.",
+        "No SRAMDRC geometry is drawn, satisfying the supplied rule-type-A default non-interacting scope. Feasible dimensions include 24 nm by 27 nm for pass and 24 nm by 26 nm for violation."
+      ]
+    }
+  ],
+  "unsupported": null
+}

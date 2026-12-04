@@ -1,0 +1,439 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 10,
+  "Rule ID": "FIN.W.2",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum horizontal FIN width",
+    "Operator": ">=",
+    "Value": "108",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "fin_good",
+                "rects": [
+                  {
+                    "id": "r_good_1",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "pass_w_1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good witness for FIN.W.2. Single FIN rectangle with horizontal span established >= 108 nm via line_distance constraint."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Horizontal width span satisfies the >= 108 nm threshold"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "fin_bad",
+                "rects": [
+                  {
+                    "id": "r_bad_1",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_w_1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad witness for FIN.W.2. Single FIN rectangle with horizontal span explicitly constrained < 108 nm to force violation."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Horizontal width span fails the >= 108 nm threshold"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "fin_pair_good_L",
+                "rects": [
+                  {
+                    "id": "r_good_L",
+                    "rc": [
+                      50,
+                      60,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "fin_pair_good_R",
+                "rects": [
+                  {
+                    "id": "r_good_R",
+                    "rc": [
+                      50,
+                      60,
+                      80,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "pass_w_multi_1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Multi-FIN disjoint topology witness. Two separate FIN rectangles establish local applicability. Left FIN horizontal width constrained >= 108 nm to satisfy rule while demonstrating per-instance evaluation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Local horizontal width of the left FIN instance meets the >= 108 nm threshold in a multi-FIN layout"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "fin_pair_bad_L",
+                "rects": [
+                  {
+                    "id": "r_bad_L",
+                    "rc": [
+                      50,
+                      60,
+                      20,
+                      28
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "fin_pair_bad_R",
+                "rects": [
+                  {
+                    "id": "r_bad_R",
+                    "rc": [
+                      50,
+                      60,
+                      80,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_w_multi_1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 28
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Multi-FIN disjoint topology violation witness. Left FIN horizontal width explicitly constrained < 108 nm to force DRC violation, while right FIN remains dimensionally adequate to isolate the fault to a single local width check."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Local horizontal width of the left FIN instance fails the >= 108 nm threshold in a multi-FIN layout"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "pitched_good",
+                "rects": [
+                  {
+                    "id": "pg1",
+                    "rc": [
+                      10,
+                      24,
+                      10,
+                      110
+                    ]
+                  },
+                  {
+                    "id": "pg2",
+                    "rc": [
+                      64,
+                      78,
+                      10,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "pitch_v",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 17
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 71
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_w_pitch",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Pitched FIN array topology. Explicitly binds two FIN instances to the ASAP7 vertical centerline pitch of 27 nm via a shared support constraint, demonstrating instance-local width evaluation within a manufactured fin array rather than arbitrary disjoint placement."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both pitched FIN instances satisfy the >= 108 nm horizontal width threshold"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "pitched_bad",
+                "rects": [
+                  {
+                    "id": "pb1",
+                    "rc": [
+                      10,
+                      24,
+                      10,
+                      110
+                    ]
+                  },
+                  {
+                    "id": "pb2",
+                    "rc": [
+                      64,
+                      78,
+                      10,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "pitch_v_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 17
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 71
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_w_pitch",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Pitched FIN array violation topology. Vertical pitch constraint remains identical to good case. The lower FIN instance is drawn with a reduced horizontal span to explicitly fail the >= 108 nm width check, isolating the violation to a single instance within the pitched array."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Lower pitched FIN instance horizontal width fails the >= 108 nm threshold"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

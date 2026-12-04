@@ -1,0 +1,806 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 85,
+  "Rule ID": "LIG.S.3",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (tip-to-tip) spacing between two LIG layer polygons' (lying completely outside the layer SRAMDRC) edges, when both edges are >= 24 nm and <= 36 nm",
+    "Operator": ">=",
+    "Value": "27",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_a",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      10,
+                      14,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "rc": [
+                      10,
+                      14,
+                      24,
+                      34
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sc_width_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sc_width_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c_pass_tip",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good: LIG tip-to-tip spacing 32 nm meets >= 27 nm rule. Edge width 32 nm satisfies 24-36 nm qualification. Outside SRAMDRC."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Spacing 32nm >= 27nm. Edge width 32nm within range. No SRAMDRC interaction."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_b",
+                "rects": [
+                  {
+                    "id": "r3",
+                    "rc": [
+                      10,
+                      14,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "r4",
+                    "rc": [
+                      10,
+                      14,
+                      23,
+                      33
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sc_width_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sc_width_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_viol_tip",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 23
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad: LIG tip-to-tip spacing 24 nm fails >= 27 nm rule. Edge width 32 nm qualifies. Outside SRAMDRC."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Spacing 24nm < 27nm. Edge width 32nm within range. Violation established."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_e",
+                "rects": [
+                  {
+                    "id": "r5",
+                    "rc": [
+                      10,
+                      14,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "r6",
+                    "rc": [
+                      10,
+                      14,
+                      23,
+                      33
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "r7",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sc_width_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sc_width_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Exempt Good: LIG spacing 24 nm fails C, but polygons lie completely inside SRAMDRC marker. Rule waived. Edge width 32 nm qualifies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "exempt_good",
+          "reason": "Contained in SRAMDRC marker. Spacing fails C but exemption applies. Unwaived obligations satisfied."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_l1",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "rc": [
+                      20,
+                      50,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "lig_l2",
+                "rects": [
+                  {
+                    "id": "r3",
+                    "rc": [
+                      20,
+                      50,
+                      54,
+                      58
+                    ]
+                  },
+                  {
+                    "id": "r4",
+                    "rc": [
+                      20,
+                      24,
+                      54,
+                      58
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sc_w1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sc_w1_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sc_w2",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 54
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 58
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sc_w2_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 54
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 58
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c_pass_tip",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 54
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good: LIG L-shaped polygons facing each other. Tip-to-tip spacing 32 nm meets >= 27 nm rule. Edge widths 32 nm satisfy 24-36 nm qualification. Outside SRAMDRC."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Spacing 32nm >= 27nm. Edge widths 32nm within range. No SRAMDRC interaction. L-shaped topology."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_l1",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "rc": [
+                      20,
+                      50,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "lig_l2",
+                "rects": [
+                  {
+                    "id": "r3",
+                    "rc": [
+                      20,
+                      50,
+                      53,
+                      57
+                    ]
+                  },
+                  {
+                    "id": "r4",
+                    "rc": [
+                      20,
+                      24,
+                      53,
+                      57
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sc_w1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sc_w1_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sc_w2",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 53
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 57
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sc_w2_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 53
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 57
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_viol_tip",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 53
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad: LIG L-shaped polygons facing each other. Tip-to-tip spacing 24 nm fails >= 27 nm rule. Edge widths 32 nm qualify. Outside SRAMDRC."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Spacing 24nm < 27nm. Edge widths 32nm within range. Violation established. L-shaped topology."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_l1",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "rc": [
+                      20,
+                      50,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "lig_l2",
+                "rects": [
+                  {
+                    "id": "r3",
+                    "rc": [
+                      20,
+                      50,
+                      53,
+                      57
+                    ]
+                  },
+                  {
+                    "id": "r4",
+                    "rc": [
+                      20,
+                      24,
+                      53,
+                      57
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "r5",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sc_w1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sc_w1_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sc_w2",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 53
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 57
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sc_w2_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 53
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 57
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Exempt Good: LIG L-shaped polygons spaced 24 nm inside SRAMDRC marker. Rule waived. Edge widths 32 nm qualify."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "exempt_good",
+          "reason": "Contained in SRAMDRC marker. Spacing fails C but exemption applies. L-shaped topology."
+        },
+        "violation": null
+      }
+    }
+  ],
+  "unsupported": null
+}

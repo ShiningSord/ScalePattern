@@ -1,0 +1,157 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 12,
+  "Rule ID": "FIN.AUX.1",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "FIN may not bend",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "fin_good",
+                "rects": [
+                  {
+                    "id": "rect_g1",
+                    "rc": [
+                      0,
+                      14,
+                      0,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Straight FIN rectangle. No bends or jogs present."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "FIN geometry is a simple orthogonal rectangle, satisfying the no-bend restriction."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "fin_bad",
+                "rects": [
+                  {
+                    "id": "rect_b1",
+                    "rc": [
+                      0,
+                      14,
+                      0,
+                      60
+                    ]
+                  },
+                  {
+                    "id": "rect_b2",
+                    "rc": [
+                      14,
+                      28,
+                      60,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "L-shaped FIN geometry forming a sharp bend/jog."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "FIN contains a structural bend at coordinate (60,14), violating the straight-only requirement."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "fin_bad_u",
+                "rects": [
+                  {
+                    "id": "rect_b1",
+                    "rc": [
+                      0,
+                      14,
+                      0,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "rect_b2",
+                    "rc": [
+                      14,
+                      50,
+                      0,
+                      12
+                    ]
+                  },
+                  {
+                    "id": "rect_b3",
+                    "rc": [
+                      14,
+                      50,
+                      88,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "U-shaped FIN geometry with two structural bends/jogs, violating the straight-only requirement."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "FIN contains structural bends forming a U-shape, violating the no-bend restriction."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,1111 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 161,
+  "Rule ID": "M6.W.4",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "M6 vertical width, resulting in the polygon spanning an even number of minimum width routing tracks vertically, is not allowed.",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_good_min",
+                "rects": [
+                  {
+                    "id": "m6_rect_good",
+                    "rc": [
+                      6,
+                      10,
+                      16,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_good_y0_abs",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_good_x0_abs",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 16
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 128,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_good_x_extent",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 128,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_good_legal_width32",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: one M6 horizontal rectangle with bottom at y=48 nm, which is the lower edge of the first legal horizontal routing-track band [48,80] nm; x interval is [128,256] nm inside the frozen frame.",
+        "The exact vertical width is h=32 nm, so (h-32) mod 64 = 0 and the checked predicate holds. The real top edge is y=80 nm. No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Legal finite member h=32 nm gives zero remainder for (h-32) mod 64."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_bad_even_span",
+                "rects": [
+                  {
+                    "id": "m6_rect_bad",
+                    "rc": [
+                      6,
+                      14,
+                      16,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_bad_y0_abs",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_bad_x0_abs",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 16
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 128,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_bad_x_extent",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 128,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_bad_nonmember_width64",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 64,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad: same M6 horizontal-rectangle applicability, with bottom at y=48 nm and x interval [128,256] nm inside the frozen frame.",
+        "The exact vertical width is h=64 nm, so (h-32) mod 64 = 32 nm != 0 and the checked predicate is false. The real top edge is y=112 nm, on the next routing-track phase boundary. No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Exact nonmember h=64 nm gives nonzero remainder 32 nm for (h-32) mod 64."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_left_pass_island",
+                "rects": [
+                  {
+                    "id": "m6_left_pass_rect",
+                    "rc": [
+                      6,
+                      10,
+                      16,
+                      48
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m6_right_pass_island",
+                "rects": [
+                  {
+                    "id": "m6_right_pass_rect",
+                    "rc": [
+                      6,
+                      26,
+                      64,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_pass_left_y0_abs",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_pass_left_x0_abs",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 16
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 128,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_pass_left_x_extent",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 256,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_pass_right_y0_abs",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_pass_right_x0_abs",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 512,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_pass_right_x_extent",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 64
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 96
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 256,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_pass_x_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 128,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_pass_left_h32",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "pass_pass_right_h160",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 26
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 160,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class for this expansion: two physically disconnected M6 rectangular islands placed side by side with a 128 nm x-gap. They share the phase-0 lower track edge y=48 nm but are separate polygons; this is neither the accepted single-rectangle class nor a split of one connected union.",
+        "Left island: x=[128,384] nm, y=[48,80] nm, h=32 nm, occupying one minimum-width track interval. Right island: x=[512,768] nm, y=[48,208] nm, h=160 nm, covering the three full phase-0 track bands [48,80], [112,144], and [176,208] nm.",
+        "For both independent islands the checked predicate is true exactly: (32-32) mod 64 = 0 and (160-32) mod 64 = 0. Both are nondegenerate horizontal M6 rectangles with 256 nm x-extent, no bend, no SRAM marker, and no source-defined exemption applies. This is ordinary Good for a two-island per-polygon construction."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Two disconnected legal M6 islands: h=32 nm and h=160 nm both satisfy (h-32) mod 64 = 0."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_left_bad_island",
+                "rects": [
+                  {
+                    "id": "m6_left_bad_rect",
+                    "rc": [
+                      6,
+                      22,
+                      16,
+                      48
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m6_right_legal_companion",
+                "rects": [
+                  {
+                    "id": "m6_right_legal_companion_rect",
+                    "rc": [
+                      6,
+                      26,
+                      64,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_viol_left_y0_abs",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_viol_left_x0_abs",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 16
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 128,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_viol_left_x_extent",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 256,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_viol_right_y0_abs",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_viol_right_x0_abs",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 512,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_viol_right_x_extent",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 64
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 96
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 256,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_viol_right_h160_legal",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 26
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 160,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_viol_x_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 128,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_viol_left_h128_nonmember",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 22
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 128,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same new two-island side-by-side structural class: two M6 rectangles physically disconnected by the 128 nm x-gap and sharing the phase-0 lower track edge y=48 nm. It is not the accepted single-rectangle class and not a split of one union.",
+        "Left island: x=[128,384] nm, y=[48,176] nm, h=128 nm, covering the two complete phase-0 track bands [48,80] and [112,144] nm. Right island remains legal: x=[512,768] nm, y=[48,208] nm, h=160 nm, covering the three track bands [48,80], [112,144], and [176,208] nm.",
+        "The left island is an exact nonmember of the legal width set: (128-32) mod 64 = 32 nm != 0, so the checked predicate fails there. The right island is stabilized legal with (160-32) mod 64 = 0. The positive x-gap keeps the polygons separate, yielding a single-fault ordinary Bad complete-rule instance. No source-defined exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "One disconnected M6 island has exact nonmember h=128 nm, giving (128-32) mod 64 = 32 nm != 0; the other island remains legal."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_diag_low_left_pass",
+                "rects": [
+                  {
+                    "id": "rect_diag_low_left_pass",
+                    "rc": [
+                      6,
+                      10,
+                      16,
+                      48
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m6_diag_high_right_pass",
+                "rects": [
+                  {
+                    "id": "rect_diag_high_right_pass",
+                    "rc": [
+                      14,
+                      50,
+                      64,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_diag_pass_ll_y0_abs",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_diag_pass_ll_x0_abs",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 16
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 128,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_diag_pass_ll_xlen",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 256,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_diag_pass_ur_y0_abs",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 112,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_diag_pass_ur_x0_abs",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 512,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_diag_pass_ur_xlen",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 64
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 96
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 256,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_diag_pass_xgap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 128,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_diag_pass_ll_h32",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "pass_diag_pass_ur_h288",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 14
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 288,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class for this expansion: two physically disconnected M6 rectangular islands arranged diagonally. Unlike the accepted side-by-side pair sharing the same lower y edge, these islands are separated in both x and y and start on different phase-0 horizontal track-band lower edges.",
+        "Lower-left island: x=[128,384] nm, y=[48,80] nm, h=32 nm, aligned to track band [48,80] nm. Upper-right island: x=[512,768] nm, y=[112,400] nm, h=288 nm, starting at the next phase-0 band edge y=112 nm and ending on a later band edge. The x-gap is 128 nm and the y-gap is 32 nm.",
+        "Both independent polygons are nondegenerate horizontal M6 rectangles with no bend. Their checked widths satisfy (h-32) mod 64 = 0 exactly: h=32 and h=288. No source-defined exemption applies; this is ordinary Good for a diagonally offset two-island construction."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Two diagonally separated M6 islands both satisfy the legal width set: h=32 nm and h=288 nm give zero remainder for (h-32) mod 64."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_diag_low_left_bad",
+                "rects": [
+                  {
+                    "id": "rect_diag_low_left_bad",
+                    "rc": [
+                      6,
+                      22,
+                      16,
+                      48
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m6_diag_high_right_legal",
+                "rects": [
+                  {
+                    "id": "rect_diag_high_right_legal",
+                    "rc": [
+                      30,
+                      66,
+                      64,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_diag_viol_ll_y0_abs",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 6
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 48,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_diag_viol_ll_x0_abs",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 16
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 128,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_diag_viol_ll_xlen",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 256,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_diag_viol_ur_y0_abs",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 240,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_diag_viol_ur_x0_abs",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 512,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_diag_viol_ur_xlen",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 64
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 96
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 256,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_diag_viol_ur_h288_legal",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 66
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 288,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_diag_viol_xgap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 128,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_diag_viol_ll_h128",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 22
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 128,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same new diagonal two-island structural class in the violating polarity: the lower-left polygon starts at y=48 nm while the physically separate upper-right polygon starts at a later phase-0 track-band edge y=240 nm; they are separated by positive x and y gaps.",
+        "Lower-left island: x=[128,384] nm, y=[48,176] nm, h=128 nm, spanning two full 32 nm track widths and giving (128-32) mod 64 = 32 nm != 0. Upper-right companion remains legal: x=[512,768] nm, y=[240,528] nm, h=288 nm, with (288-32) mod 64 = 0. The x-gap is 128 nm and the y-gap is 64 nm.",
+        "Only the lower-left polygon fails the checked predicate; the other independent polygon is stabilized legal. No source-defined exemption applies, yielding a single-fault ordinary Bad for the diagonal-island construction."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The lower-left diagonal island has exact nonmember h=128 nm, giving (128-32) mod 64 = 32 nm != 0; the upper-right companion remains legal with h=288 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

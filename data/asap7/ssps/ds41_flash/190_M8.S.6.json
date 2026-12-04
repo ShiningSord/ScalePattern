@@ -1,0 +1,1343 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 190,
+  "Rule ID": "M8.S.6",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum spacing between two M8 layer polygons' edges, when one of the edges is >= 120 nm and < 500 nm",
+    "Operator": ">=",
+    "Value": "120",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "h_good_left",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      20,
+                      45,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "h_good_right",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      20,
+                      45,
+                      35,
+                      45
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "edge_len_ge_120",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 45
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "edge_len_lt_500",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 45
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "facing_space_ge_120",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 35
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Horizontal side-by-side M8 witness with facing vertical edges of 200 nm length, satisfying the >=120 nm and <500 nm edge-length applicability.",
+        "The facing vertical-edge separation is exactly 120 nm; the orthogonal top and bottom edges are 80 nm long and outside the stated edge-length condition."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Ordinary Good for the horizontal spacing form: at least one facing edge has length 200 nm, and the facing-edge separation is 120 nm, satisfying the minimum spacing.",
+          "pair_id": "M8_H_space"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "h_bad_left",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      20,
+                      45,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "h_bad_right",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      20,
+                      45,
+                      34,
+                      44
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "edge_len_ge_120",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 45
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "edge_len_lt_500",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 45
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "facing_space_lt_120",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 34
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Horizontal side-by-side M8 witness preserving the same 200 nm facing-edge applicability as the paired Good.",
+        "The facing vertical-edge separation is 112 nm, below the 120 nm minimum."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Ordinary Bad for the horizontal spacing form: the applicable facing edges have length 200 nm and are separated by 112 nm, violating the 120 nm minimum.",
+          "pair_id": "M8_H_space"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "v_good_bottom",
+                "rects": [
+                  {
+                    "id": "bottom_rect",
+                    "rc": [
+                      10,
+                      20,
+                      20,
+                      45
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v_good_top",
+                "rects": [
+                  {
+                    "id": "top_rect",
+                    "rc": [
+                      35,
+                      45,
+                      20,
+                      45
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "edge_len_ge_120",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 45
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "edge_len_lt_500",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 45
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "facing_space_ge_120",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 35
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Vertical stacked M8 witness with facing horizontal edges of 200 nm length, satisfying the >=120 nm and <500 nm edge-length applicability.",
+        "The facing horizontal-edge separation is exactly 120 nm; the orthogonal vertical edges are 80 nm long and outside the stated edge-length condition."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Ordinary Good for the vertical spacing form: at least one facing edge has length 200 nm, and the bottom-to-top facing separation is 120 nm, satisfying the minimum spacing.",
+          "pair_id": "M8_V_space"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "v_bad_bottom",
+                "rects": [
+                  {
+                    "id": "bottom_rect",
+                    "rc": [
+                      10,
+                      20,
+                      20,
+                      45
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v_bad_top",
+                "rects": [
+                  {
+                    "id": "top_rect",
+                    "rc": [
+                      34,
+                      44,
+                      20,
+                      45
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "edge_len_ge_120",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 45
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "edge_len_lt_500",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 45
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "facing_space_lt_120",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 34
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Vertical stacked M8 witness preserving the same 200 nm facing-edge applicability as the paired Good.",
+        "The facing horizontal-edge separation is 112 nm, below the 120 nm minimum."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Ordinary Bad for the vertical spacing form: the applicable facing edges have length 200 nm and are separated by 112 nm, violating the 120 nm minimum.",
+          "pair_id": "M8_V_space"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "u_shaped_enclosure",
+                "rects": [
+                  {
+                    "id": "left_wall",
+                    "rc": [
+                      10,
+                      70,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "bottom_bar",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      85
+                    ]
+                  },
+                  {
+                    "id": "right_wall",
+                    "rc": [
+                      10,
+                      70,
+                      75,
+                      85
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "island_good",
+                "rects": [
+                  {
+                    "id": "inner_rect",
+                    "rc": [
+                      35,
+                      60,
+                      35,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "inner_vert_len_ge_120",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "inner_vert_len_lt_500",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "inner_horiz_len_ge_120",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "inner_horiz_len_lt_500",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "left_gap_ge_120",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 35
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_gap_ge_120",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 75
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bottom_gap_ge_120",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 35
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: a connected U-shaped M8 polygon with an open-top concave cavity and a separate rectangular M8 island inside that cavity, distinct from the accepted isolated-rectangle pair.",
+        "The island's vertical and horizontal edge lengths are constrained into the >=120 nm and <500 nm applicability band. The left, right, and bottom facing gaps are all constrained to >=120 nm, establishing ordinary Good for this concave-enclosure form."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Ordinary Good for the U-cavity form: the island edges satisfy the 120-500 nm applicability range and every facing island-to-U gap is at least 120 nm.",
+          "pair_id": "M8_U_cavity"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "u_shaped_enclosure",
+                "rects": [
+                  {
+                    "id": "left_wall",
+                    "rc": [
+                      10,
+                      70,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "bottom_bar",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      85
+                    ]
+                  },
+                  {
+                    "id": "right_wall",
+                    "rc": [
+                      10,
+                      70,
+                      75,
+                      85
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "island_bad",
+                "rects": [
+                  {
+                    "id": "inner_rect",
+                    "rc": [
+                      35,
+                      60,
+                      34,
+                      59
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "inner_vert_len_ge_120",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "inner_vert_len_lt_500",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "inner_horiz_len_ge_120",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 34
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 59
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "inner_horiz_len_lt_500",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 34
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 59
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "left_gap_lt_120",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 34
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_gap_ge_120",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 59
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 75
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bottom_gap_ge_120",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 35
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same new U-shaped concave-enclosure structural class as the paired Good, with the interior rectangular island shifted toward the left wall.",
+        "The island edge lengths remain in the 120-500 nm applicability band. The left facing gap is constrained below 120 nm, while the right and bottom facing gaps remain at least 120 nm, giving a single-fault ordinary Bad for this topology class."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Ordinary Bad for the U-cavity form: the qualifying island edges are present, but the left island-to-U gap is below 120 nm while the other relevant gaps remain compliant.",
+          "pair_id": "M8_U_cavity"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "l_shaped_polygon",
+                "rects": [
+                  {
+                    "id": "vertical_leg",
+                    "rc": [
+                      20,
+                      80,
+                      10,
+                      25
+                    ]
+                  },
+                  {
+                    "id": "horizontal_foot",
+                    "rc": [
+                      20,
+                      35,
+                      10,
+                      80
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "notch_island_good",
+                "rects": [
+                  {
+                    "id": "island_rect",
+                    "rc": [
+                      50,
+                      65,
+                      40,
+                      55
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_l_inner_horizontal_ge_120",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_l_inner_horizontal_lt_500",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_l_inner_vertical_ge_120",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_l_inner_vertical_lt_500",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_island_horizontal_ge_120",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 55
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_island_horizontal_lt_500",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 55
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_island_vertical_ge_120",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 65
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_island_vertical_lt_500",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 65
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_vertical_gap_ge_120",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_horizontal_gap_ge_120",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class for expansion: a connected L-shaped M8 polygon (overlapping vertical leg and horizontal foot) with a separate rectangular island in its two-sided re-entrant corner; this differs from the accepted isolated-rectangle pair and three-sided U-cavity forms.",
+        "The L inner horizontal edge is 440 nm (>=120 and <500 nm) and its inner vertical edge is 360 nm; the island bottom and left edges are each 120 nm, so edge-length applicability is established.",
+        "Both the vertical bottom-to-top gap and the horizontal left-to-right gap are 120 nm (>=120), yielding ordinary Good. No source exemption marker exists or is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Ordinary Good for the L-corner form: the qualifying L and island edges face across both open directions, and both perpendicular gaps are at least 120 nm.",
+          "pair_id": "M8_L_corner_space"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "l_shaped_polygon",
+                "rects": [
+                  {
+                    "id": "vertical_leg",
+                    "rc": [
+                      20,
+                      80,
+                      10,
+                      25
+                    ]
+                  },
+                  {
+                    "id": "horizontal_foot",
+                    "rc": [
+                      20,
+                      35,
+                      10,
+                      80
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "notch_island_bad",
+                "rects": [
+                  {
+                    "id": "island_rect",
+                    "rc": [
+                      49,
+                      64,
+                      40,
+                      55
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_l_inner_horizontal_ge_120",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_l_inner_horizontal_lt_500",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_l_inner_vertical_ge_120",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_l_inner_vertical_lt_500",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_island_horizontal_ge_120",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 55
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_island_horizontal_lt_500",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 55
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_island_vertical_ge_120",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 49
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_island_vertical_lt_500",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 49
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 64
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_vertical_gap_lt_120",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 49
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_horizontal_gap_ge_120",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 120,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same new L-corner structural class as the matching Good, with the interior island shifted downward so the vertical gap is 112 nm while the orthogonal horizontal gap remains 120 nm.",
+        "The L inner horizontal edge (440 nm), L inner vertical edge (360 nm), and island edges (120 nm each) remain in the >=120 and <500 nm applicability band.",
+        "The single vertical facing gap below 120 nm makes this ordinary Bad for the L-corner form; the horizontal sibling gap remains at least 120 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Ordinary Bad for the L-corner form: the island bottom edge is separated from the L horizontal foot by 112 nm, below the 120 nm minimum, while the orthogonal gap remains compliant.",
+          "pair_id": "M8_L_corner_space"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

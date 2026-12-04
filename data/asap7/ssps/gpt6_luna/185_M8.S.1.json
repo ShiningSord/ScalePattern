@@ -1,0 +1,489 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 185,
+  "Rule ID": "M8.S.1",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (side-to-side) spacing between two M8 layer polygons' edges, when both edges are >= 80 nm",
+    "Operator": ">=",
+    "Value": "40",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "left_polygon",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      20,
+                      32,
+                      10,
+                      22
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_polygon",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      20,
+                      32,
+                      27,
+                      39
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "qualifying_facing_edge_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "minimum_side_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 22
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 27
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "minimum_side_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 22
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 26
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary witnesses: no SRAMDRC geometry is drawn, satisfying the spacing-family default scope.",
+        "Both facing vertical edges have a shared 96 nm run, meeting the 80 nm edge-length qualifier. Frame-bound x coordinates place the facing edges 40 nm apart for Good and 32 nm apart for Bad."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The qualifying facing edges are separated by at least 40 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The qualifying facing edges are separated by less than 40 nm.",
+          "pair_id": "horizontal_spacing"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "lower_polygon",
+                "rects": [
+                  {
+                    "id": "lower_rect",
+                    "rc": [
+                      10,
+                      22,
+                      20,
+                      32
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_polygon",
+                "rects": [
+                  {
+                    "id": "upper_rect",
+                    "rc": [
+                      27,
+                      39,
+                      20,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "qualifying_facing_edge_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "minimum_side_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 22
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 27
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "minimum_side_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 22
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 26
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary witnesses: no SRAMDRC geometry is drawn, satisfying the spacing-family default scope.",
+        "Both facing horizontal edges have a shared 96 nm run, meeting the 80 nm edge-length qualifier. Frame-bound y coordinates place the facing edges 40 nm apart for Good and 32 nm apart for Bad."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The qualifying facing edges are separated by at least 40 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The qualifying facing edges are separated by less than 40 nm.",
+          "pair_id": "vertical_spacing"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "l_shaped_polygon",
+                "rects": [
+                  {
+                    "id": "top_bar",
+                    "rc": [
+                      10,
+                      22,
+                      10,
+                      34
+                    ]
+                  },
+                  {
+                    "id": "right_stem",
+                    "rc": [
+                      22,
+                      34,
+                      26,
+                      34
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_polygon",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      10,
+                      34,
+                      39,
+                      51
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "qualifying_facing_edge_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 34
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "minimum_side_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 34
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 39
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "minimum_side_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 34
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 38
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary witnesses: no SRAMDRC geometry is drawn, satisfying the spacing-family default scope. The rule defines no source-scoped exemption.",
+        "The first polygon is an L-shaped union of two rectangles, distinct from the accepted two-rectangle arrangement. Its right boundary and the second polygon's facing left boundary share a 192 nm vertical run, satisfying the 80 nm edge-length qualifier. Frame-bound coordinates give 40 nm spacing for Good and 32 nm for Bad."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The qualifying facing edges are separated by at least 40 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The qualifying facing edges are separated by less than 40 nm.",
+          "pair_id": "l_shape_horizontal_spacing"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "t_shaped_polygon",
+                "rects": [
+                  {
+                    "id": "top_bar",
+                    "rc": [
+                      10,
+                      22,
+                      10,
+                      18
+                    ]
+                  },
+                  {
+                    "id": "stem",
+                    "rc": [
+                      22,
+                      34,
+                      10,
+                      14
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "offset_polygon",
+                "rects": [
+                  {
+                    "id": "target_rect",
+                    "rc": [
+                      24,
+                      36,
+                      19,
+                      31
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "qualifying_facing_edge_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 34
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "minimum_side_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 14
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 19
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "minimum_side_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 14
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 18
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary witnesses: no SRAMDRC geometry is drawn, satisfying the spacing-family default scope. No source-scoped exemption is defined.",
+        "New structural form: a T-shaped M8 polygon faces an offset rectangle. The T stem's right edge and the rectangle's left edge share the y=24..34 run, meeting the 80 nm edge-length qualifier. The rectangle is offset below the top bar, avoiding a competing qualifying close pair. Frame-bound coordinates support 40 nm Good spacing and 32 nm Bad spacing."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The qualifying facing edges are separated by at least 40 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The qualifying facing edges are separated by less than 40 nm.",
+          "pair_id": "t_shape_horizontal_spacing"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,573 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 21,
+  "Rule ID": "GATE.ACTIVE.EX.1",
+  "_rule_type": "EX",
+  "source_rule": {
+    "Description": "Minimum vertical extension of GATE (not cut by GCUT) past ACTIVE",
+    "Operator": ">=",
+    "Value": "4",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_1",
+                "rects": [
+                  {
+                    "id": "active_rect",
+                    "rc": [
+                      60,
+                      67,
+                      10,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_1",
+                "rects": [
+                  {
+                    "id": "gate_rect",
+                    "rc": [
+                      58,
+                      78,
+                      60,
+                      62
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "gate_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 62
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "gate_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 58
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 78
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "active_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 110
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "active_vertical_width_legal_increment",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 67
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "lower_extension_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 58
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_extension_minimum",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 67
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 78
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "lower_extension_fails",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 58
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_extension_valid",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 67
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 78
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The rectangles cross and overlap, establishing GATE over ACTIVE applicability. GCUT is absent, so the gate is not cut by a drawn GCUT marker.",
+        "GATE is straight with 20 nm horizontal width and at least 40 nm vertical width. ACTIVE has at least 16 nm horizontal width and 54 nm vertical width, a legal multiple of the 27 nm increment.",
+        "The vertical extension check is applied at both ends. The violation is a single-fault case: only the lower extension is below 4 nm; the upper extension remains valid."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both vertical ends of GATE extend at least 4 nm past ACTIVE."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The lower vertical extension is below 4 nm while the upper extension remains at least 4 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_region",
+                "rects": [
+                  {
+                    "id": "active_rect",
+                    "rc": [
+                      60,
+                      67,
+                      20,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_left",
+                "rects": [
+                  {
+                    "id": "gate_left_rect",
+                    "rc": [
+                      58,
+                      78,
+                      40,
+                      42
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gate_right",
+                "rects": [
+                  {
+                    "id": "gate_right_rect",
+                    "rc": [
+                      58,
+                      78,
+                      52,
+                      54
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_gate_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 42
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_gate_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 52
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 54
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "gate_pair_centerline_pitch",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 54
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 74,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "left_gate_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 58
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 78
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_gate_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 58
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 78
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "active_horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "active_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 67
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "left_gate_lower_extension_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 58
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "left_gate_upper_extension_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 67
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 78
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_gate_lower_extension_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 58
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_gate_upper_extension_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 67
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 78
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "left_gate_lower_extension_fails",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 58
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "left_gate_upper_extension_valid",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 67
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 78
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_gate_lower_extension_valid",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 58
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_gate_upper_extension_valid",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 67
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 78
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Structural difference: one ACTIVE region is crossed by a pair of separated, parallel straight GATE bars, rather than a single GATE bar crossing ACTIVE. The pair has 54 nm centerline pitch, encoded by the 74 nm edge-to-edge span together with both 20 nm gate widths.",
+        "Both gates overlap ACTIVE and extend beyond its upper and lower boundaries; GCUT is absent, so neither gate is cut by a drawn GCUT marker. The pair remains inside the ACTIVE span.",
+        "ACTIVE is 54 nm tall, a legal multiple of the 27 nm increment. The violation is single-fault: only the left gate's lower extension fails; all other vertical extensions pass."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both ends of both gates extend at least 4 nm past ACTIVE."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The left gate's lower extension is below 4 nm while its upper extension and both ends of the other gate remain valid."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

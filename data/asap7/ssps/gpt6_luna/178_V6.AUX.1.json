@@ -1,0 +1,335 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 178,
+  "Rule ID": "V6.AUX.1",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "V6 must be inside M6 and M7",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_good",
+                "rects": [
+                  {
+                    "id": "m6_region",
+                    "rc": [
+                      40,
+                      80,
+                      20,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "M7": {
+            "components": [
+              {
+                "id": "m7_good",
+                "rects": [
+                  {
+                    "id": "m7_region",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V6": {
+            "components": [
+              {
+                "id": "v6_good",
+                "rects": [
+                  {
+                    "id": "v6_via",
+                    "rc": [
+                      50,
+                      60,
+                      50,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "A: finite M6, M7, and V6 shapes are present; the V6 has positive containment margins inside both metals, establishing C.",
+        "Ordinary Good: V6 is inside M6 and M7."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "V6 is strictly contained in both M6 and M7."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_bad",
+                "rects": [
+                  {
+                    "id": "m6_region",
+                    "rc": [
+                      40,
+                      55,
+                      20,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "M7": {
+            "components": [
+              {
+                "id": "m7_bad",
+                "rects": [
+                  {
+                    "id": "m7_region",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V6": {
+            "components": [
+              {
+                "id": "v6_bad",
+                "rects": [
+                  {
+                    "id": "v6_via",
+                    "rc": [
+                      50,
+                      60,
+                      50,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "A: finite M6, M7, and V6 shapes are present; V6 overlaps M6 and is strictly contained in M7.",
+        "Ordinary Bad: V6 extends beyond M6, failing that containment while keeping containment in M7."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "V6 is not inside M6, while it remains inside M7."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_good",
+                "rects": [
+                  {
+                    "id": "m6_host",
+                    "rc": [
+                      40,
+                      70,
+                      40,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "M7": {
+            "components": [
+              {
+                "id": "m7_t",
+                "rects": [
+                  {
+                    "id": "m7_bar",
+                    "rc": [
+                      30,
+                      80,
+                      30,
+                      80
+                    ]
+                  },
+                  {
+                    "id": "m7_stem",
+                    "rc": [
+                      10,
+                      30,
+                      45,
+                      65
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V6": {
+            "components": [
+              {
+                "id": "v6_good",
+                "rects": [
+                  {
+                    "id": "v6_via",
+                    "rc": [
+                      50,
+                      60,
+                      50,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "A: M6, M7, and V6 are present; V6 is contained in both metal unions, establishing interaction and C.",
+        "Ordinary Good: V6 is inside M6 and M7.",
+        "Structural difference: M7 is a connected T-shaped union of a bar and an attached stem; V6 lies inside the bar. This is a non-rectangular metal union, unlike the accepted single-rectangle metal regions."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "V6 is strictly contained in the M6 rectangle and the T-shaped M7 union."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_bad",
+                "rects": [
+                  {
+                    "id": "m6_host",
+                    "rc": [
+                      55,
+                      75,
+                      40,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "M7": {
+            "components": [
+              {
+                "id": "m7_t",
+                "rects": [
+                  {
+                    "id": "m7_bar",
+                    "rc": [
+                      30,
+                      80,
+                      30,
+                      80
+                    ]
+                  },
+                  {
+                    "id": "m7_stem",
+                    "rc": [
+                      10,
+                      30,
+                      45,
+                      65
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V6": {
+            "components": [
+              {
+                "id": "v6_bad",
+                "rects": [
+                  {
+                    "id": "v6_via",
+                    "rc": [
+                      50,
+                      60,
+                      50,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "A: M6, M7, and V6 are present; V6 overlaps M6 and is contained in the T-shaped M7 union, establishing interaction.",
+        "Ordinary Bad: V6 extends beyond M6 while remaining contained in M7, so the M6 containment conjunct fails and the M7 conjunct remains true.",
+        "Structural difference: M7 is a connected T-shaped union of a bar and an attached stem; V6 lies inside the bar. This is a non-rectangular metal union, unlike the accepted single-rectangle metal regions."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "V6 is not inside M6, while it remains inside the T-shaped M7 union."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

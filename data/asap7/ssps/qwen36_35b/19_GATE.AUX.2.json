@@ -1,0 +1,166 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 19,
+  "Rule ID": "GATE.AUX.2",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "GATE may not be discontinuous along the vertical axis. Use GCUT layer to mark cuts in the GATE",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_cont",
+                "rects": [
+                  {
+                    "id": "g1",
+                    "rc": [
+                      10,
+                      30,
+                      10,
+                      14
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Continuous GATE rect satisfies vertical continuity requirement without requiring GCUT."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "GATE is continuous along the vertical axis"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_split",
+                "rects": [
+                  {
+                    "id": "g2a",
+                    "rc": [
+                      0,
+                      10,
+                      10,
+                      14
+                    ]
+                  },
+                  {
+                    "id": "g2b",
+                    "rc": [
+                      30,
+                      40,
+                      10,
+                      14
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Two GATE rectangles separated vertically by a gap. No GCUT present to mark the cut."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical discontinuity without required GCUT marker"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_exempt",
+                "rects": [
+                  {
+                    "id": "g3a",
+                    "rc": [
+                      0,
+                      10,
+                      10,
+                      14
+                    ]
+                  },
+                  {
+                    "id": "g3b",
+                    "rc": [
+                      30,
+                      40,
+                      10,
+                      14
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "cut_marker",
+                "rects": [
+                  {
+                    "id": "c1",
+                    "rc": [
+                      15,
+                      25,
+                      10,
+                      14
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "GCUT rectangle bridges the vertical gap between GATE fragments, exercising the source-defined exemption."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "exempt_good",
+          "reason": "Vertical discontinuity is correctly marked by GCUT"
+        },
+        "violation": null
+      }
+    }
+  ],
+  "unsupported": null
+}

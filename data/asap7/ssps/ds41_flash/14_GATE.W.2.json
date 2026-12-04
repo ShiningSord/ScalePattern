@@ -1,0 +1,883 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 14,
+  "Rule ID": "GATE.W.2",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum vertical GATE width",
+    "Operator": ">=",
+    "Value": "40",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_good_min_vwidth",
+                "rects": [
+                  {
+                    "id": "good_rect",
+                    "rc": [
+                      20,
+                      25,
+                      40,
+                      42
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_hwidth_eq20",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 42
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_vwidth_ge40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 25
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary normal_good: one unbent GATE rectangle; vertical width satisfies >= 40 nm.",
+        "Horizontal GATE width is stabilized at exactly 20 nm from the source layer context.",
+        "No source exemption applies, and no SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "GATE vertical width is constrained to be at least 40 nm under the ordinary rule."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_bad_narrow_vwidth",
+                "rects": [
+                  {
+                    "id": "bad_rect",
+                    "rc": [
+                      50,
+                      51,
+                      40,
+                      42
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_hwidth_eq20",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 42
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_vwidth_lt40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 51
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary normal_bad: one unbent GATE rectangle whose vertical width is below 40 nm.",
+        "Horizontal GATE width is stabilized at exactly 20 nm, so the intended failed predicate is the vertical width.",
+        "No source exemption applies, and no SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "GATE vertical width is constrained below 40 nm under the ordinary rule."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_pair_good_a",
+                "rects": [
+                  {
+                    "id": "good_a_rect",
+                    "rc": [
+                      20,
+                      26,
+                      30,
+                      32
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gate_pair_good_b",
+                "rects": [
+                  {
+                    "id": "good_b_rect",
+                    "rc": [
+                      40,
+                      45,
+                      50,
+                      52
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_pair_a_h_eq20",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_pair_b_h_eq20",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 52
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_pair_a_v_ge40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 26
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_pair_b_v_ge40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 45
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: staggered two-gate layout with two disjoint unbent GATE rectangles; tests per-object universal vertical-width qualification rather than a single isolated gate.",
+        "Both independent GATE objects, at different vertical offsets, satisfy vertical width >= 40 nm; horizontal width is stabilized to 20 nm for each.",
+        "No source exemption applies and no SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both independent GATE objects in the staggered pair have vertical width at least 40 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_pair_bad_legal",
+                "rects": [
+                  {
+                    "id": "bad_legal_rect",
+                    "rc": [
+                      70,
+                      75,
+                      20,
+                      22
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gate_pair_bad_narrow",
+                "rects": [
+                  {
+                    "id": "bad_narrow_rect",
+                    "rc": [
+                      90,
+                      94,
+                      40,
+                      42
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_pair_legal_h_eq20",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 22
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_pair_narrow_h_eq20",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 42
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_pair_legal_v_ge40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 75
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_pair_narrow_v_lt40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 90
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 94
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class: staggered two-gate layout with one compliant and one independently narrow GATE rectangle.",
+        "The narrow second GATE is the sole failed width leaf (< 40 nm); the first GATE's vertical width >= 40 nm and both horizontal widths are stabilized.",
+        "No source exemption applies and no SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "One GATE object in the staggered pair has vertical width below 40 nm while the companion GATE remains compliant."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_quad_good_a",
+                "rects": [
+                  {
+                    "id": "good_a_rect",
+                    "rc": [
+                      10,
+                      15,
+                      10,
+                      12
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gate_quad_good_b",
+                "rects": [
+                  {
+                    "id": "good_b_rect",
+                    "rc": [
+                      10,
+                      15,
+                      20,
+                      22
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gate_quad_good_c",
+                "rects": [
+                  {
+                    "id": "good_c_rect",
+                    "rc": [
+                      25,
+                      30,
+                      10,
+                      12
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gate_quad_good_d",
+                "rects": [
+                  {
+                    "id": "good_d_rect",
+                    "rc": [
+                      25,
+                      30,
+                      20,
+                      22
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_quad_a_h_eq20",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 12
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_quad_b_h_eq20",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 22
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_quad_c_h_eq20",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 12
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_quad_d_h_eq20",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 22
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_quad_a_v_ge40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 15
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_quad_b_v_ge40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 15
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_quad_c_v_ge40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_quad_d_v_ge40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class for this expansion: a regular 2x2 quadrant array of four disjoint unbent GATE rectangles, distinct from the accepted isolated-gate and staggered two-gate layouts.",
+        "All four gates satisfy vertical width >= 40 nm; each horizontal GATE width is stabilized at exactly 20 nm, and no SRAMDRC marker is drawn.",
+        "Scenario intends ordinary normal_good under the minimum vertical GATE width rule with no source exemption."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "All four GATE rectangles in the regular 2x2 quadrant array have vertical width at least 40 nm.",
+          "pair_id": "gate_w2_quad_array"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_quad_bad_narrow",
+                "rects": [
+                  {
+                    "id": "bad_narrow_rect",
+                    "rc": [
+                      10,
+                      11,
+                      10,
+                      12
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gate_quad_bad_good_b",
+                "rects": [
+                  {
+                    "id": "bad_good_b_rect",
+                    "rc": [
+                      10,
+                      15,
+                      20,
+                      22
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gate_quad_bad_good_c",
+                "rects": [
+                  {
+                    "id": "bad_good_c_rect",
+                    "rc": [
+                      25,
+                      30,
+                      10,
+                      12
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gate_quad_bad_good_d",
+                "rects": [
+                  {
+                    "id": "bad_good_d_rect",
+                    "rc": [
+                      25,
+                      30,
+                      20,
+                      22
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_quad_a_narrow_h_eq20",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 12
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_quad_b_h_eq20",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 22
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_quad_c_h_eq20",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 12
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_quad_d_h_eq20",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 22
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_quad_b_v_ge40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 15
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_quad_c_v_ge40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_quad_d_v_ge40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_quad_a_narrow_v_lt40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 11
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Complementary normal_bad for the same new structural class: regular 2x2 quadrant array of four disjoint unbent GATE rectangles.",
+        "The upper-left gate is independently narrowed below 40 nm; the other three gates remain compliant at >= 40 nm and all four horizontal widths are stabilized at exactly 20 nm.",
+        "No source exemption applies and no SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "One GATE rectangle in the regular 2x2 quadrant array has vertical width below 40 nm while the other three remain compliant.",
+          "pair_id": "gate_w2_quad_array"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

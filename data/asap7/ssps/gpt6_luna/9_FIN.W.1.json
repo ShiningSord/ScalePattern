@@ -1,0 +1,675 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 9,
+  "Rule ID": "FIN.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Exact vertical FIN width",
+    "Operator": "==",
+    "Value": "7",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "straight_fin",
+                "rects": [
+                  {
+                    "id": "fin_rect",
+                    "rc": [
+                      0,
+                      1,
+                      0,
+                      14
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "horizontal_width_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "vertical_width_exact",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 1
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Straight rectangular FIN; no bend. No SRAMDRC layer is drawn, so the default non-interacting scope is satisfied.",
+        "The rectangle's x boundaries are indices 0 and 14; its y boundaries are indices 0 and 1. The lower runtime anchor at y index 0 fixes one physical edge; the vertical constraint fixes the other edge 7 nm away."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The straight FIN has horizontal width at least 108 nm and exact vertical width 7 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "straight_fin",
+                "rects": [
+                  {
+                    "id": "fin_rect",
+                    "rc": [
+                      0,
+                      2,
+                      0,
+                      14
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "horizontal_width_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vertical_width_illegal",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 6.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Straight rectangular FIN; no bend. No SRAMDRC layer is drawn, so the default non-interacting scope is satisfied.",
+        "The rectangle's x boundaries are indices 0 and 14; its y boundaries are indices 0 and 2. The lower runtime anchor at y index 0 fixes one physical edge; the vertical constraint fixes the other edge 6.5 nm away, failing only the exact-width predicate."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The straight FIN retains horizontal width at least 108 nm but its vertical width is 6.5 nm instead of 7 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "lower_fin",
+                "rects": [
+                  {
+                    "id": "lower_fin_rect",
+                    "rc": [
+                      0,
+                      1,
+                      0,
+                      14
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_fin",
+                "rects": [
+                  {
+                    "id": "upper_fin_rect",
+                    "rc": [
+                      4,
+                      5,
+                      0,
+                      14
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "lower_horizontal_width_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_horizontal_width_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "lower_vertical_width_exact",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 1
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_vertical_width_exact",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 5
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Two disconnected parallel straight FIN components form a distinct multi-fin arrangement; each retains horizontal width at least 108 nm and exact vertical width 7 nm. No bend or SRAMDRC layer is drawn.",
+        "The horizontal support measurements bind both fins to their shared x-boundaries. The vertical measurements bind each fin's own y-boundaries."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both straight FINs meet the horizontal-width support and exact vertical-width predicate."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "lower_fin",
+                "rects": [
+                  {
+                    "id": "lower_fin_rect",
+                    "rc": [
+                      0,
+                      1,
+                      0,
+                      14
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "upper_fin",
+                "rects": [
+                  {
+                    "id": "upper_fin_rect",
+                    "rc": [
+                      4,
+                      5,
+                      0,
+                      14
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "lower_horizontal_width_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_horizontal_width_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "lower_vertical_width_illegal",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 1
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 6.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_vertical_width_exact",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 5
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Two disconnected parallel straight FIN components form a distinct multi-fin arrangement; this single-fault violation keeps the upper fin compliant and changes only the lower fin's exact vertical width. No bend or SRAMDRC layer is drawn.",
+        "The horizontal support measurements bind both fins to their shared x-boundaries. The vertical measurements bind each fin's own y-boundaries."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Both fins meet horizontal-width support, but the lower fin has vertical width 6.5 nm rather than exactly 7 nm; the upper fin remains compliant."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "left_fin",
+                "rects": [
+                  {
+                    "id": "left_fin_rect",
+                    "rc": [
+                      0,
+                      1,
+                      0,
+                      14
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_offset_fin",
+                "rects": [
+                  {
+                    "id": "right_offset_fin_rect",
+                    "rc": [
+                      4,
+                      5,
+                      7,
+                      21
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_horizontal_width_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_horizontal_width_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 7
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 21
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "left_vertical_width_exact",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 1
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_vertical_width_exact",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 5
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Two disconnected straight FINs form a longitudinally staggered, partially overlapping pair: their x spans are offset rather than coextensive as in the accepted parallel pair. Neither FIN bends; no SRAMDRC layer is drawn.",
+        "Each FIN has its own horizontal-width measurement bound to its x boundaries and vertical-width measurement bound to its y boundaries."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both straight FINs have horizontal width at least 108 nm and exact vertical width 7 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "left_fin",
+                "rects": [
+                  {
+                    "id": "left_fin_rect",
+                    "rc": [
+                      0,
+                      2,
+                      0,
+                      14
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "right_offset_fin",
+                "rects": [
+                  {
+                    "id": "right_offset_fin_rect",
+                    "rc": [
+                      4,
+                      5,
+                      7,
+                      21
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_horizontal_width_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_horizontal_width_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 7
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 21
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "left_vertical_width_illegal",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 6.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_vertical_width_exact",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 5
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Two disconnected straight FINs form a longitudinally staggered, partially overlapping pair: their x spans are offset rather than coextensive as in the accepted parallel pair. Neither FIN bends; no SRAMDRC layer is drawn.",
+        "Both FINs meet horizontal-width support. The left FIN alone has noncompliant vertical width; the right FIN retains exact 7 nm width."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The left FIN has vertical width 6.5 nm rather than exactly 7 nm, while the right FIN remains exactly 7 nm and both meet horizontal-width support."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

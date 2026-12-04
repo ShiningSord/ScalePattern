@@ -1,0 +1,280 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 100,
+  "Rule ID": "SRAM.LIG.AUX.2",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "LIG layer polygons, which are either completely outside the SRAMDRC layer or which do not intersect the SRAMDRC layer, may not touch the SRAMDRC layer",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_gap_component",
+                "rects": [
+                  {
+                    "id": "lig_gap_rect",
+                    "rc": [
+                      16,
+                      112,
+                      16,
+                      56
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_gap_component",
+                "rects": [
+                  {
+                    "id": "sramdrc_gap_rect",
+                    "rc": [
+                      16,
+                      112,
+                      72,
+                      112
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "good_gap_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 56
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 72
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "ordinary Good witness: LIG is completely outside the SRAMDRC area with a positive side-by-side gap.",
+        "The measured x coordinates are the LIG right boundary and the SRAMDRC left boundary; the positive gap establishes no touch."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "LIG and SRAMDRC are disjoint with positive x separation; LIG does not touch the marker."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_point_component",
+                "rects": [
+                  {
+                    "id": "lig_point_rect",
+                    "rc": [
+                      16,
+                      64,
+                      16,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_point_component",
+                "rects": [
+                  {
+                    "id": "sramdrc_point_rect",
+                    "rc": [
+                      64,
+                      112,
+                      64,
+                      112
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "point_contact_x",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 64
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "point_contact_y",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 64
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 64
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "ordinary Good witness: LIG and SRAMDRC meet only at a single vertex at (64,64), with no positive-length shared boundary.",
+        "Under the PDK definition, a single-point or vertex contact is not a touch and therefore does not violate the no-touch predicate."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Point-only contact is not a PDK touch; no positive-length shared edge exists."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_touch_component",
+                "rects": [
+                  {
+                    "id": "lig_touch_rect",
+                    "rc": [
+                      16,
+                      112,
+                      16,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_touch_component",
+                "rects": [
+                  {
+                    "id": "sramdrc_touch_rect",
+                    "rc": [
+                      16,
+                      112,
+                      64,
+                      112
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "touch_boundary_coincident_x",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 64
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "touch_shared_length_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 112
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 0.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "ordinary Bad witness: LIG and SRAMDRC share the vertical boundary x=64 over y=16..112 with no area overlap.",
+        "The shared boundary has positive length, so the polygons touch under the PDK definition; the LIG remains outside the SRAMDRC area and satisfies the non-area-intersection applicability branch."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "LIG and SRAMDRC share a positive-length edge boundary, realizing a PDK touch with no area overlap."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

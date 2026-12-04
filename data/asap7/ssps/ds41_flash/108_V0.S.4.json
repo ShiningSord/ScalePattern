@@ -1,0 +1,2359 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 108,
+  "Rule ID": "V0.S.4",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum corner-to-corner spacing between two V0 instances—one with and another without, a 5 nm M1 end-cap",
+    "Operator": ">=",
+    "Value": "27",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_with_cap",
+                "rects": [
+                  {
+                    "id": "m1a_rect",
+                    "rc": [
+                      35,
+                      81,
+                      40,
+                      58
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m1_without_cap",
+                "rects": [
+                  {
+                    "id": "m1b_rect",
+                    "rc": [
+                      90,
+                      126,
+                      70,
+                      88
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "v0_with_cap",
+                "rects": [
+                  {
+                    "id": "v0a_rect",
+                    "rc": [
+                      40,
+                      76,
+                      40,
+                      58
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v0_without_cap",
+                "rects": [
+                  {
+                    "id": "v0b_rect",
+                    "rc": [
+                      90,
+                      126,
+                      70,
+                      88
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "cap_bottom_5",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 35
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "cap_top_5",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 76
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 81
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m1a_width_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 58
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v0a_length_min_36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 76
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m1b_width_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 88
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v0b_length_min_36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 90
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 126
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "corner_gap_x_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 58
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "corner_gap_y_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 76
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "corner_distance_ge_27",
+          "kind": "point_distance",
+          "point_a": [
+            76,
+            58
+          ],
+          "point_b": [
+            90,
+            70
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "V0 A is self-aligned to vertical M1 A: transverse x-boundaries are shared, and both longitudinal M1 end-cap margins are exactly 5 nm.",
+        "V0 B shares transverse x-boundaries with M1 B and shares both longitudinal y-boundaries, giving a 0 nm M1 end-cap rather than a 5 nm end-cap.",
+        "The selected nearest V0 corners are A upper-right and B lower-left, with positive x and y offsets. No SRAMDRC marker layer is drawn, preserving the default non-interacting scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable pair has one V0 with a 5 nm M1 end-cap and one V0 without; the qualifying corner-to-corner distance is at least 27 nm.",
+          "pair_id": "v0_s4_diagonal_vertical_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_with_cap",
+                "rects": [
+                  {
+                    "id": "m1a_rect",
+                    "rc": [
+                      35,
+                      81,
+                      40,
+                      58
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m1_without_cap",
+                "rects": [
+                  {
+                    "id": "m1b_rect",
+                    "rc": [
+                      90,
+                      126,
+                      70,
+                      88
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "v0_with_cap",
+                "rects": [
+                  {
+                    "id": "v0a_rect",
+                    "rc": [
+                      40,
+                      76,
+                      40,
+                      58
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v0_without_cap",
+                "rects": [
+                  {
+                    "id": "v0b_rect",
+                    "rc": [
+                      90,
+                      126,
+                      70,
+                      88
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "cap_bottom_5",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 35
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "cap_top_5",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 76
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 81
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m1a_width_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 58
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v0a_length_min_36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 76
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m1b_width_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 88
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v0b_length_min_36",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 90
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 126
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "corner_gap_x_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 58
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "corner_gap_y_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 76
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "corner_distance_lt_27",
+          "kind": "point_distance",
+          "point_a": [
+            76,
+            58
+          ],
+          "point_b": [
+            90,
+            70
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "V0 A is self-aligned to vertical M1 A: transverse x-boundaries are shared, and both longitudinal M1 end-cap margins are exactly 5 nm.",
+        "V0 B shares transverse x-boundaries with M1 B and shares both longitudinal y-boundaries, giving a 0 nm M1 end-cap rather than a 5 nm end-cap.",
+        "The selected nearest V0 corners are A upper-right and B lower-left, with positive x and y offsets. No SRAMDRC marker layer is drawn, preserving the default non-interacting scope."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable pair has one V0 with a 5 nm M1 end-cap and one V0 without; the qualifying corner-to-corner distance is below 27 nm.",
+          "pair_id": "v0_s4_diagonal_vertical_pair"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_vertical_cap",
+                "rects": [
+                  {
+                    "id": "m1_vertical_cap_rect",
+                    "rc": [
+                      20,
+                      66,
+                      30,
+                      48
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m1_horizontal_nocap",
+                "rects": [
+                  {
+                    "id": "m1_horizontal_nocap_rect",
+                    "rc": [
+                      80,
+                      98,
+                      78,
+                      114
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "v0_vertical_cap",
+                "rects": [
+                  {
+                    "id": "v0_vertical_cap_rect",
+                    "rc": [
+                      25,
+                      61,
+                      30,
+                      48
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v0_horizontal_nocap",
+                "rects": [
+                  {
+                    "id": "v0_horizontal_nocap_rect",
+                    "rc": [
+                      80,
+                      98,
+                      78,
+                      114
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "cap_bottom_5",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 61
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 66
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "cap_top_5",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m1_cap_width_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v0_cap_length_min_18",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 61
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m1_nocap_width_18",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 98
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v0_nocap_length_min_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 78
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 114
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "corner_gap_x_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 78
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "corner_gap_y_gt_cap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 61
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "corner_distance_ge_27_mixed",
+          "kind": "point_distance",
+          "point_a": [
+            61,
+            48
+          ],
+          "point_b": [
+            80,
+            78
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class relative to the accepted all-vertical pair: the capped V0 is self-aligned to a vertical M1 bar, while the uncapped V0 is self-aligned to a perpendicular horizontal M1 bar.",
+        "Capped V0 A shares its transverse x-boundaries with vertical M1 A, and M1 A extends 5 nm beyond V0 A at both longitudinal y ends. Uncapped V0 B shares all four boundaries with horizontal M1 B, giving zero longitudinal M1 end-cap.",
+        "The selected qualifying V0 corners are A lower-right [61,48] and B upper-left [80,78]. Both coordinate deltas are positive, and the y gap is constrained to exceed the 5 nm cap so the extended M1 end does not touch B. No SRAMDRC marker is drawn, preserving the default non-interacting scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable pair has one V0 with 5 nm M1 end-caps and one V0 without an M1 end-cap; the qualifying corner-to-corner V0 distance is at least 27 nm.",
+          "pair_id": "v0_s4_mixed_orientation_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_vertical_cap",
+                "rects": [
+                  {
+                    "id": "m1_vertical_cap_rect",
+                    "rc": [
+                      20,
+                      66,
+                      30,
+                      48
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "m1_horizontal_nocap",
+                "rects": [
+                  {
+                    "id": "m1_horizontal_nocap_rect",
+                    "rc": [
+                      80,
+                      98,
+                      78,
+                      114
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "v0_vertical_cap",
+                "rects": [
+                  {
+                    "id": "v0_vertical_cap_rect",
+                    "rc": [
+                      25,
+                      61,
+                      30,
+                      48
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v0_horizontal_nocap",
+                "rects": [
+                  {
+                    "id": "v0_horizontal_nocap_rect",
+                    "rc": [
+                      80,
+                      98,
+                      78,
+                      114
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "cap_bottom_5",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 61
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 66
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "cap_top_5",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m1_cap_width_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v0_cap_length_min_18",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 61
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m1_nocap_width_18",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 98
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v0_nocap_length_min_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 78
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 114
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "corner_gap_x_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 78
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "corner_gap_y_gt_cap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 61
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "corner_distance_lt_27_mixed",
+          "kind": "point_distance",
+          "point_a": [
+            61,
+            48
+          ],
+          "point_b": [
+            80,
+            78
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class relative to the accepted all-vertical pair: the capped V0 is self-aligned to a vertical M1 bar, while the uncapped V0 is self-aligned to a perpendicular horizontal M1 bar.",
+        "Capped V0 A shares its transverse x-boundaries with vertical M1 A, and M1 A extends 5 nm beyond V0 A at both longitudinal y ends. Uncapped V0 B shares all four boundaries with horizontal M1 B, giving zero longitudinal M1 end-cap.",
+        "The selected qualifying V0 corners are A lower-right [61,48] and B upper-left [80,78]. Both coordinate deltas are positive, and the y gap is constrained to exceed the 5 nm cap so the extended M1 end does not touch B. No SRAMDRC marker is drawn, preserving the default non-interacting scope."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable pair has one V0 with 5 nm M1 end-caps and one V0 without an M1 end-cap; the qualifying corner-to-corner V0 distance is below 27 nm.",
+          "pair_id": "v0_s4_mixed_orientation_pair"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_connected",
+                "rects": [
+                  {
+                    "id": "m1_v_arm_rect",
+                    "rc": [
+                      20,
+                      66,
+                      30,
+                      48
+                    ]
+                  },
+                  {
+                    "id": "m1_c_connector_rect",
+                    "rc": [
+                      62,
+                      82,
+                      47,
+                      110
+                    ]
+                  },
+                  {
+                    "id": "m1_side_tab_rect",
+                    "rc": [
+                      72,
+                      100,
+                      98,
+                      116
+                    ]
+                  },
+                  {
+                    "id": "m1_b_bar_rect",
+                    "rc": [
+                      90,
+                      108,
+                      80,
+                      99
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "v0_a_capped",
+                "rects": [
+                  {
+                    "id": "v0_a_rect",
+                    "rc": [
+                      25,
+                      61,
+                      30,
+                      48
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v0_b_uncapped",
+                "rects": [
+                  {
+                    "id": "v0_b_rect",
+                    "rc": [
+                      90,
+                      108,
+                      80,
+                      98
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "a_shared_width_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "a_cap_bottom_5",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 25
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "a_cap_top_5",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 61
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 66
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "a_v0_length_min_18",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 61
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_shared_width_18",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 90
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 108
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_v0_length_min_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 98
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_right_overhang_lt5",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 98
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 99
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m1_connector_height_ge18",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 62
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 82
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m1_tab_width_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 98
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 116
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m1_tab_height_ge18",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 72
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "corner_gap_x_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "corner_gap_y_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 61
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "corner_distance_ge_27_connected",
+          "kind": "point_distance",
+          "point_a": [
+            61,
+            48
+          ],
+          "point_b": [
+            90,
+            80
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class relative to the accepted cases: one continuous M1 routing polygon connects the capped and uncapped V0 positions, rather than using two disconnected M1 islands.",
+        "Capped V0 A shares its transverse x-boundaries with the vertical M1 arm, and that arm extends exactly 5 nm beyond A at both longitudinal y ends, giving the required 5 nm M1 end-cap pair.",
+        "Uncapped V0 B shares its transverse y-boundaries with the horizontal M1 bar. Its left longitudinal end is flush with M1 (0 nm), and the main right overhang is only constrained to be less than 5 nm; the side tab joins the routing path only through that short right overhang. Thus B lacks a complete 5 nm M1 end-cap pair.",
+        "The selected nearest V0 corners are A lower-right [61,48] and B upper-left [90,80]. Both coordinate deltas are positive, and no SRAMDRC marker is drawn, preserving the default non-interacting scope.",
+        "This candidate supplies ordinary Good: the corner-to-corner V0 distance is at least 27 nm while the two V0 end-cap classifications remain applicable."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable V0 pair has one 5 nm M1 end-capped V0 and one V0 without a complete 5 nm M1 end-cap; the qualifying corner-to-corner distance is at least 27 nm.",
+          "pair_id": "v0_s4_connected_m1_path_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_connected",
+                "rects": [
+                  {
+                    "id": "m1_v_arm_rect",
+                    "rc": [
+                      20,
+                      66,
+                      30,
+                      48
+                    ]
+                  },
+                  {
+                    "id": "m1_c_connector_rect",
+                    "rc": [
+                      62,
+                      82,
+                      47,
+                      110
+                    ]
+                  },
+                  {
+                    "id": "m1_side_tab_rect",
+                    "rc": [
+                      72,
+                      100,
+                      98,
+                      116
+                    ]
+                  },
+                  {
+                    "id": "m1_b_bar_rect",
+                    "rc": [
+                      90,
+                      108,
+                      80,
+                      99
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "v0_a_capped",
+                "rects": [
+                  {
+                    "id": "v0_a_rect",
+                    "rc": [
+                      25,
+                      61,
+                      30,
+                      48
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v0_b_uncapped",
+                "rects": [
+                  {
+                    "id": "v0_b_rect",
+                    "rc": [
+                      90,
+                      108,
+                      80,
+                      98
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "a_shared_width_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "a_cap_bottom_5",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 25
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "a_cap_top_5",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 61
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 66
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "a_v0_length_min_18",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 61
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_shared_width_18",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 90
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 108
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_v0_length_min_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 98
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_right_overhang_lt5",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 98
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 99
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m1_connector_height_ge18",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 62
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 82
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m1_tab_width_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 98
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 116
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m1_tab_height_ge18",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 72
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "corner_gap_x_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "corner_gap_y_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 61
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "corner_distance_lt_27_connected",
+          "kind": "point_distance",
+          "point_a": [
+            61,
+            48
+          ],
+          "point_b": [
+            90,
+            80
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class relative to the accepted cases: one continuous M1 routing polygon connects the capped and uncapped V0 positions, rather than using two disconnected M1 islands.",
+        "Capped V0 A shares its transverse x-boundaries with the vertical M1 arm, and that arm extends exactly 5 nm beyond A at both longitudinal y ends, giving the required 5 nm M1 end-cap pair.",
+        "Uncapped V0 B shares its transverse y-boundaries with the horizontal M1 bar. Its left longitudinal end is flush with M1 (0 nm), and the main right overhang is only constrained to be less than 5 nm; the side tab joins the routing path only through that short right overhang. Thus B lacks a complete 5 nm M1 end-cap pair.",
+        "The selected nearest V0 corners are A lower-right [61,48] and B upper-left [90,80]. Both coordinate deltas are positive, and no SRAMDRC marker is drawn, preserving the default non-interacting scope.",
+        "This candidate supplies ordinary Bad: the corner-to-corner V0 distance is below 27 nm while the same applicability and end-cap classifications are retained."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable V0 pair has one 5 nm M1 end-capped V0 and one V0 without a complete 5 nm M1 end-cap; the qualifying corner-to-corner distance is below 27 nm.",
+          "pair_id": "v0_s4_connected_m1_path_pair"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_stepped_path",
+                "rects": [
+                  {
+                    "id": "m1_upper_bar",
+                    "rc": [
+                      6,
+                      24,
+                      20,
+                      66
+                    ]
+                  },
+                  {
+                    "id": "m1_upper_drop",
+                    "rc": [
+                      22,
+                      40,
+                      48,
+                      66
+                    ]
+                  },
+                  {
+                    "id": "m1_bridge",
+                    "rc": [
+                      38,
+                      56,
+                      48,
+                      98
+                    ]
+                  },
+                  {
+                    "id": "m1_lower_bar",
+                    "rc": [
+                      56,
+                      74,
+                      80,
+                      99
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "v0_a_capped",
+                "rects": [
+                  {
+                    "id": "v0_a_rect",
+                    "rc": [
+                      6,
+                      24,
+                      25,
+                      61
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v0_b_uncapped",
+                "rects": [
+                  {
+                    "id": "v0_b_rect",
+                    "rc": [
+                      56,
+                      74,
+                      80,
+                      98
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "a_left_cap_5",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 25
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "a_right_cap_5",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 61
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 66
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "a_v0_length_min_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 61
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m1_upper_height_18",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_left_flush_0",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_right_overhang_lt5",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 98
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 99
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_v0_length_min_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 98
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m1_lower_height_18",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 56
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 74
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m1_v1_width_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 66
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m1_bridge_height_18",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 38
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 56
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "corner_gap_x_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 61
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "corner_gap_y_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 56
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "corner_distance_ge_27_stepped_parallel",
+          "kind": "point_distance",
+          "point_a": [
+            24,
+            61
+          ],
+          "point_b": [
+            56,
+            80
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class relative to the accepted two-island and connected-path cases: one stepped M1 path carries two parallel horizontal V0 instances on vertically offset horizontal bars; both V0 have the same local M1 length direction, unlike the accepted connected class that used orthogonal V0 orientations.",
+        "Capped V0 A shares the upper M1 bar's transverse y-boundaries, and the upper bar extends exactly 5 nm beyond both x ends of A.",
+        "Uncapped V0 B shares the lower M1 bar's transverse y-boundaries; its left x-boundary is flush with the bar and its right overhang is only 1 nm, so it lacks a complete 5 nm M1 end-cap pair. The connector meets the lower bar outside B's interior y-span.",
+        "The qualifying nearest V0 corners are A lower-right [24,61] and B upper-left [56,80], with positive x and y offsets. No SRAMDRC marker is drawn, preserving the default non-interacting scope.",
+        "This candidate supplies ordinary Good for the new stepped-parallel topology: the corner-to-corner V0 distance is at least 27 nm while one V0 has a complete 5 nm M1 end-cap and the other does not."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable pair has one horizontal V0 with a complete 5 nm M1 end-cap and another horizontal V0 without such a complete end-cap; the qualifying corner-to-corner distance is at least 27 nm.",
+          "pair_id": "v0_s4_stepped_parallel_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_stepped_path",
+                "rects": [
+                  {
+                    "id": "m1_upper_bar",
+                    "rc": [
+                      6,
+                      24,
+                      20,
+                      66
+                    ]
+                  },
+                  {
+                    "id": "m1_upper_drop",
+                    "rc": [
+                      22,
+                      42,
+                      48,
+                      66
+                    ]
+                  },
+                  {
+                    "id": "m1_bridge",
+                    "rc": [
+                      24,
+                      42,
+                      48,
+                      98
+                    ]
+                  },
+                  {
+                    "id": "m1_lower_bar",
+                    "rc": [
+                      42,
+                      60,
+                      80,
+                      99
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "v0_a_capped",
+                "rects": [
+                  {
+                    "id": "v0_a_rect",
+                    "rc": [
+                      6,
+                      24,
+                      25,
+                      61
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v0_b_uncapped",
+                "rects": [
+                  {
+                    "id": "v0_b_rect",
+                    "rc": [
+                      42,
+                      60,
+                      80,
+                      98
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "a_left_cap_5",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 25
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "a_right_cap_5",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 61
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 66
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "a_v0_length_min_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 61
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m1_upper_height_18",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 6
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_left_flush_0",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_right_overhang_lt5",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 98
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 99
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_v0_length_min_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 98
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m1_lower_height_18",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 42
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m1_v1_width_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 66
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m1_bridge_height_18",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 42
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "corner_gap_x_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 61
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "corner_gap_y_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 42
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "corner_distance_lt_27_stepped_parallel",
+          "kind": "point_distance",
+          "point_a": [
+            24,
+            61
+          ],
+          "point_b": [
+            42,
+            80
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class relative to the accepted two-island and connected-path cases: one stepped M1 path carries two parallel horizontal V0 instances on vertically offset horizontal bars; both V0 have the same local M1 length direction, unlike the accepted connected class that used orthogonal V0 orientations.",
+        "Capped V0 A shares the upper M1 bar's transverse y-boundaries, and the upper bar extends exactly 5 nm beyond both x ends of A.",
+        "Uncapped V0 B shares the lower M1 bar's transverse y-boundaries; its left x-boundary is flush with the bar and its right overhang is only 1 nm, so it lacks a complete 5 nm M1 end-cap pair. The connector meets the lower bar outside B's interior y-span.",
+        "The qualifying nearest V0 corners are A lower-right [24,61] and B upper-left [42,80], with positive x and y offsets. No SRAMDRC marker is drawn, preserving the default non-interacting scope.",
+        "This candidate supplies ordinary Bad for the new stepped-parallel topology: the corner-to-corner V0 distance is below 27 nm while the same one-capped/one-uncapped applicability is retained."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable pair has one horizontal V0 with a complete 5 nm M1 end-cap and another horizontal V0 without such a complete end-cap; the qualifying corner-to-corner distance is below 27 nm.",
+          "pair_id": "v0_s4_stepped_parallel_pair"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

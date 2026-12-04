@@ -1,0 +1,1270 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 59,
+  "Rule ID": "NSELECT.PSELECT.AUX.1",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "NSELECT and PSELECT may not overlap",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "g1_n",
+                "rects": [
+                  {
+                    "id": "g1_n_r1",
+                    "rc": [
+                      20,
+                      40,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "PSELECT": {
+            "components": [
+              {
+                "id": "g1_p",
+                "rects": [
+                  {
+                    "id": "g1_p_r1",
+                    "rc": [
+                      24,
+                      36,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "g1_s_n_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              40
+            ],
+            [
+              40,
+              40
+            ],
+            [
+              40,
+              20
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        },
+        {
+          "id": "g1_s_p_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              24,
+              50
+            ],
+            [
+              24,
+              70
+            ],
+            [
+              36,
+              70
+            ],
+            [
+              36,
+              50
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "g1_p_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: NSELECT and PSELECT are side-by-side with overlapping y spans but disjoint x spans separated by a positive horizontal gap; the intersection area is zero."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both layers are present; their x intervals [20,40] and [50,70] are separated by a positive gap, so there is no positive-area overlap."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "g2_n",
+                "rects": [
+                  {
+                    "id": "g2_n_r1",
+                    "rc": [
+                      20,
+                      40,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "PSELECT": {
+            "components": [
+              {
+                "id": "g2_p",
+                "rects": [
+                  {
+                    "id": "g2_p_r1",
+                    "rc": [
+                      50,
+                      70,
+                      24,
+                      36
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "g2_s_n_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              40
+            ],
+            [
+              40,
+              40
+            ],
+            [
+              40,
+              20
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        },
+        {
+          "id": "g2_s_p_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              50,
+              24
+            ],
+            [
+              50,
+              36
+            ],
+            [
+              70,
+              36
+            ],
+            [
+              70,
+              24
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "g2_p_gap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: NSELECT and PSELECT overlap in x but are vertically separated by a positive y gap; the intersection area is zero."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both layers are present; their y intervals [20,40] and [50,70] are disjoint, so there is no positive-area overlap."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "g3_n",
+                "rects": [
+                  {
+                    "id": "g3_n_r1",
+                    "rc": [
+                      20,
+                      40,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "PSELECT": {
+            "components": [
+              {
+                "id": "g3_p",
+                "rects": [
+                  {
+                    "id": "g3_p_r1",
+                    "rc": [
+                      50,
+                      70,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "g3_s_n_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              40
+            ],
+            [
+              40,
+              40
+            ],
+            [
+              40,
+              20
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        },
+        {
+          "id": "g3_s_p_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              50,
+              50
+            ],
+            [
+              50,
+              70
+            ],
+            [
+              70,
+              70
+            ],
+            [
+              70,
+              50
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "g3_p_xgap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g3_p_ygap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: diagonally separated rectangles with positive gaps in both x and y; there is no contact and no positive-area overlap."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both layers are present and separated in both axes by positive gaps, so their intersection is empty."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "g4_n",
+                "rects": [
+                  {
+                    "id": "g4_n_r1",
+                    "rc": [
+                      20,
+                      40,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "PSELECT": {
+            "components": [
+              {
+                "id": "g4_p",
+                "rects": [
+                  {
+                    "id": "g4_p_r1",
+                    "rc": [
+                      25,
+                      35,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "g4_s_n_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              40
+            ],
+            [
+              40,
+              40
+            ],
+            [
+              40,
+              20
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        },
+        {
+          "id": "g4_s_p_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              25,
+              40
+            ],
+            [
+              25,
+              60
+            ],
+            [
+              35,
+              60
+            ],
+            [
+              35,
+              40
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        },
+        {
+          "id": "g4_s_shared_run",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 35
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "g4_p_x_touch",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: the NSELECT right edge and PSELECT left edge coincide at x=40 over the positive y interval [25,35]; this is a positive-length edge touch with zero area overlap."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both layers are present and share only a boundary segment; the intersection has zero area, so they do not overlap."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "g5_n",
+                "rects": [
+                  {
+                    "id": "g5_n_r1",
+                    "rc": [
+                      20,
+                      40,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "PSELECT": {
+            "components": [
+              {
+                "id": "g5_p",
+                "rects": [
+                  {
+                    "id": "g5_p_r1",
+                    "rc": [
+                      40,
+                      60,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "g5_s_n_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              40
+            ],
+            [
+              40,
+              40
+            ],
+            [
+              40,
+              20
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        },
+        {
+          "id": "g5_s_p_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              40,
+              40
+            ],
+            [
+              40,
+              60
+            ],
+            [
+              60,
+              60
+            ],
+            [
+              60,
+              40
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "g5_p_x_touch",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g5_p_y_touch",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: the rectangles touch only at the single point (y=40, x=40); the intersection has zero area."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both layers are present and meet at exactly one corner point; no positive-area overlap exists."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "b1_n",
+                "rects": [
+                  {
+                    "id": "b1_n_r1",
+                    "rc": [
+                      20,
+                      40,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "PSELECT": {
+            "components": [
+              {
+                "id": "b1_p",
+                "rects": [
+                  {
+                    "id": "b1_p_r1",
+                    "rc": [
+                      30,
+                      50,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "b1_s_n_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              40
+            ],
+            [
+              40,
+              40
+            ],
+            [
+              40,
+              20
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        },
+        {
+          "id": "b1_s_p_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              30,
+              30
+            ],
+            [
+              30,
+              50
+            ],
+            [
+              50,
+              50
+            ],
+            [
+              50,
+              30
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "b1_v_overlap_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              30,
+              30
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              40,
+              40
+            ],
+            [
+              40,
+              30
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad: the two rectangles partially overlap with boundaries crossing in both x and y, producing a positive-area rectangle of overlap over y=[30,40] and x=[30,40]."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Both layers are present and their interiors overlap in the positive-area region y=[30,40], x=[30,40]."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "b2_n",
+                "rects": [
+                  {
+                    "id": "b2_n_r1",
+                    "rc": [
+                      10,
+                      70,
+                      10,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "PSELECT": {
+            "components": [
+              {
+                "id": "b2_p",
+                "rects": [
+                  {
+                    "id": "b2_p_r1",
+                    "rc": [
+                      30,
+                      50,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "b2_s_n_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              70
+            ],
+            [
+              70,
+              70
+            ],
+            [
+              70,
+              10
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        },
+        {
+          "id": "b2_s_p_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              30,
+              30
+            ],
+            [
+              30,
+              50
+            ],
+            [
+              50,
+              50
+            ],
+            [
+              50,
+              30
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "b2_v_overlap_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              30,
+              30
+            ],
+            [
+              30,
+              50
+            ],
+            [
+              50,
+              50
+            ],
+            [
+              50,
+              30
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad: the entire PSELECT rectangle is contained inside the larger NSELECT rectangle, giving a positive-area full containment overlap."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Both layers are present and PSELECT lies completely within NSELECT, so their overlap area equals the positive PSELECT area."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "b3_n",
+                "rects": [
+                  {
+                    "id": "b3_n_r1",
+                    "rc": [
+                      30,
+                      50,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "PSELECT": {
+            "components": [
+              {
+                "id": "b3_p",
+                "rects": [
+                  {
+                    "id": "b3_p_r1",
+                    "rc": [
+                      30,
+                      50,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "b3_s_n_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              30,
+              30
+            ],
+            [
+              30,
+              50
+            ],
+            [
+              50,
+              50
+            ],
+            [
+              50,
+              30
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        },
+        {
+          "id": "b3_s_p_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              30,
+              30
+            ],
+            [
+              30,
+              50
+            ],
+            [
+              50,
+              50
+            ],
+            [
+              50,
+              30
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "b3_v_overlap_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              30,
+              30
+            ],
+            [
+              30,
+              50
+            ],
+            [
+              50,
+              50
+            ],
+            [
+              50,
+              30
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad: NSELECT and PSELECT are coincident identical rectangles, producing complete positive-area overlap."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Both layers are present and occupy exactly the same positive-area rectangle."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "b4_n",
+                "rects": [
+                  {
+                    "id": "b4_n_r1",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "PSELECT": {
+            "components": [
+              {
+                "id": "b4_p",
+                "rects": [
+                  {
+                    "id": "b4_p_r1",
+                    "rc": [
+                      30,
+                      50,
+                      30,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "b4_s_n_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              40
+            ],
+            [
+              60,
+              40
+            ],
+            [
+              60,
+              20
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        },
+        {
+          "id": "b4_s_p_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              30,
+              30
+            ],
+            [
+              30,
+              70
+            ],
+            [
+              50,
+              70
+            ],
+            [
+              50,
+              30
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "b4_v_overlap_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              30,
+              30
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              50,
+              40
+            ],
+            [
+              50,
+              30
+            ]
+          ],
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad: PSELECT crosses one vertical boundary of NSELECT while its y span is contained in NSELECT, creating a positive-area vertical overlap strip y=[30,50], x=[30,40]."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Both layers are present and overlap in the positive-area strip y=[30,50], x=[30,40]."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

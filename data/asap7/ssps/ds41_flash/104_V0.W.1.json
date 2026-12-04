@@ -1,0 +1,987 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 104,
+  "Rule ID": "V0.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum width of a V0 instance along the length of M1",
+    "Operator": ">=",
+    "Value": "18",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "M1_main",
+                "rects": [
+                  {
+                    "id": "M1_rect",
+                    "rc": [
+                      20,
+                      100,
+                      40,
+                      58
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "V0_main",
+                "rects": [
+                  {
+                    "id": "V0_rect",
+                    "rc": [
+                      40,
+                      64,
+                      40,
+                      58
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m1_width_eq_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 58
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m1_length_ge_40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "v0_length_ge_18",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "M1 is a single rectangle with x width fixed to 18 nm and y extent at least 40 nm, so its local length direction is y.",
+        "V0 shares M1's x boundaries, establishing transverse self-alignment, and is contained within M1. Its checked extent along M1 length is its y span, constrained to be at least 18 nm.",
+        "No source exemption is present; this is an ordinary Good witness."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "V0 longitudinal extent along M1 is at least 18 nm and the self-aligned transverse width matches M1."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "M1_main",
+                "rects": [
+                  {
+                    "id": "M1_rect",
+                    "rc": [
+                      20,
+                      100,
+                      40,
+                      58
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "V0_main",
+                "rects": [
+                  {
+                    "id": "V0_rect",
+                    "rc": [
+                      50,
+                      64,
+                      40,
+                      58
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m1_width_eq_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 58
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m1_length_ge_40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v0_length_lt_18",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 64
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "M1 is a single rectangle with x width fixed to 18 nm and y extent at least 40 nm, so its local length direction is y.",
+        "V0 shares M1's x boundaries, establishing transverse self-alignment, and is contained within M1. Its checked extent along M1 length is its y span, constrained below 18 nm.",
+        "No source exemption is present; this is an ordinary Bad witness."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "V0 longitudinal extent along M1 is less than 18 nm while the self-aligned transverse width and other support remain valid."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "M1_main",
+                "rects": [
+                  {
+                    "id": "M1_rect",
+                    "rc": [
+                      15,
+                      120,
+                      40,
+                      58
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "V0_low",
+                "rects": [
+                  {
+                    "id": "V0_low_rect",
+                    "rc": [
+                      25,
+                      49,
+                      40,
+                      58
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "V0_high",
+                "rects": [
+                  {
+                    "id": "V0_high_rect",
+                    "rc": [
+                      75,
+                      99,
+                      40,
+                      58
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m1_width_eq_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 58
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m1_length_ge_40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 15
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 120
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "v0_low_length_ge_18",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 49
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v0_high_length_ge_18",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 75
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 99
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class versus the accepted single-V0 straight-M1 witness: one continuous vertical M1 stripe contains two disjoint V0 instances. This exercises independent per-instance width checking rather than an aggregate or a split of one V0 union.",
+        "M1 is one rectangle with x width fixed to 18 nm and y length at least 40 nm, so its local length direction is y. Both V0 rectangles share M1's x boundaries, establishing transverse self-alignment, and both are contained within M1 along y.",
+        "Both V0 y extents are constrained to be at least 18 nm, establishing ordinary Good for every V0 instance. No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both disjoint V0 instances in the same M1 segment have longitudinal extent along M1 at least 18 nm and share M1's transverse boundaries."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "M1_main",
+                "rects": [
+                  {
+                    "id": "M1_rect",
+                    "rc": [
+                      15,
+                      120,
+                      40,
+                      58
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "V0_low",
+                "rects": [
+                  {
+                    "id": "V0_low_rect",
+                    "rc": [
+                      25,
+                      49,
+                      40,
+                      58
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "V0_high",
+                "rects": [
+                  {
+                    "id": "V0_high_rect",
+                    "rc": [
+                      75,
+                      87,
+                      40,
+                      58
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m1_width_eq_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 58
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m1_length_ge_40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 15
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 120
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v0_low_length_ge_18_valid_sibling",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 49
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "v0_high_length_lt_18",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 75
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 87
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same new structural class as the paired Good witness: one continuous vertical M1 stripe with two disjoint V0 instances, but only the upper V0 instance is narrowed.",
+        "M1 keeps x width 18 nm and y length at least 40 nm, so its local length direction remains y. Both V0 rectangles share M1's x boundaries and are contained within M1 along y.",
+        "The lower V0 remains at least 18 nm along M1 length, while the upper V0 is constrained below 18 nm. This is a single-fault ordinary Bad witness; no source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "One of two independently checked V0 instances in the same M1 segment has longitudinal extent along M1 less than 18 nm, while the other V0 and all support conditions remain valid."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "M1_L",
+                "rects": [
+                  {
+                    "id": "M1_vertical",
+                    "rc": [
+                      20,
+                      100,
+                      40,
+                      58
+                    ]
+                  },
+                  {
+                    "id": "M1_horizontal",
+                    "rc": [
+                      82,
+                      100,
+                      40,
+                      98
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "V0_vertical_arm",
+                "rects": [
+                  {
+                    "id": "V0_vertical_arm_rect",
+                    "rc": [
+                      40,
+                      58,
+                      40,
+                      58
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "V0_horizontal_arm",
+                "rects": [
+                  {
+                    "id": "V0_horizontal_arm_rect",
+                    "rc": [
+                      82,
+                      100,
+                      70,
+                      88
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_m1_vertical_width_eq_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 58
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_m1_horizontal_width_eq_18",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 82
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_m1_vertical_length_ge_40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_m1_horizontal_length_ge_40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 98
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_v0_vertical_transverse_eq_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 58
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_v0_horizontal_transverse_eq_18",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 82
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_v0_vertical_length_ge_18",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 58
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "pass_v0_horizontal_length_ge_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 88
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class versus the accepted straight-M1 single- and dual-V0 witnesses: one continuous L-shaped M1 has a vertical arm and a perpendicular horizontal arm, with V0 instances on distinct local segments. This exercises local M1 length orientation rather than a single global routing axis.",
+        "The M1 vertical arm has x width 18 nm and the horizontal arm has y width 18 nm; each arm is made longer than its width so the local length direction at its V0 is unambiguous. The vertical-arm V0 shares the vertical arm's x boundaries, and the horizontal-arm V0 shares the horizontal arm's y boundaries.",
+        "Both V0 instances have extent at least 18 nm along their respective local M1 length directions, so this is an ordinary Good witness. No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Two V0 instances occupy perpendicular local M1 arms of one L-shaped M1 and each has longitudinal extent along its own M1 length direction at least 18 nm while retaining transverse self-alignment."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "M1_L",
+                "rects": [
+                  {
+                    "id": "M1_vertical",
+                    "rc": [
+                      20,
+                      100,
+                      40,
+                      58
+                    ]
+                  },
+                  {
+                    "id": "M1_horizontal",
+                    "rc": [
+                      82,
+                      100,
+                      40,
+                      98
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V0": {
+            "components": [
+              {
+                "id": "V0_vertical_arm",
+                "rects": [
+                  {
+                    "id": "V0_vertical_arm_rect",
+                    "rc": [
+                      40,
+                      58,
+                      40,
+                      58
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "V0_horizontal_arm_narrow",
+                "rects": [
+                  {
+                    "id": "V0_horizontal_arm_narrow_rect",
+                    "rc": [
+                      82,
+                      100,
+                      70,
+                      82
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_m1_vertical_width_eq_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 58
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_m1_horizontal_width_eq_18",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 82
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_m1_vertical_length_ge_40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_m1_horizontal_length_ge_40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 98
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_v0_vertical_transverse_eq_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 58
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_v0_horizontal_transverse_eq_18",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 82
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vio_v0_vertical_length_ge_18_valid_sibling",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 58
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "vio_v0_horizontal_length_lt_18",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 82
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same new L-shaped-M1 structural class as the paired Good witness: two V0 instances lie on perpendicular local M1 arms, but only the horizontal-arm instance is narrowed along its local M1 length direction.",
+        "The vertical-arm V0 remains at least 18 nm along y and shares the vertical arm's x boundaries. The horizontal-arm V0 remains self-aligned to the horizontal arm's y boundaries, but its x extent is below 18 nm.",
+        "This is a single-fault ordinary Bad witness for the per-instance local M1 length check. No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "In a connected L-shaped M1 with two differently oriented V0 instances, the horizontal-arm V0 has longitudinal extent along its local M1 length less than 18 nm while the vertical-arm V0 and all applicability supports remain valid."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

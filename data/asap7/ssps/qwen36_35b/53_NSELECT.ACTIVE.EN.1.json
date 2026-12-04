@@ -1,0 +1,724 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 53,
+  "Rule ID": "NSELECT.ACTIVE.EN.1",
+  "_rule_type": "EN",
+  "source_rule": {
+    "Description": "Minimum horizontal enclosure of ACTIVE (not interacting with SRAMDRC) by NSELECT",
+    "Operator": ">=",
+    "Value": "46",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_rect",
+                "rects": [
+                  {
+                    "id": "ar1",
+                    "rc": [
+                      30,
+                      70,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "nselect_rect",
+                "rects": [
+                  {
+                    "id": "nr1",
+                    "rc": [
+                      30,
+                      70,
+                      15,
+                      65
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_rect",
+                "rects": [
+                  {
+                    "id": "sr1",
+                    "rc": [
+                      30,
+                      70,
+                      80,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_sram_sep",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 200,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_margin_l",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 15
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 46,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_margin_r",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 65
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 46,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: Horizontal enclosure margins 120nm >= 46nm. SRAMDRC separated by 400nm, satisfying non-interacting applicability."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Horizontal margins satisfy >= 46nm. Active not interacting with SRAMDRC."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_rect",
+                "rects": [
+                  {
+                    "id": "ar1",
+                    "rc": [
+                      30,
+                      70,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "nselect_rect",
+                "rects": [
+                  {
+                    "id": "nr1",
+                    "rc": [
+                      30,
+                      70,
+                      28,
+                      52
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_rect",
+                "rects": [
+                  {
+                    "id": "sr1",
+                    "rc": [
+                      30,
+                      70,
+                      80,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_sram_sep",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 200,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_margin_l",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 28
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 46,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad: Horizontal enclosure margin 16nm < 46nm. Active not interacting with SRAMDRC."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Horizontal margin 16nm fails >= 46nm check. Non-interacting applicability holds."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_rect",
+                "rects": [
+                  {
+                    "id": "ar1",
+                    "rc": [
+                      30,
+                      70,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "nselect_rect",
+                "rects": [
+                  {
+                    "id": "nr1",
+                    "rc": [
+                      30,
+                      70,
+                      28,
+                      52
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_rect",
+                "rects": [
+                  {
+                    "id": "sr1",
+                    "rc": [
+                      30,
+                      70,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "exempt_margin_l",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 28
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 46,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Exempt Good: ACTIVE physically overlaps SRAMDRC, satisfying the non-interacting exclusion. NSELECT horizontal margin 16nm < 46nm is waived."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "exempt_good",
+          "reason": "SRAMDRC overlap triggers exemption. Checked predicate < 46nm is waived."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_top",
+                "rects": [
+                  {
+                    "id": "at1",
+                    "rc": [
+                      30,
+                      50,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "active_bot",
+                "rects": [
+                  {
+                    "id": "ab1",
+                    "rc": [
+                      70,
+                      90,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "nselect_wrap",
+                "rects": [
+                  {
+                    "id": "nw1",
+                    "rc": [
+                      20,
+                      100,
+                      0,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_sep",
+                "rects": [
+                  {
+                    "id": "ss1",
+                    "rc": [
+                      30,
+                      100,
+                      112,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_sram_sep",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 112
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 200,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_left_margin",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 46,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "pass_right_margin",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 120
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 46,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: Disconnected ACTIVE operands (top/bottom) covered by a single continuous NSELECT wrap. Horizontal enclosure margins satisfy >= 46nm on both sides. SRAMDRC separated horizontally, preserving 'not interacting' applicability."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both horizontal margins meet >= 46nm threshold. Disjoint ACTIVE geometry is fully enclosed. Non-interacting with SRAMDRC."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_top",
+                "rects": [
+                  {
+                    "id": "at1",
+                    "rc": [
+                      30,
+                      50,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "active_bot",
+                "rects": [
+                  {
+                    "id": "ab1",
+                    "rc": [
+                      70,
+                      90,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "nselect_wrap",
+                "rects": [
+                  {
+                    "id": "nw1",
+                    "rc": [
+                      20,
+                      100,
+                      0,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_sep",
+                "rects": [
+                  {
+                    "id": "ss1",
+                    "rc": [
+                      30,
+                      100,
+                      112,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_sram_sep",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 112
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 200,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_left_margin",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 46,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same disjoint-active topology. NSELECT truncated on the right side, reducing left and right margins below 46nm. Fails ordinary enclosure check while maintaining non-interacting status with SRAMDRC."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Horizontal margins 20nm < 46nm fail enclosure rule. Disconnected active form does not waive the check."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_top",
+                "rects": [
+                  {
+                    "id": "at1",
+                    "rc": [
+                      30,
+                      50,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "active_bot",
+                "rects": [
+                  {
+                    "id": "ab1",
+                    "rc": [
+                      70,
+                      90,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "nselect_wrap",
+                "rects": [
+                  {
+                    "id": "nw1",
+                    "rc": [
+                      20,
+                      100,
+                      0,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_overlap",
+                "rects": [
+                  {
+                    "id": "so1",
+                    "rc": [
+                      70,
+                      90,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "pass_exempt_margin",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 46,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Same disjoint-active topology with SRAMDRC overlapping the bottom ACTIVE component. The 'not interacting' applicability is broken, triggering the source exemption. Checked horizontal margin < 46nm is waived for the exempted region."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "exempt_good",
+          "reason": "SRAMDRC physically overlaps ACTIVE component, waiving the horizontal enclosure requirement. Margin < 46nm is exempt."
+        },
+        "violation": null
+      }
+    }
+  ],
+  "unsupported": null
+}

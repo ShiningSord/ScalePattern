@@ -1,0 +1,703 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 186,
+  "Rule ID": "M8.S.2",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (tip-to-side) spacing between two M8 layer polygons' edges, when one of the edges is < 80 nm and the other is >= 80 nm",
+    "Operator": ">=",
+    "Value": "43",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "tip_rect",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      20,
+                      25,
+                      10,
+                      12
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "side_rect",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      20,
+                      32,
+                      20,
+                      23
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "len_short_edge",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 25
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "len_long_edge",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "spacing_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal good witness. Tip edge 40nm (<80nm), side edge 96nm (>=80nm). Facing gap 64nm (>=43nm)."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Spacing 64nm satisfies >=43nm rule. Edge lengths 40nm and 96nm satisfy applicability A.",
+          "pair_id": "M8.S.2_pair1"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "tip_rect",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      20,
+                      25,
+                      10,
+                      12
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "side_rect",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      20,
+                      32,
+                      16,
+                      19
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "len_short_edge",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 25
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "len_long_edge",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "spacing_viol",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 12
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 16
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal bad witness. Tip edge 40nm (<80nm), side edge 96nm (>=80nm). Facing gap 32nm (<43nm)."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Spacing 32nm violates >=43nm rule. Edge lengths 40nm and 96nm satisfy applicability A.",
+          "pair_id": "M8.S.2_pair1"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "L_poly",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      20,
+                      80,
+                      20,
+                      60
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "rc": [
+                      20,
+                      50,
+                      40,
+                      49
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "R_poly",
+                "rects": [
+                  {
+                    "id": "r3",
+                    "rc": [
+                      60,
+                      120,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "len_short_tip",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 49
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "len_long_side",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "spacing_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "L-shaped M8 polygon facing rectangular M8 polygon. Structural class differs from two-rectangle arrangement. Short tip edge 72nm (<80nm), long side edge 80nm (>=80nm). Vertical gap 80nm (>=43nm)."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Spacing 80nm satisfies >=43nm rule. Edge lengths 72nm and 80nm satisfy applicability A.",
+          "pair_id": "M8.S.2_pair2"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "L_poly",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      20,
+                      80,
+                      20,
+                      60
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "rc": [
+                      20,
+                      50,
+                      40,
+                      49
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "R_poly",
+                "rects": [
+                  {
+                    "id": "r3",
+                    "rc": [
+                      54,
+                      120,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "len_short_tip",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 49
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "len_long_side",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "spacing_viol",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 54
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same L-structure topological class. Vertical gap reduced to 32nm (<43nm) to violate spacing rule while maintaining applicability edge lengths."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Spacing 32nm violates >=43nm rule. Edge lengths 72nm and 80nm satisfy applicability A.",
+          "pair_id": "M8.S.2_pair2"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "T_poly",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      50,
+                      58,
+                      50,
+                      55
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "rc": [
+                      80,
+                      100,
+                      70,
+                      90
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "R_poly",
+                "rects": [
+                  {
+                    "id": "r3",
+                    "rc": [
+                      50,
+                      70,
+                      5,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "len_tip",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 55
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "len_side",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "spacing_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "T-shaped M8 polygon facing rectangular M8 polygon. Structural class differs from two-rectangle and L-shaped arrangements. Short tip edge 40nm (<80nm), long side edge 160nm (>=80nm). Horizontal gap 320nm (>=43nm)."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Spacing 320nm satisfies >=43nm rule. Edge lengths 40nm and 160nm satisfy applicability A.",
+          "pair_id": "M8.S.2_pair3"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "T_poly",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      50,
+                      58,
+                      50,
+                      55
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "rc": [
+                      80,
+                      100,
+                      70,
+                      90
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "R_poly",
+                "rects": [
+                  {
+                    "id": "r3",
+                    "rc": [
+                      50,
+                      70,
+                      40,
+                      45
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "len_tip",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 55
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "len_side",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "spacing_viol",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 45
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same T-structure topological class. Horizontal gap reduced to 40nm (<43nm) to violate spacing rule while maintaining applicability edge lengths."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Spacing 40nm violates >=43nm rule. Edge lengths 40nm and 160nm satisfy applicability A.",
+          "pair_id": "M8.S.2_pair3"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

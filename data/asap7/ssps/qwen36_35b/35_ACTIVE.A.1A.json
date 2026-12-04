@@ -1,0 +1,223 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 35,
+  "Rule ID": "ACTIVE.A.1A",
+  "_rule_type": "A",
+  "source_rule": {
+    "Description": "Minimum area of an ACTIVE layer polygon that does not interact with layer SRAMDRC",
+    "Operator": ">=",
+    "Value": "864",
+    "Units": "nm^2",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act_pass",
+                "rects": [
+                  {
+                    "id": "r_pass",
+                    "rc": [
+                      0,
+                      54,
+                      0,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_pass",
+                "rects": [
+                  {
+                    "id": "sr_pass",
+                    "rc": [
+                      70,
+                      80,
+                      70,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "gap_support",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 64
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 3,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "area_pass",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              64
+            ],
+            [
+              54,
+              64
+            ],
+            [
+              54,
+              0
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 864,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: 27nm x 32nm ACTIVE polygon (864 nm^2). SRAMDRC marker is spatially disjoint with a 3 nm horizontal gap, satisfying the not-interacting applicability scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "ACTIVE area equals 864 nm^2 threshold. Marker separation enforced by constraint."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act_bad",
+                "rects": [
+                  {
+                    "id": "r_bad",
+                    "rc": [
+                      0,
+                      54,
+                      0,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_bad",
+                "rects": [
+                  {
+                    "id": "sr_bad",
+                    "rc": [
+                      70,
+                      80,
+                      70,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "gap_support",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 3,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "area_viol",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              32
+            ],
+            [
+              54,
+              32
+            ],
+            [
+              54,
+              0
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 864,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad: 27nm x 16nm ACTIVE polygon (432 nm^2). SRAMDRC marker is spatially disjoint, satisfying applicability while area fails the minimum requirement."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "ACTIVE area is 432 nm^2, strictly less than 864 nm^2 threshold."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,523 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 52,
+  "Rule ID": "NSELECT.W.2",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum vertical width of NSELECT",
+    "Operator": ">=",
+    "Value": "54",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "comp_good",
+                "rects": [
+                  {
+                    "id": "rect_good",
+                    "rc": [
+                      10,
+                      118,
+                      10,
+                      118
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "h_sup",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 118
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "v_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 118
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good witness. NSELECT rect provides 54nm H span (support) and 54nm V span (checked), satisfying >= 54nm vertical width rule."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical width dimension 54nm meets the >= 54nm threshold."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "comp_bad",
+                "rects": [
+                  {
+                    "id": "rect_bad",
+                    "rc": [
+                      10,
+                      106,
+                      10,
+                      118
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "h_sup",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 118
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v_viol",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 106
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad witness. NSELECT rect provides 54nm H span (support) but only 48nm V span, violating the >= 54nm vertical width requirement."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical width dimension 48nm fails the >= 54nm threshold check."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "comp_good_l",
+                "rects": [
+                  {
+                    "id": "r_l1",
+                    "rc": [
+                      10,
+                      80,
+                      10,
+                      80
+                    ]
+                  },
+                  {
+                    "id": "r_l2",
+                    "rc": [
+                      80,
+                      100,
+                      80,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_v2",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "L-shaped topology via two adjacent rectangles on NSELECT. Left leg (rows 10-80) provides 560nm horizontal support. Right leg (rows 80-100) provides 160nm vertical width, satisfying the >=54nm vertical width rule. Structurally distinct from the accepted single-rectangle pattern."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical width of the narrow leg is 160nm, meeting the >=54nm threshold."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "comp_bad_l",
+                "rects": [
+                  {
+                    "id": "r_b1",
+                    "rc": [
+                      10,
+                      80,
+                      10,
+                      80
+                    ]
+                  },
+                  {
+                    "id": "r_b2",
+                    "rc": [
+                      80,
+                      86,
+                      80,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_h",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_v2",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 86
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "L-shaped topology via two adjacent rectangles on NSELECT. Right leg narrowed to 6 indices (48nm), violating the >=54nm vertical width rule. Left leg retains 560nm horizontal support. Structurally distinct from the accepted single-rectangle pattern."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical width of the narrow leg is 48nm, failing the >=54nm threshold check."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "comp_good_c",
+                "rects": [
+                  {
+                    "id": "r_c1",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      118
+                    ]
+                  },
+                  {
+                    "id": "r_c2",
+                    "rc": [
+                      108,
+                      118,
+                      10,
+                      118
+                    ]
+                  },
+                  {
+                    "id": "r_c3",
+                    "rc": [
+                      10,
+                      118,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "h_sup_1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 118
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "v_pass_1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 118
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "C-shaped topology via three adjacent rectangles on NSELECT. Spine provides 54nm vertical width and arms provide 54nm horizontal support, satisfying the rule. Structurally distinct from accepted single-rectangle and L-shaped classes."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical width of the spine is 54nm, meeting the >=54nm threshold."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "NSELECT": {
+            "components": [
+              {
+                "id": "comp_bad_c",
+                "rects": [
+                  {
+                    "id": "r_c1",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      118
+                    ]
+                  },
+                  {
+                    "id": "r_c2",
+                    "rc": [
+                      108,
+                      118,
+                      10,
+                      118
+                    ]
+                  },
+                  {
+                    "id": "r_c3",
+                    "rc": [
+                      10,
+                      112,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "h_sup_2",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 118
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v_viol_2",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 112
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "C-shaped topology via three adjacent rectangles on NSELECT. Spine narrowed to 102 indices (51nm) vertical width, violating the >=54nm vertical width requirement. Top/bottom arms remain unchanged. Structurally distinct from accepted patterns."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical width of the spine is 51nm, failing the >=54nm threshold check."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

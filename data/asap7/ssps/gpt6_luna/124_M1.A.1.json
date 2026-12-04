@@ -1,0 +1,405 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 124,
+  "Rule ID": "M1.A.1",
+  "_rule_type": "A",
+  "source_rule": {
+    "Description": "Minimum M1 area",
+    "Operator": ">=",
+    "Value": "504",
+    "Units": "nm^2",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "metal",
+                "rects": [
+                  {
+                    "id": "rectangle",
+                    "rc": [
+                      16,
+                      40,
+                      16,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "area_meets_minimum",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              16,
+              16
+            ],
+            [
+              16,
+              40
+            ],
+            [
+              40,
+              40
+            ],
+            [
+              40,
+              16
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 504,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good witness for M1.A.1: one filled M1 rectangle; its measured material area is at least 504 nm^2. No SRAMDRC geometry is drawn, satisfying the stated default scope for this finite witness."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The single M1 shape meets the minimum material-area predicate."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "metal",
+                "rects": [
+                  {
+                    "id": "rectangle",
+                    "rc": [
+                      16,
+                      40,
+                      16,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "area_below_minimum",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              16,
+              16
+            ],
+            [
+              16,
+              40
+            ],
+            [
+              40,
+              40
+            ],
+            [
+              40,
+              16
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 504,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad witness for M1.A.1: one filled M1 rectangle with material area below 504 nm^2, while retaining the stated 18 nm minimum-width qualification. No SRAMDRC geometry is drawn, satisfying the stated default scope for this finite witness."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The single M1 shape fails the minimum material-area predicate."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "metal",
+                "rects": [
+                  {
+                    "id": "vertical_leg",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      42
+                    ]
+                  },
+                  {
+                    "id": "horizontal_leg",
+                    "rc": [
+                      42,
+                      60,
+                      42,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "l_shape_area_meets_minimum",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              42
+            ],
+            [
+              42,
+              42
+            ],
+            [
+              42,
+              60
+            ],
+            [
+              60,
+              60
+            ],
+            [
+              60,
+              20
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 504,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good witness: a connected filled L-shaped M1 region, structurally distinct from the accepted single rectangle. A feasible assignment gives each leg 24 nm thickness and the overall extents 48 nm by 40 nm, so the measured material area exceeds 504 nm^2 and the 18 nm minimum-width qualification is retained. No SRAMDRC geometry is drawn, satisfying the stated default scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The connected L-shaped M1 region has material area at least 504 nm^2."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "metal",
+                "rects": [
+                  {
+                    "id": "top_bar",
+                    "rc": [
+                      32,
+                      40,
+                      32,
+                      64
+                    ]
+                  },
+                  {
+                    "id": "stem",
+                    "rc": [
+                      40,
+                      64,
+                      40,
+                      48
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bar_minimum_thickness",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "stem_minimum_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "t_shape_material_area_meets_minimum",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              32,
+              32
+            ],
+            [
+              32,
+              64
+            ],
+            [
+              40,
+              64
+            ],
+            [
+              40,
+              48
+            ],
+            [
+              64,
+              48
+            ],
+            [
+              64,
+              40
+            ],
+            [
+              40,
+              40
+            ],
+            [
+              40,
+              32
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 504,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "t_shape_material_area_below_minimum",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              32,
+              32
+            ],
+            [
+              32,
+              64
+            ],
+            [
+              40,
+              64
+            ],
+            [
+              40,
+              48
+            ],
+            [
+              64,
+              48
+            ],
+            [
+              64,
+              40
+            ],
+            [
+              40,
+              40
+            ],
+            [
+              40,
+              32
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 504,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class: a connected T-shaped M1 union, with a transverse top bar and a single centered stem; this is not equivalent to the accepted filled rectangle or L-shaped union under rotation or reflection. The material-area loop follows the actual T boundary. The shared constraints retain at least 18 nm bar thickness and stem width; the area predicate alone selects Good or Bad. A feasible Bad assignment uses an 18 nm by 18 nm bar and an 18 nm stem width with a short stem extension, yielding material area below 504 nm^2; a larger T assignment satisfies the Good predicate. No SRAMDRC geometry is drawn, satisfying the stated default scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The T-shaped M1 material area meets the 504 nm^2 minimum."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The same T-shaped construction can retain the minimum bar thickness and stem width while its material area remains below 504 nm^2."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,397 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 9,
+  "Rule ID": "FIN.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Exact vertical FIN width",
+    "Operator": "==",
+    "Value": "7",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "fin_rect_good",
+                "rects": [
+                  {
+                    "id": "fin_r1",
+                    "rc": [
+                      0,
+                      14,
+                      0,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "ld_v_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Exact vertical width witness: 14 indices * 0.5 nm/index = 7 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical width equals the exact 7 nm requirement.",
+          "pair_id": "w1"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "fin_rect_bad",
+                "rects": [
+                  {
+                    "id": "fin_r2",
+                    "rc": [
+                      0,
+                      15,
+                      0,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "ld_v_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 15
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Violation witness: 15 indices * 0.5 nm/index = 7.5 nm, violating exact 7 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical width is 7.5 nm, failing the exact 7 nm equality.",
+          "pair_id": "w1"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "fin_lshape_good",
+                "rects": [
+                  {
+                    "id": "fin_r1",
+                    "rc": [
+                      20,
+                      34,
+                      50,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "fin_r2",
+                    "rc": [
+                      34,
+                      48,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "ld_v_pass_l",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 34
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "L-shaped Manhattan FIN witness: vertical width measured on the stem segment equals 14 indices * 0.5 nm/index = 7 nm, satisfying exact width requirement."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "L-shaped FIN with vertical width exactly 7 nm.",
+          "pair_id": "w2"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "fin_lshape_bad",
+                "rects": [
+                  {
+                    "id": "fin_r3",
+                    "rc": [
+                      20,
+                      36,
+                      50,
+                      100
+                    ]
+                  },
+                  {
+                    "id": "fin_r4",
+                    "rc": [
+                      36,
+                      50,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "ld_v_bad_l",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 36
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Violation witness: L-shaped FIN with vertical width 16 indices * 0.5 nm/index = 8 nm, failing exact 7 nm equality."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "L-shaped FIN with vertical width 8 nm, violating exact 7 nm.",
+          "pair_id": "w2"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "fin_t_good",
+                "rects": [
+                  {
+                    "id": "t_stem_g",
+                    "rc": [
+                      20,
+                      34,
+                      50,
+                      70
+                    ]
+                  },
+                  {
+                    "id": "t_bar_g",
+                    "rc": [
+                      10,
+                      20,
+                      30,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "ld_t_g",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 34
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "T-shaped Manhattan FIN witness: vertical width on the stem segment measures 14 indices (0.5 nm/index) = 7 nm, satisfying exact vertical width requirement. Structurally distinct from rectangular and L-shaped witnesses."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "T-shaped FIN with vertical width exactly 7 nm.",
+          "pair_id": "w3"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "fin_t_bad",
+                "rects": [
+                  {
+                    "id": "t_stem_b",
+                    "rc": [
+                      20,
+                      36,
+                      50,
+                      70
+                    ]
+                  },
+                  {
+                    "id": "t_bar_b",
+                    "rc": [
+                      10,
+                      20,
+                      30,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "ld_t_b",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 36
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Violation witness: T-shaped FIN with vertical width on stem 16 indices = 8 nm, failing exact 7 nm equality. Structurally distinct from prior witnesses."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "T-shaped FIN with vertical width 8 nm, violating exact 7 nm.",
+          "pair_id": "w3"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

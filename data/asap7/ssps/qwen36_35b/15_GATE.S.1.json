@@ -1,0 +1,439 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 15,
+  "Rule ID": "GATE.S.1",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Exact horizontal GATE pitch",
+    "Operator": "==",
+    "Value": "54",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate1",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      0,
+                      80,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gate2",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      0,
+                      80,
+                      88,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_pitch_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Horizontal GATE width 20 nm (40 dbu), height 40 nm (80 dbu). Centerlines placed at x=20 and x=128 to declare the required 108-db (54 nm) pitch. Stage 4 solver will assign compatible coordinate anchors within the 0-128 frame."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Exact horizontal GATE pitch == 54 nm satisfied."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate3",
+                "rects": [
+                  {
+                    "id": "r3",
+                    "rc": [
+                      0,
+                      80,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gate4",
+                "rects": [
+                  {
+                    "id": "r4",
+                    "rc": [
+                      0,
+                      80,
+                      68,
+                      108
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_pitch_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 88
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Horizontal GATE width 20 nm, height 40 nm. Centerlines at x=20 and x=88. Index difference 68 corresponds to 44 nm, failing the exact pitch == 54 nm requirement."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Exact horizontal GATE pitch != 54 nm violated."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_row1",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      0,
+                      80,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gate_row2",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      40,
+                      120,
+                      88,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_pitch_good_vstack",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Vertical stacking arrangement (different Y-ranges) instead of previous collinear-in-Y adjacency. GATEs are drawn as horizontal strips at y=[0,80] and y=[40,120], maintaining the required 20nm width and 40nm height. Horizontal centerline pitch constraint is measured between the two distinct rows."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Exact horizontal GATE pitch == 54 nm satisfied in a vertically staggered topology."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_row3",
+                "rects": [
+                  {
+                    "id": "r3",
+                    "rc": [
+                      0,
+                      80,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gate_row4",
+                "rects": [
+                  {
+                    "id": "r4",
+                    "rc": [
+                      40,
+                      120,
+                      68,
+                      108
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_pitch_bad_vstack",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 88
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Vertical stacking arrangement for violation. Horizontal centerlines at x=20 and x=88 yield 44 nm separation, violating the exact 54 nm pitch requirement while preserving the vertically offset structural class."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Exact horizontal GATE pitch != 54 nm violated in staggered topology."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "diag_bottom_left",
+                "rects": [
+                  {
+                    "id": "r_bl1",
+                    "rc": [
+                      48,
+                      128,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "diag_top_right",
+                "rects": [
+                  {
+                    "id": "r_tr2",
+                    "rc": [
+                      0,
+                      80,
+                      88,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_pitch_diag_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Diagonal quadrant topology: GATEs placed in opposite quadrants with strictly non-overlapping projections on both X and Y axes (bottom-left vs top-right). This structurally differs from previous collinear (shared Y) and stacked (partial Y overlap) arrangements. Centerline separation of 108 dbu (54 nm) satisfies the exact pitch requirement."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Exact horizontal GATE pitch == 54 nm satisfied in diagonal quadrant layout."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "diag_bottom_left",
+                "rects": [
+                  {
+                    "id": "r_bl3",
+                    "rc": [
+                      48,
+                      128,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "diag_top_right",
+                "rects": [
+                  {
+                    "id": "r_tr4",
+                    "rc": [
+                      0,
+                      80,
+                      48,
+                      88
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_pitch_diag_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 68
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Diagonal quadrant topology for violation. Second GATE shifted left to x=[48,88], centerline at 68. X-separation reduced to 48 dbu (24 nm), violating the exact 54 nm pitch while preserving the non-overlapping axis projection structural class."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Exact horizontal GATE pitch != 54 nm violated in diagonal layout."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

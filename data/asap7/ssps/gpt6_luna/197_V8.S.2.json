@@ -1,0 +1,655 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 197,
+  "Rule ID": "V8.S.2",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum corner-to- corner spacing between V8 instances",
+    "Operator": ">=",
+    "Value": "57",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "V8": {
+            "components": [
+              {
+                "id": "v8_instance_a",
+                "rects": [
+                  {
+                    "id": "a",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v8_instance_b",
+                "rects": [
+                  {
+                    "id": "b",
+                    "rc": [
+                      32,
+                      36,
+                      32,
+                      36
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "corner_spacing_good",
+          "kind": "point_distance",
+          "point_a": [
+            24,
+            24
+          ],
+          "point_b": [
+            32,
+            32
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Two disjoint V8 rectangles provide the instance pair. Their nearest corners are [24,24] and [32,32], separated by 64 nm on each axis; the diagonal distance exceeds 57 nm. No selected construction references apply."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The nearest corner-to-corner distance satisfies the 57 nm minimum."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V8": {
+            "components": [
+              {
+                "id": "v8_instance_a",
+                "rects": [
+                  {
+                    "id": "a",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v8_instance_b",
+                "rects": [
+                  {
+                    "id": "b",
+                    "rc": [
+                      28,
+                      32,
+                      28,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "corner_spacing_bad",
+          "kind": "point_distance",
+          "point_a": [
+            24,
+            24
+          ],
+          "point_b": [
+            28,
+            28
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Two disjoint V8 rectangles provide the instance pair. Their nearest corners are [24,24] and [28,28], separated by 32 nm on each axis; the diagonal distance is below 57 nm. No selected construction references apply."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The nearest corner-to-corner distance violates the 57 nm minimum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V8": {
+            "components": [
+              {
+                "id": "v8_l_instance",
+                "rects": [
+                  {
+                    "id": "base",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      28
+                    ]
+                  },
+                  {
+                    "id": "stem",
+                    "rc": [
+                      24,
+                      28,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v8_rect_instance",
+                "rects": [
+                  {
+                    "id": "b",
+                    "rc": [
+                      36,
+                      40,
+                      36,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "l_to_rect_corner_spacing_good",
+          "kind": "point_distance",
+          "point_a": [
+            28,
+            28
+          ],
+          "point_b": [
+            36,
+            36
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: one connected L-shaped V8 instance formed by edge-joined rectangles is paired with a separate rectangular V8 instance; this differs from the accepted rectangle-to-rectangle class. The measured corners [28,28] and [36,36] are diagonally offset outer corners, and the instances are disjoint. No selected construction references apply; the SRAMDRC marker is absent, satisfying the default scope.",
+        "The runtime frame anchors indices 0 and 128 at 0 nm and 1024 nm; interior indices are ordered but not assumed uniformly spaced."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The selected diagonal corner distance can satisfy the 57 nm minimum.",
+          "pair_id": "l_rect_corner_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V8": {
+            "components": [
+              {
+                "id": "v8_l_instance",
+                "rects": [
+                  {
+                    "id": "base",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      28
+                    ]
+                  },
+                  {
+                    "id": "stem",
+                    "rc": [
+                      24,
+                      28,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v8_rect_instance",
+                "rects": [
+                  {
+                    "id": "b",
+                    "rc": [
+                      29,
+                      33,
+                      29,
+                      33
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "l_to_rect_corner_spacing_bad",
+          "kind": "point_distance",
+          "point_a": [
+            28,
+            28
+          ],
+          "point_b": [
+            29,
+            29
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same L-shaped plus rectangular instance arrangement as the good witness. The selected outer corners [28,28] and [29,29] are diagonally offset and the components remain disjoint; their physical separation can be below 57 nm. No selected construction references apply; the SRAMDRC marker is absent, satisfying the default scope.",
+        "The runtime frame anchors indices 0 and 128 at 0 nm and 1024 nm; interior indices are ordered but not assumed uniformly spaced."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The selected diagonal corner distance is below the 57 nm minimum.",
+          "pair_id": "l_rect_corner_pair"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V8": {
+            "components": [
+              {
+                "id": "v8_l_instance_a",
+                "rects": [
+                  {
+                    "id": "base",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      28
+                    ]
+                  },
+                  {
+                    "id": "stem",
+                    "rc": [
+                      24,
+                      28,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v8_l_instance_b",
+                "rects": [
+                  {
+                    "id": "base",
+                    "rc": [
+                      36,
+                      40,
+                      36,
+                      44
+                    ]
+                  },
+                  {
+                    "id": "stem",
+                    "rc": [
+                      40,
+                      44,
+                      36,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "l_to_l_corner_spacing_good",
+          "kind": "point_distance",
+          "point_a": [
+            24,
+            28
+          ],
+          "point_b": [
+            36,
+            36
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: two separate connected L-shaped V8 instances; the accepted classes pair rectangles or an L shape with a rectangle. The measured corners [24,28] and [36,36] are diagonally offset; choose their physical separation at or above 57 nm. No selected construction references apply; the SRAMDRC marker is absent, satisfying the default scope.",
+        "The runtime frame anchors indices 0 and 128 at 0 nm and 1024 nm; interior indices are ordered but not assumed uniformly spaced."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The selected corner-to-corner distance satisfies the 57 nm minimum.",
+          "pair_id": "l_l_corner_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V8": {
+            "components": [
+              {
+                "id": "v8_l_instance_a",
+                "rects": [
+                  {
+                    "id": "base",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      28
+                    ]
+                  },
+                  {
+                    "id": "stem",
+                    "rc": [
+                      24,
+                      28,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v8_l_instance_b",
+                "rects": [
+                  {
+                    "id": "base",
+                    "rc": [
+                      29,
+                      33,
+                      29,
+                      37
+                    ]
+                  },
+                  {
+                    "id": "stem",
+                    "rc": [
+                      33,
+                      37,
+                      29,
+                      33
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "l_to_l_corner_spacing_bad",
+          "kind": "point_distance",
+          "point_a": [
+            24,
+            28
+          ],
+          "point_b": [
+            29,
+            29
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same two-L arrangement as the Good witness. The measured corners [24,28] and [29,29] are diagonally offset and the instances are disjoint; choose their physical separation below 57 nm. No selected construction references apply; the SRAMDRC marker is absent, satisfying the default scope.",
+        "The runtime frame anchors indices 0 and 128 at 0 nm and 1024 nm; interior indices are ordered but not assumed uniformly spaced."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The selected corner-to-corner distance is below the 57 nm minimum.",
+          "pair_id": "l_l_corner_pair"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V8": {
+            "components": [
+              {
+                "id": "v8_t_instance",
+                "rects": [
+                  {
+                    "id": "crossbar",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      28
+                    ]
+                  },
+                  {
+                    "id": "stem",
+                    "rc": [
+                      24,
+                      28,
+                      24,
+                      28
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v8_rect_instance",
+                "rects": [
+                  {
+                    "id": "b",
+                    "rc": [
+                      36,
+                      40,
+                      36,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "t_rect_corner_spacing_good",
+          "kind": "point_distance",
+          "point_a": [
+            28,
+            28
+          ],
+          "point_b": [
+            36,
+            36
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: a connected T-shaped V8 instance, made from an edge-joined crossbar and stem, is paired with a separate rectangle. This differs from the accepted rectangle pair and L-shaped instance plus rectangle. The measured outer corners [28,28] and [36,36] are diagonal and can be the nearest corners of the disjoint shapes. No selected construction references apply; no SRAMDRC marker is drawn, satisfying the default scope.",
+        "The runtime frame anchors indices 0 and 128 at 0 nm and 1024 nm; interior indices are ordered but not assumed uniformly spaced."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The selected diagonal corner distance satisfies the 57 nm minimum.",
+          "pair_id": "t_rect_corner_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V8": {
+            "components": [
+              {
+                "id": "v8_t_instance",
+                "rects": [
+                  {
+                    "id": "crossbar",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      28
+                    ]
+                  },
+                  {
+                    "id": "stem",
+                    "rc": [
+                      24,
+                      28,
+                      24,
+                      28
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v8_rect_instance",
+                "rects": [
+                  {
+                    "id": "b",
+                    "rc": [
+                      29,
+                      33,
+                      29,
+                      33
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "t_rect_corner_spacing_bad",
+          "kind": "point_distance",
+          "point_a": [
+            28,
+            28
+          ],
+          "point_b": [
+            29,
+            29
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same T-shaped instance plus rectangle arrangement. Their disjoint nearest outer corners [28,28] and [29,29] are diagonally offset and can be less than 57 nm apart. No selected construction references apply; no SRAMDRC marker is drawn, satisfying the default scope.",
+        "The runtime frame anchors indices 0 and 128 at 0 nm and 1024 nm; interior indices are ordered but not assumed uniformly spaced."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The selected diagonal corner distance is below the 57 nm minimum.",
+          "pair_id": "t_rect_corner_pair"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

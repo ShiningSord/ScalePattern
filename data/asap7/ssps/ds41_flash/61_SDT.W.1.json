@@ -1,0 +1,809 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 61,
+  "Rule ID": "SDT.W.1",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum horizontal width of SDT",
+    "Operator": ">=",
+    "Value": "24",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_good_rect",
+                "rects": [
+                  {
+                    "id": "good_body",
+                    "rc": [
+                      20,
+                      30,
+                      20,
+                      26
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c1_support_vertical_27",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c1_pass_horizontal_min_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 26
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: one rectangular SDT body with its checked horizontal cross-section constrained to at least 24 nm.",
+        "No SRAMDRC geometry is drawn, so the default non-interacting scope is satisfied.",
+        "The orthogonal vertical span is supported at no less than 27 nm to avoid a degenerate strip; this is not the checked horizontal predicate."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "A rectangular SDT is present and its horizontal width is at least 24 nm; no exemption applies."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_bad_rect",
+                "rects": [
+                  {
+                    "id": "bad_body",
+                    "rc": [
+                      20,
+                      30,
+                      20,
+                      22
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c2_support_vertical_27",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c2_violation_horizontal_lt_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 22
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad: one rectangular SDT body whose checked horizontal cross-section is constrained to be less than 24 nm.",
+        "No SRAMDRC geometry is drawn, so the default non-interacting scope is satisfied.",
+        "The orthogonal vertical span remains supported at no less than 27 nm, isolating the failure to the checked horizontal-width predicate."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "A rectangular SDT is present but its horizontal width is less than 24 nm; no exemption applies."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_L_good",
+                "rects": [
+                  {
+                    "id": "vertical_stem_good",
+                    "rc": [
+                      20,
+                      32,
+                      20,
+                      24
+                    ]
+                  },
+                  {
+                    "id": "foot_good",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "g_support_vertical_foot_27",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_support_stem_above_foot_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_support_foot_right_of_stem_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "g_pass_stem_horizontal_ge_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "g_pass_foot_horizontal_ge_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Expansion class: connected L-shaped SDT formed by two overlapping rectangles with a reentrant corner; this is structurally different from the accepted single-rectangle class.",
+        "Ordinary Good: the narrow vertical stem (x=20..24) is the minimum horizontal cross-section and is constrained to at least 24 nm; the wider foot (x=20..30) is also constrained to at least 24 nm.",
+        "The foot thickness in y is at least 27 nm for non-interacting SDT support; positive stem-above-foot and foot-right-of-stem extensions preserve the L shape and ensure no additional narrower horizontal slice exists.",
+        "No SRAMDRC geometry is drawn, retaining the non-interacting scope; no exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The L-shaped SDT has every horizontal cross-section at least 24 nm, with the narrow stem controlling the minimum; no exemption applies."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_L_bad",
+                "rects": [
+                  {
+                    "id": "vertical_stem_bad",
+                    "rc": [
+                      20,
+                      32,
+                      20,
+                      22
+                    ]
+                  },
+                  {
+                    "id": "foot_bad",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "b_support_vertical_foot_27",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_support_stem_above_foot_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_support_foot_right_of_stem_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 22
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "b_violation_stem_horizontal_lt_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 22
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "b_stabilize_foot_horizontal_ge_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Expansion class: concave L-shaped SDT formed by two overlapping rectangles with a reentrant corner; this is structurally different from the accepted single-rectangle class.",
+        "Ordinary Bad: the vertical stem x=20..22 is 16 nm horizontally, below the 24 nm minimum; the wider foot x=20..30 is stabilized at at least 24 nm.",
+        "Positive stem-above-foot and foot-right-of-stem extensions and the 27 nm vertical foot support keep the connected L shape and isolate the checked failure to the narrow stem.",
+        "No SRAMDRC geometry is drawn, retaining the non-interacting scope; no exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The L-shaped SDT has a 16 nm horizontal stem cross-section, below 24 nm, while the remaining horizontal slice and orthogonal support are retained; no exemption applies."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_T_good",
+                "rects": [
+                  {
+                    "id": "top_bar_good",
+                    "rc": [
+                      20,
+                      30,
+                      20,
+                      60
+                    ]
+                  },
+                  {
+                    "id": "central_stem_good",
+                    "rc": [
+                      20,
+                      50,
+                      32,
+                      44
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "tg_support_bar_vertical_27",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tg_support_stem_vertical_27",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tg_support_stem_below_bar",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tg_support_left_overhang",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tg_support_right_overhang",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 44
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "tg_pass_bar_horizontal_ge_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tg_pass_stem_horizontal_ge_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 44
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Expansion class: connected T-shaped SDT formed by a horizontal top bar and a central downward stem; the stem lies strictly within the bar's x-span with positive left and right overhangs, producing two opposite shoulders/reentrant corners. This is structurally distinct from the accepted single-rectangle and L-shaped unions, not merely a rotation/reflection or an extra rectangle split.",
+        "Ordinary Good: horizontal cuts through the top bar are at least 24 nm and horizontal cuts through the central stem are at least 24 nm, so the minimum horizontal width of the T-shaped SDT is at least 24 nm.",
+        "Support: the bar thickness and the stem's full vertical span are at least 27 nm for the non-interacting SDT support. The stem protrudes below the bar and both left and right x-overhangs are positive, preserving the T topology.",
+        "No SRAMDRC geometry is drawn, so the default non-interacting scope is satisfied; no exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The T-shaped SDT has both its top-bar and central-stem horizontal cross-sections at least 24 nm wide; no exemption applies."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_T_bad",
+                "rects": [
+                  {
+                    "id": "top_bar_bad",
+                    "rc": [
+                      20,
+                      30,
+                      20,
+                      60
+                    ]
+                  },
+                  {
+                    "id": "central_stem_bad",
+                    "rc": [
+                      20,
+                      50,
+                      34,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "tb_support_bar_vertical_27",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tb_support_stem_vertical_27",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tb_support_stem_below_bar",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tb_support_left_overhang",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 34
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tb_support_right_overhang",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "tb_violation_stem_horizontal_lt_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 34
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tb_stabilize_bar_horizontal_ge_24",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Expansion class: same connected T-shaped SDT arrangement as the pass witness, with a central downward stem strictly inside the bar's x-span and positive left/right overhangs; this is distinct from the accepted single-rectangle and L-shaped classes.",
+        "Ordinary Bad: the central downward stem has horizontal width below 24 nm, while the top bar horizontal width is stabilized at at least 24 nm and the T shape's positive overhangs and downward protrusion are retained.",
+        "Support: the bar thickness and the stem's full vertical span remain at least 27 nm for non-interacting SDT support, and no SRAMDRC geometry is drawn; the failure is isolated to the checked horizontal width of the stem.",
+        "No exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The T-shaped SDT has a central stem horizontal cross-section below 24 nm while the top-bar horizontal width and orthogonal supports remain valid; no exemption applies."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

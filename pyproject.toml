@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=65", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scalepattern"
+version = "0.1.0"
+description = "ASAP7 layout pattern generation and benchmark evaluation"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+dynamic = ["dependencies"]
+
+[project.scripts]
+scalepattern = "scalepattern.cli:main"
+
+[tool.setuptools]
+packages = ["scalepattern", "scalepattern.config", "scalepattern.solver", "scalepattern.gds", "scalepattern.calibre", "scalepattern.eval", "scalepattern._asap7_data"]
+package-dir = {"scalepattern._asap7_data" = "data/asap7"}
+license-files = ["LICENSE", "NOTICE"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.package-data]
+"scalepattern.config" = ["*.json"]
+"scalepattern.solver" = ["*.json"]
+"scalepattern.calibre" = ["*.sh"]
+"scalepattern._asap7_data" = ["rules/*.json", "deck/*", "ssps/*.json", "ssps/*/*.json", "gds_bundles/*", "calibre_evidence/*"]

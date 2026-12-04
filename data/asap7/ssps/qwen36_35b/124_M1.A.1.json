@@ -1,0 +1,234 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 124,
+  "Rule ID": "M1.A.1",
+  "_rule_type": "A",
+  "source_rule": {
+    "Description": "Minimum M1 area",
+    "Operator": ">=",
+    "Value": "504",
+    "Units": "nm^2",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_good",
+                "rects": [
+                  {
+                    "id": "r_good_1",
+                    "rc": [
+                      10,
+                      14,
+                      10,
+                      13
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "area_pass_1",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              10
+            ],
+            [
+              14,
+              10
+            ],
+            [
+              14,
+              13
+            ],
+            [
+              10,
+              13
+            ]
+          ],
+          "holes": [],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 504,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Good witness: M1 rectangle 4x3 indices (24nm x 12nm = 768nm^2 >= 504nm^2). Width 24nm satisfies M1 min width 18nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "M1 area 768nm^2 meets >= 504nm^2 threshold."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_bad",
+                "rects": [
+                  {
+                    "id": "r_bad_1",
+                    "rc": [
+                      20,
+                      21,
+                      10,
+                      13
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "area_viol_1",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              10
+            ],
+            [
+              21,
+              10
+            ],
+            [
+              21,
+              13
+            ],
+            [
+              20,
+              13
+            ]
+          ],
+          "holes": [],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 504,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "Bad witness: M1 rectangle 1x3 indices (8nm x 12nm = 192nm^2 < 504nm^2). Width 24nm satisfies M1 min width 18nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "M1 area 192nm^2 fails >= 504nm^2 threshold."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "m1_lshape_good",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      10,
+                      50,
+                      10,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "r2",
+                    "rc": [
+                      50,
+                      90,
+                      10,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "area_pass_2",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              10
+            ],
+            [
+              50,
+              10
+            ],
+            [
+              50,
+              50
+            ],
+            [
+              90,
+              50
+            ],
+            [
+              90,
+              70
+            ],
+            [
+              10,
+              70
+            ]
+          ],
+          "holes": [],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 504,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "L-shaped connected structure (two adjacent rectangles sharing an edge), structurally distinct from the accepted single-rectangle topology. Union area 1000nm^2 >= 504nm^2. Both limbs maintain M1 min width 18nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "M1 L-shape area 1000nm^2 meets >= 504nm^2 threshold."
+        },
+        "violation": null
+      }
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,2042 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 186,
+  "Rule ID": "M8.S.2",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (tip-to-side) spacing between two M8 layer polygons' edges, when one of the edges is < 80 nm and the other is >= 80 nm",
+    "Operator": ">=",
+    "Value": "43",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "f1_short_tip_A",
+                "rects": [
+                  {
+                    "id": "f1_short_tip_rect",
+                    "rc": [
+                      40,
+                      46,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "f1_long_side_B",
+                "rects": [
+                  {
+                    "id": "f1_long_side_rect",
+                    "rc": [
+                      30,
+                      60,
+                      40,
+                      45
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "f1g_A_tip_len_lt80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 46
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f1g_A_run_ge80",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f1g_B_side_len_ge80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f1g_B_width_lt80",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 45
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f1g_bottom_overlap_ge43",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f1g_top_overlap_ge43",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 46
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "f1g_tip_to_side_space_ge43",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Form 1: short vertical tip (<80 nm) on horizontal M8 wire A faces long vertical side (>=80 nm) on vertical M8 wire B.",
+        "A's tip is nested within B's side span; the measured horizontal gap is between the facing vertical edges.",
+        "No source exemption is present; no SRAMDRC is drawn, so the ASAP7 non-interacting default scope is vacuously satisfied."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Tip-to-side applicability holds with one edge <80 nm and the other >=80 nm; the facing-edge spacing is >=43 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "f1_short_tip_A",
+                "rects": [
+                  {
+                    "id": "f1_short_tip_rect_bad",
+                    "rc": [
+                      40,
+                      46,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "f1_long_side_B",
+                "rects": [
+                  {
+                    "id": "f1_long_side_rect_bad",
+                    "rc": [
+                      30,
+                      60,
+                      32,
+                      37
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "f1b_A_tip_len_lt80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 46
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f1b_A_run_ge80",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f1b_B_side_len_ge80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f1b_B_width_lt80",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 37
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f1b_bottom_overlap_ge43",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f1b_top_overlap_ge43",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 46
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "f1b_tip_to_side_space_lt43",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Form 1 bad counterpart: same short-tip/long-side applicability as the Form 1 good witness.",
+        "The facing vertical edges are separated by less than 43 nm, so the checked minimum spacing is false.",
+        "No source exemption is present; no SRAMDRC is drawn."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "A M8 short tip (<80 nm) faces a long M8 side (>=80 nm), but their spacing is <43 nm, violating the checked predicate."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "f2_short_side_A",
+                "rects": [
+                  {
+                    "id": "f2_short_side_rect",
+                    "rc": [
+                      40,
+                      46,
+                      10,
+                      14
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "f2_long_tip_B",
+                "rects": [
+                  {
+                    "id": "f2_long_tip_rect",
+                    "rc": [
+                      36,
+                      52,
+                      24,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "f2g_A_side_len_lt80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 46
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f2g_A_side_len_ge40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 46
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f2g_A_width_lt40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 14
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f2g_B_tip_len_ge80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 52
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f2g_B_width_ge160",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 160,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f2g_B_height_lt160",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 52
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 160,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f2g_bottom_overlap_ge43",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f2g_top_overlap_ge43",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 46
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 52
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "f2g_side_to_tip_space_ge43",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 14
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Form 2: short vertical side (<80 nm) on short vertical M8 wire A faces long vertical tip (>=80 nm) on horizontal M8 wire B, covering the swapped edge-length-to-tip/side assignment allowed by the rule text.",
+        "A's short side is nested within B's long tip span; the measured horizontal gap is between the facing vertical edges.",
+        "No source exemption is present; no SRAMDRC is drawn."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Tip-to-side applicability holds with one edge <80 nm and the other >=80 nm; the facing-edge spacing is >=43 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "f2_short_side_A",
+                "rects": [
+                  {
+                    "id": "f2_short_side_rect_bad",
+                    "rc": [
+                      40,
+                      46,
+                      10,
+                      14
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "f2_long_tip_B",
+                "rects": [
+                  {
+                    "id": "f2_long_tip_rect_bad",
+                    "rc": [
+                      36,
+                      52,
+                      16,
+                      56
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "f2b_A_side_len_lt80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 46
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f2b_A_side_len_ge40",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 46
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f2b_A_width_lt40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 14
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f2b_B_tip_len_ge80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 52
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f2b_B_width_ge160",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 56
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 160,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f2b_B_height_lt160",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 52
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 160,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f2b_bottom_overlap_ge43",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f2b_top_overlap_ge43",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 46
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 52
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "f2b_side_to_tip_space_lt43",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 14
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 16
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Form 2 bad counterpart: same short-side/long-tip applicability as the Form 2 good witness.",
+        "The facing vertical edges are separated by less than 43 nm, so the checked minimum spacing is false.",
+        "No source exemption is present; no SRAMDRC is drawn."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "A M8 short side (<80 nm) faces a long M8 tip (>=80 nm), but their spacing is <43 nm, violating the checked predicate."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "f4_comb_A_good",
+                "rects": [
+                  {
+                    "id": "f4g_trunk",
+                    "rc": [
+                      20,
+                      80,
+                      8,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "f4g_upper_arm",
+                    "rc": [
+                      32,
+                      40,
+                      18,
+                      36
+                    ]
+                  },
+                  {
+                    "id": "f4g_lower_arm",
+                    "rc": [
+                      58,
+                      66,
+                      18,
+                      34
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "f4_long_side_B_good",
+                "rects": [
+                  {
+                    "id": "f4g_B_rect",
+                    "rc": [
+                      4,
+                      122,
+                      46,
+                      52
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "f4g_upper_tip_length_lt80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f4g_lower_tip_length_lt80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 58
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 66
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f4g_B_side_length_ge80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 122
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f4g_B_width_lt80",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 46
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 52
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f4g_upper_arm_protrusion_ge80",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 36
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f4g_lower_arm_protrusion_ge80",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 34
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f4g_upper_bottom_projection_margin_ge43",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f4g_upper_top_projection_margin_ge43",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 122
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f4g_lower_bottom_projection_margin_ge43",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 58
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f4g_lower_top_projection_margin_ge43",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 66
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 122
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f4g_trunk_segment_lower_len_ge80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f4g_trunk_segment_middle_len_ge80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 58
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f4g_trunk_segment_upper_len_ge80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 66
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "f4g_upper_tip_to_side_space_ge43",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 36
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 46
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f4g_lower_tip_to_side_space_ge43",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 34
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 46
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Expansion Form 4: a single connected comb-shaped M8 polygon A with two protruding arms whose short vertical tip edges (<80 nm) both face the same long vertical side (>=80 nm) of simple M8 rectangle B.",
+        "The arms are joined through a vertical trunk, so this is a non-rectangular multi-tip polygon and is structurally different from the accepted isolated simple-rectangle pair; it exercises two qualifying tip-to-side pairs on one M8 polygon.",
+        "Upper and lower tip projections lie inside B's long side with positive margins; both horizontal tip-to-side gaps are >=43 nm.",
+        "No source exemption is present; no SRAMDRC marker is drawn, so the ASAP7 non-interacting default scope is vacuously satisfied."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both short protruding tips of the comb-shaped M8 polygon face the long side of B with tip-to-side spacing >=43 nm.",
+          "pair_id": "f4_comb_two_tip_pairs"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "f4_comb_A_bad",
+                "rects": [
+                  {
+                    "id": "f4b_trunk",
+                    "rc": [
+                      20,
+                      80,
+                      8,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "f4b_upper_arm",
+                    "rc": [
+                      32,
+                      40,
+                      18,
+                      44
+                    ]
+                  },
+                  {
+                    "id": "f4b_lower_arm",
+                    "rc": [
+                      58,
+                      66,
+                      18,
+                      34
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "f4_long_side_B_bad",
+                "rects": [
+                  {
+                    "id": "f4b_B_rect",
+                    "rc": [
+                      4,
+                      122,
+                      46,
+                      52
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "f4b_upper_tip_length_lt80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f4b_lower_tip_length_lt80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 58
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 66
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f4b_B_side_length_ge80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 122
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f4b_B_width_lt80",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 46
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 52
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f4b_upper_arm_protrusion_ge80",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 44
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f4b_lower_arm_protrusion_ge80",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 34
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f4b_upper_bottom_projection_margin_ge43",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f4b_upper_top_projection_margin_ge43",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 122
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f4b_lower_bottom_projection_margin_ge43",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 58
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f4b_lower_top_projection_margin_ge43",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 66
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 122
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f4b_trunk_segment_lower_len_ge80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f4b_trunk_segment_middle_len_ge80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 58
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f4b_trunk_segment_upper_len_ge80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 66
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "f4b_upper_tip_to_side_space_lt43",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 44
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 46
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f4b_lower_tip_to_side_space_ge43",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 34
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 46
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Expansion Form 4 bad counterpart: the same comb-shaped multi-tip M8 polygon A faces the long side of B.",
+        "The upper arm is extended toward B so its tip-to-side gap is <43 nm, while the lower arm keeps its tip-to-side gap >=43 nm; this is a single-fault violation of the universal spacing condition.",
+        "Applicability remains for both pairs: each short protruding tip is <80 nm and B's facing side is >=80 nm, with both tips projecting inside B's side.",
+        "No source exemption is present; no SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "One short comb tip is spaced <43 nm from B's long side while the sibling qualifying tip remains >=43 nm, so the minimum tip-to-side spacing fails.",
+          "pair_id": "f4_comb_two_tip_pairs"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "f5_left_tip_A_good",
+                "rects": [
+                  {
+                    "id": "f5_left_tip_rect_good",
+                    "rc": [
+                      32,
+                      38,
+                      20,
+                      52
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "f5_shared_long_side_B_good",
+                "rects": [
+                  {
+                    "id": "f5_shared_B_rect_good",
+                    "rc": [
+                      20,
+                      100,
+                      60,
+                      66
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "f5_right_tip_C_good",
+                "rects": [
+                  {
+                    "id": "f5_right_tip_rect_good",
+                    "rc": [
+                      70,
+                      76,
+                      74,
+                      106
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "f5g_left_tip_len_lt80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 38
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f5g_left_run_ge80",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 52
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f5g_shared_B_side_len_ge80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f5g_right_tip_len_lt80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 76
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f5g_right_run_ge80",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 74
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 106
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f5g_left_bottom_projection_margin_ge43",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f5g_left_top_projection_margin_ge43",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 38
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f5g_right_bottom_projection_margin_ge43",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f5g_right_top_projection_margin_ge43",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 76
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "f5g_left_tip_to_B_left_space_ge43",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 52
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f5g_right_tip_to_B_right_space_ge43",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 66
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 74
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Expansion Form 5: one shared long central M8 wall B has two disconnected short-tip M8 rectangles on opposite sides at different longitudinal positions; this is structurally distinct from the accepted isolated single-pair and connected-comb classes.",
+        "Both left and right vertical tip edges are <80 nm and lie inside the shared long vertical sides (>=80 nm) with positive projection margins; both facing horizontal gaps are >=43 nm.",
+        "No source exemption is present; no SRAMDRC marker is drawn, so the ASAP7 non-interacting default scope is vacuously satisfied."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Two disjoint short-tip M8 polygons on opposite long sides of one shared M8 wall each form an applicable short-tip (<80 nm) to long-side (>=80 nm) pair; both facing gaps are >=43 nm.",
+          "pair_id": "f5_two_sided_shared_wall"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "f5_left_tip_A_bad",
+                "rects": [
+                  {
+                    "id": "f5_left_tip_rect_bad",
+                    "rc": [
+                      32,
+                      38,
+                      20,
+                      58
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "f5_shared_long_side_B_bad",
+                "rects": [
+                  {
+                    "id": "f5_shared_B_rect_bad",
+                    "rc": [
+                      20,
+                      100,
+                      60,
+                      66
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "f5_right_tip_C_bad",
+                "rects": [
+                  {
+                    "id": "f5_right_tip_rect_bad",
+                    "rc": [
+                      70,
+                      76,
+                      74,
+                      106
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "f5b_left_tip_len_lt80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 38
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f5b_left_run_ge80",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 58
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f5b_shared_B_side_len_ge80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f5b_right_tip_len_lt80",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 76
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f5b_right_run_ge80",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 74
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 106
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f5b_left_bottom_projection_margin_ge43",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f5b_left_top_projection_margin_ge43",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 38
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f5b_right_bottom_projection_margin_ge43",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f5b_right_top_projection_margin_ge43",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 76
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "f5b_left_tip_to_B_left_space_lt43",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 58
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "f5b_right_tip_to_B_right_space_ge43",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 66
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 74
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Expansion Form 5 bad counterpart: the same shared long central M8 wall has two disconnected short-tip M8 rectangles on opposite sides at different longitudinal positions.",
+        "The left short tip is extended toward the shared wall so its gap is <43 nm, while the right short-tip pair remains >=43 nm; this is a single-fault violation over the two independent qualifying tip-to-side pairs.",
+        "Applicability remains for both pairs: each tip edge is <80 nm, the shared vertical sides span >=80 nm, and both tips project inside the shared wall with positive margins.",
+        "No source exemption is present; no SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Same two-sided shared-wall applicability; the left short tip is <43 nm from the shared long side while the right short-tip pair remains >=43 nm.",
+          "pair_id": "f5_two_sided_shared_wall"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

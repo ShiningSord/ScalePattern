@@ -1,0 +1,612 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 135,
+  "Rule ID": "V1.M2.AUX.2",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "V1 must exactly be the same width as M2 along the direction perpendicular to the M2 length",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "M2_stripe_good",
+                "rects": [
+                  {
+                    "id": "m2_rect_good",
+                    "rc": [
+                      40,
+                      60,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "V1_via_good",
+                "rects": [
+                  {
+                    "id": "v1_rect_good",
+                    "rc": [
+                      40,
+                      60,
+                      50,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c1_s_m2_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 1024,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c1_s_m2_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 100,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c1_s_v1_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good form: horizontal M2 stripe; V1 uses the identical transverse coordinate pair y=40 and y=60, so both perpendicular boundaries coincide and the exact-width predicate holds.",
+        "M2 length is the frozen-frame 1024 nm from x=0 to x=128, M2 width is 100 nm (above the 18 nm minimum), and V1 has at least 18 nm length along the M2 direction.",
+        "No source-defined geometric or marker exemption is available; only ordinary Good/Bad sides are included."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "V1 and M2 share both transverse boundaries y=40 and y=60; their perpendicular widths are exactly equal."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "M2_stripe_narrow",
+                "rects": [
+                  {
+                    "id": "m2_rect_narrow",
+                    "rc": [
+                      40,
+                      60,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "V1_via_narrow",
+                "rects": [
+                  {
+                    "id": "v1_rect_narrow",
+                    "rc": [
+                      40,
+                      55,
+                      50,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c2_s_m2_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 1024,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c2_s_m2_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 100,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c2_s_v1_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c2_v_v1_width_lt_m2",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 55
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 100,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c2_v_top_edge_separated",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 55
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad form (narrower V1): V1 shares the bottom transverse edge y=40 but ends at y=55, so its width is less than the M2 width of 100 nm.",
+        "M2 is horizontal with length 1024 nm and width 100 nm; V1 length along x is at least 18 nm. The failed exact-width predicate is isolated while keeping positive overlap and applicability conditions."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "V1 shares y=40 but has top y=55, so its perpendicular width is less than M2's 100 nm width."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "M2_stripe_wide",
+                "rects": [
+                  {
+                    "id": "m2_rect_wide",
+                    "rc": [
+                      40,
+                      60,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "V1_via_wide",
+                "rects": [
+                  {
+                    "id": "v1_rect_wide",
+                    "rc": [
+                      35,
+                      60,
+                      50,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c3_s_m2_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 1024,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c3_s_m2_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 100,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c3_s_v1_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c3_v_v1_width_gt_m2",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 100,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c3_v_bottom_edge_separated",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad form (wider V1): V1 shares the top transverse edge y=60 and extends below to y=35, so its perpendicular width exceeds M2's width of 100 nm.",
+        "M2 remains horizontal and legal; V1 overlaps M2 and has at least the required length along the M2 direction."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "V1 shares y=60 but extends to y=35, so its perpendicular width exceeds M2's 100 nm width."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "M2_stripe_shift",
+                "rects": [
+                  {
+                    "id": "m2_rect_shift",
+                    "rc": [
+                      40,
+                      60,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V1": {
+            "components": [
+              {
+                "id": "V1_via_shift",
+                "rects": [
+                  {
+                    "id": "v1_rect_shift",
+                    "rc": [
+                      45,
+                      65,
+                      50,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c4_s_m2_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 1024,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c4_s_m2_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 100,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c4_s_v1_length",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c4_v_v1_width_eq_numeric",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 45
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 65
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 100,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c4_v_bottom_shift_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 45
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c4_v_shift_less_than_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 45
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 100,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c4_v_top_shift_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 65
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad form (equal numeric width but transversely shifted): M2 y=40..60 and V1 y=45..65 are both constrained to exactly 100 nm width, while the positive offset prevents either transverse boundary pair from coinciding.",
+        "V1 layer semantics require both transverse boundaries to coincide with the selected local M2 segment, not merely equal scalar width; this witness isolates that failed edge-alignment branch.",
+        "M2 remains horizontal and legal; V1 length along x is at least 18 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "V1 has the same numeric 100 nm transverse width as M2 but is offset (y=45..65 versus y=40..60), so the required shared transverse boundaries do not both coincide."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

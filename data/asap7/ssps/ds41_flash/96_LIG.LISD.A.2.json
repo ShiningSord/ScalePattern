@@ -1,0 +1,1131 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 96,
+  "Rule ID": "LIG.LISD.A.2",
+  "_rule_type": "A",
+  "source_rule": {
+    "Description": "Minimum area of overlap between LIG and LISD",
+    "Operator": ">=",
+    "Value": "128",
+    "Units": "nm^2",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "c1_lig_comp",
+                "rects": [
+                  {
+                    "id": "c1_lig_rect",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LISD": {
+            "components": [
+              {
+                "id": "c1_lisd_comp",
+                "rects": [
+                  {
+                    "id": "c1_lisd_rect",
+                    "rc": [
+                      32,
+                      96,
+                      32,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c1_sup_lisd_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 96
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c1_sup_lisd_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 96
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c1_pass_overlap_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              32,
+              32
+            ],
+            [
+              32,
+              96
+            ],
+            [
+              96,
+              96
+            ],
+            [
+              96,
+              32
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 128,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "normal_good: LISD is fully contained in LIG; the measured overlap region is the LISD rectangle.",
+        "LISD overlap dimensions are stabilized at >=24 nm by support constraints, which implies overlap area >=576 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "LIG contains LISD and the LISD overlap area is at least 128 nm^2."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "c2_lig_comp",
+                "rects": [
+                  {
+                    "id": "c2_lig_rect",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LISD": {
+            "components": [
+              {
+                "id": "c2_lisd_comp",
+                "rects": [
+                  {
+                    "id": "c2_lisd_rect",
+                    "rc": [
+                      60,
+                      61,
+                      60,
+                      61
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c2_sup_lisd_width_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 61
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c2_sup_lisd_width_max",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 61
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c2_sup_lisd_height_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 61
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c2_sup_lisd_height_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 61
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c2_viol_overlap_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              60,
+              60
+            ],
+            [
+              60,
+              61
+            ],
+            [
+              61,
+              61
+            ],
+            [
+              61,
+              60
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 128,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "normal_bad: LISD is fully contained in LIG but the overlap is a small positive rectangle.",
+        "The overlap sides are bounded by 1 nm and 8 nm, so the measured area is positive and less than 128 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "LIG contains LISD, but the LISD/overlap area is below 128 nm^2."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "c3_lig_comp",
+                "rects": [
+                  {
+                    "id": "c3_lig_rect",
+                    "rc": [
+                      32,
+                      96,
+                      32,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LISD": {
+            "components": [
+              {
+                "id": "c3_lisd_comp",
+                "rects": [
+                  {
+                    "id": "c3_lisd_rect",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c3_sup_lig_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 96
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c3_sup_lig_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 96
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c3_pass_overlap_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              32,
+              32
+            ],
+            [
+              32,
+              96
+            ],
+            [
+              96,
+              96
+            ],
+            [
+              96,
+              32
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 128,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "normal_good: LIG is fully contained in LISD; the measured overlap region is the LIG rectangle.",
+        "LIG overlap dimensions are stabilized at >=16 nm by support constraints, which implies overlap area >=256 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "LISD contains LIG and the LIG overlap area is at least 128 nm^2."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "c4_lig_comp",
+                "rects": [
+                  {
+                    "id": "c4_lig_rect",
+                    "rc": [
+                      60,
+                      61,
+                      60,
+                      61
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LISD": {
+            "components": [
+              {
+                "id": "c4_lisd_comp",
+                "rects": [
+                  {
+                    "id": "c4_lisd_rect",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c4_sup_lig_width_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 61
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c4_sup_lig_width_max",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 61
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c4_sup_lig_height_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 61
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c4_sup_lig_height_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 61
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c4_viol_overlap_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              60,
+              60
+            ],
+            [
+              60,
+              61
+            ],
+            [
+              61,
+              61
+            ],
+            [
+              61,
+              60
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 128,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "normal_bad: LIG is fully contained in LISD but the overlap is a small positive rectangle.",
+        "The overlap sides are bounded by 1 nm and 8 nm, so the measured area is positive and less than 128 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "LISD contains LIG, but the LIG/overlap area is below 128 nm^2."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "c5_lig_comp",
+                "rects": [
+                  {
+                    "id": "c5_lig_rect",
+                    "rc": [
+                      0,
+                      64,
+                      0,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LISD": {
+            "components": [
+              {
+                "id": "c5_lisd_comp",
+                "rects": [
+                  {
+                    "id": "c5_lisd_rect",
+                    "rc": [
+                      32,
+                      128,
+                      32,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c5_sup_overlap_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c5_sup_overlap_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c5_pass_overlap_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              32,
+              32
+            ],
+            [
+              32,
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              32
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 128,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "normal_good: partial overlap between two offset LIG and LISD rectangles.",
+        "The overlap rectangle sides are stabilized at >=16 nm by support constraints, giving at least 256 nm^2 overlap area."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "LIG and LISD partially overlap and the overlap area is at least 128 nm^2."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "c6_lig_comp",
+                "rects": [
+                  {
+                    "id": "c6_lig_rect",
+                    "rc": [
+                      0,
+                      61,
+                      0,
+                      61
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LISD": {
+            "components": [
+              {
+                "id": "c6_lisd_comp",
+                "rects": [
+                  {
+                    "id": "c6_lisd_rect",
+                    "rc": [
+                      60,
+                      128,
+                      60,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c6_sup_overlap_width_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 61
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c6_sup_overlap_width_max",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 61
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c6_sup_overlap_height_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 61
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c6_sup_overlap_height_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 61
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c6_viol_overlap_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              60,
+              60
+            ],
+            [
+              60,
+              61
+            ],
+            [
+              61,
+              61
+            ],
+            [
+              61,
+              60
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 128,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "normal_bad: partial overlap at a corner; each layer rectangle remains large while the overlap rectangle is small.",
+        "The overlap sides are bounded by 1 nm and 8 nm, so the measured area is positive and less than 128 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "LIG and LISD partially overlap, but the overlap area is below 128 nm^2."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "c7_lig_comp",
+                "rects": [
+                  {
+                    "id": "c7_lig_rect",
+                    "rc": [
+                      32,
+                      96,
+                      32,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LISD": {
+            "components": [
+              {
+                "id": "c7_lisd_comp",
+                "rects": [
+                  {
+                    "id": "c7_lisd_rect",
+                    "rc": [
+                      32,
+                      96,
+                      32,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c7_sup_overlap_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 96
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c7_sup_overlap_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 96
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "c7_pass_overlap_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              32,
+              32
+            ],
+            [
+              32,
+              96
+            ],
+            [
+              96,
+              96
+            ],
+            [
+              96,
+              32
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 128,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "normal_good: exactly coincident LIG and LISD rectangles; overlap equals the common rectangle.",
+        "The common rectangle sides are stabilized at >=24 nm by support constraints, implying overlap area >=576 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Coincident LIG/LISD rectangles have overlap area at least 128 nm^2."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "c8_lig_comp",
+                "rects": [
+                  {
+                    "id": "c8_lig_rect",
+                    "rc": [
+                      60,
+                      61,
+                      60,
+                      61
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LISD": {
+            "components": [
+              {
+                "id": "c8_lisd_comp",
+                "rects": [
+                  {
+                    "id": "c8_lisd_rect",
+                    "rc": [
+                      60,
+                      61,
+                      60,
+                      61
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "c8_sup_overlap_width_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 61
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c8_sup_overlap_width_max",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 61
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c8_sup_overlap_height_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 61
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 1,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "c8_sup_overlap_height_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 61
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 8,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c8_viol_overlap_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              60,
+              60
+            ],
+            [
+              60,
+              61
+            ],
+            [
+              61,
+              61
+            ],
+            [
+              61,
+              60
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 128,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "normal_bad: exactly coincident LIG and LISD rectangles with a small common area.",
+        "The common sides are bounded by 1 nm and 8 nm, so the measured area is positive and less than 128 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Coincident LIG/LISD rectangles have overlap area below 128 nm^2."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

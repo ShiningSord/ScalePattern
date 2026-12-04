@@ -1,0 +1,464 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 46,
+  "Rule ID": "GCUT.GATE.S.2",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum spacing of GCUT to GATE, when the former is not being used to cut a particular polygon drawn using the latter",
+    "Operator": ">=",
+    "Value": "17",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_1",
+                "rects": [
+                  {
+                    "id": "g1",
+                    "rc": [
+                      20,
+                      100,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "cut_1",
+                "rects": [
+                  {
+                    "id": "c1",
+                    "rc": [
+                      20,
+                      40,
+                      84,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "sp1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 84
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 17,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good: GCUT and GATE disjoint horizontally. 17nm (34 DBU) gap satisfies >=17nm spacing C. No cutting exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Horizontal spacing is exactly 17nm, meeting >=17nm requirement. No overlap cutting condition."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_2",
+                "rects": [
+                  {
+                    "id": "g2",
+                    "rc": [
+                      20,
+                      100,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "cut_2",
+                "rects": [
+                  {
+                    "id": "c2",
+                    "rc": [
+                      20,
+                      40,
+                      65,
+                      73
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vp1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 65
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 17,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad: GCUT and GATE disjoint horizontally. 7.5nm (15 DBU) gap fails >=17nm spacing C."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Horizontal spacing is 7.5nm, violating >=17nm requirement.",
+          "pair_id": "pair1"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_vert",
+                "rects": [
+                  {
+                    "id": "gv1",
+                    "rc": [
+                      10,
+                      90,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "cut_vert",
+                "rects": [
+                  {
+                    "id": "cv1_pass",
+                    "rc": [
+                      124,
+                      125,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "sp_v1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 90
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 124
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 17,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Vertical orientation witness measuring horizontal-edge spacing (along Y axis). GATE (y:10-90) and GCUT (y:124-125) are aligned horizontally (x:40-80) but separated vertically by exactly 17nm (34 DBU), satisfying the >=17nm spacing C."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical spacing is exactly 17nm, meeting >=17nm requirement. No overlap cutting condition."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_vert",
+                "rects": [
+                  {
+                    "id": "gv2",
+                    "rc": [
+                      10,
+                      90,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "cut_vert",
+                "rects": [
+                  {
+                    "id": "cv1_viol",
+                    "rc": [
+                      100,
+                      101,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vp_v1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 90
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 17,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Vertical orientation witness measuring horizontal-edge spacing (along Y axis). GATE (y:10-90) and GCUT (y:100-101) are aligned horizontally (x:40-80) but separated vertically by 5nm (10 DBU), violating the >=17nm spacing C."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical spacing is 5nm, violating >=17nm requirement.",
+          "pair_id": "pair_v1"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_diag",
+                "rects": [
+                  {
+                    "id": "gd1",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "cut_diag_pass",
+                "rects": [
+                  {
+                    "id": "cdp1",
+                    "rc": [
+                      100,
+                      124,
+                      92,
+                      112
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "pd1_pass",
+          "kind": "point_distance",
+          "point_a": [
+            100,
+            60
+          ],
+          "point_b": [
+            124,
+            92
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 17,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Diagonal corner-to-corner spacing witness. GATE and GCUT are arranged diagonally such that the minimum distance is measured between the bottom-right corner of GATE and the top-left corner of GCUT. This topology is structurally distinct from the previously accepted axial side-wall or end-cap arrangements."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Diagonal corner-to-corner distance is 20nm (sqrt(12^2+16^2)), satisfying the >=17nm spacing requirement C."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_diag",
+                "rects": [
+                  {
+                    "id": "gd1",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "GCUT": {
+            "components": [
+              {
+                "id": "cut_diag_viol",
+                "rects": [
+                  {
+                    "id": "cdv1",
+                    "rc": [
+                      100,
+                      112,
+                      76,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "pd1_viol",
+          "kind": "point_distance",
+          "point_a": [
+            100,
+            60
+          ],
+          "point_b": [
+            112,
+            76
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 17,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Diagonal corner-to-corner spacing violation witness. Same diagonal arrangement as above but with tighter placement. Corner-to-corner distance is 10nm (sqrt(6^2+8^2)), violating the >=17nm spacing requirement C. Paired with the pass witness via structural intent."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Diagonal corner-to-corner distance is 10nm, failing the >=17nm spacing requirement C.",
+          "pair_id": "diag_pair1"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

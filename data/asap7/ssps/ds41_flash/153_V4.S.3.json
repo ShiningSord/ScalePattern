@@ -1,0 +1,707 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 153,
+  "Rule ID": "V4.S.3",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum corner-to-corner spacing between two V4 instances",
+    "Operator": ">=",
+    "Value": "33",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "V4": {
+            "components": [
+              {
+                "id": "v4_lower_left",
+                "rects": [
+                  {
+                    "id": "ll",
+                    "rc": [
+                      0,
+                      10,
+                      0,
+                      10
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v4_upper_right",
+                "rects": [
+                  {
+                    "id": "ur",
+                    "rc": [
+                      90,
+                      100,
+                      90,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_sep_x_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 90
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_sep_y_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_corner_distance",
+          "kind": "point_distance",
+          "point_a": [
+            10,
+            10
+          ],
+          "point_b": [
+            90,
+            90
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 33,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "No source-defined exemption applies.",
+        "Two distinct V4 rectangles are diagonally separated with positive x and y gaps.",
+        "The measured points coincide with the nearest convex corners: lower-left rectangle top-right and upper-right rectangle bottom-left."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Two distinct V4 instances have nearest diagonal corners separated by at least 33 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V4": {
+            "components": [
+              {
+                "id": "v4_lower_left",
+                "rects": [
+                  {
+                    "id": "ll",
+                    "rc": [
+                      0,
+                      10,
+                      0,
+                      10
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v4_upper_right",
+                "rects": [
+                  {
+                    "id": "ur",
+                    "rc": [
+                      11,
+                      21,
+                      11,
+                      21
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_sep_x_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 11
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_sep_y_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 11
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_corner_distance",
+          "kind": "point_distance",
+          "point_a": [
+            10,
+            10
+          ],
+          "point_b": [
+            11,
+            11
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 33,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "No source-defined exemption applies.",
+        "Two distinct V4 rectangles are diagonally separated with small positive x and y gaps.",
+        "The measured points coincide with the nearest convex corners: lower-left rectangle top-right and upper-right rectangle bottom-left."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Two distinct V4 instances have nearest diagonal corners closer than 33 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V4": {
+            "components": [
+              {
+                "id": "v4_l_instance",
+                "rects": [
+                  {
+                    "id": "main",
+                    "rc": [
+                      0,
+                      5,
+                      0,
+                      5
+                    ]
+                  },
+                  {
+                    "id": "arm",
+                    "rc": [
+                      0,
+                      35,
+                      5,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v4_ne_instance",
+                "rects": [
+                  {
+                    "id": "body",
+                    "rc": [
+                      100,
+                      105,
+                      100,
+                      105
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_x_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_y_gap",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_arm_tip_corner_distance",
+          "kind": "point_distance",
+          "point_a": [
+            35,
+            50
+          ],
+          "point_b": [
+            100,
+            100
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 33,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "No source-defined exemption applies.",
+        "New structural class: one V4 instance is an L-shaped union of a short main rectangle and a protruding arm, rather than an isolated rectangle.",
+        "The second rectangular V4 instance lies strictly northeast of the L's bounding box.",
+        "The unique nearest corner pair is the L arm's convex top-right corner at (35,50) and the rectangle's lower-left corner at (100,100); all other corner pairs are farther because this arm corner is the L's maximum row and maximum column."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The L-shaped V4 instance and the separate rectangular V4 instance are diagonally separated, with their nearest arm-tip corners at least 33 nm apart."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V4": {
+            "components": [
+              {
+                "id": "v4_l_instance",
+                "rects": [
+                  {
+                    "id": "main",
+                    "rc": [
+                      0,
+                      10,
+                      0,
+                      10
+                    ]
+                  },
+                  {
+                    "id": "arm",
+                    "rc": [
+                      0,
+                      70,
+                      10,
+                      100
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v4_ne_instance",
+                "rects": [
+                  {
+                    "id": "body",
+                    "rc": [
+                      71,
+                      81,
+                      101,
+                      111
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_x_gap_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 100
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 101
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_y_gap_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 70
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 71
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_arm_tip_corner_distance",
+          "kind": "point_distance",
+          "point_a": [
+            70,
+            100
+          ],
+          "point_b": [
+            71,
+            101
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 33,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "No source-defined exemption applies.",
+        "This is the same layered arrangement class as the Good candidate: an L-shaped V4 instance with a protruding arm facing a separate rectangular V4 instance to its northeast.",
+        "The topology is scaled and translated, but the two instances remain diagonally separated with positive x and y gaps; they do not overlap or share a side run.",
+        "The nearest pair is the L arm's convex top-right corner at (70,100) and the rectangle's lower-left corner at (71,101), which is closer than 33 nm and violates the minimum corner-to-corner spacing."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The L-shaped V4 instance has its protruding arm tip diagonally closer than 33 nm to the lower-left corner of the separate rectangular V4 instance."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V4": {
+            "components": [
+              {
+                "id": "v4_t_instance",
+                "rects": [
+                  {
+                    "id": "cap",
+                    "rc": [
+                      40,
+                      50,
+                      0,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "stem",
+                    "rc": [
+                      0,
+                      40,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v4_se_instance",
+                "rects": [
+                  {
+                    "id": "body",
+                    "rc": [
+                      90,
+                      100,
+                      90,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "good_x_gap_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 90
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_y_gap_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "good_corner_distance",
+          "kind": "point_distance",
+          "point_a": [
+            50,
+            40
+          ],
+          "point_b": [
+            90,
+            90
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 33,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "No source-defined exemption applies.",
+        "New structural class relative to the accepted inventory: one V4 instance is an inverted T formed by a lower horizontal cap and a central stem extending upward; it is neither an isolated rectangle nor the accepted one-arm L shape.",
+        "The separate rectangular V4 instance lies strictly southeast of the entire T, with positive row and column separation.",
+        "The T's unique maximum-row and maximum-column corner at (50,40) is the nearest T corner to the separate rectangle's top-left corner at (90,90); all other T corners are farther because they do not maximize both coordinates."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The T-shaped V4 instance and the separate rectangular V4 instance have their nearest diagonal corners separated by at least 33 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V4": {
+            "components": [
+              {
+                "id": "v4_t_instance",
+                "rects": [
+                  {
+                    "id": "cap",
+                    "rc": [
+                      40,
+                      50,
+                      0,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "stem",
+                    "rc": [
+                      0,
+                      40,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v4_se_instance",
+                "rects": [
+                  {
+                    "id": "body",
+                    "rc": [
+                      51,
+                      61,
+                      41,
+                      51
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bad_x_gap_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 41
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_y_gap_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 51
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_corner_distance",
+          "kind": "point_distance",
+          "point_a": [
+            50,
+            40
+          ],
+          "point_b": [
+            51,
+            41
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 33,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "No source-defined exemption applies.",
+        "This uses the same new inverted-T structural class: a lower horizontal cap plus a central upward stem, separate from a rectangular V4 instance.",
+        "The separate rectangle is southeast of the T with small positive row and column gaps.",
+        "The T's unique maximum-row and maximum-column corner at (50,40) and the rectangle's top-left corner at (51,41) form the nearest diagonal corner pair; all other T corners are farther from the rectangle."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The T-shaped V4 instance's southeast cap corner is diagonally closer than 33 nm to the separate rectangular V4 instance."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,796 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 56,
+  "Rule ID": "SRAM.NSELECT.ACTIVE.EN.4",
+  "_rule_type": "EN",
+  "source_rule": {
+    "Description": "Minimum vertical enclosure of ACTIVE (interacting with SRAMDRC) by NSELECT",
+    "Operator": ">=",
+    "Value": "13.5",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_c1",
+                "rects": [
+                  {
+                    "id": "active_r1",
+                    "rc": [
+                      50,
+                      70,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "nselect_c1",
+                "rects": [
+                  {
+                    "id": "nselect_r1",
+                    "rc": [
+                      20,
+                      100,
+                      30,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_c1",
+                "rects": [
+                  {
+                    "id": "sramdrc_r1",
+                    "rc": [
+                      40,
+                      80,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "good_bottom_enclosure_c1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_top_enclosure_c1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 100
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Direct construction (no selected catalog reference): SRAMDRC fully contains ACTIVE for the interacting applicability branch.",
+        "NSELECT encloses ACTIVE vertically with both bottom and top margins >= 13.5 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "ACTIVE interacts with SRAMDRC by containment and both vertical enclosure margins provided by NSELECT are at least 13.5 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_c2",
+                "rects": [
+                  {
+                    "id": "active_r2",
+                    "rc": [
+                      50,
+                      70,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "nselect_c2",
+                "rects": [
+                  {
+                    "id": "nselect_r2",
+                    "rc": [
+                      49,
+                      100,
+                      30,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_c2",
+                "rects": [
+                  {
+                    "id": "sramdrc_r2",
+                    "rc": [
+                      40,
+                      80,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_bottom_enclosure_c2",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 49
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "stabilized_top_enclosure_c2",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 100
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "SRAMDRC fully contains ACTIVE for applicability.",
+        "The bottom vertical enclosure margin is below 13.5 nm while the top margin remains at least 13.5 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "ACTIVE interacts with SRAMDRC, but the bottom vertical enclosure of ACTIVE by NSELECT is less than 13.5 nm; the top margin is kept valid."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_c3",
+                "rects": [
+                  {
+                    "id": "active_r3",
+                    "rc": [
+                      50,
+                      70,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "nselect_c3",
+                "rects": [
+                  {
+                    "id": "nselect_r3",
+                    "rc": [
+                      20,
+                      71,
+                      30,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_c3",
+                "rects": [
+                  {
+                    "id": "sramdrc_r3",
+                    "rc": [
+                      40,
+                      80,
+                      40,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "stabilized_bottom_enclosure_c3",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_top_enclosure_c3",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 71
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "SRAMDRC fully contains ACTIVE for applicability.",
+        "The top vertical enclosure margin is below 13.5 nm while the bottom margin remains at least 13.5 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "ACTIVE interacts with SRAMDRC, but the top vertical enclosure of ACTIVE by NSELECT is less than 13.5 nm; the bottom margin is kept valid."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_c4",
+                "rects": [
+                  {
+                    "id": "active_r4",
+                    "rc": [
+                      50,
+                      70,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "nselect_c4",
+                "rects": [
+                  {
+                    "id": "nselect_r4",
+                    "rc": [
+                      20,
+                      100,
+                      30,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_c4",
+                "rects": [
+                  {
+                    "id": "sramdrc_r4",
+                    "rc": [
+                      45,
+                      75,
+                      60,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "good_bottom_enclosure_c4",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_top_enclosure_c4",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 100
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "SRAMDRC partially overlaps ACTIVE with positive area; neither shape contains the other, selecting a distinct interacting applicability form.",
+        "Both vertical enclosure margins of ACTIVE by NSELECT are at least 13.5 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "ACTIVE interacts with SRAMDRC by positive-area partial overlap and both vertical enclosure margins are at least 13.5 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_c5",
+                "rects": [
+                  {
+                    "id": "active_r5",
+                    "rc": [
+                      50,
+                      70,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "nselect_c5",
+                "rects": [
+                  {
+                    "id": "nselect_r5",
+                    "rc": [
+                      49,
+                      100,
+                      30,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_c5",
+                "rects": [
+                  {
+                    "id": "sramdrc_r5",
+                    "rc": [
+                      45,
+                      75,
+                      60,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_bottom_enclosure_c5",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 49
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "stabilized_top_enclosure_c5",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 100
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "ACTIVE interacts with SRAMDRC by positive-area partial overlap, and the overlap includes the failed bottom edge.",
+        "The bottom vertical enclosure margin is below 13.5 nm while the top margin remains at least 13.5 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "ACTIVE interacts with SRAMDRC by partial overlap, but the bottom vertical enclosure by NSELECT is less than 13.5 nm; the top margin is kept valid."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_c6",
+                "rects": [
+                  {
+                    "id": "active_r6",
+                    "rc": [
+                      50,
+                      70,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "nselect_c6",
+                "rects": [
+                  {
+                    "id": "nselect_r6",
+                    "rc": [
+                      20,
+                      100,
+                      30,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_c6",
+                "rects": [
+                  {
+                    "id": "sramdrc_r6",
+                    "rc": [
+                      50,
+                      70,
+                      70,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "good_bottom_enclosure_c6",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "good_top_enclosure_c6",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 100
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "SRAMDRC shares a nonzero-length vertical edge with ACTIVE, realizing the non-single-vertex contact branch of interacting.",
+        "Both vertical enclosure margins of ACTIVE by NSELECT are at least 13.5 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "ACTIVE interacts with SRAMDRC by non-single-vertex edge contact and both vertical enclosure margins are at least 13.5 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_c7",
+                "rects": [
+                  {
+                    "id": "active_r7",
+                    "rc": [
+                      50,
+                      70,
+                      50,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "nselect_c7",
+                "rects": [
+                  {
+                    "id": "nselect_r7",
+                    "rc": [
+                      20,
+                      71,
+                      30,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_c7",
+                "rects": [
+                  {
+                    "id": "sramdrc_r7",
+                    "rc": [
+                      50,
+                      70,
+                      70,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "stabilized_bottom_enclosure_c7",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_top_enclosure_c7",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 71
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "ACTIVE interacts with SRAMDRC by non-single-vertex edge contact.",
+        "The top vertical enclosure margin is below 13.5 nm while the bottom margin remains at least 13.5 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "ACTIVE interacts with SRAMDRC by edge contact, but the top vertical enclosure by NSELECT is less than 13.5 nm; the bottom margin is kept valid."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

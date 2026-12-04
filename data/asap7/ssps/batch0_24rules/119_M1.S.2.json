@@ -1,0 +1,294 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 119,
+  "Rule ID": "M1.S.2",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (tip-to-side) spacing between two M1 layer polygons' edges, when one of the edges is <= 36 nm and the other is > 36 nm",
+    "Operator": ">=",
+    "Value": "25",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M1": {
+            "components": [
+              {
+                "id": "short_tip_polygon",
+                "rects": [
+                  {
+                    "id": "short_tip_rect",
+                    "rc": [
+                      20,
+                      30,
+                      20,
+                      24
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "long_side_polygon",
+                "rects": [
+                  {
+                    "id": "long_side_rect",
+                    "rc": [
+                      40,
+                      50,
+                      40,
+                      48
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "short_tip_width_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "short_tip_width_max",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 24
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "short_polygon_side_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "long_polygon_tip_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "long_side_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 36,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "near_tip_to_side_spacing",
+          "kind": "point_distance",
+          "point_a": [
+            30,
+            24
+          ],
+          "point_b": [
+            40,
+            40
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "near_tip_to_far_side_spacing",
+          "kind": "point_distance",
+          "point_a": [
+            30,
+            24
+          ],
+          "point_b": [
+            40,
+            48
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "far_tip_to_near_side_spacing",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            24
+          ],
+          "point_b": [
+            40,
+            40
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "far_tip_to_far_side_spacing",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            24
+          ],
+          "point_b": [
+            40,
+            48
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "near_tip_to_side_spacing",
+          "kind": "point_distance",
+          "point_a": [
+            30,
+            24
+          ],
+          "point_b": [
+            40,
+            40
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "near_tip_to_far_side_spacing",
+          "kind": "point_distance",
+          "point_a": [
+            30,
+            24
+          ],
+          "point_b": [
+            40,
+            48
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "far_tip_to_near_side_spacing",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            24
+          ],
+          "point_b": [
+            40,
+            40
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "far_tip_to_far_side_spacing",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            24
+          ],
+          "point_b": [
+            40,
+            48
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 25,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The short_tip_rect horizontal end edges are 18–36 nm; its vertical side edges exceed 36 nm. The long_side_rect horizontal tips and vertical sides both exceed 36 nm, so the four listed corner pairs cover the qualifying short-tip to long-side pairs.",
+        "The point pairs bind the actual corners of positively separated perpendicular edges. No SRAMDRC geometry is drawn, satisfying the stated default scope.",
+        "A feasible violation assignment in nm is short_tip_rect x=[100,120], y=[100,150] and long_side_rect x=[130,180], y=[160,220]. The nearest pair is sqrt(10^2+10^2)<25 nm; the other three exceed 25 nm. For a pass, place the long_side_rect at x=[140,190], y=[170,230], giving nearest spacing sqrt(20^2+20^2)>=25 nm and keeping the other pairs above the limit."
+      ]
+    }
+  ],
+  "unsupported": null
+}

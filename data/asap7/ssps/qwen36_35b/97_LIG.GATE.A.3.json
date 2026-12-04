@@ -1,0 +1,369 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 97,
+  "Rule ID": "LIG.GATE.A.3",
+  "_rule_type": "A",
+  "source_rule": {
+    "Description": "Minimum area of overlap between LIG (lying completely outside the layer SRAMDRC) and GATE (not cut using GCUT)",
+    "Operator": ">=",
+    "Value": "320",
+    "Units": "nm^2",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "g1",
+                "rects": [
+                  {
+                    "id": "g1_r1",
+                    "rc": [
+                      0,
+                      80,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "l1",
+                "rects": [
+                  {
+                    "id": "l1_r1",
+                    "rc": [
+                      0,
+                      80,
+                      0,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "s1",
+                "rects": [
+                  {
+                    "id": "s1_r1",
+                    "rc": [
+                      100,
+                      120,
+                      100,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Normal good witness. GATE 20x40 nm, LIG 16x80 nm. Overlap area 800 nm^2 satisfies >= 320 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Overlap area 800 nm^2 satisfies >= 320 nm^2 threshold."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "g2",
+                "rects": [
+                  {
+                    "id": "g2_r1",
+                    "rc": [
+                      0,
+                      80,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "l2",
+                "rects": [
+                  {
+                    "id": "l2_r1",
+                    "rc": [
+                      0,
+                      80,
+                      25,
+                      57
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "s2",
+                "rects": [
+                  {
+                    "id": "s2_r1",
+                    "rc": [
+                      100,
+                      120,
+                      100,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v1_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              0,
+              25
+            ],
+            [
+              0,
+              40
+            ],
+            [
+              80,
+              40
+            ],
+            [
+              80,
+              25
+            ]
+          ],
+          "holes": [],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 320,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "Normal bad witness. Overlap region spans y:0-80, x:25-40 (15x80 DBU = 300 nm^2) which is < 320 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Overlap area 300 nm^2 fails >= 320 nm^2 threshold."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "g1",
+                "rects": [
+                  {
+                    "id": "g1_r1",
+                    "rc": [
+                      0,
+                      80,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "l1",
+                "rects": [
+                  {
+                    "id": "l1_r1",
+                    "rc": [
+                      0,
+                      40,
+                      0,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "s1",
+                "rects": [
+                  {
+                    "id": "s1_r1",
+                    "rc": [
+                      100,
+                      110,
+                      100,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Normal good witness. Structural class: Horizontal LIG intersecting vertical GATE at shifted x-position. LIG is 40 nm x 20 nm, GATE is 20 nm x 40 nm. Overlap region is 40 nm x 40 nm yielding 400 nm^2, satisfying >= 320 nm^2. SRAMDRC marker is isolated outside both layers. GCUT is omitted so GATE is uncut."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Overlap area 400 nm^2 satisfies >= 320 nm^2 threshold."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "g2",
+                "rects": [
+                  {
+                    "id": "g2_r1",
+                    "rc": [
+                      0,
+                      80,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LIG": {
+            "components": [
+              {
+                "id": "l2",
+                "rects": [
+                  {
+                    "id": "l2_r1",
+                    "rc": [
+                      20,
+                      60,
+                      10,
+                      42
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "s2",
+                "rects": [
+                  {
+                    "id": "s2_r1",
+                    "rc": [
+                      100,
+                      110,
+                      100,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v1_area",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              42
+            ],
+            [
+              60,
+              42
+            ],
+            [
+              60,
+              20
+            ]
+          ],
+          "holes": [],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 320,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "Normal bad witness. Same horizontal LIG / vertical GATE arrangement. LIG shifted to x:10-42. Overlap region is y:20-60, x:20-42 (40 nm x 22 nm) yielding 220 nm^2, which fails >= 320 nm^2 threshold. GCUT omitted, SRAMDRC isolated."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Overlap area 220 nm^2 fails >= 320 nm^2 threshold."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

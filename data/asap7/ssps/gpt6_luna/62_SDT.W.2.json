@@ -1,0 +1,499 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 62,
+  "Rule ID": "SDT.W.2",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum vertical width of SDT (not interacting with SRAMDRC)",
+    "Operator": ">=",
+    "Value": "27",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "target_sdt",
+                "rects": [
+                  {
+                    "id": "target_rect",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "noninteracting_marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      10,
+                      20,
+                      40,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "vertical_width_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Description: minimum vertical width of SDT not interacting with SRAMDRC; A requires a drawable SDT shape with horizontal width at least 24 nm and no interaction with the marker. The separated SRAMDRC rectangle establishes noninteraction.",
+        "Ordinary Good: vertical width is at least 27 nm. The target rectangle's horizontal and vertical boundaries are bound by the corresponding line_distance measurements."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "SDT has horizontal width >=24 nm, is separated from SRAMDRC, and has vertical width >=27 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "target_sdt",
+                "rects": [
+                  {
+                    "id": "target_rect",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "noninteracting_marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      10,
+                      20,
+                      40,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "horizontal_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vertical_width_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Description: minimum vertical width of SDT not interacting with SRAMDRC; A requires a drawable SDT shape with horizontal width at least 24 nm and no interaction with the marker. The separated SRAMDRC rectangle establishes noninteraction.",
+        "Ordinary Bad: vertical width is below 27 nm while the horizontal-width support remains satisfied. The target rectangle's horizontal and vertical boundaries are bound by the corresponding line_distance measurements."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "SDT has horizontal width >=24 nm, is separated from SRAMDRC, and has vertical width <27 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "target_sdt_a",
+                "rects": [
+                  {
+                    "id": "target_rect_a",
+                    "rc": [
+                      10,
+                      14,
+                      10,
+                      14
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "target_sdt_b",
+                "rects": [
+                  {
+                    "id": "target_rect_b",
+                    "rc": [
+                      20,
+                      24,
+                      10,
+                      14
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "separate_marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      10,
+                      24,
+                      30,
+                      34
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "horizontal_width_a",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "horizontal_width_b",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "vertical_width_a_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "vertical_width_b_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "A: both SDT rectangles have horizontal width >=24 nm and are geometrically separated from the SRAMDRC marker, establishing not-interacting. The marker is retained as a drawable physical layer.",
+        "Ordinary Good: both distinct SDT shapes meet the minimum vertical width of 27 nm.",
+        "New structural class: two spatially separated SDT targets are drawn as distinct components, rather than one SDT rectangle; this changes the physical arrangement, not merely its dimensions or decomposition.",
+        "No source-defined geometric exemption applies. A feasible assignment uses 8 nm per index step: each SDT is 32 nm by 32 nm, and the marker remains disjoint."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both separated SDT rectangles have horizontal width >=24 nm, avoid SRAMDRC interaction, and have vertical width >=27 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "SDT": {
+            "components": [
+              {
+                "id": "target_sdt_a",
+                "rects": [
+                  {
+                    "id": "target_rect_a",
+                    "rc": [
+                      10,
+                      14,
+                      10,
+                      14
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "target_sdt_b",
+                "rects": [
+                  {
+                    "id": "target_rect_b",
+                    "rc": [
+                      20,
+                      23,
+                      10,
+                      14
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "separate_marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      10,
+                      24,
+                      30,
+                      34
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "horizontal_width_a",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "horizontal_width_b",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vertical_width_b_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 23
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "vertical_width_a_good_support",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "A: both SDT rectangles have horizontal width >=24 nm and are geometrically separated from the SRAMDRC marker, establishing not-interacting. The marker is retained as a drawable physical layer.",
+        "Ordinary Bad: the second SDT rectangle has vertical width <27 nm, while the first retains vertical width >=27 nm and both retain horizontal-width support.",
+        "New structural class: two spatially separated SDT targets are drawn as distinct components, rather than one SDT rectangle; this changes the physical arrangement, not merely its dimensions or decomposition.",
+        "No source-defined geometric exemption applies. A feasible assignment uses 8 nm per index step: SDT A is 32 nm by 32 nm, SDT B is 32 nm by 24 nm, and the marker remains disjoint."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Both separated SDT rectangles meet horizontal-width support and avoid SRAMDRC interaction, but SDT B has vertical width <27 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

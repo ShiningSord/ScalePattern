@@ -1,0 +1,445 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 55,
+  "Rule ID": "SRAM.NSELECT.ACTIVE.EN.3",
+  "_rule_type": "EN",
+  "source_rule": {
+    "Description": "Minimum horizontal enclosure of ACTIVE (interacting with SRAMDRC) by NSELECT",
+    "Operator": ">=",
+    "Value": "13.5",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_reg",
+                "rects": [
+                  {
+                    "id": "active_rect",
+                    "rc": [
+                      10,
+                      20,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "nselect_reg",
+                "rects": [
+                  {
+                    "id": "nselect_rect",
+                    "rc": [
+                      5,
+                      25,
+                      10,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_reg",
+                "rects": [
+                  {
+                    "id": "sramdrc_rect",
+                    "rc": [
+                      8,
+                      22,
+                      18,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "enc_left",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_right",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Horizontal enclosure of ACTIVE by NSELECT. NSELECT extends beyond ACTIVE on both left and right edges. SRAMDRC marker overlaps ACTIVE to satisfy interaction applicability.",
+        "Left margin: 10 indices (80 nm) >= 13.5 nm. Right margin: 10 indices (80 nm) >= 13.5 nm. Pass."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "NSELECT fully satisfies horizontal enclosure >= 13.5 nm on both sides while ACTIVE interacts with SRAMDRC marker."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_reg",
+                "rects": [
+                  {
+                    "id": "active_rect",
+                    "rc": [
+                      10,
+                      20,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "nselect_reg",
+                "rects": [
+                  {
+                    "id": "nselect_rect",
+                    "rc": [
+                      5,
+                      25,
+                      19,
+                      39
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sramdrc_reg",
+                "rects": [
+                  {
+                    "id": "sramdrc_rect",
+                    "rc": [
+                      8,
+                      22,
+                      18,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_left",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 19
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Horizontal enclosure violation. Left margin is 1 index (8 nm) which is < 13.5 nm. Right margin is 9 indices (72 nm) >= 13.5 nm. Single-fault violation suffices.",
+        "SRAMDRC marker interaction maintained."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Left horizontal enclosure margin is insufficient (8 nm < 13.5 nm), failing the required minimum enclosure."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act_main",
+                "rects": [
+                  {
+                    "id": "r_act",
+                    "rc": [
+                      10,
+                      20,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "nselect_split",
+                "rects": [
+                  {
+                    "id": "r_nsel_l",
+                    "rc": [
+                      8,
+                      22,
+                      4,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "r_nsel_r",
+                    "rc": [
+                      8,
+                      22,
+                      30,
+                      46
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "r_sram",
+                    "rc": [
+                      12,
+                      18,
+                      22,
+                      28
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "enc_left",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_right",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 46
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Structural difference: NSELECT is split into two disjoint patches (left and right) instead of a single continuous wrapper. Each patch independently must satisfy the minimum horizontal enclosure from the vertical edges of the contiguous ACTIVE rectangle.",
+        "Left margin: 16 indices (128 nm) >= 13.5 nm. Right margin: 16 indices (128 nm) >= 13.5 nm. SRAMDRC marker overlaps ACTIVE for applicability. Pass."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Split NSELECT patches both satisfy horizontal enclosure >= 13.5 nm from ACTIVE vertical edges while SRAMDRC interaction is maintained."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act_main",
+                "rects": [
+                  {
+                    "id": "r_act",
+                    "rc": [
+                      10,
+                      20,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "NSELECT": {
+            "components": [
+              {
+                "id": "nselect_split",
+                "rects": [
+                  {
+                    "id": "r_nsel_l",
+                    "rc": [
+                      8,
+                      22,
+                      19,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "r_nsel_r",
+                    "rc": [
+                      8,
+                      22,
+                      30,
+                      46
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_marker",
+                "rects": [
+                  {
+                    "id": "r_sram",
+                    "rc": [
+                      12,
+                      18,
+                      22,
+                      28
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_left",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 19
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 13.5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Split NSELECT topology with a single-fault violation. Left patch extends only 1 index (8 nm) which is < 13.5 nm. Right patch extends 16 indices (128 nm) >= 13.5 nm.",
+        "SRAMDRC marker interaction maintained. The modular structure tests independent compliance per patch."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Left split NSELECT patch fails horizontal enclosure (8 nm < 13.5 nm), violating the minimum requirement despite right patch compliance and marker interaction."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

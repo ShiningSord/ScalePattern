@@ -1,0 +1,555 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 23,
+  "Rule ID": "GATE.ACTIVE.S.4",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum horizontal spacing between ACTIVE and GATE (not cut by GCUT and not interacting with ACTIVE)",
+    "Operator": ">=",
+    "Value": "9",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "g1",
+                "rects": [
+                  {
+                    "id": "gr1",
+                    "rc": [
+                      10,
+                      90,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "a1",
+                "rects": [
+                  {
+                    "id": "ar1",
+                    "rc": [
+                      10,
+                      90,
+                      70,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "s1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 9,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good: horizontal spacing 10nm >= 9nm. GCUT omitted to satisfy 'not cut'. Gap > 0 satisfies 'not interacting'."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Passing horizontal spacing witness."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "g1",
+                "rects": [
+                  {
+                    "id": "gr1",
+                    "rc": [
+                      10,
+                      90,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "a1",
+                "rects": [
+                  {
+                    "id": "ar1",
+                    "rc": [
+                      10,
+                      90,
+                      66,
+                      106
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 66
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 9,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad: horizontal spacing 8nm < 9nm. GCUT omitted. Gap > 0 satisfies 'not interacting'."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Failing horizontal spacing witness."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "g1",
+                "rects": [
+                  {
+                    "id": "gr1",
+                    "rc": [
+                      10,
+                      90,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g2",
+                "rects": [
+                  {
+                    "id": "gr2",
+                    "rc": [
+                      40,
+                      120,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "a1",
+                "rects": [
+                  {
+                    "id": "ar1",
+                    "rc": [
+                      10,
+                      90,
+                      70,
+                      102
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "a2",
+                "rects": [
+                  {
+                    "id": "ar2",
+                    "rc": [
+                      40,
+                      120,
+                      80,
+                      112
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "s1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 9,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "s2",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 9,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good: Two disjoint GATE-ACTIVE pairs. Horizontal gaps are 20db (10nm) and 30db (15nm), both >= 9nm. GCUT omitted to satisfy 'not cut'. Disjoint pairs ensure 'not interacting'. Structurally differs from single-pair plan by using two separated component clusters."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Dual-pair horizontal spacing witness."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "g1",
+                "rects": [
+                  {
+                    "id": "gr1",
+                    "rc": [
+                      10,
+                      90,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "g2",
+                "rects": [
+                  {
+                    "id": "gr2",
+                    "rc": [
+                      40,
+                      120,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "a1",
+                "rects": [
+                  {
+                    "id": "ar1",
+                    "rc": [
+                      10,
+                      90,
+                      70,
+                      102
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "a2",
+                "rects": [
+                  {
+                    "id": "ar2",
+                    "rc": [
+                      40,
+                      120,
+                      65,
+                      97
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 65
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 9,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad: Two disjoint pairs. Lower pair gap is 15db (7.5nm) < 9nm, establishing violation. Upper pair gap remains 10nm. GCUT omitted. Disjoint pairs ensure 'not interacting'. Uses same dual-cluster topology to test localized failure within a multi-component layout."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Localized spacing violation in dual-pair layout."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "g1",
+                "rects": [
+                  {
+                    "id": "gr1",
+                    "rc": [
+                      40,
+                      120,
+                      50,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "a1",
+                "rects": [
+                  {
+                    "id": "ar1",
+                    "rc": [
+                      10,
+                      64,
+                      0,
+                      32
+                    ]
+                  },
+                  {
+                    "id": "ar2",
+                    "rc": [
+                      64,
+                      118,
+                      0,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "s1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 9,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good: Single GATE flanked by two vertically stacked ACTIVE blocks. GATE spans the vertical boundary between the two ACTives. Horizontal gap is 18db (9nm), meeting >=9nm threshold. GCUT omitted to satisfy 'not cut'. Disjoint geometry ensures 'not interacting'. Structurally distinct from side-by-side or disjoint-cluster plans by employing vertical stacking on the active side while maintaining a single gate witness."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Passing horizontal spacing witness with stacked active structure."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "g1",
+                "rects": [
+                  {
+                    "id": "gr1",
+                    "rc": [
+                      40,
+                      120,
+                      46,
+                      86
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "a1",
+                "rects": [
+                  {
+                    "id": "ar1",
+                    "rc": [
+                      10,
+                      64,
+                      0,
+                      32
+                    ]
+                  },
+                  {
+                    "id": "ar2",
+                    "rc": [
+                      64,
+                      118,
+                      0,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "v1",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 46
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 9,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad: Same stacked-active topology. GATE shifted left, reducing horizontal gap to 14db (7nm) < 9nm, triggering violation. GCUT omitted. Disjoint geometry ensures 'not interacting'. Tests localized spacing failure within the stacked configuration."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Failing horizontal spacing witness in stacked active structure."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

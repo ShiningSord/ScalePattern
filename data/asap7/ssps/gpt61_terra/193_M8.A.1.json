@@ -1,0 +1,850 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 193,
+  "Rule ID": "M8.A.1",
+  "_rule_type": "A",
+  "source_rule": {
+    "Description": "Minimum area of M8",
+    "Operator": ">=",
+    "Value": "7520",
+    "Units": "nm^2",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "rectangle",
+                "rects": [
+                  {
+                    "id": "metal",
+                    "rc": [
+                      10,
+                      30,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "height_floor",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "area_pass",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              30
+            ],
+            [
+              30,
+              30
+            ],
+            [
+              30,
+              10
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 7520,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "area_fail",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              30
+            ],
+            [
+              30,
+              30
+            ],
+            [
+              30,
+              10
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 7520,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "One rectangular M8 structure; the empty SRAMDRC marker satisfies the default scope.",
+        "Feasible heights include 94 nm for pass and 80 nm for violation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The M8 material area meets the minimum."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The M8 material area is below the minimum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "l_shape",
+                "rects": [
+                  {
+                    "id": "vertical_leg",
+                    "rc": [
+                      10,
+                      30,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "horizontal_leg",
+                    "rc": [
+                      10,
+                      20,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "vertical_leg_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "horizontal_projection",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "horizontal_leg_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "vertical_projection_floor",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "area_pass",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              30
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              30,
+              20
+            ],
+            [
+              30,
+              10
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 7520,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "area_fail",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              30
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              30,
+              20
+            ],
+            [
+              30,
+              10
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 7520,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "The rectangles share an edge and form one connected L-shaped M8 structure; the measurement follows its material boundary.",
+        "The empty SRAMDRC marker satisfies the default scope. Feasible vertical projections above the horizontal leg include 108 nm for pass and 80 nm for violation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The connected M8 material area meets the minimum."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The connected M8 material area is below the minimum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "ring",
+                "rects": [
+                  {
+                    "id": "bottom",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "top",
+                    "rc": [
+                      30,
+                      40,
+                      10,
+                      40
+                    ]
+                  },
+                  {
+                    "id": "left",
+                    "rc": [
+                      20,
+                      30,
+                      10,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "right",
+                    "rc": [
+                      20,
+                      30,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "hole_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bottom_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "top_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "hole_height_floor",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "material_area_pass",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              40
+            ],
+            [
+              40,
+              40
+            ],
+            [
+              40,
+              10
+            ]
+          ],
+          "holes": [
+            [
+              [
+                20,
+                20
+              ],
+              [
+                20,
+                30
+              ],
+              [
+                30,
+                30
+              ],
+              [
+                30,
+                20
+              ]
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 7520,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "material_area_fail",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              10
+            ],
+            [
+              10,
+              40
+            ],
+            [
+              40,
+              40
+            ],
+            [
+              40,
+              10
+            ]
+          ],
+          "holes": [
+            [
+              [
+                20,
+                20
+              ],
+              [
+                20,
+                30
+              ],
+              [
+                30,
+                30
+              ],
+              [
+                30,
+                20
+              ]
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 7520,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "The four rectangles form one connected M8 ring with a physical hole; the measured area excludes the hole. The SRAMDRC marker is absent.",
+        "An outer height of 128 nm gives 7520 nm^2; 100 nm gives 6400 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The connected M8 material area meets the minimum."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The connected M8 material area is below the minimum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "t_shape",
+                "rects": [
+                  {
+                    "id": "stem",
+                    "rc": [
+                      10,
+                      20,
+                      20,
+                      30
+                    ]
+                  },
+                  {
+                    "id": "crossbar",
+                    "rc": [
+                      20,
+                      30,
+                      10,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_arm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "stem_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_arm",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 30
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "crossbar_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "stem_height_floor",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "area_pass",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              20
+            ],
+            [
+              10,
+              30
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              20,
+              40
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              30,
+              10
+            ],
+            [
+              20,
+              10
+            ],
+            [
+              20,
+              20
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 7520,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "area_fail",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              10,
+              20
+            ],
+            [
+              10,
+              30
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              20,
+              40
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              30,
+              10
+            ],
+            [
+              20,
+              10
+            ],
+            [
+              20,
+              20
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 7520,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "The rectangles share an edge and form one connected T-shaped M8 structure. The SRAMDRC marker is absent.",
+        "A stem height of 68 nm gives 7520 nm^2; 40 nm gives 6400 nm^2."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The connected M8 material area meets the minimum."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The connected M8 material area is below the minimum."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,847 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 186,
+  "Rule ID": "M8.S.2",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (tip-to-side) spacing between two M8 layer polygons' edges, when one of the edges is < 80 nm and the other is >= 80 nm",
+    "Operator": ">=",
+    "Value": "43",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "short_tip_polygon",
+                "rects": [
+                  {
+                    "id": "short_tip_rect",
+                    "rc": [
+                      40,
+                      44,
+                      20,
+                      25
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "long_side_polygon",
+                "rects": [
+                  {
+                    "id": "long_side_rect",
+                    "rc": [
+                      20,
+                      80,
+                      30,
+                      34
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "short_tip_edge_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 44
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "long_side_edge_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "opposite_side_pair_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 34
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "tip_to_side_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "A horizontal polygon's right tip edge is shorter than 80 nm and faces the vertical polygon's long side edge; their y-ranges overlap. The opposite-side pair is also kept at or above 43 nm.",
+        "One feasible assignment: x[20,25,30,34]=[160,200,240,272] nm; y[20,40,44,80]=[160,320,352,640] nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The qualifying tip-to-side gap is at least 43 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "short_tip_polygon",
+                "rects": [
+                  {
+                    "id": "short_tip_rect",
+                    "rc": [
+                      40,
+                      44,
+                      20,
+                      25
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "long_side_polygon",
+                "rects": [
+                  {
+                    "id": "long_side_rect",
+                    "rc": [
+                      20,
+                      80,
+                      29,
+                      34
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "short_tip_edge_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 44
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "long_side_edge_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "opposite_side_pair_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 34
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "tip_to_side_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 29
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same tip-to-side construction as the normal Good candidate, with the qualifying gap reduced while the opposite-side pair remains at or above 43 nm.",
+        "One feasible assignment: x[20,25,29,34]=[160,200,232,272] nm; y[20,40,44,80]=[160,320,352,640] nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The qualifying tip-to-side gap is less than 43 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "stepped_short_edge_polygon",
+                "rects": [
+                  {
+                    "id": "main_rect",
+                    "rc": [
+                      40,
+                      50,
+                      20,
+                      25
+                    ]
+                  },
+                  {
+                    "id": "side_tab",
+                    "rc": [
+                      45,
+                      48,
+                      25,
+                      29
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "long_side_polygon",
+                "rects": [
+                  {
+                    "id": "long_rect",
+                    "rc": [
+                      20,
+                      80,
+                      30,
+                      34
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "short_tip_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 45
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "long_side_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "other_exposed_tip_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "opposite_side_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 34
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "stepped_tip_to_side_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 29
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural form: the short-edge polygon is a stepped union with a side tab, rather than a single rectangle; the tab's exposed short vertical tip faces the long side of the other polygon. The other exposed short edge and the opposite-side pair remain at least 43 nm apart.",
+        "Feasible assignment: x[20,25,29,30,34]=[160,240,280,328,400] nm; y[20,40,45,48,50,80]=[160,320,360,384,400,640] nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The tab's qualifying tip-to-side gap is at least 43 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "stepped_short_edge_polygon",
+                "rects": [
+                  {
+                    "id": "main_rect",
+                    "rc": [
+                      40,
+                      50,
+                      20,
+                      25
+                    ]
+                  },
+                  {
+                    "id": "side_tab",
+                    "rc": [
+                      45,
+                      48,
+                      25,
+                      29
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "long_side_polygon",
+                "rects": [
+                  {
+                    "id": "long_rect",
+                    "rc": [
+                      20,
+                      80,
+                      30,
+                      34
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "short_tip_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 45
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 48
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "long_side_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "other_exposed_tip_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "opposite_side_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 34
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "stepped_tip_to_side_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 29
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same stepped union: the tab's short vertical tip is closer than 43 nm to the other polygon's long side, while the other exposed short edge and opposite-side pair remain compliant.",
+        "Feasible assignment: x[20,25,29,30,34]=[160,240,280,322,400] nm; y[20,40,45,48,50,80]=[160,320,360,384,400,640] nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The qualifying tab-tip to long-side spacing is less than 43 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "short_tip_polygon",
+                "rects": [
+                  {
+                    "id": "short_tip_rect",
+                    "rc": [
+                      40,
+                      44,
+                      20,
+                      25
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "L_shaped_long_side_polygon",
+                "rects": [
+                  {
+                    "id": "vertical_stem",
+                    "rc": [
+                      20,
+                      80,
+                      30,
+                      34
+                    ]
+                  },
+                  {
+                    "id": "top_arm",
+                    "rc": [
+                      20,
+                      24,
+                      34,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "short_tip_edge_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 44
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "long_side_edge_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "opposite_side_pair_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "tip_to_side_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: the long-side polygon is an L-shaped union with a connected top arm; its exposed vertical left boundary faces the short tip of the separate rectangle. This is distinct from the prior rectangular long-side and stepped short-side forms.",
+        "Feasible assignment: x[20,25,30,34,50]=[160,200,248,280,408] nm; y[20,24,40,44,80]=[160,192,320,352,640] nm. The arm meets the stem along x=34 from y=20 to y=24."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The qualifying short-tip to long-side gap is at least 43 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "short_tip_polygon",
+                "rects": [
+                  {
+                    "id": "short_tip_rect",
+                    "rc": [
+                      40,
+                      44,
+                      20,
+                      25
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "L_shaped_long_side_polygon",
+                "rects": [
+                  {
+                    "id": "vertical_stem",
+                    "rc": [
+                      20,
+                      80,
+                      30,
+                      34
+                    ]
+                  },
+                  {
+                    "id": "top_arm",
+                    "rc": [
+                      20,
+                      24,
+                      34,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "short_tip_edge_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 44
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "long_side_edge_length",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "opposite_side_pair_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "tip_to_side_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 43,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same L-shaped long-side construction: the short polygon's right tip faces the exposed vertical left side of the connected stem and top arm union; the opposite-side pair remains compliant.",
+        "Feasible assignment: x[20,25,30,34,50]=[160,200,232,264,392] nm; y[20,24,40,44,80]=[160,192,320,352,640] nm. The arm meets the stem along x=34 from y=20 to y=24."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The qualifying short-tip to long-side gap is less than 43 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

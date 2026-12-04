@@ -1,0 +1,878 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 38,
+  "Rule ID": "SRAM.ACTIVE.A.2B",
+  "_rule_type": "A",
+  "source_rule": {
+    "Description": "Minimum enclosed area of an ACTIVE layer polygon that interacts with layer SRAMDRC",
+    "Operator": ">=",
+    "Value": "432",
+    "Units": "nm^2",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_ring",
+                "rects": [
+                  {
+                    "id": "bottom",
+                    "rc": [
+                      1,
+                      2,
+                      1,
+                      4
+                    ]
+                  },
+                  {
+                    "id": "top",
+                    "rc": [
+                      3,
+                      4,
+                      1,
+                      4
+                    ]
+                  },
+                  {
+                    "id": "left",
+                    "rc": [
+                      2,
+                      3,
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "id": "right",
+                    "rc": [
+                      2,
+                      3,
+                      3,
+                      4
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      0,
+                      5,
+                      0,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bottom_thickness",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "top_thickness",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "left_thickness",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_thickness",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "void_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "void_area_good",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 432,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "void_area_bad",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 432,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "The four ACTIVE rectangles form one connected ring with a physical rectangular void. SRAMDRC contains the ring, establishing interaction with the complete ACTIVE polygon.",
+        "Feasible void widths include 16 nm for a 432 nm^2 pass and 10 nm for a 270 nm^2 violation. The ring and marker fit within the runtime frame."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The interacting ACTIVE polygon encloses a void of at least 432 nm^2."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The interacting ACTIVE polygon encloses a void smaller than 432 nm^2."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "two_hole_active",
+                "rects": [
+                  {
+                    "id": "bottom",
+                    "rc": [
+                      1,
+                      2,
+                      1,
+                      6
+                    ]
+                  },
+                  {
+                    "id": "top",
+                    "rc": [
+                      3,
+                      4,
+                      1,
+                      6
+                    ]
+                  },
+                  {
+                    "id": "left",
+                    "rc": [
+                      2,
+                      3,
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "id": "divider",
+                    "rc": [
+                      2,
+                      3,
+                      3,
+                      4
+                    ]
+                  },
+                  {
+                    "id": "right",
+                    "rc": [
+                      2,
+                      3,
+                      5,
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      0,
+                      5,
+                      0,
+                      7
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bottom_thickness",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "top_thickness",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "void_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "left_thickness",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "divider_thickness",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_thickness",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 5
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 6
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "second_void_width",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 5
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "first_void_good",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 432,
+            "units": "nm^2"
+          }
+        },
+        {
+          "id": "second_void_good",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 432,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "first_void_bad",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 432,
+            "units": "nm^2"
+          }
+        },
+        {
+          "id": "second_void_good",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 432,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "The connected ACTIVE polygon has two separate physical holes divided by an ACTIVE bridge, a different structure from the accepted single-hole ring. The SRAMDRC marker contains the complete polygon.",
+        "Both holes can be 16 nm wide for a pass. A 10 nm first-hole width produces a violation while the second hole remains at 432 nm^2. All dimensions fit within the runtime frame."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both enclosed voids of the interacting ACTIVE polygon meet the minimum area."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The first enclosed void is below the minimum area while the second meets it."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "notched_hole_active",
+                "rects": [
+                  {
+                    "id": "bottom",
+                    "rc": [
+                      1,
+                      2,
+                      1,
+                      5
+                    ]
+                  },
+                  {
+                    "id": "left",
+                    "rc": [
+                      2,
+                      4,
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "id": "right",
+                    "rc": [
+                      2,
+                      3,
+                      4,
+                      5
+                    ]
+                  },
+                  {
+                    "id": "notch",
+                    "rc": [
+                      3,
+                      4,
+                      3,
+                      5
+                    ]
+                  },
+                  {
+                    "id": "top",
+                    "rc": [
+                      4,
+                      5,
+                      1,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker",
+                "rects": [
+                  {
+                    "id": "marker_rect",
+                    "rc": [
+                      0,
+                      6,
+                      0,
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "bottom_thickness",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "lower_void_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 2
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 3
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "upper_void_height",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "top_thickness",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 5
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "left_thickness",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "notch_depth",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 3
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_thickness",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 4
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 5
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "void_area_good",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 432,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "void_area_bad",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 432,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "The connected ACTIVE polygon encloses one L-shaped physical void; the inward step distinguishes it from the previously accepted rectangular hole. SRAMDRC contains the polygon.",
+        "A 6 nm distance from x index 2 to 3 gives a 432 nm^2 void; 4 nm gives 324 nm^2. Both assignments fit within the runtime frame."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The enclosed void of the interacting ACTIVE polygon meets the minimum area."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The enclosed void of the interacting ACTIVE polygon is smaller than the minimum area."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

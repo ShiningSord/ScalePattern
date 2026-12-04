@@ -1,0 +1,427 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 159,
+  "Rule ID": "M6.W.2",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Maximum vertical width of M6",
+    "Operator": "<=",
+    "Value": "640",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_good",
+                "rects": [
+                  {
+                    "id": "r_good",
+                    "rc": [
+                      20,
+                      60,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "wc_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 640,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good: M6 rectangle vertical span constrained to <= 640 nm. Default SRAMDRC non-interacting scope satisfied by absence of SRAM markers."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical width passes maximum 640 nm limit."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "m6_bad",
+                "rects": [
+                  {
+                    "id": "r_bad",
+                    "rc": [
+                      20,
+                      100,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "wc_viol",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 640,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad: M6 rectangle vertical span constrained to > 640 nm, violating maximum width rule."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical width violates maximum 640 nm limit."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "lshape_good_comp",
+                "rects": [
+                  {
+                    "id": "r_g1",
+                    "rc": [
+                      20,
+                      60,
+                      30,
+                      70
+                    ]
+                  },
+                  {
+                    "id": "r_g2",
+                    "rc": [
+                      60,
+                      85,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "wc_pass_g1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 60
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 640,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "wc_pass_g2",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 85
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 640,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "L-shaped Manhattan polygon composed of two orthogonal rectangles joined at a corner jog. Demonstrates max vertical width constraint on a non-trivial connected topology, structurally distinct from the accepted single-rectangle class."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical width of each L-shape branch constrained to <= 640 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "lshape_bad_comp",
+                "rects": [
+                  {
+                    "id": "r_b1",
+                    "rc": [
+                      20,
+                      115,
+                      30,
+                      70
+                    ]
+                  },
+                  {
+                    "id": "r_b2",
+                    "rc": [
+                      115,
+                      126,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "wc_viol_b1",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 115
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 640,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Taller L-shaped Manhattan polygon. The primary branch exceeds the 640 nm maximum vertical width, constituting a normal violation on a multi-rect corner-joined topology distinct from the single-rectangle violation class."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical width violates maximum 640 nm limit on the main branch."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "c_shape_good",
+                "rects": [
+                  {
+                    "id": "c_top",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "c_bot",
+                    "rc": [
+                      70,
+                      80,
+                      10,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "c_left",
+                    "rc": [
+                      10,
+                      80,
+                      0,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "wc_c_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": "<=",
+          "threshold_literal": {
+            "value": 640,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "C-shaped Manhattan polygon formed by three orthogonal rectangles (top, bottom, and left arms). Structurally distinct from the single-rectangle and L-shaped topologies, featuring an open right side that requires simultaneous vertical width validation on both extremities while maintaining a shared vertical left boundary."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical width constrained to 70 indices (560 nm), satisfying the maximum 640 nm limit."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "c_shape_bad",
+                "rects": [
+                  {
+                    "id": "c_top",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "c_bot",
+                    "rc": [
+                      90,
+                      100,
+                      10,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "c_left",
+                    "rc": [
+                      10,
+                      100,
+                      0,
+                      10
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "wc_c_viol",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 640,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Extended C-shaped Manhattan polygon. The bottom arm is shifted downward, increasing the vertical span to 90 indices (720 nm), which exceeds the 640 nm maximum width limit and constitutes a normal violation on a distinct multi-rect open-loop topology."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Vertical width violates maximum 640 nm limit on the extended C-shape branch."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

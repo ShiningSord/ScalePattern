@@ -1,0 +1,451 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 164,
+  "Rule ID": "M6.S.2",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum horizontal spacing between two M6 layer polygons' edges, regardless of the edge lengths and mask colors",
+    "Operator": ">=",
+    "Value": "40",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "aligned_left_1",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      48,
+                      60,
+                      20,
+                      48
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "aligned_right_1",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      48,
+                      60,
+                      56,
+                      84
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "aligned_pass_h_gap_ge_40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 56
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Aligned equal-transverse-extent M6 polygons with facing vertical edges at x=48 and x=56.",
+        "The measured horizontal spacing is constrained to be at least 40 nm; no source exemption applies.",
+        "No SRAMDRC layer is drawn, preserving the default non-interacting applicability scope."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Two distinct M6 polygons have horizontal edge-to-edge spacing at least 40 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "aligned_left_1_bad",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      48,
+                      60,
+                      20,
+                      48
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "aligned_right_1_bad",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      48,
+                      60,
+                      52,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "aligned_bad_h_gap_lt_40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 48
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 52
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Aligned equal-transverse-extent M6 polygons with the right polygon at x=52.",
+        "The facing-edge horizontal spacing is constrained below 40 nm while remaining positive.",
+        "No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Two distinct M6 polygons are separated horizontally by less than 40 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "contained_left_2",
+                "rects": [
+                  {
+                    "id": "long_left_rect",
+                    "rc": [
+                      40,
+                      68,
+                      16,
+                      52
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "contained_right_2",
+                "rects": [
+                  {
+                    "id": "short_right_rect",
+                    "rc": [
+                      56,
+                      60,
+                      60,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "contained_pass_h_gap_ge_40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 52
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Unequal edge-length form: the shorter right-polygon vertical edge is fully projected inside the longer left-polygon vertical edge.",
+        "The measured facing-edge horizontal spacing is at least 40 nm.",
+        "No source exemption or SRAMDRC interaction is introduced."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The unequal-edge-length M6 pair satisfies the horizontal spacing minimum."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "contained_left_2_bad",
+                "rects": [
+                  {
+                    "id": "long_left_rect",
+                    "rc": [
+                      40,
+                      68,
+                      16,
+                      52
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "contained_right_2_bad",
+                "rects": [
+                  {
+                    "id": "short_right_rect",
+                    "rc": [
+                      56,
+                      60,
+                      56,
+                      92
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "contained_bad_h_gap_lt_40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 52
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 56
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The unequal-edge-length form is retained, with the shorter edge fully projected inside the longer edge.",
+        "The measured facing-edge horizontal spacing is below 40 nm.",
+        "No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The unequal-edge-length M6 pair violates the horizontal spacing minimum."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "staggered_left_3",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      40,
+                      68,
+                      20,
+                      56
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "staggered_right_3",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      56,
+                      76,
+                      64,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "staggered_pass_h_gap_ge_40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 56
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Staggered partial-projection form: neither vertical edge contains the other and their projected overlap has positive length.",
+        "The measured facing-edge horizontal spacing is at least 40 nm.",
+        "No source exemption or SRAMDRC interaction is introduced."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The staggered-projecting M6 pair satisfies the horizontal spacing minimum."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "staggered_left_3_bad",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      40,
+                      68,
+                      20,
+                      56
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "staggered_right_3_bad",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      56,
+                      76,
+                      60,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "staggered_bad_h_gap_lt_40",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 56
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 40,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The staggered partial-projection form is retained with positive edge projection overlap.",
+        "The measured facing-edge horizontal spacing is below 40 nm.",
+        "No source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The staggered-projecting M6 pair violates the horizontal spacing minimum."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

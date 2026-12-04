@@ -1,0 +1,337 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 197,
+  "Rule ID": "V8.S.2",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum corner-to- corner spacing between V8 instances",
+    "Operator": ">=",
+    "Value": "57",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "V8": {
+            "components": [
+              {
+                "id": "via_pass_1",
+                "rects": [
+                  {
+                    "id": "r1_pass",
+                    "rc": [
+                      10,
+                      30,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "via_pass_2",
+                "rects": [
+                  {
+                    "id": "r2_pass",
+                    "rc": [
+                      40,
+                      60,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_pass_dist",
+          "kind": "point_distance",
+          "point_a": [
+            30,
+            30
+          ],
+          "point_b": [
+            40,
+            40
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Pass witness: two V8 rectangles separated diagonally. Facing corners at indices [30,30] and [40,40]. Both row and column indices differ. 1 index = 8 nm in this frame. Euclidean distance ≈ 113.1 nm >= 57 nm.",
+        "Ordinary good: basic applicability met, no exemption, checked predicate holds."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Corner-to-corner spacing >= 57 nm"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V8": {
+            "components": [
+              {
+                "id": "via_viol_1",
+                "rects": [
+                  {
+                    "id": "r1_viol",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "via_viol_2",
+                "rects": [
+                  {
+                    "id": "r2_viol",
+                    "rc": [
+                      25,
+                      35,
+                      25,
+                      35
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_viol_dist",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            20
+          ],
+          "point_b": [
+            25,
+            25
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Violation witness: two V8 rectangles separated diagonally. Facing corners at indices [20,20] and [25,25]. Both row and column indices differ. Euclidean distance ≈ 56.6 nm < 57 nm.",
+        "Ordinary bad: basic applicability met, no exemption, checked predicate fails."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Corner-to-corner spacing < 57 nm"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V8": {
+            "components": [
+              {
+                "id": "via_lshape_1_pass",
+                "rects": [
+                  {
+                    "id": "r_l1a",
+                    "rc": [
+                      10,
+                      15,
+                      10,
+                      14
+                    ]
+                  },
+                  {
+                    "id": "r_l1b",
+                    "rc": [
+                      10,
+                      14,
+                      10,
+                      15
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "via_lshape_2_pass",
+                "rects": [
+                  {
+                    "id": "r_l2a_pass",
+                    "rc": [
+                      20,
+                      25,
+                      20,
+                      24
+                    ]
+                  },
+                  {
+                    "id": "r_l2b_pass",
+                    "rc": [
+                      20,
+                      24,
+                      20,
+                      25
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_pass_corner_dist",
+          "kind": "point_distance",
+          "point_a": [
+            14,
+            14
+          ],
+          "point_b": [
+            20,
+            20
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Pass witness: Two L-shaped V8 instances (2-rect unions). L1 bottom-right convex corner at [14,14]. L2 top-left convex corner at [20,20]. Both row and column indices differ. 1 index = 8 nm. Euclidean distance = sqrt(6^2+6^2)*8 ≈ 67.9 nm >= 57 nm.",
+        "Ordinary good: basic applicability met, no exemption, checked predicate holds.",
+        "Structural difference: L-shaped composite polygons instead of single rectangular witnesses. Tests corner-to-corner spacing on concave/convex vertex pairs."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Corner-to-corner spacing >= 57 nm"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V8": {
+            "components": [
+              {
+                "id": "via_lshape_1_viol",
+                "rects": [
+                  {
+                    "id": "r_l1a",
+                    "rc": [
+                      10,
+                      15,
+                      10,
+                      14
+                    ]
+                  },
+                  {
+                    "id": "r_l1b",
+                    "rc": [
+                      10,
+                      14,
+                      10,
+                      15
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "via_lshape_2_viol",
+                "rects": [
+                  {
+                    "id": "r_l2a_viol",
+                    "rc": [
+                      16,
+                      21,
+                      16,
+                      20
+                    ]
+                  },
+                  {
+                    "id": "r_l2b_viol",
+                    "rc": [
+                      16,
+                      20,
+                      16,
+                      21
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_viol_corner_dist",
+          "kind": "point_distance",
+          "point_a": [
+            14,
+            14
+          ],
+          "point_b": [
+            16,
+            16
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 57,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Violation witness: Two L-shaped V8 instances (2-rect unions). L1 bottom-right convex corner at [14,14]. L2 top-left convex corner at [16,16]. Both row and column indices differ. 1 index = 8 nm. Euclidean distance = sqrt(2^2+2^2)*8 ≈ 22.6 nm < 57 nm.",
+        "Ordinary bad: basic applicability met, no exemption, checked predicate fails.",
+        "Structural difference: L-shaped composite polygons instead of single rectangular witnesses. Tests corner-to-corner spacing on concave/convex vertex pairs."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Corner-to-corner spacing < 57 nm"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

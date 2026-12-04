@@ -1,0 +1,375 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 153,
+  "Rule ID": "V4.S.3",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum corner-to-corner spacing between two V4 instances",
+    "Operator": ">=",
+    "Value": "33",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "V4": {
+            "components": [
+              {
+                "id": "via1",
+                "rects": [
+                  {
+                    "id": "via1_rect",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "via2",
+                "rects": [
+                  {
+                    "id": "via2_rect",
+                    "rc": [
+                      30,
+                      40,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "corner_spacing_good",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            20
+          ],
+          "point_b": [
+            30,
+            30
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 33,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "corner_spacing_bad",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            20
+          ],
+          "point_b": [
+            30,
+            30
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 33,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The two V4 rectangles are diagonally separated; the measured vertices are their nearest corners. The empty SRAMDRC marker satisfies the default scope.",
+        "Both polarities are feasible within the runtime frame; for example, the two gap components may each be 25 nm for the pass and 10 nm for the violation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The nearest corner-to-corner distance is at least 33 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The nearest corner-to-corner distance is less than 33 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V4": {
+            "components": [
+              {
+                "id": "via1",
+                "rects": [
+                  {
+                    "id": "rect1",
+                    "rc": [
+                      10,
+                      20,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "via2",
+                "rects": [
+                  {
+                    "id": "rect2",
+                    "rc": [
+                      30,
+                      40,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "via3",
+                "rects": [
+                  {
+                    "id": "rect3",
+                    "rc": [
+                      50,
+                      60,
+                      50,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "second_pair_spacing",
+          "kind": "point_distance",
+          "point_a": [
+            40,
+            40
+          ],
+          "point_b": [
+            50,
+            50
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 33,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "first_pair_good",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            20
+          ],
+          "point_b": [
+            30,
+            30
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 33,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "first_pair_bad",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            20
+          ],
+          "point_b": [
+            30,
+            30
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 33,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Three diagonally ordered V4 instances form two adjacent corner-spacing relationships, unlike the accepted two-instance arrangement. The first pair is checked and the second pair remains compliant in both polarities.",
+        "The outer pair is farther apart than the second pair in both coordinates, so its nearest corner spacing also exceeds 33 nm. The empty SRAMDRC marker satisfies the default scope.",
+        "For example, each coordinate gap of the second pair can be 25 nm; each coordinate gap of the first pair can be 25 nm for the pass or 10 nm for the violation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "All three instance pairs have corner-to-corner spacing of at least 33 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The first adjacent pair has corner-to-corner spacing below 33 nm while the other pairs remain compliant."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V4": {
+            "components": [
+              {
+                "id": "via1",
+                "rects": [
+                  {
+                    "id": "rect1",
+                    "rc": [
+                      10,
+                      20,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "via2",
+                "rects": [
+                  {
+                    "id": "rect2",
+                    "rc": [
+                      30,
+                      40,
+                      50,
+                      60
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "via3",
+                "rects": [
+                  {
+                    "id": "rect3",
+                    "rc": [
+                      50,
+                      60,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "via1_via3_spacing",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            30
+          ],
+          "point_b": [
+            50,
+            20
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 33,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "via2_via3_spacing",
+          "kind": "point_distance",
+          "point_a": [
+            40,
+            50
+          ],
+          "point_b": [
+            50,
+            20
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 33,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "via1_via2_good",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            40
+          ],
+          "point_b": [
+            30,
+            50
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 33,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "via1_via2_bad",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            40
+          ],
+          "point_b": [
+            30,
+            50
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 33,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The three V4 instances form a bent arrangement: the third lies above and to the left of both others, while the second lies above and to the right of the first. This differs from the accepted diagonally ordered chain.",
+        "Each measurement joins the nearest physical corners of its pair. The two pairs involving the third instance remain compliant in both polarities. The SRAMDRC marker is empty.",
+        "A feasible assignment gives the first pair 25 nm gaps in both axes for the pass or 10 nm gaps for the violation, with the third instance sufficiently far left to satisfy both support constraints."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "All three pairs have nearest corner spacing at least 33 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The first and second instances have corner spacing below 33 nm; the other pairs remain compliant."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

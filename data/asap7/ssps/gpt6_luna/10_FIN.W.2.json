@@ -1,0 +1,502 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 10,
+  "Rule ID": "FIN.W.2",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum horizontal FIN width",
+    "Operator": ">=",
+    "Value": "108",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "fin1",
+                "rects": [
+                  {
+                    "id": "fin_rect",
+                    "rc": [
+                      10,
+                      11,
+                      10,
+                      11
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "fin_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 11
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "horizontal_width_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 11
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Single rectangular FIN has no bend. No SRAMDRC marker is drawn, satisfying the default scope.",
+        "Horizontal width is measured between the rectangle's vertical edges; vertical width is stabilized at 7 nm. A single fin does not instantiate a centerline-pitch relation."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable straight FIN with vertical width 7 nm and horizontal width at least 108 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "fin1",
+                "rects": [
+                  {
+                    "id": "fin_rect",
+                    "rc": [
+                      10,
+                      11,
+                      10,
+                      11
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "fin_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 11
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "horizontal_width_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 11
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Single rectangular FIN has no bend. No SRAMDRC marker is drawn, satisfying the default scope.",
+        "Horizontal width is measured between the rectangle's vertical edges; vertical width is stabilized at 7 nm. A single fin does not instantiate a centerline-pitch relation."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable straight FIN with vertical width 7 nm and horizontal width below 108 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "fin_array",
+                "rects": [
+                  {
+                    "id": "fin_a",
+                    "rc": [
+                      10,
+                      11,
+                      10,
+                      12
+                    ]
+                  },
+                  {
+                    "id": "fin_b",
+                    "rc": [
+                      13,
+                      14,
+                      10,
+                      12
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "fin_a_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 11
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "fin_b_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 13
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "fin_centerline_pitch",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 13
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "horizontal_width_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 12
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "horizontal_width_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 12
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structure: a two-fin parallel array, rather than the accepted single-fin rectangle. Both straight FIN rectangles share the checked horizontal span; each has 7 nm vertical width, and their corresponding lower edges are constrained to the 27 nm centerline pitch. No SRAMDRC marker is drawn, satisfying the default scope.",
+        "The pass and violation measure the shared horizontal boundary pair, so both fins have the same checked width. The array instantiates the pitch relation; the single-fin structure did not."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable straight two-fin array with each fin's vertical width and centerline pitch supported, and shared horizontal width at least 108 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable straight two-fin array with each fin's vertical width and centerline pitch supported, and shared horizontal width below 108 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "three_fin_array",
+                "rects": [
+                  {
+                    "id": "fin_a",
+                    "rc": [
+                      10,
+                      11,
+                      10,
+                      12
+                    ]
+                  },
+                  {
+                    "id": "fin_b",
+                    "rc": [
+                      13,
+                      14,
+                      10,
+                      12
+                    ]
+                  },
+                  {
+                    "id": "fin_c",
+                    "rc": [
+                      16,
+                      17,
+                      10,
+                      12
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "fin_a_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 11
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "fin_b_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 13
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 14
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "fin_c_vertical_width",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 17
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 7,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "fin_a_to_b_centerline_pitch",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 13
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "fin_b_to_c_centerline_pitch",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 13
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 16
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 27,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "horizontal_width_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 12
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "horizontal_width_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 12
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 108,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "A three-fin parallel array is structurally distinct from the accepted single-fin rectangle and two-fin array: it has three separate straight FIN rectangles and two adjacent centerline-pitch relations. Each fin has 7 nm vertical width; the same horizontal boundary pair is checked for the target width. No SRAMDRC marker is drawn, satisfying the default scope.",
+        "The horizontal width constraints provide ordinary Good and Bad witnesses while the per-fin width and adjacent pitch constraints remain supported in both polarities."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable straight three-fin array with each fin's vertical width and adjacent centerline pitches supported, and horizontal width at least 108 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable straight three-fin array with each fin's vertical width and adjacent centerline pitches supported, and horizontal width below 108 nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

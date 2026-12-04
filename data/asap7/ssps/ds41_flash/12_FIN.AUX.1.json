@@ -1,0 +1,258 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 12,
+  "Rule ID": "FIN.AUX.1",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "FIN may not bend",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "straight_fin_good",
+                "rects": [
+                  {
+                    "id": "body",
+                    "rc": [
+                      10,
+                      100,
+                      20,
+                      22
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: one straight vertical FIN rectangle. The drawn FIN has no jog and no L/T/U/Z bend; its boundary is rectangular."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The FIN is a single straight rectangle, so the no-bend predicate is satisfied."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "l_bent_fin_bad",
+                "rects": [
+                  {
+                    "id": "vertical_stem",
+                    "rc": [
+                      10,
+                      66,
+                      20,
+                      26
+                    ]
+                  },
+                  {
+                    "id": "horizontal_arm",
+                    "rc": [
+                      60,
+                      66,
+                      20,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Ordinary Bad: connected L-shaped FIN formed by a vertical stem and a positive-area-overlapping horizontal arm. The union has a 90-degree bend and is not rectangular."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The connected FIN has an L-shaped 90-degree bend, falsifying the no-bend predicate."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "t_bent_fin_bad",
+                "rects": [
+                  {
+                    "id": "vertical_stem",
+                    "rc": [
+                      10,
+                      90,
+                      45,
+                      51
+                    ]
+                  },
+                  {
+                    "id": "top_crossbar",
+                    "rc": [
+                      80,
+                      86,
+                      10,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Ordinary Bad: connected T-shaped FIN with a vertical stem and a positive-area-overlapping top crossbar; the union is a non-rectangular orthogonal T polygon."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The connected FIN forms a T-shaped bend/junction, falsifying the no-bend predicate."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "u_bent_fin_bad",
+                "rects": [
+                  {
+                    "id": "left_stem",
+                    "rc": [
+                      10,
+                      80,
+                      20,
+                      26
+                    ]
+                  },
+                  {
+                    "id": "right_stem",
+                    "rc": [
+                      10,
+                      80,
+                      70,
+                      76
+                    ]
+                  },
+                  {
+                    "id": "bottom_bar",
+                    "rc": [
+                      70,
+                      76,
+                      20,
+                      76
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Ordinary Bad: connected U-shaped FIN with two stems joined by a positive-area-overlapping bottom bar. The union has two bends and an open non-rectangular notch."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The connected FIN forms a U-shaped non-rectangular polygon, falsifying the no-bend predicate."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "FIN": {
+            "components": [
+              {
+                "id": "z_bent_fin_bad",
+                "rects": [
+                  {
+                    "id": "top_bar",
+                    "rc": [
+                      90,
+                      96,
+                      20,
+                      90
+                    ]
+                  },
+                  {
+                    "id": "middle_stem",
+                    "rc": [
+                      30,
+                      96,
+                      44,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "bottom_bar",
+                    "rc": [
+                      30,
+                      36,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Ordinary Bad: connected Z-shaped/jogged FIN with top and bottom horizontal bars joined by a positive-area-overlapping middle stem. The union has multiple opposite bends and is not rectangular."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The connected FIN follows a Z-shaped/jogged path with multiple bends, falsifying the no-bend predicate."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

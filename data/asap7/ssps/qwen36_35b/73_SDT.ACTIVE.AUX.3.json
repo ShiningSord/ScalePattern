@@ -1,0 +1,262 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 73,
+  "Rule ID": "SDT.ACTIVE.AUX.3",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "SDT may not be entirely outside ACTIVE",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act_good",
+                "rects": [
+                  {
+                    "id": "a1",
+                    "rc": [
+                      10,
+                      64,
+                      10,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_good",
+                "rects": [
+                  {
+                    "id": "s1",
+                    "rc": [
+                      40,
+                      94,
+                      40,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good: SDT overlaps ACTIVE"
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "SDT and ACTIVE rectangles share a positive area intersection"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act_bad",
+                "rects": [
+                  {
+                    "id": "a2",
+                    "rc": [
+                      10,
+                      64,
+                      10,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_bad",
+                "rects": [
+                  {
+                    "id": "s2",
+                    "rc": [
+                      66,
+                      120,
+                      10,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Normal Bad: SDT is strictly disjoint from ACTIVE"
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "SDT and ACTIVE are separated by a positive gap along Y"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act_over",
+                "rects": [
+                  {
+                    "id": "a_ov",
+                    "rc": [
+                      20,
+                      50,
+                      20,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_lshape",
+                "rects": [
+                  {
+                    "id": "s_ov1",
+                    "rc": [
+                      10,
+                      30,
+                      30,
+                      50
+                    ]
+                  },
+                  {
+                    "id": "s_ov2",
+                    "rc": [
+                      30,
+                      50,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Multi-rect SDT L-shape overlapping a single ACTIVE rectangle"
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "SDT shapes form an L-configuration intersecting ACTIVE with positive area"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "act_out",
+                "rects": [
+                  {
+                    "id": "a_out",
+                    "rc": [
+                      60,
+                      90,
+                      60,
+                      90
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_disj1",
+                "rects": [
+                  {
+                    "id": "s_d1",
+                    "rc": [
+                      10,
+                      30,
+                      10,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "sdt_disj2",
+                "rects": [
+                  {
+                    "id": "s_d2",
+                    "rc": [
+                      40,
+                      60,
+                      40,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Multiple disjoint SDT shapes positioned entirely outside the ACTIVE rectangle"
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "All SDT shapes are spatially separated from ACTIVE by positive gaps along both axes"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

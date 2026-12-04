@@ -1,0 +1,281 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 71,
+  "Rule ID": "SDT.GATE.AUX.1",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "SDT and GATE may not overlap or touch",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_comp",
+                "rects": [
+                  {
+                    "id": "gate_rect",
+                    "rc": [
+                      20,
+                      100,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_comp_pass",
+                "rects": [
+                  {
+                    "id": "sdt_pass_rect",
+                    "rc": [
+                      20,
+                      74,
+                      60,
+                      108
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "horiz_gap_01",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Pass witness: SDT and GATE separated by 5 nm horizontal margin. No area overlap or positive-length shared boundary exists."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Topology satisfies non-overlap and non-touch predicate C. Horizontal gap constraint enforces positive separation.",
+          "pair_id": "touch_01"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_comp",
+                "rects": [
+                  {
+                    "id": "gate_rect",
+                    "rc": [
+                      20,
+                      100,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_comp_viol",
+                "rects": [
+                  {
+                    "id": "sdt_viol_rect",
+                    "rc": [
+                      20,
+                      74,
+                      50,
+                      98
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Violation witness: SDT and GATE share a 27 nm vertical edge along x=50. This constitutes a positive-length touch, falsifying predicate C."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Topology establishes direct edge touch (positive shared boundary length), violating the non-overlap/non-touch restriction.",
+          "pair_id": "touch_01"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_comp",
+                "rects": [
+                  {
+                    "id": "gate_rect",
+                    "rc": [
+                      20,
+                      100,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_comp_pass",
+                "rects": [
+                  {
+                    "id": "sdt_pass_rect",
+                    "rc": [
+                      60,
+                      128,
+                      48,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "diag_gap_01",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 4,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Diagonal pass witness: GATE and SDT overlap in Y but are separated by 4 nm horizontally. No area overlap or positive-length shared boundary exists."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Topology satisfies non-overlap and non-touch predicate C via diagonal separation.",
+          "pair_id": "touch_01"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "GATE": {
+            "components": [
+              {
+                "id": "gate_comp",
+                "rects": [
+                  {
+                    "id": "gate_rect",
+                    "rc": [
+                      20,
+                      100,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SDT": {
+            "components": [
+              {
+                "id": "sdt_comp_viol",
+                "rects": [
+                  {
+                    "id": "sdt_viol_rect",
+                    "rc": [
+                      40,
+                      128,
+                      20,
+                      68
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Area overlap violation witness: GATE and SDT share a 20 nm by 30 nm rectangular intersection, satisfying the forbidden overlap condition."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Topology establishes direct area overlap, violating the non-overlap/non-touch restriction.",
+          "pair_id": "touch_01"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,382 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 161,
+  "Rule ID": "M6.W.4",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "M6 vertical width, resulting in the polygon spanning an even number of minimum width routing tracks vertically, is not allowed.",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "comp_pass",
+                "rects": [
+                  {
+                    "id": "rect_pass",
+                    "rc": [
+                      6,
+                      10,
+                      0,
+                      4
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_w_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Pass witness: M6 vertical height h=32nm (indices 4). Satisfies C: FMOD(32-32,64)==0. Horizontal w=32nm stabilized by support. Fits within y=48..1024nm frame intersection."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "h=32nm corresponds to 1 minimum-width track (odd). Passes the even-track-span prohibition."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "comp_viol",
+                "rects": [
+                  {
+                    "id": "rect_viol",
+                    "rc": [
+                      6,
+                      14,
+                      0,
+                      4
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_w_viol",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 4
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Violation witness: M6 vertical height h=64nm (indices 8). Fails C: FMOD(64-32,64)==32!=0. Horizontal w=32nm stabilized by support."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "h=64nm corresponds to 2 minimum-width tracks (even). Violates the even-track-span prohibition."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "comp_L_pass",
+                "rects": [
+                  {
+                    "id": "rect_L1",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      64
+                    ]
+                  },
+                  {
+                    "id": "rect_L2",
+                    "rc": [
+                      0,
+                      64,
+                      64,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_w_L",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "L-shaped topology (two joined rectangles sharing an edge). Minimum vertical width is 32nm (1 track, odd). Satisfies C: FMOD(32-32,64)==0. Structurally distinct from simple rectangle."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "h=32nm (1 track, odd). Passes even-track-span prohibition."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "comp_R_viol",
+                "rects": [
+                  {
+                    "id": "rect_R",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_w_R",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "Rectangular topology. Vertical height 64nm (2 tracks, even). Fails C: FMOD(64-32,64)!=0. Minimum violation witness within index bounds."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "h=64nm (2 tracks, even). Violates even-track-span prohibition."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "comp_Z_pass",
+                "rects": [
+                  {
+                    "id": "rect_Z1",
+                    "rc": [
+                      0,
+                      64,
+                      0,
+                      64
+                    ]
+                  },
+                  {
+                    "id": "rect_Z2",
+                    "rc": [
+                      64,
+                      128,
+                      64,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_w_Z",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Z-shape/staircase topology (two 32x32 nm rectangles touching at a corner). Minimum vertical width is 32 nm (1 track, odd). Satisfies C: FMOD(32-32,64)==0. Structurally distinct from simple rectangle and L-shape."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "h=32nm (1 track, odd). Passes even-track-span prohibition."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M6": {
+            "components": [
+              {
+                "id": "comp_T_viol",
+                "rects": [
+                  {
+                    "id": "rect_T_stem",
+                    "rc": [
+                      0,
+                      128,
+                      48,
+                      112
+                    ]
+                  },
+                  {
+                    "id": "rect_T_top",
+                    "rc": [
+                      64,
+                      128,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_w_T",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 64
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 32,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [],
+      "notes": [
+        "T-shape topology (vertical stem 64x32 nm topped by a 64x32 nm bar). Stem vertical edge length is 64 nm (2 tracks, even). Minimum vertical width 32 nm is stabilized. Fails C: FMOD(64-32,64)==32!=0. Structurally distinct from rectangles and L-shapes."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "h=64nm (2 tracks, even). Violates even-track-span prohibition."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

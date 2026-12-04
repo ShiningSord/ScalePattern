@@ -1,0 +1,133 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 6,
+  "Rule ID": "WELL.A.1B",
+  "_rule_type": "A",
+  "source_rule": {
+    "Description": "Minimum enclosed area of WELL",
+    "Operator": ">=",
+    "Value": "5832",
+    "Units": "nm^2",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_ring",
+                "rects": [
+                  {
+                    "id": "top",
+                    "rc": [
+                      0,
+                      64,
+                      0,
+                      128
+                    ]
+                  },
+                  {
+                    "id": "bottom",
+                    "rc": [
+                      65,
+                      128,
+                      0,
+                      128
+                    ]
+                  },
+                  {
+                    "id": "left",
+                    "rc": [
+                      64,
+                      65,
+                      0,
+                      64
+                    ]
+                  },
+                  {
+                    "id": "right",
+                    "rc": [
+                      64,
+                      65,
+                      65,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "enclosed_area_pass",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              65
+            ],
+            [
+              65,
+              65
+            ],
+            [
+              65,
+              64
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5832,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "enclosed_area_violation",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              64,
+              64
+            ],
+            [
+              64,
+              65
+            ],
+            [
+              65,
+              65
+            ],
+            [
+              65,
+              64
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5832,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "The connected WELL rectangles form a ring around a real void; the measurement loop follows the void boundary. Adjacent inner indices allow the solver to assign a narrow void for violation or a sufficiently large void for pass.",
+        "The applicability default is satisfied by drawing no SRAMDRC geometry; WELL is the only drawable layer authorized by the frozen context."
+      ]
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,881 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 188,
+  "Rule ID": "M8.S.4",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum spacing between two M8 layer polygons' edges, when one of the edges is >= 60 nm and < 80 nm",
+    "Operator": ">=",
+    "Value": "60",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "poly1",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      0,
+                      124,
+                      0,
+                      1
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "poly2",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      0,
+                      124,
+                      121,
+                      122
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_edge_len_gte",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 124
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_edge_len_lt",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 124
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pas_space_gte",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 121
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: vertical edge length 62 nm satisfies [60,80) nm qualifier; horizontal spacing exactly 60 nm meets minimum."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "edge length 62nm qualifies, spacing meets minimum",
+          "pair_id": "pair1"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "poly1",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      0,
+                      124,
+                      0,
+                      1
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "poly2",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      0,
+                      124,
+                      119,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_edge_len_gte",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 124
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_edge_len_lt",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 124
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_space_lt",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 119
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad: vertical edge length 62 nm satisfies [60,80) nm qualifier; horizontal spacing 59 nm violates minimum."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "spacing 59 nm fails >= 60 nm requirement",
+          "pair_id": "pair1"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "poly_stag_1",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      0,
+                      9,
+                      0,
+                      5
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "poly_stag_2",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      2,
+                      11,
+                      15,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_vert_len_gte",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 9
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_vert_len_lt",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 9
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pas_hgap_gte",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 5
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 15
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Staggered brick arrangement: poly_stag_1 [0,9]x[0,5] and poly_stag_2 [2,11]x[15,20]. Vertical dimension 72 nm (9 dbu) satisfies [60,80) nm edge-length condition. Horizontal spacing 80 nm (10 dbu) meets minimum >= 60 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "qualified edge length, spacing passes",
+          "pair_id": "pair_stag_1"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "poly_stag_1",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      0,
+                      9,
+                      0,
+                      5
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "poly_stag_2",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      2,
+                      11,
+                      10,
+                      15
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_vert_len_gte",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 9
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_vert_len_lt",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 9
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_hgap_lt",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 5
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 10
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Staggered brick arrangement: poly_stag_1 [0,9]x[0,5] and poly_stag_2 [2,11]x[10,15]. Vertical dimension 72 nm satisfies edge-length condition. Horizontal spacing 40 nm (5 dbu) violates minimum >= 60 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "qualified edge length, spacing fails",
+          "pair_id": "pair_stag_1"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "poly_h_top",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      0,
+                      1,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "poly_h_bot",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      121,
+                      122,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_edge_len_gte",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_edge_len_lt",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pas_vspace_gte",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 121
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Orientation swap: horizontal rectangles stacked vertically measuring vertical spacing. Horizontal edge length 64 nm (128 dbu) satisfies [60,80) nm qualifier. Vertical spacing 60 nm (120 dbu) meets minimum >= 60 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "edge length 64nm qualifies, vertical spacing meets minimum",
+          "pair_id": "pair_h1"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "poly_h_top",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      0,
+                      1,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "poly_h_bot",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      70,
+                      71,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_edge_len_gte",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_edge_len_lt",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_vspace_lt",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 1
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Orientation swap: horizontal rectangles stacked vertically measuring vertical spacing. Horizontal edge length 64 nm (128 dbu) qualifies. Vertical spacing 34.5 nm (69 dbu) violates minimum >= 60 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "edge length qualifies, vertical spacing fails",
+          "pair_id": "pair_h1"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "poly_diag_p1",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      0,
+                      20,
+                      0,
+                      10
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "poly_diag_p2",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      60,
+                      128,
+                      80,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_p2_height_gte",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_p2_height_lt",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pas_corner_dist_gte",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            10
+          ],
+          "point_b": [
+            60,
+            80
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Diagonal non-overlapping topology: poly_diag_p1 [0,20]x[0,10] and poly_diag_p2 [60,128]x[80,100]. No axis-aligned projection overlap; minimum spacing is corner-to-corner. P2 vertical edge 120 nm satisfies [60,80) nm applicability. Diagonal gap 80.6 nm >= 60 nm passes."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "qualified edge length, diagonal corner spacing meets minimum",
+          "pair_id": "pair_diag_pass"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "poly_diag_p1",
+                "rects": [
+                  {
+                    "id": "r1",
+                    "rc": [
+                      0,
+                      20,
+                      0,
+                      10
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "poly_diag_p2",
+                "rects": [
+                  {
+                    "id": "r2",
+                    "rc": [
+                      22,
+                      90,
+                      12,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_p2_height_gte",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 22
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_p2_height_lt",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 22
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 90
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 80,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "viol_corner_dist_lt",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            10
+          ],
+          "point_b": [
+            22,
+            12
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 60,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Diagonal non-overlapping topology: poly_diag_p1 [0,20]x[0,10] and poly_diag_p2 [22,90]x[12,32]. P2 vertical edge 68 nm satisfies [60,80) nm applicability. Diagonal corner gap 2.83 nm < 60 nm violates minimum."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "qualified edge length, diagonal corner spacing fails",
+          "pair_id": "pair_diag_pass"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

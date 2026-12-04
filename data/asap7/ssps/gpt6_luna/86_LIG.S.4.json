@@ -1,0 +1,835 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 86,
+  "Rule ID": "LIG.S.4",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum (tip-to-tip) spacing between two LIG layer polygons' (lying completely outside the layer SRAMDRC) edges, when both edges are < 24 nm",
+    "Operator": ">=",
+    "Value": "31",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_pair",
+                "rects": [
+                  {
+                    "id": "lig_a",
+                    "rc": [
+                      16,
+                      18,
+                      16,
+                      24
+                    ]
+                  },
+                  {
+                    "id": "lig_b",
+                    "rc": [
+                      16,
+                      18,
+                      28,
+                      36
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_scope_marker",
+                "rects": [
+                  {
+                    "id": "marker",
+                    "rc": [
+                      100,
+                      120,
+                      100,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "tip_a_lt_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 18
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tip_b_lt_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 18
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "tip_spacing_ge_31",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 28
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "A: two LIG polygons with facing tip edges; each tip edge is shorter than 24 nm. Both polygons lie wholly outside the physically drawn SRAMDRC marker, which is spatially separate.",
+        "C: facing tip-to-tip spacing is at least 31 nm. Runtime frame maps the 4-index gap to 32 nm.",
+        "LIG edges are 16 nm wide, meeting the applicable 16 nm minimum-width guidance.",
+        "The two rectangles instantiate the tip-to-tip edge pair; their separation has no shared side run or overlap."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable LIG pair with both tip edges under 24 nm and tip spacing at least 31 nm.",
+          "pair_id": "lig_s4_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_pair",
+                "rects": [
+                  {
+                    "id": "lig_a",
+                    "rc": [
+                      16,
+                      18,
+                      16,
+                      24
+                    ]
+                  },
+                  {
+                    "id": "lig_b",
+                    "rc": [
+                      16,
+                      18,
+                      27,
+                      35
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "sram_scope_marker",
+                "rects": [
+                  {
+                    "id": "marker",
+                    "rc": [
+                      100,
+                      120,
+                      100,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "tip_a_lt_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 18
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tip_b_lt_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 18
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "tip_spacing_lt_31",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 27
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "A: two LIG polygons with facing tip edges; each tip edge is shorter than 24 nm. Both polygons lie wholly outside the physically drawn SRAMDRC marker, which is spatially separate.",
+        "C fails only at the checked tip-to-tip spacing: the 3-index gap is 24 nm, below 31 nm.",
+        "LIG edges are 16 nm wide, meeting the applicable 16 nm minimum-width guidance.",
+        "The two rectangles instantiate the tip-to-tip edge pair; their separation has no shared side run or overlap."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable LIG pair with both tip edges under 24 nm, but tip spacing is below 31 nm.",
+          "pair_id": "lig_s4_pair"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "bent_tip_pair",
+                "rects": [
+                  {
+                    "id": "lig_a_tip_bar",
+                    "rc": [
+                      16,
+                      18,
+                      16,
+                      24
+                    ]
+                  },
+                  {
+                    "id": "lig_a_return",
+                    "rc": [
+                      18,
+                      24,
+                      16,
+                      18
+                    ]
+                  },
+                  {
+                    "id": "lig_b_tip_bar",
+                    "rc": [
+                      16,
+                      18,
+                      28,
+                      36
+                    ]
+                  },
+                  {
+                    "id": "lig_b_return",
+                    "rc": [
+                      18,
+                      24,
+                      34,
+                      36
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "scope_marker",
+                "rects": [
+                  {
+                    "id": "marker",
+                    "rc": [
+                      100,
+                      120,
+                      100,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "tip_a_lt_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 18
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tip_b_lt_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 18
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "tip_spacing_ge_31",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 28
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "A: two LIG polygons with facing tip edges, each shorter than 24 nm, and outside the spatially separate SRAMDRC marker.",
+        "C: the facing tip-to-tip spacing is at least 31 nm; the runtime frame maps the four-index gap to 32 nm.",
+        "Each LIG polygon is an L-shaped union of two rectangles, creating a bent-bar construction distinct from the accepted straight-rectangle pair. The facing tip edges are the short ends at x=24 and x=28.",
+        "LIG bars have 16 nm width, meeting the applicable minimum-width guidance."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable bent-bar LIG pair with both tip edges under 24 nm and tip spacing at least 31 nm.",
+          "pair_id": "bent_tip_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "bent_tip_pair",
+                "rects": [
+                  {
+                    "id": "lig_a_tip_bar",
+                    "rc": [
+                      16,
+                      18,
+                      16,
+                      24
+                    ]
+                  },
+                  {
+                    "id": "lig_a_return",
+                    "rc": [
+                      18,
+                      24,
+                      16,
+                      18
+                    ]
+                  },
+                  {
+                    "id": "lig_b_tip_bar",
+                    "rc": [
+                      16,
+                      18,
+                      28,
+                      36
+                    ]
+                  },
+                  {
+                    "id": "lig_b_return",
+                    "rc": [
+                      18,
+                      24,
+                      34,
+                      36
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "scope_marker",
+                "rects": [
+                  {
+                    "id": "marker",
+                    "rc": [
+                      100,
+                      120,
+                      100,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "tip_a_lt_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 18
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "tip_b_lt_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 18
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "tip_spacing_lt_31",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 28
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "A: two LIG polygons with facing tip edges, each shorter than 24 nm, and outside the spatially separate SRAMDRC marker.",
+        "C fails only at the checked tip spacing: the four-index gap is below 31 nm.",
+        "Each LIG polygon is an L-shaped union of two rectangles, creating a bent-bar construction distinct from the accepted straight-rectangle pair. The facing tip edges are the short ends at x=24 and x=28.",
+        "LIG bars have 16 nm width, meeting the applicable minimum-width guidance."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable bent-bar LIG pair with both tip edges under 24 nm but tip spacing below 31 nm.",
+          "pair_id": "bent_tip_pair"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "t_tip_pair",
+                "rects": [
+                  {
+                    "id": "left_crossbar",
+                    "rc": [
+                      16,
+                      18,
+                      16,
+                      24
+                    ]
+                  },
+                  {
+                    "id": "left_stem",
+                    "rc": [
+                      14,
+                      20,
+                      16,
+                      18
+                    ]
+                  },
+                  {
+                    "id": "right_crossbar",
+                    "rc": [
+                      16,
+                      18,
+                      28,
+                      36
+                    ]
+                  },
+                  {
+                    "id": "right_stem",
+                    "rc": [
+                      14,
+                      20,
+                      34,
+                      36
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "scope_marker",
+                "rects": [
+                  {
+                    "id": "marker",
+                    "rc": [
+                      100,
+                      120,
+                      100,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_tip_under_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 18
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_tip_under_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 18
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "tip_spacing_at_least_31",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 28
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "A: two LIG polygons with facing tip edges shorter than 24 nm, outside the physically drawn and spatially separate SRAMDRC marker.",
+        "C: facing tip-to-tip spacing is at least 31 nm.",
+        "Each polygon is a T-shaped union: a horizontal crossbar with a centered vertical stem. This differs from the accepted straight bars and L-shaped bent bars; the facing tips are the crossbar ends at x=24 and x=28.",
+        "The connected bar and stem spans are at least 16 nm wide, consistent with the applicable LIG minimum-width guidance."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable T-shaped LIG pair with both facing tips shorter than 24 nm and tip spacing at least 31 nm.",
+          "pair_id": "t_tip_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "t_tip_pair",
+                "rects": [
+                  {
+                    "id": "left_crossbar",
+                    "rc": [
+                      16,
+                      18,
+                      16,
+                      24
+                    ]
+                  },
+                  {
+                    "id": "left_stem",
+                    "rc": [
+                      14,
+                      20,
+                      16,
+                      18
+                    ]
+                  },
+                  {
+                    "id": "right_crossbar",
+                    "rc": [
+                      16,
+                      18,
+                      28,
+                      36
+                    ]
+                  },
+                  {
+                    "id": "right_stem",
+                    "rc": [
+                      14,
+                      20,
+                      34,
+                      36
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "scope_marker",
+                "rects": [
+                  {
+                    "id": "marker",
+                    "rc": [
+                      100,
+                      120,
+                      100,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "left_tip_under_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 18
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_tip_under_24",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 16
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 18
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 24,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "tip_spacing_below_31",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 27
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 31,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "A: two LIG polygons with facing tip edges shorter than 24 nm, outside the physically drawn and spatially separate SRAMDRC marker.",
+        "C fails only at the facing tip-to-tip spacing, which is below 31 nm.",
+        "Each polygon is a T-shaped union: a horizontal crossbar with a centered vertical stem. This differs from the accepted straight bars and L-shaped bent bars; the facing tips are the crossbar ends at x=24 and x=28.",
+        "The connected bar and stem spans are at least 16 nm wide, consistent with the applicable LIG minimum-width guidance."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable T-shaped LIG pair with both facing tips shorter than 24 nm but tip spacing below 31 nm.",
+          "pair_id": "t_tip_pair"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

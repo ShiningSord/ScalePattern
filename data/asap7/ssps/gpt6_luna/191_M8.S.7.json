@@ -1,0 +1,793 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 191,
+  "Rule ID": "M8.S.7",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum spacing between two M8 layer polygons' edges, when one of the edges is >= 500 nm and < 1000 nm",
+    "Operator": ">=",
+    "Value": "500",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "poly_a",
+                "rects": [
+                  {
+                    "id": "rect_a",
+                    "rc": [
+                      10,
+                      80,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "poly_b",
+                "rects": [
+                  {
+                    "id": "rect_b",
+                    "rc": [
+                      10,
+                      80,
+                      70,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "qualifying_edge_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "qualifying_edge_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "minimum_spacing_met",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "One side-by-side rectangle pair; the facing vertical edges share the qualifying 500–1000 nm edge length. No SRAMDRC marker is drawn, satisfying the default scope.",
+        "A feasible physical assignment is y=80..680 nm, with x edges 80, 160, 660, and 740 nm; the facing-edge gap is 500 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Applicable M8 edge pair with spacing at least 500 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "poly_a",
+                "rects": [
+                  {
+                    "id": "rect_a",
+                    "rc": [
+                      10,
+                      80,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "poly_b",
+                "rects": [
+                  {
+                    "id": "rect_b",
+                    "rc": [
+                      10,
+                      80,
+                      70,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "qualifying_edge_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "qualifying_edge_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "minimum_spacing_failed",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same side-by-side construction and applicable edge-length range; only the checked spacing predicate changes.",
+        "A feasible physical assignment is y=80..680 nm, with x edges 80, 160, 560, and 640 nm; the facing-edge gap is 400 nm. No SRAMDRC marker is drawn."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Applicable M8 edge pair has spacing below 500 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "poly_left",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      10,
+                      80,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "poly_middle",
+                "rects": [
+                  {
+                    "id": "middle_rect",
+                    "rc": [
+                      10,
+                      80,
+                      70,
+                      80
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "poly_right",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      10,
+                      80,
+                      120,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "qualifying_edge_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "qualifying_edge_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "left_middle_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "middle_right_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 120
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: three distinct, collinear M8 polygons form a chain of two neighboring spacing pairs, unlike the accepted single pair. Both gaps meet the rule; no SRAMDRC marker is drawn.",
+        "Feasible assignment: y=80..680 nm; x edges 10,20,70,80,120,128 at 10,20,520,530,1030,1038 nm respectively. Both gaps are 500 nm; all three facing edges span 600 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both neighboring pairs have qualifying edge lengths and spacing of at least 500 nm."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "poly_left",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      10,
+                      80,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "poly_middle",
+                "rects": [
+                  {
+                    "id": "middle_rect",
+                    "rc": [
+                      10,
+                      80,
+                      70,
+                      80
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "poly_right",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      10,
+                      80,
+                      120,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "qualifying_edge_min",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "qualifying_edge_max",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 80
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "middle_right_spacing",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 120
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "left_middle_spacing_failed",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 70
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same three-polygon chain; the left-to-middle qualifying gap is the sole failed spacing pair while the middle-to-right pair remains valid. No SRAMDRC marker is drawn.",
+        "Feasible assignment: y=80..680 nm; x edges 10,20,70,80,120,128 at 10,20,420,430,930,938 nm respectively. The first gap is 400 nm and the second is 500 nm; all three facing edges span 600 nm."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The left and middle M8 polygons have qualifying facing edges separated by less than 500 nm."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "poly_top",
+                "rects": [
+                  {
+                    "id": "top_rect",
+                    "rc": [
+                      10,
+                      20,
+                      20,
+                      100
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "poly_lower_left",
+                "rects": [
+                  {
+                    "id": "lower_left_rect",
+                    "rc": [
+                      70,
+                      80,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "poly_lower_right",
+                "rects": [
+                  {
+                    "id": "lower_right_rect",
+                    "rc": [
+                      70,
+                      80,
+                      70,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "qualifying_edge_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "qualifying_edge_max",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "top_to_left_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "top_to_right_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: one upper M8 polygon faces two separated lower polygons in a staggered T arrangement; this is neither a side-by-side pair nor a collinear chain. The upper polygon's horizontal facing edge is 500–1000 nm long and qualifies both upper-to-lower spacing pairs. No SRAMDRC marker is drawn.",
+        "Feasible pass assignment: y indices 10,20,70,80 map to 80,160,660,740 nm; x indices 10,20,50,70,100,110 map to 10,200,330,700,840,1020 nm. The qualifying upper edge is 640 nm long and both vertical gaps are 500 nm."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both qualifying upper-to-lower M8 edge pairs meet the 500 nm minimum spacing."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M8": {
+            "components": [
+              {
+                "id": "poly_top",
+                "rects": [
+                  {
+                    "id": "top_rect",
+                    "rc": [
+                      10,
+                      20,
+                      20,
+                      100
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "poly_lower_left",
+                "rects": [
+                  {
+                    "id": "lower_left_rect",
+                    "rc": [
+                      70,
+                      80,
+                      10,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "poly_lower_right",
+                "rects": [
+                  {
+                    "id": "lower_right_rect",
+                    "rc": [
+                      70,
+                      80,
+                      70,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "qualifying_edge_min",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "qualifying_edge_max",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 1000,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "top_to_right_spacing",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "top_to_left_spacing_failed",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 70
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 500,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Same staggered T arrangement; the top-to-left qualifying edge pair is the sole failed spacing pair while the top-to-right pair remains valid. No SRAMDRC marker is drawn.",
+        "Feasible violation assignment: y indices 10,20,70,80 map to 80,160,560,640 nm; x indices 10,20,50,70,100,110 map to 10,200,330,700,840,1020 nm. The qualifying upper edge is 640 nm long; the top-to-left gap is 400 nm and the top-to-right gap is 400 nm? Correction: this assignment makes both gaps 400 nm, so it does not satisfy the support constraint."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The top-to-left qualifying M8 edge pair is separated by less than 500 nm while the top-to-right pair remains valid."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

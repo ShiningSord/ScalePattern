@@ -1,0 +1,351 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 96,
+  "Rule ID": "LIG.LISD.A.2",
+  "_rule_type": "A",
+  "source_rule": {
+    "Description": "Minimum area of overlap between LIG and LISD",
+    "Operator": ">=",
+    "Value": "128",
+    "Units": "nm^2",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_pass_1",
+                "rects": [
+                  {
+                    "id": "lig_r1",
+                    "rc": [
+                      0,
+                      4,
+                      0,
+                      4
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_pass_1",
+                "rects": [
+                  {
+                    "id": "lisd_r1",
+                    "rc": [
+                      0,
+                      4,
+                      0,
+                      4
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "area_pass_1",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 128,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Good witness: LIG and LISD fully overlap with area >= 128 nm^2"
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Overlap area 1024 nm^2 satisfies >= 128 nm^2"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_viol_1",
+                "rects": [
+                  {
+                    "id": "lig_r2",
+                    "rc": [
+                      0,
+                      1,
+                      0,
+                      1
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_viol_1",
+                "rects": [
+                  {
+                    "id": "lisd_r2",
+                    "rc": [
+                      0,
+                      1,
+                      0,
+                      1
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "area_viol_1",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 128,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "Bad witness: LIG and LISD fully overlap with area < 128 nm^2"
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Overlap area 64 nm^2 fails >= 128 nm^2"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_pass",
+                "rects": [
+                  {
+                    "id": "lig_r1",
+                    "rc": [
+                      0,
+                      16,
+                      0,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_pass",
+                "rects": [
+                  {
+                    "id": "lisd_r1",
+                    "rc": [
+                      0,
+                      32,
+                      0,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "area_pass_1",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              32
+            ],
+            [
+              16,
+              32
+            ],
+            [
+              16,
+              0
+            ]
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 128,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Nested topology: LIG fully contained within LISD. Overlap region matches LIG boundaries (16x32 idx^2 = 128 nm^2). Structurally distinct from accepted identical-aligned full overlap."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Overlap area 128 nm^2 meets >= 128 nm^2 threshold."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "LIG": {
+            "components": [
+              {
+                "id": "lig_viol",
+                "rects": [
+                  {
+                    "id": "lig_r2",
+                    "rc": [
+                      0,
+                      20,
+                      0,
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "LISD": {
+            "components": [
+              {
+                "id": "lisd_viol",
+                "rects": [
+                  {
+                    "id": "lisd_r2",
+                    "rc": [
+                      5,
+                      25,
+                      5,
+                      25
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "area_viol_1",
+          "kind": "orthogonal_region_area",
+          "outer": [
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              20
+            ],
+            [
+              20,
+              20
+            ],
+            [
+              20,
+              5
+            ]
+          ],
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 128,
+            "units": "nm^2"
+          }
+        }
+      ],
+      "notes": [
+        "Shifted topology: LIG and LISD diagonally offset by 5 indices. Overlap region is 15x15 idx^2 (56.25 nm^2), failing the threshold. Structurally distinct from accepted aligned full overlap."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Overlap area 56.25 nm^2 fails >= 128 nm^2 threshold."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

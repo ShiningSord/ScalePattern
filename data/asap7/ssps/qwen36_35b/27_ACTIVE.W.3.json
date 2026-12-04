@@ -1,0 +1,394 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 27,
+  "Rule ID": "ACTIVE.W.3",
+  "_rule_type": "W",
+  "source_rule": {
+    "Description": "Minimum horizontal width of ACTIVE",
+    "Operator": ">=",
+    "Value": "16",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "good_rect",
+                "rects": [
+                  {
+                    "id": "rect_good",
+                    "rc": [
+                      0,
+                      2,
+                      0,
+                      2
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_pass_h_w",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 2
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Ordinary Good: ACTIVE rectangle with horizontal width 16 nm (2 dbu) meets >= 16 nm predicate."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Horizontal width exactly 16 nm satisfies the minimum width predicate C."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "bad_rect",
+                "rects": [
+                  {
+                    "id": "rect_bad",
+                    "rc": [
+                      0,
+                      2,
+                      0,
+                      1
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_viol_h_w",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 1
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Ordinary Bad: ACTIVE rectangle with horizontal width 8 nm (1 dbu) fails the >= 16 nm predicate."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Horizontal width 8 nm is strictly less than the required 16 nm, falsifying C."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "L_good",
+                "rects": [
+                  {
+                    "id": "r_g1",
+                    "rc": [
+                      10,
+                      60,
+                      0,
+                      32
+                    ]
+                  },
+                  {
+                    "id": "r_g2",
+                    "rc": [
+                      10,
+                      30,
+                      32,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_g_w",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "L-shaped polygon (non-convex) formed by two merged rectangles. Topologically distinct from simple rectangle. Horizontal cross-sections measure >= 16 nm (32 dbu)."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "L-shape geometry maintains minimum horizontal width of 16 nm across all cross-sections.",
+          "pair_id": "w3_l_shape_pair"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "L_bad",
+                "rects": [
+                  {
+                    "id": "r_b1",
+                    "rc": [
+                      10,
+                      60,
+                      0,
+                      16
+                    ]
+                  },
+                  {
+                    "id": "r_b2",
+                    "rc": [
+                      10,
+                      30,
+                      16,
+                      48
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_b_w",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 16
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "L-shaped polygon (non-convex) formed by two merged rectangles. Topologically distinct from simple rectangle. Upper arm horizontal width is 8 nm (16 dbu), failing the >= 16 nm predicate.",
+        "Structured difference: introduces an internal corner and varying local cross-sections compared to the accepted rectangular primitive."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Horizontal width of the upper arm is 8 nm, strictly less than 16 nm threshold.",
+          "pair_id": "w3_l_shape_pair"
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "t_good",
+                "rects": [
+                  {
+                    "id": "rt_g1",
+                    "rc": [
+                      10,
+                      40,
+                      0,
+                      64
+                    ]
+                  },
+                  {
+                    "id": "rt_g2",
+                    "rc": [
+                      40,
+                      90,
+                      20,
+                      52
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "c_t_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 52
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "T-shaped polygon (three-arm junction topology) formed by a horizontal top bar and a vertical stem. Topologically distinct from accepted rectangles and L-shapes due to the branching junction and exposed stem edge. Horizontal cross-sections across the stem measure 32 dbu (16 nm), satisfying the >= 16 nm predicate."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "T-shape geometry maintains minimum horizontal width of 16 nm across all cross-sections, including the stem."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "t_bad",
+                "rects": [
+                  {
+                    "id": "rt_b1",
+                    "rc": [
+                      10,
+                      40,
+                      0,
+                      64
+                    ]
+                  },
+                  {
+                    "id": "rt_b2",
+                    "rc": [
+                      40,
+                      90,
+                      20,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "c_t_viol",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 16,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "T-shaped polygon with a narrowed stem. Structurally distinct from prior accepted classes (simple rectangle, L-shape) by introducing a three-way junction and a dangling arm. The stem horizontal width measures 20 dbu (10 nm), strictly less than 16 nm, falsifying the width predicate at the stem cross-section."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Horizontal width of the T-shape stem is 10 nm, strictly less than the required 16 nm threshold."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

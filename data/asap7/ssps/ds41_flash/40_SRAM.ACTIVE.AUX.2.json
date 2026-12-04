@@ -1,0 +1,243 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 40,
+  "Rule ID": "SRAM.ACTIVE.AUX.2",
+  "_rule_type": "R",
+  "source_rule": {
+    "Description": "ACTIVE layer polygons not belonging to an SRAM cell, i.e. those that are either completely outside the SRAMDRC layer or those that do not intersect the SRAMDRC layer, may not touch the SRAMDRC layer",
+    "Operator": null,
+    "Value": null,
+    "Units": null,
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_gap_component",
+                "rects": [
+                  {
+                    "id": "active_gap_rect",
+                    "rc": [
+                      16,
+                      40,
+                      16,
+                      44
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker_gap_component",
+                "rects": [
+                  {
+                    "id": "marker_gap_rect",
+                    "rc": [
+                      16,
+                      40,
+                      48,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "normal_good_gap_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 44
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 48
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good: ACTIVE is wholly outside SRAMDRC, with no positive-area overlap and no SRAM-cell membership; a positive horizontal gap makes C=no-touch hold.",
+        "The pass measurement binds the facing ACTIVE right edge x=44 and SRAMDRC left edge x=48, establishing separated external geometry."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "External ACTIVE polygon is disjoint from SRAMDRC with a positive gap; it does not touch the marker."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_point_component",
+                "rects": [
+                  {
+                    "id": "active_point_rect",
+                    "rc": [
+                      20,
+                      44,
+                      20,
+                      44
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker_point_component",
+                "rects": [
+                  {
+                    "id": "marker_point_rect",
+                    "rc": [
+                      44,
+                      68,
+                      44,
+                      68
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good: ACTIVE and SRAMDRC meet only at the single vertex (y=44,x=44).",
+        "ASAP touch requires a shared positive-length boundary; point-only/vertex contact is not touch, so C=no-touch holds while the ACTIVE polygon remains external with no positive-area overlap."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "External ACTIVE polygon has only a single-point vertex contact with SRAMDRC, which is not a geometric touch under the trusted ASAP definition."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "ACTIVE": {
+            "components": [
+              {
+                "id": "active_edge_component",
+                "rects": [
+                  {
+                    "id": "active_edge_rect",
+                    "rc": [
+                      20,
+                      44,
+                      20,
+                      44
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "SRAMDRC": {
+            "components": [
+              {
+                "id": "marker_edge_component",
+                "rects": [
+                  {
+                    "id": "marker_edge_rect",
+                    "rc": [
+                      20,
+                      44,
+                      44,
+                      68
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "bad_zero_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 44
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 44
+          },
+          "op_literal": "==",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bad_shared_edge_run_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 44
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad: external ACTIVE shares the vertical line x=44 over y in [20,44] with SRAMDRC; the common boundary run has positive length.",
+        "There is no positive-area overlap, so the ACTIVE polygon remains in the outside/non-SRAM applicability; C is false because positive-length boundary contact is the ASAP touch relation."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "An external ACTIVE polygon touches SRAMDRC along a positive-length shared boundary while having no positive-area overlap, violating the no-touch predicate."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

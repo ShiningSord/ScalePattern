@@ -1,0 +1,1023 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 131,
+  "Rule ID": "V2.M2.EN.1",
+  "_rule_type": "EN",
+  "source_rule": {
+    "Description": "Minimum enclosure of V2 by M2 on at least two opposite sides",
+    "Operator": ">=",
+    "Value": "5",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "m2_good",
+                "rects": [
+                  {
+                    "id": "m2_good_rect",
+                    "rc": [
+                      32,
+                      56,
+                      32,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V2": {
+            "components": [
+              {
+                "id": "v2_good",
+                "rects": [
+                  {
+                    "id": "v2_good_rect",
+                    "rc": [
+                      38,
+                      50,
+                      38,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m2_min_width_v_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 56
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "enc_left_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 38
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_right_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 64
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_bottom_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 38
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_top_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 56
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Rectangular M2 surrounds a square V2; all four M2-to-V2 side margins are explicitly measured.",
+        "Both opposite-side enclosure directions are satisfied: left/right and bottom/top each meet the 5 nm minimum.",
+        "M2 transverse minimum width is maintained with an 18 nm lower bound on its vertical extent; no exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Both opposite-side enclosure pairs are at least 5 nm, so the undirected minimum enclosure predicate is satisfied."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "m2_bad",
+                "rects": [
+                  {
+                    "id": "m2_bad_rect",
+                    "rc": [
+                      32,
+                      56,
+                      32,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V2": {
+            "components": [
+              {
+                "id": "v2_bad",
+                "rects": [
+                  {
+                    "id": "v2_bad_rect",
+                    "rc": [
+                      38,
+                      50,
+                      33,
+                      45
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m2_min_width_v_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 56
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "enc_left_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 33
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_right_bad_ok",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 64
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 45
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_bottom_bad_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 32
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 38
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_top_bad_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 56
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "V2 remains inside M2, but its left edge is less than 5 nm from the M2 left edge.",
+        "The right, bottom, and top enclosure margins are explicitly stabilized at or above 5 nm, exhibiting a single failed required side.",
+        "M2 transverse minimum width is maintained; no exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The left M2-to-V2 enclosure is below 5 nm while the other required sides meet the minimum, so the checked enclosure predicate is false."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "m2_frame_good",
+                "rects": [
+                  {
+                    "id": "m2_frame_good_rect",
+                    "rc": [
+                      24,
+                      88,
+                      24,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V2": {
+            "components": [
+              {
+                "id": "v2_ell_good",
+                "rects": [
+                  {
+                    "id": "v2_ell_good_upright",
+                    "rc": [
+                      40,
+                      72,
+                      48,
+                      60
+                    ]
+                  },
+                  {
+                    "id": "v2_ell_good_foot",
+                    "rc": [
+                      56,
+                      68,
+                      40,
+                      72
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m2_min_v_extent_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 88
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m2_min_h_extent_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 96
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "enc_left_good_ell",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_right_good_ell",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 96
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 72
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_bottom_good_ell",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_top_good_ell",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 88
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 72
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class: the V2 target is a connected L-shaped union of an upright and a foot rectangle, contained by one rectangular M2, rather than the previously accepted single square V2.",
+        "The left/right enclosure pair is controlled by the foot extremes, while the bottom/top pair is controlled by the upright extremes. All four measured M2-to-V2 margins are at least 5 nm.",
+        "The M2 companion also maintains at least 18 nm extent in both axes; no source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The L-shaped V2 is fully enclosed by M2 with both opposite-side pairs at least 5 nm, so the checked enclosure predicate is satisfied."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "m2_frame_bad",
+                "rects": [
+                  {
+                    "id": "m2_frame_bad_rect",
+                    "rc": [
+                      24,
+                      88,
+                      24,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V2": {
+            "components": [
+              {
+                "id": "v2_ell_bad",
+                "rects": [
+                  {
+                    "id": "v2_ell_bad_upright",
+                    "rc": [
+                      40,
+                      72,
+                      36,
+                      48
+                    ]
+                  },
+                  {
+                    "id": "v2_ell_bad_foot",
+                    "rc": [
+                      56,
+                      68,
+                      28,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m2_min_v_extent_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 88
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m2_min_h_extent_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 96
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "enc_left_bad_ell",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 28
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_right_bad_ell_ok",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 96
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 60
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_bottom_bad_ell_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 24
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_top_bad_ell_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 88
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 72
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The same new L-shaped V2 construction is shifted toward the M2 left boundary, so the foot controls a deficient left enclosure while the upright still keeps the other sides valid.",
+        "Only the left margin is below 5 nm; the right, bottom, and top margins are explicitly stabilized at or above 5 nm, giving a single-fault violation of the required opposite-side pairs.",
+        "The M2 minimum-width support and basic applicability conditions remain satisfied; no source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The L-shaped V2 has a left M2 enclosure below 5 nm while the right and both vertical-direction margins remain at least 5 nm, so the checked minimum enclosure predicate is false."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "m2_t_good_frame",
+                "rects": [
+                  {
+                    "id": "m2_t_good_rect",
+                    "rc": [
+                      8,
+                      120,
+                      8,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V2": {
+            "components": [
+              {
+                "id": "v2_t_good",
+                "rects": [
+                  {
+                    "id": "v2_t_good_bar",
+                    "rc": [
+                      24,
+                      40,
+                      32,
+                      96
+                    ]
+                  },
+                  {
+                    "id": "v2_t_good_stem",
+                    "rc": [
+                      36,
+                      104,
+                      56,
+                      72
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m2_min_h_extent_t_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 120
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m2_min_v_extent_t_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 120
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "enc_left_t_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 32
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_right_t_good",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 120
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 96
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_bottom_t_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_top_t_good",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 120
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 104
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "New structural class beyond the accepted single-rectangle and four-arm cross-like V2 unions: V2 is a connected three-arm T-shaped union with a horizontal bar and a stem extending from one side of the bar.",
+        "The horizontal bar establishes the left and right V2 extrema, while the stem establishes the lower/upper extrema used by the M2 enclosure checks.",
+        "All four M2-to-V2 bounding margins are at least 5 nm, and the M2 companion maintains at least 18 nm extent in both axes; no source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The T-shaped V2 union is enclosed by M2 with both required opposite-side enclosure pairs at least 5 nm, satisfying the checked minimum enclosure predicate.",
+          "pair_id": "t_shape_131"
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M2": {
+            "components": [
+              {
+                "id": "m2_t_bad_frame",
+                "rects": [
+                  {
+                    "id": "m2_t_bad_rect",
+                    "rc": [
+                      8,
+                      120,
+                      8,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V2": {
+            "components": [
+              {
+                "id": "v2_t_bad",
+                "rects": [
+                  {
+                    "id": "v2_t_bad_bar",
+                    "rc": [
+                      24,
+                      40,
+                      8,
+                      96
+                    ]
+                  },
+                  {
+                    "id": "v2_t_bad_stem",
+                    "rc": [
+                      36,
+                      104,
+                      56,
+                      72
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "m2_min_h_extent_t_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 120
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "m2_min_v_extent_t_bad",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 120
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 18,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "enc_left_t_bad",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 8
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_right_t_bad_ok",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 120
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 96
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_bottom_t_bad_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 8
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 24
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "enc_top_t_bad_ok",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 120
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 104
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 5,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "The same new three-arm T-shaped V2 class is shifted so the left end of its horizontal bar coincides with the M2 left boundary.",
+        "Only the left enclosure is deficient (zero margin, intentionally below 5 nm); the right, bottom, and top enclosure margins remain explicitly at least 5 nm.",
+        "The M2 minimum-width support is preserved, and no source exemption applies."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The T-shaped V2 union has a zero left M2-to-V2 enclosure while the right and both remaining opposite-side margins are at least 5 nm, so the checked minimum enclosure predicate is false.",
+          "pair_id": "t_shape_131"
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

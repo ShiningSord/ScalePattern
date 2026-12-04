@@ -1,0 +1,593 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 4,
+  "Rule ID": "WELL.S.2",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum horizontal spacing between WELL layer polygons",
+    "Operator": ">=",
+    "Value": "54",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_left",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      20,
+                      40,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "well_right",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      20,
+                      40,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_positive_horizontal_disjoint_gap",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_positive_shared_vertical_run",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_horizontal_space_ge_54",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "viol_horizontal_space_lt_54",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Canonical ordinary WELL.S.2 horizontal edge-to-edge spacing between two disjoint WELL polygons.",
+        "Both WELL rectangles share the same y run [20,40], so the facing vertical edges have positive overlap; only horizontal spacing is checked per the source description.",
+        "No source exemption, marker, or SRAMDRC drawing is present; the finite witness therefore exercises ordinary Good and ordinary Bad under the no-SRAMDRC-interaction default.",
+        "The support gap constraint enforces positive disjoint separation while the pass and violation constraints use the original 54 nm threshold and comparison."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Two separate WELL polygons are horizontally separated by at least 54 nm, so the checked spacing passes."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The two separate WELL polygons are horizontally separated by less than 54 nm while remaining disjoint, so the checked spacing fails."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_left",
+                "rects": [
+                  {
+                    "id": "left_rect",
+                    "rc": [
+                      20,
+                      40,
+                      10,
+                      20
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "well_center",
+                "rects": [
+                  {
+                    "id": "center_rect",
+                    "rc": [
+                      20,
+                      40,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "well_right",
+                "rects": [
+                  {
+                    "id": "right_rect",
+                    "rc": [
+                      20,
+                      40,
+                      50,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_left_center_gap_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_center_right_gap_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_left_right_outer_gap_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_common_vertical_run_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_left_center_space_ge_54",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "pass_center_right_space_ge_54",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "pass_left_right_outer_space_ge_54",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "viol_left_center_space_lt_54",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "stab_center_right_space_ge_54",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "stab_left_right_outer_space_ge_54",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 20
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 50
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New construction class distinct from the accepted two-island pair: three separate WELL polygons in a collinear chain introduce a central island and a global minimum over multiple qualifying horizontal edge pairs.",
+        "All three WELL islands share the same vertical run, so every facing pair is measured horizontally between vertical edges with positive overlap.",
+        "Pass sets both adjacent gaps and the outer left-right pair at or above 54 nm. Violation fails only the left-to-center gap while the center-to-right and outer left-right pairs remain at or above 54 nm, giving a single-fault failure of the minimum-spacing predicate.",
+        "Positive horizontal gaps and the shared vertical run establish three disjoint separate WELL polygons. No marker or SRAMDRC geometry is drawn, retaining the default no-interaction scope.",
+        "No source exemption applies, so only ordinary Good and ordinary Bad outcomes are declared."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "All horizontal spacings among the three separate WELL islands are at least 54 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The left-to-center horizontal spacing is below 54 nm while the other qualifying pairs remain at least 54 nm, so the global minimum spacing fails for one pair."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "WELL": {
+            "components": [
+              {
+                "id": "well_u_shaped",
+                "rects": [
+                  {
+                    "id": "u_back_wall",
+                    "rc": [
+                      20,
+                      80,
+                      10,
+                      25
+                    ]
+                  },
+                  {
+                    "id": "u_top_arm",
+                    "rc": [
+                      20,
+                      35,
+                      10,
+                      70
+                    ]
+                  },
+                  {
+                    "id": "u_bottom_arm",
+                    "rc": [
+                      65,
+                      80,
+                      10,
+                      70
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "well_cavity_island",
+                "rects": [
+                  {
+                    "id": "island_rect",
+                    "rc": [
+                      45,
+                      55,
+                      35,
+                      45
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [
+        {
+          "id": "sup_u_back_to_island_gap_positive",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 35
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_island_upper_clearance_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 35
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 45
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_island_lower_clearance_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 55
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 65
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "sup_island_vertical_run_positive",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 45
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 55
+          },
+          "op_literal": ">",
+          "threshold_literal": {
+            "value": 0,
+            "units": "nm"
+          }
+        }
+      ],
+      "pass_constraints": [
+        {
+          "id": "pass_u_back_to_island_horizontal_space_ge_54",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 35
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "viol_u_back_to_island_horizontal_space_lt_54",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 25
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 35
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 54,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "New structural class relative to the accepted isolated-rectangle pair and collinear three-island chain: one connected non-convex U-shaped WELL polygon with a separate WELL island placed in its open cavity.",
+        "The three U rectangles overlap at shared indices, so their physical union is one connected C/U-shaped WELL polygon. Its cavity opens to the right; no enclosed hole is intended.",
+        "Positive vertical clearances above and below the island keep it disjoint from the U arms, and the positive left gap keeps it separate from the back wall. The arm-end vertical edges have no y overlap with the island, so they are not qualifying horizontal facing pairs.",
+        "The only WELL.S.2 horizontal facing pair is the U back-wall inner vertical edge x=25 against the island left vertical edge x=35 over the island y-run [45,55]. Pass sets that gap >=54 nm; violation sets it <54 nm while all disjointness supports remain positive.",
+        "No source exemption applies and no SRAMDRC marker is drawn; the empty SRAMDRC scope satisfies the default non-interaction applicability. All drawn geometry is WELL only."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "The only qualifying horizontal WELL polygon-to-polygon gap, from the U-shaped polygon's inner back wall to the separate island, is at least 54 nm."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "The U-shaped WELL polygon and the separate cavity island remain disjoint, but their qualifying horizontal facing-edge gap is less than 54 nm, failing WELL.S.2."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

@@ -1,0 +1,757 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 199,
+  "Rule ID": "V8.M9.EN.2",
+  "_rule_type": "EN",
+  "source_rule": {
+    "Description": "Minimum enclosure of V8 by M9 on at least two opposite sides",
+    "Operator": ">=",
+    "Value": "20",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "M9": {
+            "components": [
+              {
+                "id": "m9_geom",
+                "rects": [
+                  {
+                    "id": "m9_r",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V8": {
+            "components": [
+              {
+                "id": "v8_geom",
+                "rects": [
+                  {
+                    "id": "v8_r_pass",
+                    "rc": [
+                      40,
+                      88,
+                      40,
+                      88
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "top_margin_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 88
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 128
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bottom_margin_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_margin_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 40
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 88
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "left_margin_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 40
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "ordinary good",
+        "V8 centered in M9 yields 20nm to 24nm enclosure on all sides"
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical top/bottom and horizontal left/right margins are 24nm, 20nm, 24nm, 20nm respectively, satisfying the >=20nm opposite-side enclosure requirement."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M9": {
+            "components": [
+              {
+                "id": "m9_geom",
+                "rects": [
+                  {
+                    "id": "m9_r",
+                    "rc": [
+                      0,
+                      128,
+                      0,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V8": {
+            "components": [
+              {
+                "id": "v8_geom",
+                "rects": [
+                  {
+                    "id": "v8_r_viol",
+                    "rc": [
+                      40,
+                      88,
+                      40,
+                      112
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "right_margin_fail",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 112
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 128
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "ordinary bad",
+        "Right enclosure is 8nm, violating the >=20nm minimum requirement while other sides remain compliant"
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Horizontal right margin between V8 (x:112) and M9 (x:128) is only 8nm, failing the 20nm minimum enclosure on at least two opposite sides."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M9": {
+            "components": [
+              {
+                "id": "m9_comp",
+                "rects": [
+                  {
+                    "id": "m9_r",
+                    "rc": [
+                      0,
+                      100,
+                      0,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V8": {
+            "components": [
+              {
+                "id": "v8_comp",
+                "rects": [
+                  {
+                    "id": "v8_r_good",
+                    "rc": [
+                      20,
+                      60,
+                      20,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "top_margin_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bottom_margin_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_margin_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 60
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "left_margin_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "ordinary good",
+        "Rectangular M9 and rectangular V8 placed asymmetrically with all four margins exactly 20nm, differing from the previously accepted centered-square topology."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Vertical top/bottom and horizontal left/right margins are all 20nm, satisfying the >=20nm minimum opposite-side enclosure requirement."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M9": {
+            "components": [
+              {
+                "id": "m9_comp",
+                "rects": [
+                  {
+                    "id": "m9_r",
+                    "rc": [
+                      0,
+                      100,
+                      0,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V8": {
+            "components": [
+              {
+                "id": "v8_comp",
+                "rects": [
+                  {
+                    "id": "v8_r_bad",
+                    "rc": [
+                      70,
+                      90,
+                      80,
+                      96
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "top_margin_fail",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 90
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_margin_fail",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 96
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "ordinary bad",
+        "Rectangular V8 pushed toward top-right corner yields 10nm top and 4nm right enclosures, violating the >=20nm minimum on two sides while bottom/left remain compliant."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Horizontal right and vertical top margins are 4nm and 10nm respectively, failing the 20nm minimum enclosure requirement."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M9": {
+            "components": [
+              {
+                "id": "m9_edge",
+                "rects": [
+                  {
+                    "id": "m9_r1",
+                    "rc": [
+                      0,
+                      100,
+                      0,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V8": {
+            "components": [
+              {
+                "id": "v8_edge",
+                "rects": [
+                  {
+                    "id": "v8_r1",
+                    "rc": [
+                      20,
+                      100,
+                      20,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "top_margin_fail",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 100
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 100
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bottom_margin_stable",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "left_margin_stable",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 0
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 20
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_margin_stable",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 80
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 100
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Edge-aligned topology",
+        "V8 rectangle shares the top boundary with M9 (0nm top margin), violating the 20nm minimum. Bottom, left, and right margins are stabilized at 20nm to isolate the single-fault violation."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Horizontal right and vertical top margins are 20nm and 0nm respectively, failing the 20nm minimum enclosure requirement on one side while others comply."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "M9": {
+            "components": [
+              {
+                "id": "m9_main",
+                "rects": [
+                  {
+                    "id": "m9_r1",
+                    "rc": [
+                      10,
+                      118,
+                      10,
+                      118
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "V8": {
+            "components": [
+              {
+                "id": "v8_pass",
+                "rects": [
+                  {
+                    "id": "v8_r1",
+                    "rc": [
+                      30,
+                      50,
+                      30,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v8_fail",
+                "rects": [
+                  {
+                    "id": "v8_r2",
+                    "rc": [
+                      10,
+                      110,
+                      60,
+                      70
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "left_margin_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "right_margin_pass",
+          "kind": "line_distance",
+          "axis": "H",
+          "coord_a": {
+            "axis": "x",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "x",
+            "pos": 118
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "bottom_margin_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 30
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "top_margin_pass",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 50
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 118
+          },
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": [
+        {
+          "id": "bottom_margin_fail",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 10
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 10
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        },
+        {
+          "id": "top_margin_fail",
+          "kind": "line_distance",
+          "axis": "V",
+          "coord_a": {
+            "axis": "y",
+            "pos": 110
+          },
+          "coord_b": {
+            "axis": "y",
+            "pos": 118
+          },
+          "op_literal": "<",
+          "threshold_literal": {
+            "value": 20,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Multi-part V8 topology with one compliant instance and one over-height instance violating opposite-side enclosure.",
+        "V8 is split into two rectangles inside M9. The smaller instance achieves >=20nm on all sides. The taller instance spans most of M9's height, yielding 0nm bottom margin and 8nm top margin, violating the >=20nm requirement on two opposite sides while left/right remain compliant."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "V8 rectangle at y:30-50, x:30-50 yields 20nm, 68nm, 20nm, 68nm margins respectively, satisfying the >=20nm opposite-side enclosure requirement."
+        },
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "V8 rectangle at y:10-110, x:60-70 yields 0nm bottom and 8nm top enclosures, failing the >=20nm minimum on two opposite sides while left/right margins are 50nm and 48nm."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}

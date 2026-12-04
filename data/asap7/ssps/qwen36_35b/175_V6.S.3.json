@@ -1,0 +1,679 @@
+{
+  "schema": "stage3-planning-result-v2",
+  "pdk": "ASAP",
+  "global_id": 175,
+  "Rule ID": "V6.S.3",
+  "_rule_type": "S",
+  "source_rule": {
+    "Description": "Minimum corner-to-corner spacing between two V6 instances",
+    "Operator": ">=",
+    "Value": "45",
+    "Units": "nm",
+    "source": "ASAP"
+  },
+  "grid_size": 128,
+  "status": "LLM_PLANNED",
+  "candidates": [
+    {
+      "topology": {
+        "layers": {
+          "V6": {
+            "components": [
+              {
+                "id": "V6_A",
+                "rects": [
+                  {
+                    "id": "R1",
+                    "rc": [
+                      20,
+                      30,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "V6_B",
+                "rects": [
+                  {
+                    "id": "R2",
+                    "rc": [
+                      120,
+                      128,
+                      120,
+                      128
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "pc_1",
+          "kind": "point_distance",
+          "point_a": [
+            30,
+            30
+          ],
+          "point_b": [
+            120,
+            120
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Normal Good: Two V6 instances diagonally separated. Nearest corners A(30,30) and B(120,120) yield Euclidean distance ~63.6 nm, satisfying >= 45 nm threshold."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Corner-to-corner spacing satisfies minimum 45nm threshold."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V6": {
+            "components": [
+              {
+                "id": "V6_A",
+                "rects": [
+                  {
+                    "id": "R1",
+                    "rc": [
+                      20,
+                      30,
+                      30,
+                      40
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "V6_B",
+                "rects": [
+                  {
+                    "id": "R2",
+                    "rc": [
+                      70,
+                      80,
+                      70,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vc_1",
+          "kind": "point_distance",
+          "point_a": [
+            30,
+            30
+          ],
+          "point_b": [
+            70,
+            70
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Normal Bad: Two V6 instances diagonally separated. Nearest corners A(30,30) and B(70,70) yield Euclidean distance ~28.3 nm, failing >= 45 nm threshold."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Corner-to-corner spacing fails minimum 45nm threshold."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V6": {
+            "components": [
+              {
+                "id": "V6_A",
+                "rects": [
+                  {
+                    "id": "R1",
+                    "rc": [
+                      20,
+                      30,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "V6_B",
+                "rects": [
+                  {
+                    "id": "R2",
+                    "rc": [
+                      100,
+                      110,
+                      100,
+                      110
+                    ]
+                  },
+                  {
+                    "id": "R3",
+                    "rc": [
+                      110,
+                      120,
+                      100,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "pc_2",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            20
+          ],
+          "point_b": [
+            100,
+            100
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Topologically distinct: V6_B is an L-shaped composite instance formed by two touching rectangles, unlike the previously accepted single-rectangle instances. Nearest corners A(20,20) and B(100,100) yield Euclidean distance ~56.6 nm, satisfying >= 45 nm threshold."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Corner-to-corner spacing between single and L-shaped instances satisfies minimum 45nm threshold."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V6": {
+            "components": [
+              {
+                "id": "V6_A",
+                "rects": [
+                  {
+                    "id": "R4",
+                    "rc": [
+                      20,
+                      30,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "V6_B",
+                "rects": [
+                  {
+                    "id": "R5",
+                    "rc": [
+                      70,
+                      80,
+                      70,
+                      80
+                    ]
+                  },
+                  {
+                    "id": "R6",
+                    "rc": [
+                      80,
+                      90,
+                      70,
+                      80
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vc_2",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            20
+          ],
+          "point_b": [
+            70,
+            70
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Topologically distinct: V6_B is an L-shaped composite instance formed by two touching rectangles, unlike the previously accepted single-rectangle instances. Nearest corners A(20,20) and B(70,70) yield Euclidean distance ~35.4 nm, failing >= 45 nm threshold."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Corner-to-corner spacing between single and L-shaped instances fails minimum 45nm threshold."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V6": {
+            "components": [
+              {
+                "id": "V6_A",
+                "rects": [
+                  {
+                    "id": "R1",
+                    "rc": [
+                      20,
+                      30,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "V6_U",
+                "rects": [
+                  {
+                    "id": "R2",
+                    "rc": [
+                      26,
+                      36,
+                      26,
+                      36
+                    ]
+                  },
+                  {
+                    "id": "R3",
+                    "rc": [
+                      26,
+                      36,
+                      36,
+                      46
+                    ]
+                  },
+                  {
+                    "id": "R4",
+                    "rc": [
+                      36,
+                      46,
+                      26,
+                      46
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "pc_1",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            20
+          ],
+          "point_b": [
+            26,
+            26
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Topologically distinct: V6_U is a U-shaped composite instance formed by three touching rectangles, distinct from prior single-rectangle and L-shaped topologies. Nearest corners A(20,20) and B(26,26) yield Euclidean distance ~67.9 nm, satisfying >= 45 nm threshold."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Corner-to-corner spacing satisfies minimum 45nm threshold."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V6": {
+            "components": [
+              {
+                "id": "V6_A",
+                "rects": [
+                  {
+                    "id": "R1",
+                    "rc": [
+                      20,
+                      30,
+                      20,
+                      30
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "V6_U",
+                "rects": [
+                  {
+                    "id": "R2",
+                    "rc": [
+                      23,
+                      33,
+                      23,
+                      33
+                    ]
+                  },
+                  {
+                    "id": "R3",
+                    "rc": [
+                      23,
+                      33,
+                      33,
+                      43
+                    ]
+                  },
+                  {
+                    "id": "R4",
+                    "rc": [
+                      33,
+                      43,
+                      23,
+                      43
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vc_1",
+          "kind": "point_distance",
+          "point_a": [
+            20,
+            20
+          ],
+          "point_b": [
+            23,
+            23
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Topologically distinct: V6_U is a U-shaped composite instance formed by three touching rectangles. Nearest corners A(20,20) and B(23,23) yield Euclidean distance ~33.9 nm, failing >= 45 nm threshold."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Corner-to-corner spacing fails minimum 45nm threshold."
+        }
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V6": {
+            "components": [
+              {
+                "id": "V6_A",
+                "rects": [
+                  {
+                    "id": "R1",
+                    "rc": [
+                      50,
+                      51,
+                      50,
+                      51
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "V6_C",
+                "rects": [
+                  {
+                    "id": "R2",
+                    "rc": [
+                      60,
+                      64,
+                      60,
+                      72
+                    ]
+                  },
+                  {
+                    "id": "R3",
+                    "rc": [
+                      64,
+                      68,
+                      68,
+                      72
+                    ]
+                  },
+                  {
+                    "id": "R4",
+                    "rc": [
+                      68,
+                      72,
+                      60,
+                      68
+                    ]
+                  },
+                  {
+                    "id": "R5",
+                    "rc": [
+                      64,
+                      68,
+                      60,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": [
+        {
+          "id": "pc_1",
+          "kind": "point_distance",
+          "point_a": [
+            50,
+            50
+          ],
+          "point_b": [
+            60,
+            60
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        }
+      ],
+      "violation_constraints": null,
+      "notes": [
+        "Topologically distinct: V6_C is a ring-shaped (hollow box) instance formed by four touching Manhattan rectangles, creating an enclosed void. This structure is distinct from previously accepted single, L-shaped, and U-shaped topologies. Nearest corners A(50,50) and B(60,60) yield Euclidean distance ~113.1 nm, satisfying >= 45 nm threshold."
+      ],
+      "scenario_intent": {
+        "pass": {
+          "kind": "normal_good",
+          "reason": "Corner-to-corner spacing between a single V6 instance and a ring-shaped V6 instance satisfies minimum 45nm threshold."
+        },
+        "violation": null
+      }
+    },
+    {
+      "topology": {
+        "layers": {
+          "V6": {
+            "components": [
+              {
+                "id": "V6_A",
+                "rects": [
+                  {
+                    "id": "R1",
+                    "rc": [
+                      50,
+                      51,
+                      50,
+                      51
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "V6_C",
+                "rects": [
+                  {
+                    "id": "R2",
+                    "rc": [
+                      53,
+                      57,
+                      53,
+                      61
+                    ]
+                  },
+                  {
+                    "id": "R3",
+                    "rc": [
+                      57,
+                      61,
+                      59,
+                      61
+                    ]
+                  },
+                  {
+                    "id": "R4",
+                    "rc": [
+                      61,
+                      65,
+                      53,
+                      59
+                    ]
+                  },
+                  {
+                    "id": "R5",
+                    "rc": [
+                      57,
+                      61,
+                      53,
+                      57
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "support_constraints": [],
+      "pass_constraints": null,
+      "violation_constraints": [
+        {
+          "id": "vc_1",
+          "kind": "point_distance",
+          "point_a": [
+            50,
+            50
+          ],
+          "point_b": [
+            53,
+            53
+          ],
+          "op_literal": ">=",
+          "threshold_literal": {
+            "value": 45,
+            "units": "nm"
+          }
+        }
+      ],
+      "notes": [
+        "Topologically distinct: V6_C is a ring-shaped instance formed by four touching Manhattan rectangles. Nearest corners A(50,50) and B(53,53) yield Euclidean distance ~33.9 nm, failing >= 45 nm threshold."
+      ],
+      "scenario_intent": {
+        "pass": null,
+        "violation": {
+          "kind": "normal_bad",
+          "reason": "Corner-to-corner spacing between a single V6 instance and a ring-shaped V6 instance fails minimum 45nm threshold."
+        }
+      }
+    }
+  ],
+  "unsupported": null
+}
